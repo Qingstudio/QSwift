@@ -28,6 +28,11 @@ pipeline/audio/.hf/
 pipeline/audio/.torch/
 pipeline/audio/.build_state*.json
 pipeline/audio/.models/
+
+# 构建期音频镜像：scripts/copy-static-audio.js 会把根 static/audio 全量拷到
+# src/static/audio 供 HBuilderX 云打包；该目录是生成物，不入库（源在根 static/audio，
+# 全量包走 Releases/R2 分发）。已跟踪的历史 mp3 需另行 git rm -r --cached 清理索引。
+src/static/audio/
 # Stage 3：真人原声原始缓存 / 检索缓存 / 断点状态（均在 pipeline/.cache/）
 pipeline/.cache/
 # Stage 3：全量双轨音频与离线包构建产物（dist/releases/ 随 dist 一并忽略）
@@ -41,3 +46,13 @@ dist
 *.njsproj
 *.sln
 *.sw?
+
+# 音频源库二进制不入库（Releases/R2 分发；词包 JSON 仍跟踪）
+/static/audio/
+# Python 缓存与临时试听产物
+__pycache__/
+*.pyc
+/voice-audition.html
+# pipeline 原始下载缓存（保留说明文件）
+pipeline/raw/*
+!pipeline/raw/SOURCES.md
