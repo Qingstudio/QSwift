@@ -41,18 +41,19 @@ npm run build:app
 前置：手机已装 HBuilder 标准基座（`io.dcloud.HBuilder`，本机为 15.39），USB 调试已授权（`adb devices` 可见）。
 
 ```bash
-cd /Users/san/minimalist-vocab
+cd /Users/san/Documents/10-ai/minimalist-vocab
 npm run hot:app
 ```
 
-脚本 `scripts/hot-reload-app.js` 一条命令串完整流程：
+脚本 `scripts/hot-reload-app.js` 一条命令串完整流程（**快速通道默认开启**）：
 
-1. 启动 `uni -p app`，watch 编译到 `dist/dev/app`（首轮约 4s，增量约 1–2s）
-2. 产物写稳 1.5s 后 `adb push` 全量到基座目录 `/sdcard/Android/data/io.dcloud.HBuilder/apps/HBuilder/www/`（125 文件 / 5.8MB，约 0.4s），用远端 `app-service.js` 大小做校验
-3. `am force-stop io.dcloud.HBuilder` 后重新拉起，基座加载新资源
-4. 首次推送完成后，改 `src/` 下任意文件保存即自动重复 1–3
+1. 若上次编译产物 `dist/dev/app` 还在：先立即推送现产物到基座并重启基座，**几十秒内「热更已就绪」**
+2. 随后启动 `uni -p app` 后台 watch 编译（`src/static/audio` 已有 2.2 万个音频文件，首轮约 5–7 分钟，期间不影响刚推送的版本使用）
+3. 产物写稳 1.5s 后 `adb push` 差异文件到基座目录 `/sdcard/Android/data/io.dcloud.HBuilder/apps/HBuilder/www/`，用远端 `app-service.js` 大小做校验
+4. `am force-stop io.dcloud.HBuilder` 后重新拉起，基座加载新资源
+5. 首次推送完成后，改 `src/` 下任意文件保存即自动重复 3–4
 
-可选参数：`-- --no-reload`（只推不重启）、`-- --no-build`（不启编译，仅监听已有 `dist/dev/app`）、`-- --device <serial>`（多设备指定序列号）。
+可选参数：`-- --no-fast`（关闭快速通道，等首轮编译完成后才推送）、`-- --no-reload`（只推不重启）、`-- --no-build`（不启编译，仅监听已有 `dist/dev/app`）、`-- --device <serial>`（多设备指定序列号）。
 
 注意：
 - 重启基座后页面回到首页（页面栈丢失），`uni.setStorageSync` 进度保留。
@@ -154,3 +155,59 @@ npm run hot:app
 | 日期 | 设备 / Android 版本 | 闭环 1–8 | 断网 5 词播音 | WebDAV 推/拉 | APK 来源 |
 |---|---|---|---|---|---|
 | | | ☐ | ☐ | ☐ | 云打包 / 基座运行 |
+
+---
+
+## 9. 上架前加固：关闭系统备份与 WebDAV 凭据保护
+
+背景：`android:allowBackup` 系统默认 `true`，可能把应用沙箱数据（含 WebDAV 侧车凭据 `vocab.webdav.creds`）纳入厂商云备份/ADB 备份。已核对 uni-app 官方 manifest 文档（2027-01）：`src/manifest.json` 的 `app-plus.distribute.android` 节点**没有** `allowBackup` 配置键，在 JSON 里自造该键会被 HBuilderX 云打包忽略，必须在最终 APK 的原生 `AndroidManifest.xml` 层设置。
+
+### 9.1 方式一：Android 离线打包（推荐，最直接）
+
+1. 按 DCloud「App 离线打包」文档下载 Android 离线 SDK，用 Android Studio 打开离线工程；把 `npm run build:app` 的 `dist/build/app` 资源按文档放入工程（通常是 `apps/__UNI__B191DB6/www`）。
+2. 编辑 `app/src/main/AndroidManifest.xml`，在 `<manifest>` 根节点加 `xmlns:tools`，并在 `<application>` 上关闭备份：
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        tools:replace="android:allowBackup,android:fullBackupContent"
+        ... >
+        <!-- DCloud 代理 Activity、你的业务 Activity 等保持原样 -->
+    </application>
+</manifest>
+```
+
+> 若 Manifest Merger 没有报属性冲突，可省略 `tools:replace`；报 `allowBackup` 冲突时必须保留 `tools:replace`。
+
+3. Android Studio 出包后验证合并结果：
+
+```bash
+# 方法 A：aapt 查看 badging（部分版本不直接输出 allowBackup）
+$ANDROID_HOME/build-tools/<ver>/aapt dump xmltree app-release.apk AndroidManifest.xml | grep -i backup
+# 方法 B：Android Studio → Build → Analyze APK → 选 APK → 查看 AndroidManifest.xml 中 allowBackup=false
+```
+
+### 9.2 方式二：HBuilderX 云打包 + 最小本地原生插件
+
+云打包不直接暴露 Manifest 属性编辑，可用一个只含 Manifest 覆盖的最小 Android Library 原生插件（AAR）：其 `AndroidManifest.xml` 声明
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application
+        android:allowBackup="false"
+        tools:replace="android:allowBackup" />
+</manifest>
+```
+
+在 `src/manifest.json` → App 原生插件配置中加入该本地插件后再云打包，Manifest Merger 会合并该属性。插件需自行用 Android Studio 打包为 AAR 并按 HBuilderX 原生插件目录规范放置（`package.json` + `android/`），成本高于方式一，适合后续已有原生插件体系时一并做。
+
+### 9.3 WebDAV 凭据现状与建议
+
+- 凭据保存在 App 沙箱 uni.storage 的独立侧车键 `vocab.webdav.creds`，**不写入**导出的备份 JSON（见 `src/adapters/sync/keys.ts`、`backup.ts` 导出白名单）。
+- 真 Keystore 硬件支持的加密需要原生插件（当前工程未安装任何原生插件）；在 JS 层用 deviceId 做密钥混淆只能避免肉眼/截图看到明文，**不是真正加密**，不建议作为安全承诺。
+- 现实建议：① §9.1/§9.2 关闭系统备份是当前最有效的缓解；② WebDAV 仅使用 **HTTPS** 地址（坚果云默认 `https://dav.jianguoyun.com/dav/`），不要在公共/共享设备的 H5 端保存密码（H5 还受 CORS 限制）；③ 密码使用坚果云「第三方应用密码」，设备丢失时在服务端吊销。

@@ -4,8 +4,8 @@
 
 ## 必读
 
-- 仓库：`/Users/san/minimalist-vocab`
-- `docs/SPEC-v1.0.6.md` §2、§6.1
+- 仓库：`/Users/san/Documents/10-ai/minimalist-vocab`
+- `docs/SPEC-v1.0.7.md` §2、§6.1
 - `docs/ARBITRATION.md` 全文，尤其 B/C 表
 - `docs/HANDOFF.md`
 

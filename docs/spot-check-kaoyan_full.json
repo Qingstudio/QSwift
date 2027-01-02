@@ -1,0 +1,2029 @@
+{
+  "pack": "pack_kaoyan_full.json",
+  "totalWords": 5039,
+  "sampleSize": 252,
+  "sampleRatio": 0.050009922603691206,
+  "criticalFlagged": 0,
+  "criticalFlagRate": 0.0,
+  "advisoryMnemonicRuleOnly": 0,
+  "targetCriticalFlagRate": 0.02,
+  "note": "critical=质检阻断；mnemonic_rule_only=待 enrichments 批次润色，不计入 <2% 门槛",
+  "samples": [
+    {
+      "id": "highway",
+      "word": "highway",
+      "meaning": "n. 公路；大路",
+      "mnemonic": "high+way=公路",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "overseas",
+      "word": "overseas",
+      "meaning": "adv. 海外；在海外",
+      "mnemonic": "over+seas=海外",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "remarkable",
+      "word": "remarkable",
+      "meaning": "adj. 异常的；非凡的",
+      "mnemonic": "remark注目+able",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "suitable",
+      "word": "suitable",
+      "meaning": "adj. 适当的；相配的",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "assistance",
+      "word": "assistance",
+      "meaning": "n. 协助；援助",
+      "mnemonic": "assist助+ance",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "summit",
+      "word": "summit",
+      "meaning": "n. 最高点；峰顶",
+      "mnemonic": "summ顶+it=峰",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "stomach",
+      "word": "stomach",
+      "meaning": "v. 忍受；容忍",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "succeed",
+      "word": "succeed",
+      "meaning": "v. 成功；继承",
+      "mnemonic": "suc-在…下+ceed走；让步=成功；继承",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "obtain",
+      "word": "obtain",
+      "meaning": "v. 获得；得到",
+      "mnemonic": "ob-反对；朝向+tain握住；保持=获得；得到",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "ore",
+      "word": "ore",
+      "meaning": "n. 矿；矿石",
+      "mnemonic": "o+re=矿",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "resort",
+      "word": "resort",
+      "meaning": "n. 度假胜地；求助",
+      "mnemonic": "re+sort再去=求助",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "comply",
+      "word": "comply",
+      "meaning": "v. 遵从；应允",
+      "mnemonic": "com-共同+ply折叠=遵从；应允",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "enter",
+      "word": "enter",
+      "meaning": "v. 走进；进入",
+      "mnemonic": "enter走进去",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bark",
+      "word": "bark",
+      "meaning": "n. 吠叫声；吠声",
+      "mnemonic": "b+ark=吠",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "notion",
+      "word": "notion",
+      "meaning": "n. 概念；观念",
+      "mnemonic": "not知+ion=概念",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "paralyze",
+      "word": "paralyze",
+      "meaning": "v. 瘫痪；麻痹",
+      "mnemonic": "para+lyze",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "activity",
+      "word": "activity",
+      "meaning": "n. 活动；活力",
+      "mnemonic": "act+ivity活力",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "solar",
+      "word": "solar",
+      "meaning": "adj. 太阳的；日光的",
+      "mnemonic": "sol单独；太阳+-ar…的；…人=太阳的；日光的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "tired",
+      "word": "tired",
+      "meaning": "adj. 疲倦的；厌倦的",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "chief",
+      "word": "chief",
+      "meaning": "adj. 主要的；首席的",
+      "mnemonic": "chief=首席主要",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "impress",
+      "word": "impress",
+      "meaning": "v. 给深刻印象；给人印象",
+      "mnemonic": "im-不；向内+press压=给深刻印象；给人印象",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "foam",
+      "word": "foam",
+      "meaning": "n. 泡沫塑料；泡沫",
+      "mnemonic": "f+oam=泡",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "ample",
+      "word": "ample",
+      "meaning": "adj. 足够的；宽敞的",
+      "mnemonic": "a+mple=足",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "except",
+      "word": "except",
+      "meaning": "prep. 除之外；除了之外",
+      "mnemonic": "ex-出；向外+cept拿；抓=除之外；除了之外",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "domain",
+      "word": "domain",
+      "meaning": "n. 领域；范围",
+      "mnemonic": "dom主+ain=领域",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "goat",
+      "word": "goat",
+      "meaning": "n. 山羊；替罪羊",
+      "mnemonic": "g+oat=羊",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "input",
+      "word": "input",
+      "meaning": "n. 输入；投入的资金",
+      "mnemonic": "in+put=投入",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "qualitative",
+      "word": "qualitative",
+      "meaning": "adj. 质的；定性的",
+      "mnemonic": "qualit+ative",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "singular",
+      "word": "singular",
+      "meaning": "adj. 单一的；非凡的",
+      "mnemonic": "singul+ar=单",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "postage",
+      "word": "postage",
+      "meaning": "n. 邮费；邮资",
+      "mnemonic": "post+age=邮",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "rude",
+      "word": "rude",
+      "meaning": "adj. 粗鲁的；不礼貌的",
+      "mnemonic": "r+ude=粗",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "rubber",
+      "word": "rubber",
+      "meaning": "n. 橡胶；橡皮",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "handy",
+      "word": "handy",
+      "meaning": "adj. 手边的；便于使用的",
+      "mnemonic": "hand+ y=便",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "riot",
+      "word": "riot",
+      "meaning": "n. 暴乱；骚乱",
+      "mnemonic": "r+iot=乱",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "employment",
+      "word": "employment",
+      "meaning": "n. 工业；雇用",
+      "mnemonic": "employ雇+ment",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "hut",
+      "word": "hut",
+      "meaning": "n. 小屋；棚屋",
+      "mnemonic": "h+ut=棚",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "harbour",
+      "word": "harbour",
+      "meaning": "n. 海港；港口",
+      "mnemonic": "h+arbour=港",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bunch",
+      "word": "bunch",
+      "meaning": "n. 束；球",
+      "mnemonic": "bun+ch=束",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "pyramid",
+      "word": "pyramid",
+      "meaning": "n. 金字塔；角锥体",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "affiliate",
+      "word": "affiliate",
+      "meaning": "v. 使隶属于；隶属于",
+      "mnemonic": "af+fil+iate=附",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "centimeter",
+      "word": "centimeter",
+      "meaning": "n. 厘米",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "beneath",
+      "word": "beneath",
+      "meaning": "prep. 在下方；低于",
+      "mnemonic": "be+neath在下=低于",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "coordinate",
+      "word": "coordinate",
+      "meaning": "v. 使协调；调节",
+      "mnemonic": "co+ordin+ate=调",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "tug",
+      "word": "tug",
+      "meaning": "v. 用力拖；用力拉",
+      "mnemonic": "t+ug=拖",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "perish",
+      "word": "perish",
+      "meaning": "v. 死亡；夭折",
+      "mnemonic": "per+ish=亡",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "dismiss",
+      "word": "dismiss",
+      "meaning": "v. 不再考虑；解雇",
+      "mnemonic": "dis-不；分开+miss送；放开=不再考虑；解雇",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "youngster",
+      "word": "youngster",
+      "meaning": "n. 青年；年轻人",
+      "mnemonic": "young+ster=青",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "mount",
+      "word": "mount",
+      "meaning": "v. 登上；爬上",
+      "mnemonic": "mount登=山",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "luck",
+      "word": "luck",
+      "meaning": "n. 运气；好运",
+      "mnemonic": "luck运",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "standpoint",
+      "word": "standpoint",
+      "meaning": "n. 立场；观点",
+      "mnemonic": "stand+point=场",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "contradiction",
+      "word": "contradiction",
+      "meaning": "n. 矛盾；不一致",
+      "mnemonic": "contra+dict+ion=矛盾",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "consent",
+      "word": "consent",
+      "meaning": "v. 允许；同意",
+      "mnemonic": "con-共同；一起+sent感觉=允许；同意",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "trait",
+      "word": "trait",
+      "meaning": "n. 性格；特点",
+      "mnemonic": "tr+ait=性",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "flu",
+      "word": "flu",
+      "meaning": "n. 流行性感冒；流感",
+      "mnemonic": "influenza缩=感",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "mate",
+      "word": "mate",
+      "meaning": "n. 伙伴；同事",
+      "mnemonic": "mat+e=伙伴",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "jewelry",
+      "word": "jewelry",
+      "meaning": "n. 珠宝；珠宝类",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "limb",
+      "word": "limb",
+      "meaning": "n. 肢；臂",
+      "mnemonic": "lim+b=肢",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "embark",
+      "word": "embark",
+      "meaning": "v. 上船；着手",
+      "mnemonic": "em+bar+k=上船",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "beauty",
+      "word": "beauty",
+      "meaning": "n. 美；美丽",
+      "mnemonic": "beau+ty=美",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "elapse",
+      "word": "elapse",
+      "meaning": "v. 过去；消逝",
+      "mnemonic": "e+lapse=逝",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "overlap",
+      "word": "overlap",
+      "meaning": "v. 重叠；与交搭",
+      "mnemonic": "over+lap=叠",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "ascend",
+      "word": "ascend",
+      "meaning": "v. 上升；攀登",
+      "mnemonic": "a+scend=升",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bid",
+      "word": "bid",
+      "meaning": "n. 出价；投标",
+      "mnemonic": "bid出价=投标",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bibliography",
+      "word": "bibliography",
+      "meaning": "n. 参考书目；书目",
+      "mnemonic": "biblio+graph+ y",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "occasional",
+      "word": "occasional",
+      "meaning": "adj. 偶然的；临时的",
+      "mnemonic": "occasion偶+al",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "entrance",
+      "word": "entrance",
+      "meaning": "n. 入口；门口",
+      "mnemonic": "entr入+ance",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "correspondence",
+      "word": "correspondence",
+      "meaning": "n. 信件；函件",
+      "mnemonic": "correspond+ence=函",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "tank",
+      "word": "tank",
+      "meaning": "n. 油箱；水箱",
+      "mnemonic": "tank罐=水箱",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "intend",
+      "word": "intend",
+      "meaning": "v. 打算；想要",
+      "mnemonic": "in-向内；不+tend伸展；拉紧=打算；想要",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "feminine",
+      "word": "feminine",
+      "meaning": "adj. 女性的；女子气的",
+      "mnemonic": "femin女+ine",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "susceptible",
+      "word": "susceptible",
+      "meaning": "adj. 易受影响的；过敏的",
+      "mnemonic": "sus+cept+ible=敏",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "spectacle",
+      "word": "spectacle",
+      "meaning": "n. 景象；场面",
+      "mnemonic": "spect+acle=景",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bring",
+      "word": "bring",
+      "meaning": "v. 带来；引出",
+      "mnemonic": "bring随身带来",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "picnic",
+      "word": "picnic",
+      "meaning": "n. 郊游；野餐",
+      "mnemonic": "p+icnic=野",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "achieve",
+      "word": "achieve",
+      "meaning": "v. 完成；实现",
+      "mnemonic": "a+chieve到手=实现",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "tap",
+      "word": "tap",
+      "meaning": "v. 轻叩；轻敲",
+      "mnemonic": "tap轻敲=龙头",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "intention",
+      "word": "intention",
+      "meaning": "n. 打算；意图",
+      "mnemonic": "intent意+ion=打算",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "reap",
+      "word": "reap",
+      "meaning": "v. 收割；收货",
+      "mnemonic": "r+eap=收",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "undo",
+      "word": "undo",
+      "meaning": "v. 解开；打开",
+      "mnemonic": "un+do=解",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "painter",
+      "word": "painter",
+      "meaning": "n. 漆工；画家",
+      "mnemonic": "paint画+er",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "imply",
+      "word": "imply",
+      "meaning": "v. 意味；暗示",
+      "mnemonic": "im-不；向内+ply折叠=意味；暗示",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "forge",
+      "word": "forge",
+      "meaning": "v. 打制；锻造",
+      "mnemonic": "f+orge=锻",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "clerk",
+      "word": "clerk",
+      "meaning": "n. 店员；办事员",
+      "mnemonic": "cler+k=店员",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "supper",
+      "word": "supper",
+      "meaning": "n. 晚餐；晚饭",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "react",
+      "word": "react",
+      "meaning": "v. 对作出反应；起反应",
+      "mnemonic": "re+act=起反应",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "kneel",
+      "word": "kneel",
+      "meaning": "v. 跪；跪下",
+      "mnemonic": "kn+eel=跪",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "continual",
+      "word": "continual",
+      "meaning": "adj. 不断的；连续的",
+      "mnemonic": "contin+ual",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "transfer",
+      "word": "transfer",
+      "meaning": "v. 转换；调换",
+      "mnemonic": "trans-穿过+fer带来=转移；调动",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "tuesday",
+      "word": "tuesday",
+      "meaning": "n. 星期二",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "assign",
+      "word": "assign",
+      "meaning": "v. 分配；布置",
+      "mnemonic": "as+sign指给=分配",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "indifferent",
+      "word": "indifferent",
+      "meaning": "adj. 冷漠的；不积极的",
+      "mnemonic": "in+different",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "wipe",
+      "word": "wipe",
+      "meaning": "v. 擦；消除",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "hotel",
+      "word": "hotel",
+      "meaning": "n. 旅馆；饭店",
+      "mnemonic": "hotel=旅馆",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "oppress",
+      "word": "oppress",
+      "meaning": "v. 压迫；压制",
+      "mnemonic": "op-朝向+press压=压迫；压制",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "pail",
+      "word": "pail",
+      "meaning": "n. 桶；提桶",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "goal",
+      "word": "goal",
+      "meaning": "n. 球门；得分",
+      "mnemonic": "goal球门=目标",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "glimpse",
+      "word": "glimpse",
+      "meaning": "v. 瞥见；看一眼",
+      "mnemonic": "gl+impse=瞥",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "eyesight",
+      "word": "eyesight",
+      "meaning": "n. 视力；目力",
+      "mnemonic": "eye+sight=视",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "fluctuate",
+      "word": "fluctuate",
+      "meaning": "v. 波动；使波动",
+      "mnemonic": "fluct+uate",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "eligible",
+      "word": "eligible",
+      "meaning": "adj. 适合的；胜任的",
+      "mnemonic": "e+lig选+ible",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "extreme",
+      "word": "extreme",
+      "meaning": "adj. 极度的；尽头的",
+      "mnemonic": "extrem极",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "obstacle",
+      "word": "obstacle",
+      "meaning": "n. 阻碍；障碍",
+      "mnemonic": "ob+st+acle站挡=障",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "guarantee",
+      "word": "guarantee",
+      "meaning": "n. 保证；担保",
+      "mnemonic": "guarant保+ee",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "creature",
+      "word": "creature",
+      "meaning": "n. 生物；动物",
+      "mnemonic": "creat造+ure=生物",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "salient",
+      "word": "salient",
+      "meaning": "adj. 显著的；突出的A",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bottle",
+      "word": "bottle",
+      "meaning": "n. 瓶；酒瓶",
+      "mnemonic": "bottl+e=瓶",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "gang",
+      "word": "gang",
+      "meaning": "n. 一帮；一伙",
+      "mnemonic": "gang=一帮",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "relative",
+      "word": "relative",
+      "meaning": "adj. 相对的；有关系的",
+      "mnemonic": "relat关+ive",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "release",
+      "word": "release",
+      "meaning": "v. 发布；释放",
+      "mnemonic": "re+lease松手=释放",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "torch",
+      "word": "torch",
+      "meaning": "n. 火炬；火把",
+      "mnemonic": "t+orch=炬",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "semester",
+      "word": "semester",
+      "meaning": "n. 学期；半年",
+      "mnemonic": "s+emest+er",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "approximate",
+      "word": "approximate",
+      "meaning": "adj. 近似的；大概的",
+      "mnemonic": "ap+prox+imate",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "seaside",
+      "word": "seaside",
+      "meaning": "n. 海滨；海边",
+      "mnemonic": "sea+side=滨",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "drop",
+      "word": "drop",
+      "meaning": "v. 放弃；下降",
+      "mnemonic": "drop滴落=下降",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "dwelling",
+      "word": "dwelling",
+      "meaning": "n. 住处；寓所",
+      "mnemonic": "dwell+ing=住",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "systematic",
+      "word": "systematic",
+      "meaning": "adj. 有系统的；有计划的",
+      "mnemonic": "system+atic=系统",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "farmer",
+      "word": "farmer",
+      "meaning": "n. 农民；农夫",
+      "mnemonic": "farm田+er=农夫",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "commute",
+      "word": "commute",
+      "meaning": "v. 乘公交车上下班；经常乘车往返于两地",
+      "mnemonic": "com+mut+e=通",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "national",
+      "word": "national",
+      "meaning": "adj. 民族的；国家的",
+      "mnemonic": "nation国+al",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "typical",
+      "word": "typical",
+      "meaning": "adj. 典型的；代表性的",
+      "mnemonic": "typ+ical=典型",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "opt",
+      "word": "opt",
+      "meaning": "v. 选择；挑选",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "afford",
+      "word": "afford",
+      "meaning": "v. 负担得起；担负得起",
+      "mnemonic": "af+ford担得起",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "warfare",
+      "word": "warfare",
+      "meaning": "n. 战争；战争状态",
+      "mnemonic": "war+fare=战",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "density",
+      "word": "density",
+      "meaning": "n. 密度；密集",
+      "mnemonic": "dens密+ity",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "flexible",
+      "word": "flexible",
+      "meaning": "adj. 灵活的；易弯曲的",
+      "mnemonic": "flex弯曲+-ible能…的=灵活的；易弯曲的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "superstition",
+      "word": "superstition",
+      "meaning": "n. 迷信；迷信行为",
+      "mnemonic": "super+st+ition",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "gaol",
+      "word": "gaol",
+      "meaning": "v. 监禁；监禁某人",
+      "mnemonic": "g+aol=狱",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "winter",
+      "word": "winter",
+      "meaning": "n. 冬季；年岁",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "collaborate",
+      "word": "collaborate",
+      "meaning": "v. 合作；协作",
+      "mnemonic": "col+labor+ate=作",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "brisk",
+      "word": "brisk",
+      "meaning": "adj. 活泼的；清新的",
+      "mnemonic": "br+isk=活",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "civilization",
+      "word": "civilization",
+      "meaning": "n. 文明；文化",
+      "mnemonic": "civiliz+ation",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "concern",
+      "word": "concern",
+      "meaning": "v. 涉及；关系到",
+      "mnemonic": "con+cern共操心=涉及",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "continue",
+      "word": "continue",
+      "meaning": "v. 继续；连续",
+      "mnemonic": "continu接着走",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "intensive",
+      "word": "intensive",
+      "meaning": "adj. 加强的；精耕细作的",
+      "mnemonic": "intens强+ive",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "costume",
+      "word": "costume",
+      "meaning": "n. 服装；服饰",
+      "mnemonic": "costum+e=装",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "host",
+      "word": "host",
+      "meaning": "n. 主人；东道主",
+      "mnemonic": "host主=东道",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "glide",
+      "word": "glide",
+      "meaning": "v. 滑动；消逝",
+      "mnemonic": "gl+ide=滑",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "gallop",
+      "word": "gallop",
+      "meaning": "n. 疾驰；飞奔",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "dizzy",
+      "word": "dizzy",
+      "meaning": "adj. 头晕眼花的；眩晕的",
+      "mnemonic": "d+izz+ y=晕",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "abrupt",
+      "word": "abrupt",
+      "meaning": "adj. 突然的；意外的",
+      "mnemonic": "ab+rupt=突",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "foul",
+      "word": "foul",
+      "meaning": "adj. 肮脏的；丑恶的",
+      "mnemonic": "f+oul=脏",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "fate",
+      "word": "fate",
+      "meaning": "n. 命运；天数",
+      "mnemonic": "fate=天命",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "tongue",
+      "word": "tongue",
+      "meaning": "n. 舌头；语言",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "nasty",
+      "word": "nasty",
+      "meaning": "adj. 龌龊的；淫猥的",
+      "mnemonic": "nast脏+y=龌龊",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "west",
+      "word": "west",
+      "meaning": "n. 西；西方",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "delicious",
+      "word": "delicious",
+      "meaning": "adj. 美味的；怡人的",
+      "mnemonic": "delici+ous=美",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "suffice",
+      "word": "suffice",
+      "meaning": "v. 足够；充足",
+      "mnemonic": "suf+fic+e=足",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "drawing",
+      "word": "drawing",
+      "meaning": "n. 图画；素描",
+      "mnemonic": "draw画+ing",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "attach",
+      "word": "attach",
+      "meaning": "v. 缚；系",
+      "mnemonic": "at+tach拴上=系",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "compound",
+      "word": "compound",
+      "meaning": "n. 化合物；复合词",
+      "mnemonic": "com+pound合=化合物",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "vicious",
+      "word": "vicious",
+      "meaning": "adj. 邪恶的；恶性的",
+      "mnemonic": "vici恶+ous",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "widespread",
+      "word": "widespread",
+      "meaning": "adj. 普遍的；广泛的",
+      "mnemonic": "wide+spread=广布",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "explode",
+      "word": "explode",
+      "meaning": "v. 使爆炸；爆炸",
+      "mnemonic": "ex+plode拍开=爆",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "lick",
+      "word": "lick",
+      "meaning": "v. 舔；舔吃",
+      "mnemonic": "l+ick=舔",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "soluble",
+      "word": "soluble",
+      "meaning": "adj. 可溶的；可以解决的",
+      "mnemonic": "sol+uble=溶",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "sigh",
+      "word": "sigh",
+      "meaning": "v. 叹气；叹息",
+      "mnemonic": "sigh叹",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "chat",
+      "word": "chat",
+      "meaning": "v. 聊天；闲谈",
+      "mnemonic": "ch+at=聊",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "excuse",
+      "word": "excuse",
+      "meaning": "v. 原谅；免除",
+      "mnemonic": "ex+cuse外由=原谅",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "invert",
+      "word": "invert",
+      "meaning": "v. 使倒转；使倒置",
+      "mnemonic": "in-向内；不+vert转=使倒转；使倒置",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "integrity",
+      "word": "integrity",
+      "meaning": "n. 完整；综合",
+      "mnemonic": "integr全+ity",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "biscuit",
+      "word": "biscuit",
+      "meaning": "n. 饼干；软饼",
+      "mnemonic": "bi+scuit二烤=饼",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "abroad",
+      "word": "abroad",
+      "meaning": "adv. 国外；到处",
+      "mnemonic": "a+broad=国外",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "originate",
+      "word": "originate",
+      "meaning": "v. 开始；发源",
+      "mnemonic": "origin源+ate",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bulletin",
+      "word": "bulletin",
+      "meaning": "n. 告示；公告",
+      "mnemonic": "bull+etin=告",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "dead",
+      "word": "dead",
+      "meaning": "adj. 死的；无生命的",
+      "mnemonic": "dead=死的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "exit",
+      "word": "exit",
+      "meaning": "n. 出口；退场",
+      "mnemonic": "ex+it=出",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "scrap",
+      "word": "scrap",
+      "meaning": "n. 碎片；废料",
+      "mnemonic": "scr+ap=屑",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "commence",
+      "word": "commence",
+      "meaning": "v. 开始；获得学位",
+      "mnemonic": "com+menc+e=始",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "promote",
+      "word": "promote",
+      "meaning": "v. 促进；提升",
+      "mnemonic": "pro-向前+mot动+-e=促进；晋升",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "competition",
+      "word": "competition",
+      "meaning": "n. 竞争；比赛",
+      "mnemonic": "compet争+ition=比赛",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "stock",
+      "word": "stock",
+      "meaning": "n. 股票；库存",
+      "mnemonic": "stock存货=股票",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "centre",
+      "word": "centre",
+      "meaning": "n. 中心；中枢",
+      "mnemonic": "cent+re",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "car",
+      "word": "car",
+      "meaning": "n. 汽车；小汽车",
+      "mnemonic": "car=小车",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "statue",
+      "word": "statue",
+      "meaning": "n. 塑像；雕像",
+      "mnemonic": "stat立+ue=像",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "survival",
+      "word": "survival",
+      "meaning": "n. 幸存；幸存者",
+      "mnemonic": "surviv存+al",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "overturn",
+      "word": "overturn",
+      "meaning": "v. 推翻；倾覆",
+      "mnemonic": "over+turn=翻",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "repression",
+      "word": "repression",
+      "meaning": "n. 压抑；压制",
+      "mnemonic": "repress+ion",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "headmaster",
+      "word": "headmaster",
+      "meaning": "n. 校长；监工",
+      "mnemonic": "head+master",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "landlord",
+      "word": "landlord",
+      "meaning": "n. 地主；房东",
+      "mnemonic": "land+lord=东",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "civil",
+      "word": "civil",
+      "meaning": "adj. 公民的；文职的",
+      "mnemonic": "civ市民+il",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "accomplish",
+      "word": "accomplish",
+      "meaning": "v. 完成；达到",
+      "mnemonic": "ac+compl做全=完成",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "porcelain",
+      "word": "porcelain",
+      "meaning": "n. 瓷；瓷器",
+      "mnemonic": "porc+el+ain=瓷",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "sometime",
+      "word": "sometime",
+      "meaning": "adv. 在某一时候；从前",
+      "mnemonic": "some+time=某时",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "beer",
+      "word": "beer",
+      "meaning": "n. 啤酒",
+      "mnemonic": "beer=啤酒",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "network",
+      "word": "network",
+      "meaning": "n. 网状物；网络",
+      "mnemonic": "net网+work=网络",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "literature",
+      "word": "literature",
+      "meaning": "n. 文学；文学作品",
+      "mnemonic": "liter文+ature=文学",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "rocket",
+      "word": "rocket",
+      "meaning": "n. 火箭；火箭发动机",
+      "mnemonic": "rock+et=箭",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "percentage",
+      "word": "percentage",
+      "meaning": "n. 百分比；百分率",
+      "mnemonic": "percent百+age",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "curve",
+      "word": "curve",
+      "meaning": "n. 曲线；弯",
+      "mnemonic": "curv弯+e",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "devil",
+      "word": "devil",
+      "meaning": "n. 魔鬼；恶魔",
+      "mnemonic": "dev+i+l=魔",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "privacy",
+      "word": "privacy",
+      "meaning": "n. 隐私；个人自由",
+      "mnemonic": "priv私+acy",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bewilder",
+      "word": "bewilder",
+      "meaning": "v. 迷惑；把弄糊涂",
+      "mnemonic": "be+wilder=惑",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "erosion",
+      "word": "erosion",
+      "meaning": "n. 腐蚀；侵蚀",
+      "mnemonic": "e+ros咬+ion=蚀",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bonus",
+      "word": "bonus",
+      "meaning": "n. 奖金；红利",
+      "mnemonic": "bon好+us=奖金",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "present",
+      "word": "present",
+      "meaning": "v. 呈现；提出",
+      "mnemonic": "pre-在前+sent存在=出席的；呈现",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "curiosity",
+      "word": "curiosity",
+      "meaning": "n. 好奇心；好奇",
+      "mnemonic": "curios+ity=奇",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "appreciate",
+      "word": "appreciate",
+      "meaning": "v. 感激；欣赏",
+      "mnemonic": "ap+preci价+ate=欣赏",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "visitor",
+      "word": "visitor",
+      "meaning": "n. 访问者；客人",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bolt",
+      "word": "bolt",
+      "meaning": "n. 螺栓；插销",
+      "mnemonic": "b+olt=栓",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "postcard",
+      "word": "postcard",
+      "meaning": "n. 明信片",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "sulphur",
+      "word": "sulphur",
+      "meaning": "n. 硫；硫黄",
+      "mnemonic": "s+ulph+ur=硫",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "equator",
+      "word": "equator",
+      "meaning": "n. 赤道；天球赤道",
+      "mnemonic": "equ+ator=赤",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "inhibit",
+      "word": "inhibit",
+      "meaning": "v. 阻止；妨碍",
+      "mnemonic": "in-向内；不+hibit拥有；保持=阻止；妨碍",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "miss",
+      "word": "miss",
+      "meaning": "v. 错过；思念",
+      "mnemonic": "miss漏掉=思念",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "tempt",
+      "word": "tempt",
+      "meaning": "v. 引诱；诱惑",
+      "mnemonic": "te+mp+ t=诱",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "optimum",
+      "word": "optimum",
+      "meaning": "adj. 最优的；最适宜的",
+      "mnemonic": "opt+imum=优",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "overwhelming",
+      "word": "overwhelming",
+      "meaning": "adj. 压倒性的；压倒的",
+      "mnemonic": "over+whel+m+ing=压倒",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "leading",
+      "word": "leading",
+      "meaning": "adj. 指导的；最主要的",
+      "mnemonic": "lead领+ing",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "responsibility",
+      "word": "responsibility",
+      "meaning": "n. 责任；责任心",
+      "mnemonic": "respons应+ibility=责任",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "blank",
+      "word": "blank",
+      "meaning": "adj. 空白的；茫然的",
+      "mnemonic": "bl+ank=空",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "retire",
+      "word": "retire",
+      "meaning": "v. 撤退；退休",
+      "mnemonic": "re+tire退回=退休",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "eclipse",
+      "word": "eclipse",
+      "meaning": "n. （日；月）食",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "steal",
+      "word": "steal",
+      "meaning": "v. 悄悄移动；偷窃",
+      "mnemonic": "steal溜=偷",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "sit",
+      "word": "sit",
+      "meaning": "v. 坐；位于",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "greet",
+      "word": "greet",
+      "meaning": "v. 问候；招呼",
+      "mnemonic": "gree+ t=招呼",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "aside",
+      "word": "aside",
+      "meaning": "adv. 在旁边；到旁边",
+      "mnemonic": "a+side=旁边",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "average",
+      "word": "average",
+      "meaning": "adj. 平常的；平均的",
+      "mnemonic": "aver+age平摊=平均",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "camel",
+      "word": "camel",
+      "meaning": "n. 骆驼；[脊椎] 骆驼",
+      "mnemonic": "c+amel=驼",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "alert",
+      "word": "alert",
+      "meaning": "v. 提醒；使认识到",
+      "mnemonic": "al+ert=警觉",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "appropriate",
+      "word": "appropriate",
+      "meaning": "adj. 适当的；恰当的",
+      "mnemonic": "ap+propri适合+ate",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "catalogue",
+      "word": "catalogue",
+      "meaning": "v. 把编入目录；为编目录",
+      "mnemonic": "cata+log=目",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "hesitate",
+      "word": "hesitate",
+      "meaning": "v. 犹豫；踌躇",
+      "mnemonic": "hesit粘着+ate=踌躇",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "forever",
+      "word": "forever",
+      "meaning": "adv. 永远；总是",
+      "mnemonic": "fore-前；预先+ver真实=永远；总是",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "specific",
+      "word": "specific",
+      "meaning": "adj. 特定的；具体的",
+      "mnemonic": "speci种+fic=特定",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "organ",
+      "word": "organ",
+      "meaning": "n. 器官；机构",
+      "mnemonic": "organ=器官",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "organic",
+      "word": "organic",
+      "meaning": "adj. 有机体的；器官的",
+      "mnemonic": "organ+ic=有机",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "moss",
+      "word": "moss",
+      "meaning": "n. 苔藓；地衣",
+      "mnemonic": "m+oss=苔",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "communism",
+      "word": "communism",
+      "meaning": "n. 共产主义",
+      "mnemonic": "commun+ism",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "advanced",
+      "word": "advanced",
+      "meaning": "adj. 高级的；先进的",
+      "mnemonic": "advance进+ed",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "steamer",
+      "word": "steamer",
+      "meaning": "n. 轮船；汽船",
+      "mnemonic": "st+eam+er=轮",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "integral",
+      "word": "integral",
+      "meaning": "adj. 完整的；作为组成部分的",
+      "mnemonic": "integr+al=整",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "shake",
+      "word": "shake",
+      "meaning": "v. 动摇；摇动",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "gamble",
+      "word": "gamble",
+      "meaning": "n. 赌博；投机",
+      "mnemonic": "g+amble=赌",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "assume",
+      "word": "assume",
+      "meaning": "v. 假定；认为",
+      "mnemonic": "as+sume拿来=假定",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "academic",
+      "word": "academic",
+      "meaning": "adj. 学校的；学术的",
+      "mnemonic": "academ学园+ic",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "gramme",
+      "word": "gramme",
+      "meaning": "n. 克",
+      "mnemonic": "gr+am+me",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "topic",
+      "word": "topic",
+      "meaning": "n. 题目；论题",
+      "mnemonic": "top地题+ic=论题",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "overflow",
+      "word": "overflow",
+      "meaning": "v. 溢出；淹没",
+      "mnemonic": "over+flow=溢",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "cathedral",
+      "word": "cathedral",
+      "meaning": "n. 总教堂；大教堂",
+      "mnemonic": "cathed+ral=大堂",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "misfortune",
+      "word": "misfortune",
+      "meaning": "n. 不幸地；不幸",
+      "mnemonic": "mis+fortune",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "brutal",
+      "word": "brutal",
+      "meaning": "adj. 残酷的；野兽般的",
+      "mnemonic": "br+utal=残",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "stiff",
+      "word": "stiff",
+      "meaning": "adj. 硬的；僵直的",
+      "mnemonic": "st+iff=僵",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "abandon",
+      "word": "abandon",
+      "meaning": "v. 丢弃；放弃",
+      "mnemonic": "a+bandon交出去=放弃",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "obsolete",
+      "word": "obsolete",
+      "meaning": "adj. 已废弃的；过时的",
+      "mnemonic": "",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "eighteen",
+      "word": "eighteen",
+      "meaning": "num. 十八；十八个",
+      "mnemonic": "eight+een=十八",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "orange",
+      "word": "orange",
+      "meaning": "n. 橙；柑",
+      "mnemonic": "orang+e=橙",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "recall",
+      "word": "recall",
+      "meaning": "v. 召回；回忆起",
+      "mnemonic": "re+call唤回=回忆",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "breach",
+      "word": "breach",
+      "meaning": "n. 破坏；违反",
+      "mnemonic": "br+each=破",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "customer",
+      "word": "customer",
+      "meaning": "n. 顾客；主顾",
+      "mnemonic": "custom光顾+er=主顾",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "despite",
+      "word": "despite",
+      "meaning": "prep. 不管；不顾",
+      "mnemonic": "de+spite瞧下=不顾",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "discovery",
+      "word": "discovery",
+      "meaning": "n. 发现；被发现的事物",
+      "mnemonic": "discover+y=发现",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "describe",
+      "word": "describe",
+      "meaning": "v. 形容；描写",
+      "mnemonic": "de-向下+scrib写+-e=描述；描写",
+      "critical": [],
+      "advisory": []
+    }
+  ]
+}

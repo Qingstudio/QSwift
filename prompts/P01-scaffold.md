@@ -4,13 +4,13 @@
 
 ## 必读材料
 
-- `SPEC-v1.0.6.md`
+- `SPEC-v1.0.7.md`
 - `ARBITRATION.md`
 - 原型 `/Users/san/Downloads/v10.html`
 
 ## 目标目录
 
-创建 `/Users/san/minimalist-vocab`（若不存在）。这是后续所有 Prompt 的唯一工程根。
+创建 `/Users/san/Documents/10-ai/minimalist-vocab`（若不存在）。这是后续所有 Prompt 的唯一工程根。
 
 ## 必须完成
 
@@ -20,7 +20,7 @@
    - App 构建入口存在（`dev:app` / `build:app` 或文档说明需 HBuilderX 打开）
 3. 按 `ARBITRATION.md` §D 建好空目录与占位，不要提前实现算法。
 4. 把下列文件原样拷入仓库：
-   - `docs/SPEC-v1.0.6.md`
+   - `docs/SPEC-v1.0.7.md`
    - `docs/ARBITRATION.md`
    - `prototype/v10.html`
 5. 写 `docs/HANDOFF.md`，记录脚手架命令、如何启动 H5、目录说明。

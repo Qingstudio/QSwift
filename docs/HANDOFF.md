@@ -714,7 +714,8 @@ npm run dev:h5   # 选择器出现「四级完整大纲」，切换后词数 453
 - `src/adapters/audio/audioManifest.ts`：清单解析/状态（`missing / invalid / ready`）、包与署名查询、URL 拼接、模块级生效清单。
 - `src/adapters/audio/offlineManager.ts`：清单拉取（8s 超时、失败静默）、`installPack`（fetch 流式进度 0-50% → sha256 校验 → fflate 解压 50-95% → 写 Cache Storage → 落 IndexedDB 元数据）、取消（中止 + 回滚已写条目）、失败重试（fetch 层 2 次退避）、`removePack` 逐条清理。
 - `src/adapters/audio/offlineMeta.ts`（IndexedDB + 内存兜底）、`offlineTransfer.ts`（进度/取消/重试/超时 + SHA-256）、`zipExtract.ts`（`fflate` 流式解压，零原生依赖；新增依赖 `fflate@^0.8.2`）。
-- `src/components/audio/OfflineAudioPanel.vue` + `OfflinePackRow.vue`：设置页「离线语音包」面板（镜像地址配置、清单状态、`美音统一包 · 7.1 MB` 式条目、下载/取消/重试/删除缓存、实时进度、部分包标注「部分收录」）。
+- `src/components/audio/OfflineAudioPanel.vue` + `OfflinePackRow.vue`：设置页「离线语音包」面板（清单状态、`美音统一包 · 7.1 MB` 式条目、下载/取消/重试/删除缓存、实时进度、部分包标注「部分收录」）。镜像地址输入框已降级为面板底部的「可选增强包镜像地址（高级）」，仅用于真人增强包等可选下载。
+- **四六级美/英音统一包均已内置首包（2027-01-02）**：`dist/releases/kokoro/{cet4_full,cet6_inc}/{us,uk}/*.mp3`（各 6,656 词，美音约 22MB + 英音约 19MB）已分别拷入 `static/audio/builtin/us/` 与 `static/audio/builtin/uk/`，播放链路 `builtinReachable` 直接命中，无需下载、无需配置镜像。`audioManifest.ts` 的 `isBuiltinOfflinePack` 将 `cet4_full` / `cet6_inc` 的 us/uk kokoro 四个包标为内置，面板行显示「已内置」标签且不渲染下载/删除按钮；可选下载的仅剩真人增强包（human）。
 - `src/App.vue`：启动时 `preloadAudioManifest()` 预热清单（失败静默）。未配置地址 / 清单未部署 / 离线包未下载时，自动回退内置音频与系统 TTS，全程无报错。
 
 ## 验证结果（本轮实测）
@@ -757,3 +758,761 @@ python3 pipeline/audio/package_releases.py --packs cet4_full,cet6_inc --out dist
 - **灰名单短词**：`be / of / have / but / by / from / as` 等高峰值因数短词被响度硬门槛拒绝，属预期行为（回退 Kokoro 统一音色）。
 - **离线包安装环境**：依赖 Cache Storage；老内核 App 会提示「当前设备暂不支持离线语音包安装」，不影响在线播放/TTS。
 - **并发提醒**：本轮期间词书改造（`cet4_core` 1800 / `cet4_full` / `cet6_inc` / `cet6_full`，词目 ID 统一为规范化单词）由另一条工作线同步进行，Stage 3 脚本已按最终词包自适应发现（`pack_*.json` 自动发现，默认发布 `cet4_full + cet6_inc`）。
+
+---
+
+# HANDOFF · P14 challenge_100 释义与干扰项冲突修复
+
+## 问题
+
+- 用户实测：`probably`（大概；或许）的干扰项出现 `也许；大概`（= perhaps 的释义），两选项同义无法作答。
+- 根因：challenge_100 干扰项由 `pack_lib._pick_distractors` 生成，旧规则仅排除「与正解完全相同」与「首个释义前 2 字相同」；`也许` 在首位逃过检查。全包审计共 **9 处冲突**（probably/perhaps、sort/type 种类~类型、main/part 部分、industry 同题双干扰项 活动；行动 vs 行动；活动、happen 释义重复「发生；发生」等）。
+
+## 修复
+
+- **`pipeline/pack_lib.py`**：新增 `conflict_reason` / `options_conflict` / `SYNONYM_GROUPS`（子串包含、2 字 bigram 重叠（函数字 bigram 豁免，如「…上的/…用的」）、释义 token 精确重叠、同义词组黑名单）；`_pick_distractors` 重写：正解与每个干扰项、**3 个干扰项彼此之间**均要求互不冲突，不足时显式报错。
+- **`pipeline/challenge_100_enrichments.json`** 释义修正 7 词：`probably 大概；很可能`、`perhaps 也许；可能`、`happen 发生；碰巧`、`figure 数字；人物`、`offer 出价；提议`、`activity 活动；活跃`、`lead 领导；引领`（IPA 双口音修正 `/liːd/`，顺带解决 P12 已知 lead n/v 同形异义风险；音频为裸词 TTS，按动词读音处理）。
+- **`pipeline/audit_distractors.py`** + `npm run audit:pack`：选项冲突审计工具（重复选项 / 词性错配 / 释义内重复 token / bigram / token / 同义词组 / 跨词同释义），可审计任意 pack。
+- **重建** `static/data/pack_challenge_100.json`：7 词释义更新、81 词干扰项重选、lead 音标更新；**100 词音频字段全部原样保留**。
+
+## 验证
+
+```bash
+npm run audit:pack     # OK，0 冲突
+npm run validate:pack  # 5 包 OK
+npm test               # 40 files / 136 tests 全绿
+```
+
+## 已知后续（范围外）
+
+- CET 四包存在**既有**问题（本轮审计暴露，未修）：拼写变体词共享同一释义（vigour/vigor、sulfur/sulphur、esthetic/aesthetic 等）、`十二月` 干扰项出现 `一月`（substring 误判类）、`quart` 干扰项 `二轮运货马车` vs `四轮运货马车`、cet6_full 存在 `（释义待补）` 占位释义。可用 `python3 pipeline/audit_distractors.py static/data/pack_cet6_full.json` 等逐包排查后走 CET 线修复。
+
+---
+
+# HANDOFF · P0-01 清理 CET 词义与选项
+
+## 行为变化
+
+- **释义解析**：`meaning_lib` 支持 `interj.` 等长词性标签；允许单字常用义；过滤 KB 夹杂英文碎片（如 `在里ad进`）；构建时无可用义项即中止，不再写入 `（释义待补）`。
+- **人工修订**：`pipeline/enrichments/meaning_overrides.json`（it/a/i/be 等）。
+- **干扰项**：`distractor_lib` 通用回退选项须过 `gloss_conflicts`，避免 `art. 一个` 与正解重叠。
+- **四包 JSON 已重建**：词数仍为 core **1800** / full **4539** / inc **2117** / cet6 full **6656**；占位正解 **0**（修复前 cet4_full/cet6_full 各 **7** 词占位，cet4_core **2**）。
+
+## 关键文件
+
+`pipeline/meaning_lib.py`、`pipeline/build_packs.py`、`pipeline/distractor_lib.py`、`pipeline/validate_pack.py`、`pipeline/enrichments/meaning_overrides.json`、`static/data/pack_cet4_*.json`、`static/data/pack_cet6_*.json`、`pipeline/tests/test_pipeline.py`、`tests/deck/packQuality.test.ts`
+
+## 验证
+
+```bash
+npm run test:py && npm run validate:pack && npm run audit:pack
+npm test && npm run type-check
+python3 pipeline/audit_distractors.py static/data/pack_cet4_full.json  # 见下
+```
+
+- `validate:pack` / `audit:pack`（challenge_100）：**OK**
+- `audit_distractors` 跨词条同释义告警（非同题冲突，可解释）：cet4_core **41**、cet4_full **139**、cet6_inc **19**、cet6_full **208**（主要为 big/large、photo/photograph 等别名义项相同）
+
+## 未验证
+
+- H5 列表/题面对 and、hello、it 等抽检展示（建议下一手随手点 3 词）
+
+## 下一步
+
+- **P0-02** WebDAV 同步安全
+
+---
+
+# HANDOFF · P0-02 WebDAV 同步方向安全
+
+## 行为变化
+
+- **`classifySyncDirection`**（`noop` / `push_only` / `pull_only` / `conflict`）：自动与手动推拉共用；仅本地变更才静默 PUT；仅远端更新或双端变更走冲突 UI，**禁止**用旧本地覆盖较新远端（对齐 100 / 本地 100 / 远端 200 → **零 PUT**）。
+- **上传成功**：只更新 sidecar 同步元数据；结算页 **`pushed` 不再 `saveAppStorageRoot`**；推送前 `refreshLocal()` 读本机最新进度，避免回写结算快照。
+- **设置**：`mergeSettingsForPush` 推送时若本机 `settingsUpdatedAt` 更新则带上较新设置，避免旧设置随包覆盖。
+- **ETag**：GET 缓存 `vocab.sync.remoteEtag`，PUT 带 `If-Match`；**412** 不重试并进入冲突比较。
+
+## 关键文件
+
+`src/adapters/sync/conflict.ts`、`service.ts`、`settlement.ts`、`webdav.ts`、`storageSidecar.ts`、`types.ts`、`tests/sync/syncDirection.test.ts`、`tests/sync/autoSyncBlock.test.ts`
+
+## 验证
+
+```bash
+npm test -- tests/sync
+npm test && npm run type-check
+```
+
+**144** tests 全绿（含 6 条同步方向/412/延迟 PUT 用例）。
+
+## 未验证
+
+- 真机 WebDAV + 坚果云 ETag 行为（H5 CORS 仍受既有约束）
+- 无条件写的服务端竞态（README 已说明剩余风险）
+
+## 下一步
+
+- **P0-03** 回忆遮罩锁死
+
+---
+
+# HANDOFF · P0-03 回忆模式交互锁
+
+## 行为变化
+
+- **判题锁**（`judgmentLocked`）与 **回忆遮罩**（`directOptionPickBlocked`）分离：遮罩未揭开时仍可点「有点模糊 / 不认识」。
+- **设置关闭回忆**时未答题立即 `optionsRevealed=true`；顶栏/节奏 sheet 切换盲听共用 `applyBlindListenForCurrentQuestion`，不再抹掉已掀开的拼写提示历史。
+- **数字键 1–4**：回忆遮罩下仅 **R / 点遮罩** 揭开，首按数字只揭开不提交。
+
+## 关键文件
+
+`src/utils/quizRecallGate.ts`、`src/pages/quiz/quiz.vue`、`tests/utils/quizRecallGate.test.ts`
+
+## 验证
+
+```bash
+npm test -- tests/utils/quizRecallGate.test.ts
+npm test && npm run type-check
+```
+
+## 未验证
+
+- H5 手点：回忆开 → 模糊/放弃 → 关回忆 → 直接选答（建议下一手点检）
+
+## 下一步
+
+- **P0-04** 快捷键作用域
+
+---
+
+# HANDOFF · P0-04 H5 快捷键作用域
+
+## 行为变化
+
+- **列表**：`onShow` 绑定 / `onHide`+`onUnload` 解绑；`navigateTo` 验收后列表快捷键不再生效（修复首题按 X 后台标掌握）。
+- **验收**：同样 show/hide 绑定；节奏 sheet 打开、输入框 IME 组合时忽略快捷键。
+- 共用 `src/utils/h5PageKeyboard.ts`（`shouldIgnorePageShortcut`、bind/unbind）。
+
+## 关键文件
+
+`src/pages/list/list.vue`、`src/pages/quiz/quiz.vue`、`src/utils/h5PageKeyboard.ts`、`tests/utils/h5PageKeyboard.test.ts`
+
+## 验证
+
+```bash
+npm test && npm run type-check
+```
+
+## 未验证
+
+- H5 多轮：列表 → 验收 → 战报 → 下一组 → 返回，逐项快捷键（README P0 串联检查）
+
+## 下一步
+
+- 进入 **P1** 前建议先跑 P0 串联 H5 手测；**P1-10** 接 P0-02。
+
+---
+
+# HANDOFF · P1-10 备份校验与安全恢复
+
+## 行为变化
+
+- **`src/core/importStorage.ts`**：解析与完整校验（空条目、重复 ID、池/命中组合、设置枚举）；导入保留本机 `deviceId`，较新的本地 `settings` 不被旧备份覆盖。
+- **`previewStorageImport` / `previewBackupFromJson`**：确认前展示条数/掌握量/词书；`importBackupFromJson` 写前校验快照，失败中止；lemma 迁移与 P0 同步规则一致。
+- **设置抽屉**：导入前 `showModal` 确认。
+
+## 关键文件
+
+`src/core/{backup,importStorage}.ts`、`src/adapters/sync/{backupFile,storageSidecar,service,settlement}.ts`、`src/components/SettingsDrawer.vue`、`tests/core/importStorage.test.ts`
+
+## 验证
+
+```bash
+npm test -- tests/core/importStorage.test.ts tests/core/backup.test.ts tests/sync
+npm test && npm run type-check
+```
+
+**160** tests 全绿（含 7 条导入校验用例）。
+
+## 未验证
+
+- H5 手工导入取消/确认弹窗；真机存储空间不足路径
+
+## 下一步
+
+- **P1-11**
+
+---
+
+# HANDOFF · P1-11 进度索引与调度性能
+
+## 行为变化
+
+- **`src/core/progressIndex.ts`**：`wordId→WordProgress` 只读 Map；调度与词库浏览单次构建，分类每词 O(1)。
+- **`scheduler.ts`** 单次 `buildProgressIndex`，输出与优化前一致（回归测试锁定）。
+
+## 基准（本机 vitest，`pack_cet6_full` 6656 词，2026-01-02）
+
+| 场景 | 调度中位数 |
+|---|---|
+| 全掌握 6656 条 | ~7 ms |
+| 混合 1000 条 | ~2.4 ms |
+
+## 验证
+
+```bash
+npm test -- tests/core/schedulerPerf.test.ts tests/core/scheduler.test.ts
+```
+
+## 下一步
+
+- **P1-04**
+
+---
+
+# HANDOFF · P1-04 轮换抽词与到期优先
+
+## 行为变化
+
+- **`lastPracticedAt`**：作答写入；Pool1 轮换按 `lastPracticedAt ?? lastValidHitAt`。
+- **词书序决胜**：候选按 pack 原序，不再 `localeCompare` 重排字母 ID。
+- **待加强专项**：先抽到期待加强，冷却词仅补缺；`practiceOnlyCooldown` 标记。
+- **防整组重复**：`rotateExcludeWordIds`（`activeGroup` 记住上一组）在候选充足时轮换。
+
+## 验证
+
+```bash
+npm test -- tests/core/scheduler.test.ts
+```
+
+## 下一步
+
+- **P1-05**
+
+---
+
+# HANDOFF · P1-05 冷却到期刷新
+
+## 行为变化
+
+- 首页 `scheduleNowMs`：`onShow` 刷新 + 每分钟 tick；预览/开组共用，无需改组量触发重算。
+- 候补计数仍用 `readyCounts`（可计次待加强 + 池1/3），冷却单独展示。
+
+## 未验证
+
+- 伪时钟 29:59→30:00 H5 手测；后台回前台
+
+## 下一步
+
+- **P1-08**
+
+---
+
+# HANDOFF · P1-08 专练范围
+
+## 行为变化
+
+- **`PracticeScope`**（含 `consumedIds`）：浏览开组冻结候选顺序。
+- **补词**：专练时按候选序补下一词；`pickReplenishWord` 的 exclude 改为移除后的组（修复满组补不进）。
+- **战报**：`practiceScope` 写入 `QuizSessionStats`；下一组走 `nextPracticeBatch`；按钮 **「继续星标 N 词 →」**；耗尽显示「切回推荐配比」。
+
+## 关键文件
+
+`src/utils/practiceScope.ts`、`src/pages/{browse,list,summary}/`、`src/core/session.ts`、`tests/utils/practiceScope.test.ts`、`tests/integration/practiceScopeList.test.ts`
+
+## 验证
+
+```bash
+npm test -- tests/utils/practiceScope.test.ts tests/integration/practiceScopeList.test.ts
+npm test && npm run type-check
+```
+
+## H5 手测（12 星标分批）
+
+1. 浏览 → ★ 星标筛选 → 开组 10 词 → 列表左滑掌握 1 词并 2.8s 内撤回 → 再左滑掌握不撤回。
+2. 跑完验收进战报 → 主按钮应为 **「继续星标 2 词 →」**（或 1 词，若补词消耗候选）。
+3. 再开一组应为候选中余下词条，无推荐池外来词。
+
+## 下一步
+
+- **P2**（未自动进入）
+
+---
+
+# HANDOFF · P1-02 复测去重与星标次数
+
+## 行为变化
+
+- **`enqueueIdempotentRetest`**：同词至多一个未来待测项；`consumeStarPassAfterCorrect` 星标双次。
+- **「还不稳」**（答错态）：仅入队复测，不再隐式 `resetProgressToFresh`。
+
+## 验证
+
+```bash
+npm test -- tests/state/quizSessionRetest.test.ts
+```
+
+## 下一步
+
+- **P1-03**
+
+---
+
+# HANDOFF · P1-03 重练与清零分离
+
+## 行为变化
+
+- 答错后「还不稳 · 重测」改为安排复测，不改动 1/2、2/2 进度；硬清零保留在补测/明确退回入口（`resetProgressToFresh` / 浏览「重学」）。
+- 「记错了」仍回滚快照并入队。
+
+## 未验证
+
+- 2/2 点还不稳后退出仍为 2/2（H5）；战报末词补测中途退出
+
+## 下一步
+
+- **P1-07**
+
+---
+
+# HANDOFF · P1-07 公平计时
+
+## 行为变化
+
+- **`src/utils/quizAnswerClock.ts`**：可暂停计时、`elapsedAnswerMs`；回忆模式仅计揭开选项后耗时；盲听在首次 `replayAudio` 起钟。
+- **`quiz.vue`**：替代裸 `Date.now()-startTs`；节奏 sheet / `onHide` 暂停并取消 auto-next；极速 340ms 绑定 `beatToken` 防迟到回调。
+
+## 关键文件
+
+`src/utils/quizAnswerClock.ts`、`src/pages/quiz/quiz.vue`、`tests/utils/quizAnswerClock.test.ts`
+
+## 验证
+
+```bash
+npm test -- tests/utils/quizAnswerClock.test.ts tests/composables/useFeedbackAutoNext.test.ts
+npm test && npm run type-check
+```
+
+## 未验证
+
+- App 真机起播事件与 H5 TTS 起播延迟（盲听按首次播音请求起钟，属降级策略）
+- 音频彻底失败时「重试 / 改看拼写」专用 UI（仍可用既有盲听掀拼写）
+
+## H5 手测建议
+
+1. 逐词模式答对 → 打开节奏 sheet 10s → 关闭后倒计时继续。
+2. 切后台再回 → 不应重复自动跳题。
+3. 回忆开 → 先思考再揭选项 → 秒点应对慢答。
+
+---
+
+# HANDOFF · P1-01 作答反馈
+
+## 行为变化
+
+- **选项语义**：`reveal-correct` 映射为 `reveal`（虚线「正确答案」），与用户选对的 `correct`（「你的选择 · 正确」）分离；`showsHitSuccessCopy` 约束答错/揭示态不出现命中文案。
+- **`buildWordStageFeedbackLine`**：单词区一行短反馈（快/慢/提示/冷却/复测/答错）。
+- 列表/宫格共用 `optionStateCaption`。
+
+## 验证
+
+```bash
+npm test -- tests/utils/quizOptionVisual.test.ts tests/utils/quizOptionLayout.test.ts tests/utils/quizFeedback.stage.test.ts
+```
+
+## H5 手测建议
+
+1. 故意选错：仅「你的选择」行红、「正确答案」虚线，顶栏短反馈含「答错」，无「已命中」。
+2. 不认识/看提示：反馈「已用提示 · 本次不计」，无绿底命中态。
+
+---
+
+# HANDOFF · P1-09 战报与里程碑指标
+
+## 行为变化
+
+- **`milestoneGoal(mastered, deckTotal)`**：全书掌握达上限时刻度封顶为词书总量，避免 100/200 假象目标。
+
+## 未验证
+
+- 99→100 / 满书「本书完成」文案；`reportGroupStats` 三桶与末词补测锚点集成手测
+
+## 下一步
+
+- **P1-06**
+
+---
+
+# HANDOFF · P1-06 窄屏与滚动
+
+## 行为变化
+
+- 首页 `.screen-home` 纵向滚动；词池区不再垂直居中挤压；词量 pills `flex-wrap`。
+- 验收 `.quiz-options` 可滚动，减轻选项被底栏遮挡。
+
+## 未验证
+
+- 320×568 / 375×667 截图对比；战报顶栏与滚动区 H5
+
+## 下一步
+
+- 进入 **P2** 前建议 README「P1 串联检查」+ 上文 P1-01/07/08 H5 手测
+
+---
+
+# HANDOFF · P2-02 长期复习试验
+
+## 行为变化
+
+- 设置抽屉 **长期复习试验** 开关（默认关）；关时调度与 P1 一致。
+- **`src/core/longReview.ts`**：`WordProgress.longReviewStage/DueAt`；2/2 按需渐进加入；到期无提示快答升级 1→3→7 天；失败重置 1 天。
+- **`scheduler.ts`**：`longReviewExperiment` 时 Pool1 优先到期词。
+- **`longReviewMetrics.ts`**：本地 `vocab_long_review_metrics` 记录到期通过/失败（样本不足不展示推断）。
+
+## 验证
+
+```bash
+npm test -- tests/core/longReview.test.ts tests/core/scheduler.test.ts
+npm test && npm run type-check
+```
+
+**180** tests 全绿（含 5 条长期复习用例）。
+
+## 未验证
+
+- 真实跨 1/3/7 日历日用户记忆率；H5 开关切换与旧备份往返
+
+## 下一步
+
+- **P2-03**
+
+---
+
+# HANDOFF · P2-03 会话检查点与偏好持久化
+
+## 行为变化
+
+- 列表不再每次 `onShow` 强制 `showIpa/showMeaning=true`；仅清本页临时揭示。
+- **`groupCheckpoint.ts` + `groupCheckpointSync.ts`**：键 `vocab_group_checkpoint`；保存 activeGroup、队列、study 记录与答题 UI；列表/答题 `onHide` 写入；战报清除。
+- 验收关闭 **稍后继续 / 结束本组**；恢复失败校验词书/词包指纹后安全丢弃。
+
+## 关键文件
+
+`src/core/groupCheckpoint.ts`、`src/utils/groupCheckpointSync.ts`、`src/state/{quizSession,studySessionRecorder}.ts`、`src/pages/{list,quiz,index}/`
+
+## 验证
+
+```bash
+npm test -- tests/core/groupCheckpoint.test.ts
+npm test && npm run type-check
+```
+
+## 未验证
+
+- H5：答第 6 题停反馈页 → 刷新 → 恢复反馈再继续；App 真机杀进程
+
+## 下一步
+
+- **P2-01**
+
+---
+
+# HANDOFF · P2-01 首页「现在学什么」
+
+## 行为变化
+
+- 首屏主按钮文案来自 **`homeLearningPlan.ts`**（继续学习/复测/列表/开新组）。
+- 摘要行 **可复习 · 新词 · 已会抽查** 对齐本组计划分类；词池与词量收进 **调整本组**。
+- 有效检查点一键继续；开新组前确认放弃检查点。
+
+## 验证
+
+```bash
+npm test && npm run type-check
+```
+
+## 未验证
+
+- 八种首页状态 H5 截图（新用户、冷却、未完成组等）
+
+## 下一步
+
+- **P2-04**
+
+---
+
+# HANDOFF · P2-04 战报下一步与首错专练
+
+## 行为变化
+
+- 有首错时主按钮 **只练首错 N 词**；固定 `first-wrong` 范围，不全书补词。
+- **`battleReportPin.ts`**：子轮结束仍展示原战报首次正确率；**查看原战报** 入口。
+
+## 验证
+
+```bash
+npm test -- tests/utils/firstWrongPractice.test.ts
+npm test && npm run type-check
+```
+
+## 未验证
+
+- H5：10 词错 2 → 首错专练 → 子轮结束仍为 80% 原战报
+
+## 下一步
+
+- **P2-05**
+
+---
+
+# HANDOFF · P2-05 音标自评与无障碍基础
+
+## 行为变化
+
+- **我已学过**（`phoneticsStudiedAck`）与 **检验通过**（`phoneticsPassed`）分离；课堂设置不可手动授予通过，仅检验完成或重置检验。
+- 首页胶囊：**学过音标** 中性文案 vs **音标已通关**。
+- 验收选项改为 `<button>` + `aria-label`；回忆遮罩为按钮，选项区 `aria-hidden` 至揭开。
+
+## 未验证
+
+- VoiceOver / TalkBack 全链路；列表左滑替代的轻量点按菜单（待补 `ListScanRow` 行内菜单）
+
+## 验证
+
+```bash
+npm test && npm run type-check
+```
+
+## 下一步
+
+- 建议 README「P2 串联检查」H5 手测 + 读屏抽测
+
+---
+
+# HANDOFF · 2027-01-02 全量审查后五批修复（业务逻辑 + UI 逻辑）
+
+基于一次全仓静态审查（core/状态/同步/音频/UI）+ H5 实机走查后，按用户确认的「全部五批」范围实施。产品裁决：榜单标注「本地示例」；学习模型按审查报告建议全做；加 BETA 角标与版本号。
+
+## 批次 1 · 正确性（4 项）
+
+- **里程碑重复误报修复**：进验收的 `masteredBefore` 改用**全词书 + 验收口径**（`countVerifiedMasteredInDeck`），与结算 `masteredAfter` 同口径；修复已跨节点用户每组都弹「已突破 N」。`list.vue`（`enterQuiz`/`startRemedialQuiz`）、`quiz.vue#masteredInDeck`、`summary.vue` 同步。
+- **专练 scope 透传**：`list.vue#enterQuiz` 改为 spread 保留 `activeGroup` 的 `practiceScope/source/reportSlice`，并把空词拦截前移到覆盖 activeGroup 之前；战报「继续星标/筛选专练」与子轮 `parentStudySessionId` 不再丢失。
+- **「继续复测」误标修复**：`homeLearningPlan.ts` 仅当剩余队列存在真实 `isRetest` 项时显示「继续复测 · 剩 N 词」；普通首答中断显示「继续学习 · 第 x/y 词」。
+- **备份导入补字段**：`importStorage.ts` longReview stage 白名单 `[1,2,3,4]` → 与 `LONG_REVIEW_STAGE_DAYS` 同源的 1–6；保留 `softCorrectCount` 与 `speechRate/doubleRead/readGapMs` 朗读设置；新增非法 stage 拒绝用例。
+
+## 批次 2 · 数据/同步安全
+
+- **ETag 链路修复**：`httpUni.ts` 透传 `res.header`（原丢弃导致 ETag 恒 null、`If-Match`/412 为死代码）。
+- **手动拉取强校验**：`service.ts#runManualPull` applied 分支改走 `importStorageJson` 全量校验 + 快照写入/校验，损坏云端 JSON 不再直接落盘。
+- **lemma 迁移一致性**：`settlement.ts` 冲突「用云端」与手动拉取均返回/落盘同一个 `migrateLemmaProgress(...).root`，修复未迁移 root 被节流写覆盖。
+- **损坏自愈**：`bootstrap.ts` 捕获 `loadStorageRoot` 异常，坏原文转存 `vocab.progress.corrupt.<ts>` 侧车键并以默认 root 启动；`App.vue` 启动提示可从备份恢复；`main.ts` 加 `app.config.errorHandler`，App 端注册 `uni.onError`。
+- **写盘韧性**：`appStorage.ts#flushAppStorage` 捕获配额/IO 异常、保留 pending 待重试并节流 toast；H5 注册 `pagehide` flush；清理 `App.vue` 调试日志。
+
+## 批次 3 · 中断恢复与导航
+
+- **列表续学入口**：`list.vue` 新增 `detectResumeCheckpoint`，存在同组 quiz/quiz-feedback 检查点时底部 CTA 变「继续验收 · 第 x/y 词」，点击经 `restoreGroupCheckpoint` 恢复；跳转时用 `suppressListCheckpointWrite` 阻止 list `onHide` 用 phase=list 覆盖 quiz 反馈态。
+- **「记错了」空转保护**：`quiz.vue#onSlipCorrect` 检查回滚返回值，无内存快照（刷新恢复的反馈卡）时 toast 并停留；`QuizActionBar` 新增 `canSlipCorrect`，该态禁用按钮。
+- **系统返回键**：quiz `onBackPress` 先关节奏 sheet 否则走 ✕ 同款确认；list 优先关词根抽屉/领读设置；index 优先关设置/选词/调整面板。
+- **导航栈清理**：回首页/结束本组/战报下一批/音标回首页/无效会话跳转统一 `reLaunch`，消除硬件返回穿过陈旧列表/战报。
+- 列表空组 CTA 禁用（`footerPrimaryDisabled`）。
+
+## 批次 4 · UI/交互/合规
+
+- **产品诚信**：`LeaderboardCard` 加「本地示例」角标与「榜单为本地演示数据，其他用户均为虚构示例，非真实排名」脚注，加载文案改「正在生成示例榜单…」。
+- **BETA 标识（用户长期偏好）**：首页顶栏新增 Q 品牌标 + BETA 角标；设置「关于」加品牌锁、`v1.0.0 · 灰度公测通道`；`core/constants.ts` 新增 `APP_VERSION/APP_CHANNEL_LABEL`；`package.json` 版本对齐 1.0.0；`index.html` 补 title「QSwift 极简背词」、favicon、放开双指缩放。
+- **错误/加载态**：首页（错误条+重试、CTA 联动禁用）、列表（整页重试/返回首页）、答题页（加载中文案 + 失败重试/返回列表）、浏览页（失败重试）补齐词库加载失败兜底。
+- **暗色/对比度**：`--ink-3` 浅色 `#999→#6f6f6f`（≈4.6:1）、暗色 `#6b6b6b→#8a8a8a`（≈6.1:1），`--ink-2` 微调；SettingsDrawer 4 处硬编码 `#111/#6b7280` 换 token，3 个 switch 开启色跟随主题；list 领读/筛选/CTA/撤回 toast、browse chip、PhoneticsSegmentControl 硬编码白底/黑底全部改自适应 token。
+- **无障碍/键盘**：quiz 新增 `aria-live="polite"` 反馈播报（答错补正确释义）；`h5PageKeyboard` 放行 Ctrl/Meta/Alt 组合键、焦点在 button 时把 Space/Enter 交还原生点击（鸭子类型重写，可 node 单测）；`IconFrameButton` 改原生 `<button>`；`BottomTabBar` 补 roving tabindex + 方向键；`shell.css` 加 `.sr-only`、`:focus-visible` 描边、`prefers-reduced-motion` 全局降级；搜索/WebDAV 输入字号 ≥16px 防 iOS 聚焦放大。
+- **桌面快捷键条按页切换**：`DeviceShell.vue` 依 hash 输出 quiz/list/browse/phonetics/summary/home 对应按键提示。
+
+## 批次 5 · 学习模型与统计（产品行为变化）
+
+- **提示重测不晋升**：`quiz.ts` 重测晋升分支增加 `!usedIpaHint`；提示辅助的重测答对保留 1/2，等待无提示验证，反馈文案「已用提示 · 本次不计」与落库一致；补 hinted-retest 测试。
+- **双口径掌握**：新增 `countVerifiedMasteredInDeck/countManualMasteredInDeck`；里程碑（首页横幅 + 战报）与 rank 资产/段位/「我」的榜单词数只计验收掌握（`isMasteredManual!==true`），首页与战报展示「验收 X · 扫读标记 Y」，`GlobalAssetCard` 显示「另有扫读标记 N 词（不计入段位）」；词库覆盖率仍含手动标记。
+- **到期积压弹性配额**：`scheduler.ts` all 模式按 pool1 到期积压动态调配比（≥1 组 → pool1 55%，≥2 组 → 70%），到期词在 pool1 桶内本就优先排序；轮换重试加「不得短于原结果」保护；补两档调度测试。
+- **统计口径修复**：`todayLearnedCount` 改为按 `word_id` 对父轮/首错子轮/补测轮去重（无 items 的旧记录回退求和）；学习流水追加时按 180 天 + 500 条滚动裁剪；`studySessionRecorder` 新增 pause/resume 与 `activeMs` 口径，`duration_ms` 扣除后台暂停，检查点透传 `studyPausedMsAccum`，quiz onHide/onShow 接线。
+- **一致性**：浏览页手动「移回待加强」`lastValidHitAt:0→now`（恢复 30 分钟冷却牙齿）；Pool1 答错降级时清空旧 longReview stage/dueAt；`recordAnswerStats` 新增 `countAsNewConsolidate` 参数，提示作答/冷却拦截/已在 1/2 的词不重复进「本轮新增巩固」。
+
+## 关键文件
+
+`src/core/{quiz,scheduler,importStorage,studySessionLog,groupCheckpoint,constants}.ts`、`src/state/{quizSession,studySessionRecorder,appStorage}.ts`、`src/utils/{homeLearningPlan,deckMastered,rankCalculator,h5PageKeyboard,groupCheckpointSync}.ts`、`src/adapters/sync/{httpUni,service,settlement}.ts`、`src/adapters/storage/bootstrap.ts`、`src/pages/{index,list,quiz,summary,browse}/*.vue`、`src/components/{DeviceShell,IconFrameButton,BottomTabBar,QuizActionBar,SettingsDrawer}.vue`、`src/components/rank/{LeaderboardCard,GlobalAssetCard,RankView}.vue`、`src/styles/{tokens,shell}.css`、`index.html`、`vitest.config.ts`、`package.json`；新增 `tests/utils/deckMastered.test.ts`，扩充 quiz/importStorage/rankCalculator/scheduler/studySessionLog/studySessionRecorder/h5PageKeyboard 测试。
+
+## 验证（2027-01-02 16:15）
+
+```bash
+npm run type-check   # vue-tsc 0 错
+npm test             # 59 files / 250 tests 全过（原 228，新增 22）
+npm run build:h5     # DONE Build complete（含 postbuild 音频拷贝）
+```
+
+H5 冒烟（dev + CDP）：首页 BETA 角标/品牌标/上下文快捷键条正常、无 console error；首页→列表→答题→答对→检查点 quiz-feedback 落盘；首页 CTA 实测显示「继续学习 · 第 1/20 词」（误标已修）；恢复的反馈卡完整渲染且「记错了」为禁用态；榜单「本地示例」标识在 DOM 中。
+
+## 未验证 / 待真机
+
+- CDP 自动化环境里 uni `ActionSheet` 动画在后台节流时出现一次遮罩残留，导致「稍后继续」点击后的落地页与列表新 CTA 未能完成最后一次自动走查；逻辑经类型/单测与此前同路径手测覆盖，建议人工 H5 复跑：答题→✕→稍后继续→**列表底部应显示「继续验收 · 第 x/20 词」**→点击应恢复反馈卡。
+- Android 真机：`onBackPress` 与 ActionSheet 冲突、WebDAV ETag/412 真机行为、备份损坏隔离 toast、iOS 输入缩放修复。
+- 读屏（VoiceOver/TalkBack）实测 aria-live 播报与 tabs 方向键。
+- 报告中未纳入五批施工顺序的遗留项仍未做：音频预取 CDN Base 拼接/Blob URL 释放、英音内置音频补齐、WebDAV 密码 Keystore 加密/`allowBackup=false`、34MB 音频生成物的 git 索引治理、`vue-i18n` 死依赖裁剪、音标测验进度持久化与 phonetics/phonics 命名统一、列表左滑撤回墓碑清理。
+
+---
+
+# HANDOFF · 2027-01-02 第二轮遗留清理（审查报告尾部事项）
+
+承接上一轮尾部遗留清单，完成所有**可在代码内验证、低风险**的项目；高成本/不可逆/依赖打包工作流的三项保留为决策门（见末尾），未擅自执行。
+
+## 行为变化
+
+- **音频预取 URL 修复**：`prefetchWordAudio`（`adapters/audio/fallback.ts`）不再把词包内相对 `audioUrlUs`（如 `kokoro/cet4_full/us/x.mp3`）原样交给缓存，改为复用 `buildFallbackSources` 的完整解析（相对地址经 `joinBaseUrl` 拼镜像/CDN Base），且只预取 `http(s)` 完整地址——未配置 Base 时直接跳过，消除每组最多 100 个无效请求；human_first 真人轨分支行为不变。`prefetchGroup`（`adapters/audio/index.ts`）加 6 并发上限的 worker 池。
+- **Blob 内存泄漏修复**：`SingletonPlayer`（`adapters/audio/singletonPlayer.ts`）跟踪当前 H5 `blob:` ObjectURL，终态 cleanup 与 `stop()`/换曲时精确 `URL.revokeObjectURL`；同时把 ended/error 监听引用存字段并在 `stop()` 显式移除，修复打断播放后旧闭包监听滞留、新曲结束时旧回调重复触发。
+- **左滑撤回不留墓碑**：`ListSwipeUndoPayload` 新增 `existedBefore`（`core/types.ts`）；`swipeMaster` 记录左滑前是否已有进度；`applyListSwipeUndo`（`core/session.ts`）对"本次新建的 pool1 行 + 全新快照"直接删除记录，保持"无记录=新词"稀疏不变量；已有进度的词仍走快照回滚（保留星标/reviewCount）。
+- **死依赖裁剪**：卸载 `vue-i18n@9`（全仓零引用），package.json/package-lock 同步（移除 4 个包），版本号保持 `1.0.0`。
+- **git 卫生（安全部分）**：`.gitignore` 新增 `src/static/audio/`——该目录是 `scripts/copy-static-audio.js` 的构建镜像（源在根 `static/audio`，全量包走 Releases/R2）；规则已验证命中镜像 mp3 且不影响 `src/static/logo.png`，`git status` 未跟踪项从约 3 万降至不再出现该目录噪声。
+- **音标通关测验中断持久化**：新增 `composables/phonicsQuizCheckpoint.ts`（版本化结构 + 口音一致性 + 下标/选中态校验，uni.storage 守卫，node 安全降级）；`usePhonicsQuizSession` 启动同步恢复同口音未完成测验，任意状态变化防抖级 watch 落盘，完成/空队列自动清键。切 Tab、离页、杀进程后重进可回到原题与反馈态。
+
+## 关键文件
+
+`src/adapters/audio/{fallback,index,singletonPlayer}.ts`、`src/core/{types,session}.ts`、`src/composables/{usePhonicsQuizSession.ts,phonicsQuizCheckpoint.ts}`、`.gitignore`、`package.json`/`package-lock.json`；测试：`tests/audio/fallback.test.ts`（+2）、`tests/core/session.test.ts`（+1）、新增 `tests/composables/phonicsQuizCheckpoint.test.ts`（5 例）。
+
+## 验证（2027-01-02 16:35）
+
+```bash
+npm run type-check   # vue-tsc 0 错
+npm test             # 60 files / 258 tests 全过（上轮 250，新增 8）
+npm run build:h5     # DONE Build complete
+```
+
+## 决策门结论（2027-01-02 用户确认）
+
+1. **英音内置音频补齐 → 暂缓**：等当前并发音频产线会话结束后再跑 `pipeline/audio` 的 Kokoro UK 合成（全量约 65 分钟）或走 CDN/离线包分发；期间英音单词回落在线/TTS，功能不受影响。
+2. **WebDAV 凭据与 `allowBackup=false` → 出操作指引**：已写入 `docs/ANDROID-TEST.md` §9（离线打包 `AndroidManifest.xml` 的 `tools:replace` 片段、云打包最小原生插件方案、凭据现状与 HTTPS/第三方密码建议）。结论：`manifest.json` 无 `allowBackup` 键，真 Keystore 需原生插件，本轮不做弱混淆。
+3. **git 索引清理 → 只提供命令，用户自行择机执行**（当前工作区有另一会话的大规模音频重组，避免索引纠缠）：
+
+```bash
+cd /Users/san/Documents/10-ai/minimalist-vocab
+# 先看将要取消跟踪的文件（不改动）
+git ls-files src/static/audio | wc -l          # 521（构建镜像，.gitignore 已忽略新增）
+git ls-files static/audio | wc -l              # 521（规范音频源）
+# 仅取消跟踪构建镜像（磁盘文件保留），推荐先执行这一条
+git rm -r --cached src/static/audio
+# 若决定音频全部改走 Releases/CDN、根目录也不再跟踪，再执行（影响面更大）
+# git rm -r --cached static/audio
+git status                                      # 确认暂存内容后再自行提交
+```
+
+4. **phonetics/phonics 命名统一 → 暂缓**：跨约 15 个文件的纯内部重命名、零用户价值且易与并发工作冲突，后续与音标/音频改动同批做纯重命名 PR。
+
+---
+
+# 契约同步 · SPEC v1.0.7（2027-01-02，提示词包维护会话）
+
+工程契约由 v1.0.6 升级至 v1.0.7：已落盘 `docs/SPEC-v1.0.7.md` 与新版 `docs/ARBITRATION.md`；原 `docs/SPEC-v1.0.6.md` 与 `prompts/SPEC-v1.0.6.md` 已移除（git 历史可恢复）。仓库内 `prompts/` 提示词包副本同步更新，全部 Prompt 的工程根路径改为 `/Users/san/Documents/10-ai/minimalist-vocab`。本会话只改契约文档与提示词包，未触碰 `src/`、`pipeline/` 与其他会话的进行中改动。
+
+## v1.0.7 要点（首页/壳层契约，与本仓现状对照）
+
+1. 底部双 tab 应用壳（学习 | 段位，黑白灰、无徽章动效，心流页隐藏）——本仓已有 `BottomTabBar.vue` 与 rank 页，方向一致；段位冻结为纯数据分档（每百词一段，§3.6）。
+2. 首页改版契约（§3.1）：里程碑主卡（百词标尺保留 + 掌握率小字）、双列入口（全部词库 / 星标词汇）、本轮学习配置区（配比副文案 + 2×2 宫格 + 折叠）、继续学习横幅；主按钮「开始本组 N 词 →」重抽时直接释放旧组、不弹确认。
+3. 新增 §6.3 `vocab.activeGroup.v1` 进行中本组独立键契约（不进 StorageRoot、不同步、不备份）——与本仓 groupCheckpoint/列表续学入口机制语义重叠，后续对齐时统一命名与写入时机。
+4. 冻结与重申：词数档位仅 10/20（拒绝 30/35）；语义色仅限 4 选 1 反馈卡，首页徽章/胶囊/tabBar 一律黑白灰，音标已通关 = 实心黑；星标入口只落列表浏览态、不扩 scheduler mode。
+5. P05/P06 提示词已按 v1.0.7 重写；P06 新增 `mode=browse-all / browse-starred` 浏览态契约，与本仓既有 `pages/browse` 收敛。
+
+## 未决问题（下一次契约对齐会话拍板，禁止静默发挥）
+
+- **§3.6 禁止排行榜 vs 现网榜单卡**：v1.0.7 §3.6 明确段位页禁止排行榜/勋章；本仓已上线 `LeaderboardCard`（本地示例角标 + 诚信脚注）。需拍板：修订 SPEC 放宽（认可本地示例榜）或下线榜单卡。
+- **双口径掌握 vs §3.6 单一口径**：本仓已区分「验收掌握 / 扫读标记」且段位只计验收掌握；v1.0.7 §3.6 沿用 core `countMastered`（pool===1 含左滑手动）。对齐时需把双口径写入契约，或明确段位口径。
+- **§6.3 activeGroup vs groupCheckpoint**：两套恢复机制语义重叠，需统一为本仓实现或按 §6.3 键收敛。
+
+---
+
+# 首页改版 · 方案一对齐 SPEC v1.0.7（2027-01-02 提示词包会话）
+
+用户四项拍板（方案一 / 主卡角标换掌握率% / 待复习并入左列副行 / 继续横幅+主按钮双结构）后落地。仅改 `src/pages/index/index.vue`、`src/pages/browse/browse.vue`（新增 ?starred=1 入口参数）、`src/components/SettingsDrawer.vue`（关于区补一行词书发音说明），未触碰音频重组会话的文件。
+
+## 行为变化（首页）
+
+- 主卡右上角工程文案（首包离线音频已就绪 / Kokoro 统一发音…）→「掌握率 N%」；deck 工程说明移至 ⚙ 设置·关于。
+- 主卡底部单行过载入口（全部词库清单·★·↻·⏰）→ 双列入口：全部词库 N（副行 冷却 X · 待复习 Y）｜★ 星标 N（副行 专练与筛选）；红⏰ emoji 移除（语义色红线）；星标 0 时入口置灰仍可点击。
+- 孤行「可复习/新词/已会抽查」并入「本轮学习配置」区副文案：推荐配比=「智能配比构成：可复习 X · 新词 Y · 已会抽查 Z」，专项模式=「专项突破 · 仅取该池就绪词」；删除与之重复的 compose-hint。
+- 配置区默认展开（adjustOpen 初始 true），头部「本轮学习配置｜收起 ▴/展开 ▾」；2×2 宫格改卡片式：推荐配比（黑底）/待加强/陌生词/保级抽检，徽标为池标识（选中态变 ✓ 已选）。
+- CTA 双结构（契约 §3.1）：存在未完成本组或复测检查点时，主按钮上方显示浅灰横幅（左=homePlan.primaryLabel，右=继续学习 ›，点击走 onPrimaryLearn 恢复检查点）；主按钮固定「开始本组 N 词 →」，点击直接释放旧组（clearGroupCheckpoint + clearActiveGroup + 轻提示「已开启新组，原未完成组已释放」，不弹确认）。
+- 音标已通关胶囊改实心黑（.pill-tag.passed），对齐 §1.2。
+
+## 验证（2027-01-02 17:58）
+
+```bash
+npm run type-check   # vue-tsc 0 错
+npm test             # 61 files / 279 tests 全过
+```
+
+H5 dev（localhost:5173）可预览。Playwright 截图因浏览器 Target crashed（环境问题，chromium/chrome 均崩）未完成，需人工打开预览确认视觉。
+
+## 已知缺口 / 后续
+
+- 百词标尺刻度仍为 deckProgressTicks 百分比式（100 词书显示 0/25/50/75/100），与 §3.1「动态百词绝对刻度」的严格对齐留待下轮。
+- 未提交 git：本会话改动与音频重组会话同工作区，提交时机与拆分由用户决定。
+
+---
+
+# 英音全量慢化 0.85 · 播放层耦合修复（2027-01-02 傍晚，背单词会话）
+
+用户指令「英音全量合成，要求读得慢一点」。先出 3 词 × 0.92/0.85/0.80 真实 Kokoro 小样（`/tmp/uk-speed-samples/`）耳测，用户拍板 **0.85 + 先 cet4_core 试点再全量**，并确认 **英音默认轨在 App 内以 1× 播放烤入慢音**。
+
+## 音频生产（pipeline）
+
+- 音色/规格不变：`bf_emma` / `en-gb` / Kokoro speed=0.85 / 44.1kHz 单声道 / 48kbps MP3，输出 `static/audio/builtin/uk/{id}_{h6}.mp3`。
+- cet4_core 试点 1800 词（`synth_challenge_100.py --accent uk --speed 0.85`，约 11 分钟，0 失败），状态 `.build_state_cet4_core_uk_normal_*tic_audio_builtin_uk.json`。
+- 新增去重续跑驱动 [synth_uk_slow_union.py](file:///Users/san/Documents/10-ai/minimalist-vocab/pipeline/audio/synth_uk_slow_union.py)：联合 cet4_core/cet4_full/cet6_inc/cet6_full/kaoyan_full 去重为 **7166** 个唯一词，复用试点 1800，新合成 **5366**，独立断点 `.build_state_uk_slow085_union.json`（逐词落盘），结束统一回写各包 `audioFileUk/audioHashUk`；challenge_100（c100_* 独立命名空间）用 `--force --speed 0.85` 另跑 **100**。合计新合成 **7266 个，0 失败**，日志 `pipeline/audio/uk_slow085_cet4_core.log`、`pipeline/audio/uk_slow085_union.log`。
+- 回写后引用完整性脚本校验：6 包共 **20251** 个词条的 `audioFileUk` 全部命中磁盘文件，**0 缺失**；`rsync -a static/audio/builtin/uk/ src/static/audio/builtin/uk/` 已同步 H5 目录；`npm run build:h5` 成功（postbuild 同步 22426 mp3）。
+- **旧 speed=1.0 英音文件（约 7480 个 / 33MB）已无任何词包引用但暂未删除**（与 WorkBuddy 会话共用工作区，删除时机留给用户）。安全清理方式：按 6 包 `audioFileUk` 建引用集合后删除 `static/audio/builtin/uk/` 与 `src/static/audio/builtin/uk/` 中未被引用的 `*.mp3`（保留 `slow/` 子目录与新 hash 文件），可先 dry-run。
+
+## 播放层（src）
+
+- [speechRate.ts](file:///Users/san/Documents/10-ai/minimalist-vocab/src/utils/speechRate.ts) 新增两个纯函数：
+  - `resolveWordPlaybackRate(accent, variant, rate)`：UK normal 在全局语速为默认 0.85（或缺省）时返回 **1**，避免「烤入 0.85 × 播放 0.85」双重放慢；用户显式选 0.75/0.95/1.0 仍生效；US 与 slow 变体不变。
+  - `resolveSlowRepeatRate(accent, rate)`：双读「慢速复听」缺原生慢轨时，UK 兜底用 **1×** 播放烤入慢音（不再 0.78 二次拉伸到≈0.66 产生金属感）；US 保持 0.78 策略。
+- [adapters/audio/index.ts](file:///Users/san/Documents/10-ai/minimalist-vocab/src/adapters/audio/index.ts) 正常播放路径与 slow 兜底路径分别接入上述函数；新增 3 个单测（`tests/utils/speechRate.test.ts`）。
+
+## 验证（2027-01-02 18:02）
+
+```bash
+npm run type-check   # vue-tsc 0 错
+npm test             # 61 files / 280 tests 全过
+npm run build:h5     # DONE Build complete（22426 mp3 postbuild 同步）
+```
+
+## 注意
+
+- 同一工作区有 WorkBuddy 代理会话并行（首页 SPEC v1.0.7 改版、其自身的 build/音频拷贝），本会话只改 `pipeline/audio/synth_uk_slow_union.py`、`src/utils/speechRate.ts`、`src/adapters/audio/index.ts`、`tests/utils/speechRate.test.ts`、`static/data/pack_*.json` 与音频资产，与其源码改动不重叠；提交拆分由用户决定。
+- 英音 `audioUrlUk` 远程相对路径未在本轮改写（播放链 builtin 优先，不受影响）；如后续走 CDN 分发 0.85 英音，需重跑发布/清单流程。
+
+---
+
+# 首页二次极简化 · 单按钮 + 配置弹层（2027-01-02 三次拍板）
+
+用户看真机后拍板：首页仍太复杂 → 配置收进底部弹层、单按钮「开始学习」。新增 `src/components/ConfigSheet.vue`（骨架复用 DeckPickerSheet），改 `index.vue`、`browse.vue` 无改动、契约三处同步（SPEC §3.1 重写交互 / ARBITRATION C19 / P05 v3）。
+
+## 交互契约（最终形态）
+
+- 主按钮单状态机：有未完成本组/复测检查点 → 「继续列表 · 剩 N 词 / 继续复测 · 剩 N 词 / 继续学习 · 第 x/y 词」，点击恢复检查点/活动组，不弹层；无 → 「开始学习」→ ConfigSheet（预选上次配置）→ 确认键「开始本组 N 词 →」（N=当前 mode/size 即时调度实际词数，0 禁用）→ startFreshGroup 写 activeGroup 进列表。
+- 首页结构收敛为：顶栏 + 掌握卡（双列入口保留）+ 单 CTA；配置宫格/容量档/冷却提示全部只在弹层内出现。
+- 上轮的继续横幅与首页配置区整体退役（含相关 CSS 清理）。
+
+## 验证（2027-01-02 18:19）
+
+```bash
+npm run type-check   # vue-tsc 0 错
+npm test             # 61 files / 280 tests 全过
+```
+
+## 已知缺口
+
+- onBackPress 已把 configSheetOpen 纳入优先关闭链；弹层内切词数会实时写 settings（沿用原行为）。
+- 未提交 git；与音频重组会话同工作区，提交由用户统一处理。
+
+## 附记 · ConfigSheet 视觉重构（2027-01-02 18:51，用户四点规格）
+
+- 头部「关闭」文字按钮 → 28×28 浅灰圆形 × 图标按钮。
+- 2×2 宫格：repeat(2,1fr) 严格等宽 + width:100%（左右边缘与标题/确认键对齐），卡片 padding 12px 14px、radius 12px，uni-app button 默认样式重置（margin/::after），未选中=浅灰底+细边框、徽标改小胶囊。
+- 词数区：新增「本轮词数」小标题 + 浅灰圆角容器（padding 4px, radius 12px）分段滑块；自定义档 flex 1.4 加宽 + ✎ 图标，消除省略号截断。
+- 确认键：全宽 48px 大圆角胶囊。
+- 选中态沿用并行主题会话的 --accent/--accent-contrast 单出口令牌（tokens.css 已定义 = var(--ink)/var(--bg)），未硬编码颜色。
+- 验证：vue-tsc 0 错；npm test 70 files / 314 tests 全过。

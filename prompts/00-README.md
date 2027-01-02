@@ -5,7 +5,7 @@
 ## 每次会话必须同时提供
 
 1. 本 README
-2. `SPEC-v1.0.6.md`
+2. `SPEC-v1.0.7.md`
 3. `ARBITRATION.md`
 4. 原型 `/Users/san/Downloads/v10.html`（或项目内 `prototype/v10.html`）
 5. 当前仓库（P01 除外）
@@ -13,12 +13,12 @@
 
 把目标 Prompt 全文粘贴给 AI，并明确说：
 
-> 严格按该 Prompt 施工。算法以 SPEC v1.0.6 为准，视觉以 v10.html 为准，冲突以 ARBITRATION.md 为准。不要做 Prompt 范围外的事。
+> 严格按该 Prompt 施工。算法以 SPEC v1.0.7 为准，视觉以 v10.html 为准，冲突以 ARBITRATION.md 为准。不要做 Prompt 范围外的事。
 
 ## 建议工程目录
 
 ```
-/Users/san/minimalist-vocab
+/Users/san/Documents/10-ai/minimalist-vocab
 ```
 
 P01 会创建该目录。若你改路径，后续所有 Prompt 里的路径一起改。

@@ -1,9 +1,28 @@
-# 极简背词（Minimalist Vocab）产品设计与工程规格说明书（SPEC v1.0.6）
+# 极简背词（Minimalist Vocab）产品设计与工程规格说明书（SPEC v1.0.8）
 
 **文档状态**：工程契约冻结版（Frozen for Engineering）
-**对齐原型**：`prototype_v10.html`（本地文件：`/Users/san/Downloads/v10.html`）
+**对齐原型**：`prototype_v10.html`（本地文件：`/Users/san/Downloads/v10.html`）；【v1.0.7+】首页与段位页布局以本 SPEC §3.1 / §3.6 为准（覆盖原型），其余屏仍以 v10.html 为准。
 **目标平台**：Uni-app（Vue 3 + TypeScript + Vite），一套代码多端编译。首发目标 = Android APP（uni-app App 端，HBuilderX 云打包出测试 APK，上架前换自有证书）；H5 网页端作为开发调试与轻量使用形态，微信小程序端列入后续里程碑。
-**基线**：本版以 v1.0.5 全文为基线，合并防覆盖、状态机边界与音频/词库工程补丁，其余契约逐字不变。
+**基线**：本版以 v1.0.7 全文为基线，修订 §2 核心状态机/调度契约；§3–§6 除明示修订外逐字沿用 v1.0.7。
+
+## v1.0.8 变更记录（2027-01-02）
+
+1. **进阶调度引擎**（§2.2）：Pool 2 跨轮冷却从单一 30 分钟升级为 **5 档阶梯表**（30m / 12h / 2d / 6d / 15d），由 `step∈[0,4]` 与 `lastValidHitAt` 共同决定下次可计次时刻；`normalizeLegacyProgress` 为 v1.0.7 备份补齐 `step` / `fastStreak` / `lapses`（见 §2.3）。
+2. **反应阈値 P72 动态标定**（§2.2）：设备级 `TimingTelemetry` 环形缓冲（50 槽）收集词长归一化耗时；样本 ≥15 时 `thresholdMs = clamp(P72×词长因子, 2400, 4800)`，不足 15 条冷启动 3600ms；静态词包 `thresholdMs` 回退见 `computeDynamicThresholdMs`。
+3. **近 10 题错误率驱动的三池动态配比**（§2.2）：推荐模式 `mode=all` 在无明显长期复习积压倾斜时，用 `recentWrongInLast10` 调整池份额（默认 50/30/20；错误率 ≥30% → 85/10/5；复习债为空且错误率 ≤10% → 20/65/15）；缺额仍按 Pool2 due → Pool3 → Pool1 回填并 **轮询交错** 出组。
+4. **复习债紧急度与每日上限熔断**（§2.2）：到期 Pool2 词按 `urgency = 0.6×逾期比 + 0.4×错误倾向` 降序排期，单日清偿上限默认 **60** 词（`SchedulerConfig.dailyDebtCap`），超出部分 `deferredCount` 顺延次日，禁止静默超量灌组。
+5. **Pool 2→Pool 1 轻量拼写毕业门禁**（§2.3 / §3.3）：常规 4 选 1 达 2/2 条件时 `justGraduated=true` 且暂留 `pool=2, validHits=2`，进入挖空拼写确认；`pass` 经 `confirmPool1Graduation` 正式计入掌握；`fail`/`skip` 按 SLOW_HIT 回退 Pool 2（`validHits=1`，`fastStreak=0`，**0.6×当前 step 冷却**），可下一轮重走 4 选 1。
+6. **Schema**：`StorageRoot.schemaVersion` 仍为 **1**；新增独立键 `vocab.timingTelemetry.v1` 承载稀疏遥测（§6.4）；`WordProgress` 增可选字段 `step` / `fastStreak` / `lapses` / `lastPracticedAt` 等，导入时缺省走迁移函数，禁止破坏稀疏不变量。
+
+## v1.0.7 变更记录（2027-01-02）
+
+1. 首页信息架构改版（§3.1 重写）：新增本轮学习配置区（配比副文案 + 2×2 宫格 + 折叠）、主卡底部双列入口（全部词库 / 星标词汇）、未完成本组「继续学习」横幅、主卡掌握率小字；百词标尺与满百黑底横幅【拍板保留】，仅叠加掌握率小字。
+2. 新增底部双 tab 应用壳（学习 | 段位）与 §3.6 段位视图（【拍板采纳 tabBar，走契约修订】）：段位为真实掌握量的百词分档纯数据视图，零勋章、零连击、零排行榜；tabBar 仅在首页与段位页显示，心流页隐藏。
+3. 新增 §6.3 进行中本组持久化契约：独立存储键 vocab.activeGroup.v1，不进 StorageRoot（schemaVersion 仍为 1，无需迁移）、不参与 WebDAV 同步与备份导出。
+4. 星标入口落点冻结：首页星标入口仅进入列表页星标筛选浏览态，不新增抽组模式，scheduler mode 保持 all|pool1|pool2|pool3 不扩。
+5. 不采纳项（后续执行 AI 不得再提）：首页彩色状态徽章与 mint 绿通关标（§1.2 红线 3 维持，音标已通关 = 实心黑）；删除百词里程碑标尺。【2027-01-02 二次拍板（A）修订】本组词数采纳 10/20/30/自定义整数（域 5–100）对齐真机现状（原「冻结 10|20」作废），35 并入自定义档，从"不采纳项"移出。
+6. StorageRoot schema 零变更，P02 已实现 API 零变更；本版全部改动落在 UI 壳层与新增只读视图、独立存储键。
+7. 【2027-01-02 三次拍板：首页极简化】配置区从首页移入「本轮学习配置」底部弹层；主按钮改单按钮状态机（有未完成本组 = 直接恢复不弹层；否则「开始学习」→ 弹层 → 「开始本组 N 词」确认）；继续学习横幅删除（语义并入主按钮）；容量档 10/20/30/自定义 随弹层呈现。
 
 ## v1.0.6 变更记录（2027-01-01）
 
@@ -23,12 +42,13 @@
   1. 整词多维扫描 + 零视觉干扰跟读：不拆分单字卡片，一屏展示本组单词（默认 10 词/20 词可配），通过音节圆点切分、重音加粗、可调停顿领读与静态整行底色引导完成高效输入。
   2. 25 字内精准记忆秘诀（💡）：用词根词缀拆解、形近对比或场景联想替代冗长词典例句，实现一眼记牢。
   3. 真实词汇量里程碑：拒绝虚高"已学词数"，只有经过间隔重复且快速反应答对 2 次（2/2） 的单词，才计入里程碑进度条。
+  4. 段位即进度刻度：【v1.0.7】底部「段位」页仅是真实掌握量的百词分档视图（每 100 词一段，纯数据），与打卡、连击、排行榜、勋章无涉——段位不是奖励，是刻度。
 
 ### 1.2 视觉与交互红线
 
 1. 95% 极简黑白灰：主背景 #FAFAFA，卡片白 #FFFFFF，主文字与主按钮 #111111，边框 #E5E7EB。
 2. 零跳动声波动效：跟读与播音期间禁止任何跳动竖杠、波纹缩放或呼吸灯动画，避免分散大脑听觉与拼写记忆注意力。
-3. 克制的功能语义色（仅限 4 选 1 加强卡）：仅在 4 选 1 验收第二拍反馈卡使用薄荷浅绿（#F0FDF4 命中）与绯红浅粉（#FEF2F2 选错/不认识），其余页面严格保持黑白灰。
+3. 克制的功能语义色（仅限 4 选 1 加强卡）：仅在 4 选 1 验收第二拍反馈卡使用薄荷浅绿（#F0FDF4 命中）与绯红浅粉（#FEF2F2 选错/不认识），其余页面严格保持黑白灰（【v1.0.7 重申】首页状态徽标、音标通关胶囊与 tabBar、段位页同样禁止彩色，音标已通关 = 实心黑标）。
 4. 零鸡汤结算：回合结束仅呈现 3 项硬核掌握数据与连刷入口，绝不出现烟花、彩带、虚拟勋章或感性鼓励文案。
 
 ---
@@ -66,56 +86,104 @@ export interface WordItem {
   audioUrl?: string;         // 远程 CDN 音频地址（按组预取落盘，文件名含短 Hash）
 }
 
-/** 单词动态学习进度（本地持久化存储） */
+/** 单词动态学习进度（稀疏数组元素；见 §2.3） */
 export interface WordProgress {
   wordId: string;
   pool: PoolId;
-  validHits: 0 | 1 | 2;      // 有效快速命中累计次数（达到 2 晋升 Pool 1）
-  lastValidHitAt: number;    // 上次有效命中的时间戳（ms），用于 30 分钟冷却校验
-  isStarred: boolean;        // 右滑标记的重点攻坚星标
-  isMasteredManual: boolean; // 是否通过列表左滑直接判定已掌握
-  reviewCount: number;       // 历史测试总次数
-  updatedAt: number;         // 最后变更时间戳（ms）
-  deviceId: string;          // 产生本条变更的设备标识（首次启动生成 UUID）
+  validHits: 0 | 1 | 2;
+  /** 阶梯冷却锚点：下次可计次 = lastValidHitAt + COOLDOWN_LADDER_MS[step] */
+  lastValidHitAt: number;
+  lastPracticedAt?: number;
+  isStarred: boolean;
+  isMasteredManual: boolean;
+  reviewCount: number;
+  updatedAt: number;
+  deviceId: string;
+  longReviewStage?: 1 | 2 | 3 | 4 | 5 | 6;
+  longReviewDueAt?: number;
+  softCorrectCount?: number;
+  /** Pool2 阶梯档位 0–4，默认由 normalizeLegacyProgress 补齐 */
+  step?: number;
+  /** 连续 FAST_HIT，用于 step≥2 毕业判定 */
+  fastStreak?: number;
+  /** 答错回落次数，参与复习债紧急度 */
+  lapses?: number;
+}
+
+/** 设备级耗时遥测（独立存储键 §6.4；内存态见 src/core/scheduler/types） */
+export interface TimingTelemetry {
+  samples: number[]; // 长度 50，词长归一化毫秒
+  head: number;
+  count: number;     // 有效样本数 ≤50
 }
 
 /** 单次 4 选 1 作答判定结果 */
 export interface QuizAnswerResult {
   wordId: string;
   isCorrect: boolean;
-  isFastValid: boolean;      // 是否满足：非重测 && 未看音标提示 && 耗时 <= thresholdMs
-  isCooldownBlocked: boolean;// 是否因距上次有效命中不足 30 分钟而暂不计次
-  promotedToPool1: boolean;  // 本次是否正式突破 2/2 晋升已掌握里程碑
+  isFastValid: boolean;
+  isCooldownBlocked: boolean;
+  promotedToPool1: boolean;
+  /** 常规路径已达 2/2 条件，待拼写门禁后才正式掌握 */
+  justGraduated: boolean;
   newValidHits: 0 | 1 | 2;
   newPool: PoolId;
-  requeueInSession: boolean; // 是否需要追加到本轮队列末尾重测
+  requeueInSession: boolean;
+  softBumpedToPool2: boolean;
 }
 ```
 
-### 2.2 三词池调度与防猜计分算法
+### 2.2 三词池调度、阶梯冷却与计分算法
 
-1. 默认本组抽词配比与缺额回填规则（以 10 词或 20 词为一组）：
-   - 50% 来自 Pool 2（待加强 1/2）（【v1.0.6 明确】默认推荐配比下，未过 30 分钟冷却期的 Pool 2 词禁止进入本组抽词队列，避免发给用户"答对也提示冷却中不计次"的无效题）
-   - 30% 来自 Pool 3（陌生 0/2）
-   - 20% 来自 Pool 1（已掌握保级抽检）
-   - 缺额自动回填顺序（【v1.0.6 新增】）：当某词池可用词数不足目标配额时（如首日使用 Pool 2/Pool 1 为空，或 Pool 2 均在冷却期内），按固定优先级顺延补齐：Pool 2（已过冷却）不足 → 由 Pool 3 补齐 → 仍不足由 Pool 1 补齐。
-   - 专项筛选模式：支持用户在首页切换为纯 Pool 2、纯 Pool 3 或纯 Pool 1 专项突破；仅当用户主动选择"纯待加强 (1/2)"且所有 Pool 2 词均未过 30 分钟冷却期时，页面给出明确轻提示：当前全部待加强词均在 30 分钟冷却中。
-2. 有效命中（isFastValid）四重硬性条件：
-   - 首次作答选对（本轮重测题不计有效命中）；
-   - 未点击 看音标 提示；
-   - 反应耗时 elapsedMs <= word.thresholdMs（按词长计算：3600ms + max(0, len - 5) * 180ms，上限 5400ms）；
-   - 若 validHits === 1，必须满足 now - lastValidHitAt >= 30 * 60 * 1000（30 分钟跨轮间隔冷却，仅认时间条件），否则提示"30分钟冷却中 · 暂不计次"。
-3. 升降级与星标规则：
-   - Pool 3 / Pool 2 有效命中：validHits 从 0 -> 1（留 Pool 2），或从 1 -> 2（晋升 Pool 1，真实掌握总量 +1）。
-   - Pool 1 抽检答错 / 不认识：立即降级回 Pool 2，validHits 重置为 1，真实掌握总量 -1，并在本轮末尾重测。
-   - 重点星标词（isStarred === true）：验收时必须在本轮累计答对 2 次（首次答对后自动追加到队尾再验 1 次）才算通过本轮。
+#### 2.2.1 Pool 2 五档阶梯冷却
 
-### 2.3 本地存储根对象契约（【v1.0.6 修订】）
+| step | 跨轮间隔（自上次有效写入 `lastValidHitAt` 起） |
+|------|-----------------------------------------------|
+| 0 | 30 分钟 |
+| 1 | 12 小时 |
+| 2 | 2 天 |
+| 3 | 6 天 |
+| 4 | 15 天 |
 
-- 存储键：vocab.progress.v1（schemaVersion 升级时执行迁移函数，禁止原地改结构）。
-- 根对象（各端【App / H5 / 小程序】整体读写）：
-  - 稀疏存储硬性规定（【v1.0.6 新增】）：progress 数组仅存储发生过交互（作答过、左滑掌握、右滑星标）的词条，未出现词条在运行时默认视作 Pool 3（validHits: 0）。严禁初始化时将全量词书写入 progress，避免单 JSON 膨胀至数 MB 导致高频 setStorageSync 掉帧。
-  - 双时间戳隔离（【v1.0.6 新增】）：拆分 progressUpdatedAt 与 settingsUpdatedAt，云端同步冲突判定仅依据 progressUpdatedAt，防止在另一台设备修改停顿时长等设置项后误覆盖学习进度。
+- 判定：`pool===2 && validHits===1` 时，若 `now < lastValidHitAt + COOLDOWN_LADDER_MS[step]` 则视为冷却中（`isPool2InCooldown`），**推荐配比默认不抽冷却中 Pool2**（专项 Pool2 仍可练手且 `practiceOnlyCooldown`）。
+- 阶梯推进（`applyLadderTransition`）：Pool3 `FAST_HIT` → Pool2、`step=0`、`fastStreak=1`；Pool2 `FAST_HIT` → `step+1`（封顶 4）、`fastStreak+1`，当 **`step≥2` 且 `fastStreak≥2`** 时置 `justGraduated`（`validHits=2` 仍留 Pool2，等待拼写门禁）；`WRONG` → `step=max(0,step-2)`、`fastStreak=0`、`lapses+1`；`SLOW_HIT`/`HINT_USED` → `fastStreak=0` 并刷新冷却锚点（慢速路径按当前 step 的 **0.6×** 间隔处理）。
+- Pool1 抽检 `WRONG` → 回落 Pool2、`validHits=1`、`step=1`，清空长期复习字段。
+
+#### 2.2.2 反应阈値（P72 × 词长归一化）
+
+- 归一化耗时：`normalizeElapsedMs = elapsedMs / lengthFactor(word)`，`lengthFactor = clamp(lenLetters/5, 0.88, 1.38)`（仅统计英文字母）。
+- 样本入环：有效 `elapsedMs ∈ (200, 8500]`；环大小 **50**（`TELEMETRY_RING_SIZE`）。
+- 动态阈値：`samples<15` → **3600ms**；否则 `thresholdMs = clamp(P72(normalizedSamples)×lengthFactor, 2400, 4800)`。运行时优先 `computeDynamicThresholdMs(telemetry, word)`；词包字段 `thresholdMs>0` 可作离线回退。
+- 静态流水线烘焙公式（§5.2 兼容）：`3600 + max(0, len-5)×180`，上限 5400ms。
+
+#### 2.2.3 推荐配比、错误率与复习债
+
+1. **动态三池配比**（`buildSessionBatch`，仅 `mode=all` 且无长期复习强倾斜时）：
+   - 基准：**50% Pool2 due / 30% Pool3 / 20% Pool1**；
+   - `recentWrongInLast10 ≥ 3`（错误率 ≥30%）→ **85% / 10% / 5%**；
+   - **复习债为空**且 `recentWrongInLast10 ≤ 1` → **20% / 65% / 15%**；
+   - 缺额回填后按 **Pool2→Pool3→Pool1 轮询交错** 输出本组词序（避免同类扎堆）。
+2. **长期复习积压倾斜**（沿用 v1.0.7 语义）：开启长期复习且 pool1 到期数 ≥ 一组时，临时改为 55%/15%/30% 或 ≥两组时 70%/10%/20%，到期词在 pool1 桶内优先。
+3. **复习债清偿队列**：对 `isPool2ReviewDue` 的词计算紧急度 `urgency = 0.6×(逾期时长/本档冷却) + 0.4×(lapses/max(1,reviewCount))`，降序取前 **`dailyDebtCap`（默认 60）** 词为今日清偿清单；余量记 `deferredCount`，**不得**因首页一键开组绕过上限。
+4. **专项模式**：`pool1|pool2|pool3` 行为同 v1.0.6；Pool2 全冷却轻提示文案可泛化为「当前全部待加强词均在冷却中」。
+
+#### 2.2.4 有效命中、拼写门禁与星标
+
+1. **有效命中（isFastValid）**：非重测、未用提示、`elapsedMs ≤ thresholdMs`、且 Pool2 第二次命中已过本档阶梯冷却；未满足冷却 → `isCooldownBlocked`（UI 可仍展示阶梯剩余时间）。
+2. **拼写毕业门禁**（Pool2→Pool1）：常规 4 选 1 产出 `justGraduated=true` 后进入轻量挖空拼写（首尾字母固定，2–4 空）；`pass` → `confirmPool1Graduation`（`pool=1, validHits=2, step=3`，首次抽检间隔 30 天）；`fail`/`skip` → `settleSpellingGate` 回退 Pool2 巩固（`validHits=1`，**0.6×** 当前 step 冷却），不记真实掌握增量。**重测无提示快答**仍可 `promotedToPool1` 直晋（绕开门禁，与 v1.0.7 重测豁免一致）。
+3. **星标、记错了回滚、左滑掌握/撤回、慢答双次软增量**：沿用 v1.0.6–v1.0.7 边界（§3.2–§3.3、ARBITRATION）。
+
+### 2.3 本地存储根对象与 v1.0.7 迁移（【v1.0.8 修订】）
+
+- 存储键：`vocab.progress.v1`（`schemaVersion` 仍为 **1**；字段扩展靠可选属性 + 运行时 `normalizeLegacyProgress`，不升 schemaVersion）。
+- 根对象（各端整体读写）：
+  - **progress 稀疏存储**（沿用 v1.0.6）：仅持久化交互过的词；无记录 = Pool3/0/2。左滑新建掌握后撤回须删条目不留下 pool1 墓碑。
+  - **双时间戳隔离**（沿用 v1.0.6）：冲突判定仅看 `progressUpdatedAt`。
+  - **v1.0.7 → v1.0.8 进度迁移**（导入/启动只读，写回时带齐缺省字段）：
+    - 缺 `step`/`fastStreak`：`pool=1 && validHits=2` → `step=4, fastStreak=2`；`pool=2 && validHits=1` → `step=0, fastStreak=1`；其余 → `0/0`。
+    - 缺 `lapses` → `0`；缺 `lastPracticedAt` → 读侧回退 `lastValidHitAt`。
+    - 旧版「30 分钟冷却」进度：`pool=2, validHits=1` 在首次 v1.0.8 载入时 **不 retroactive 改 step**，仅保证 `step` 合法域 `[0,4]`；新作答按阶梯规则前进。
+  - **TimingTelemetry** 不进 `StorageRoot`，见 §6.4。
 
 ```ts
 export interface StorageRoot {
@@ -126,7 +194,7 @@ export interface StorageRoot {
   progress: WordProgress[];  // 【v1.0.6 明确】稀疏存储：仅持久化交互过的词，未出现词默认属 Pool 3
   settings: {
     deckId: string;
-    groupSize: 10 | 20;
+    groupSize: number;         // 【2027-01-02 二次拍板（A）】10/20/30 预设或自定义整数（域 5–100）
     pauseMs: 1000 | 1500 | 2200 | 3000;
     playRepeat: 1 | 2 | 3;
     showIpa: boolean;
@@ -140,18 +208,30 @@ export interface StorageRoot {
 
 ## 3. 五大核心视图交互规格
 
-### 3.1 视图一：极简首页（screen-home）
+### 3.1 视图一：极简首页（screen-home）（【v1.0.7 重写】）
 
-- 顶栏（【v1.0.6 修订】）：
-  - 左侧：词书选择器（默认 100词闪电挑战包）；
-  - 右侧：音标课堂 胶囊按钮（settings.phoneticsPassed === true 时显示 音标已通关 实心黑标）+ 极简 ⚙ 图标按钮（点击打开设置与数据抽屉/弹窗，承接 §6.1 JSON 备份导出/导入、§6.2 WebDAV 云同步配置与手动推拉，以及音标课堂重置/重进入口）。
+- 底部 tabBar（【v1.0.7 新增，应用壳级】）：
+  - 仅两个入口：学习（书形线性图标，默认页）| 段位（奖杯或柱状图线性图标）。
+  - 黑白灰：当前 tab 纯黑图标 + 黑字，非当前 #9CA3AF；无红点、无徽标、无动效。
+  - tabBar 仅在 screen-home 与 screen-rank 显示；进入列表 / 4 选 1 / 结算 / 音标课堂等心流页时整条隐藏，保持全屏沉浸。
+  - 切 tab 为壳层路由切换，同一时间只显示一屏（延续原型单页多 view 模式）。
+- 顶栏：
+  - 左侧：词书选择器（默认 100词闪电挑战包；CET-4/CET-6 占位「即将推出」，禁止写死 CET-4 名称与词数）。
+  - 右侧：音标课堂胶囊（settings.phoneticsPassed === true 时显示「✓ 音标已通关」实心黑底白字标；未通关为白底黑字描边「音标课堂」）+ 极简 ⚙ 图标按钮（承接 §6.1 JSON 备份导出/导入、§6.2 WebDAV 云同步配置与手动推拉，以及音标课堂重置/重进入口）。
 - 里程碑主卡片：
-  - 大字等宽数字展示 已入库真实词汇量（如 97 / 100 词）。
-  - 动态百词标尺刻度（0 — 100 — 200 — 300），每突破 100 词自动进入下一百词区间并点亮里程碑横幅。
-- 三词池调度区：
-  - 展示候补池就绪词数；支持点击切换 全部推荐配比、待加强 (1/2)、陌生 (0/2)、保级抽检。
-  - 支持切换本组容量：10 词（碎片快刷）或 20 词（标准强化）。
-- 底部主按钮：全宽 58px 实心黑钮 开始本组 10 词 →。
+  - 标题「已掌握词汇量」+ 右侧灰字「{词书名} · 掌握率 {M ÷ 词书总词数，百分比}」。
+  - 大字等宽数字 M / 词书总词数（M 来自 core countMastered，禁止写死）。
+  - 纯色胶囊进度条（#EFEFEF 轨道 + #141414 填充），禁止滑块圆点与装饰刻度。
+  - 动态百词标尺刻度（0 — 100 — 200 — 300）保留（【v1.0.7 拍板】），每突破 100 词自动点亮满百黑底横幅；标尺旁可叠加掌握率小字。
+- 主卡底部双列入口（细分隔线下方，竖分隔线分列）：
+  - 左列：全部词库 {totalCount}，副行「冷却中 {Pool 2 未过 30 分钟冷却数}」→ 点击进入列表页全量浏览态。
+  - 右列：★ 星标词汇 {isStarred 计数}，副行「专练与筛选」→ 点击进入列表页星标筛选浏览态（【v1.0.7 冻结】仅浏览与领读，不抽组、不扩 scheduler mode；星标数为 0 时整列灰态）。
+- 主按钮与配置弹层（【2027-01-02 三次拍板：首页极简化】）：
+  - 首页不再常驻配置区与继续横幅；全宽 58px 实心黑单按钮承载全部状态：
+    - 存在进行中本组/复测检查点（§6.3）且 deckId 匹配 → 按钮显示恢复文案（「继续列表 · 剩 {N} 词」/「继续复测 · 剩 {N} 词」/「继续学习 · 第 x/y 词」），点击按快照恢复进入列表页并定位游标，不重新抽组、不重置游标、不弹配置层。
+    - 无进行中本组 → 按钮「开始学习」，点击弹出「本轮学习配置」底部弹层。
+  - 配置弹层内容：副文案（推荐配比 = 「智能配比构成：可复习 {X} · 新词 {Y} · 已会抽查 {Z}」；专项模式 = 「专项突破 · 仅取该池就绪词」）+ 2×2 宫格（推荐配比黑底白字 / 待加强 / 陌生词 / 保级抽检，徽标标注池标识 1/2、0/2、抽查，选中徽标变「✓ 已选」，一律灰底黑字，§1.2）+ 本组容量胶囊（10/20/30/自定义整数 5–100）+ 确认键「开始本组 {N} 词 →」（N = 当前 mode/size 即时调度的实际词数，为 0 时禁用）。预选上次配置（settings 持久化），老用户两击开组。
+  - 纯 Pool 2 且全冷却的轻提示移入弹层；专项模式冷却词仍可入组练手（v1.0.6 语义不变）。确认后调 scheduler 生成本组、写 §6.3 快照、进入列表路由。
 
 ### 3.2 视图二：扫读与静谧跟读清单（screen-list）
 
@@ -177,7 +257,8 @@ export interface StorageRoot {
   - 第一拍（作答态）：2×2 高对比黑框选项网格 + 底部 不认识 / 看提示 按钮。
   - 第二拍（加强态）：选项网格收起，垂直居中展示紧凑型语义反馈卡片：
     - 命中态（state-hit）：浅薄荷绿底 #F0FDF4 + 1.5px 翠绿框 #16A34A + ✓ 已命中 胶囊 + 晋升状态说明 + 22px 加粗正确释义 + 💡 秘诀；底部并排 记错了（32% 宽）与 下一词 →（68% 宽）。
-      - 时间戳回滚规则（【v1.0.6 明确】）：点击 记错了 翻转为红卡回退计数并追加至队尾重测时，除回退 pool 与 validHits 外，必须同步将 lastValidHitAt 还原为本次命中前的历史值（不得保留刚刚写入的 now），防止数分钟后在队尾重测答对时被误拦进 30 分钟冷却期。
+      - **拼写门禁态（【v1.0.8】）**：当 `justGraduated===true` 时，反馈行文案「答对 · 请拼写确认掌握」，下一拍切入 `SpellingGatePanel`（挖空 + 字母候选）；提供 **跳过**（等同 `skip` 回退巩固）与提交；通过后增量掌握 +1，失败/跳过不增加掌握量。
+      - 时间戳回滚规则（【v1.0.6 明确】）：点击 记错了 须还原命中前 `lastValidHitAt` / `step` / `fastStreak` 快照（不得保留刚写入的 now），避免下一档阶梯冷却误判。
     - 选错 / 不认识态（state-miss）：绯红浅粉底 #FEF2F2 + 1.5px 警示红框 #DC2626 + 220ms 横向微震动 + ✕ 选错了 · 本组重测 胶囊 + 红色删除线误选项对照（✕ 误选：...）+ 22px 加粗正确释义 + 💡 秘诀；底部全宽 下一词 →。
 
 ### 3.4 视图四：极简数据战报结算卡（screen-summary）
@@ -198,6 +279,17 @@ export interface StorageRoot {
 - 音标表支持分类筛选与 **领读**（连读次数、停顿与背单词列表同源 settings）：顶栏 **▶ 领读** / 进行中 **■ 领读中**；**不出现「停止」「暂停」文案**，结束领读仍点同一主钮区域。
 - 音标课堂跟读遵守 §1 零跳动声波动效：大卡音标区、例词区、格表在领读中禁止高亮跳变、底边进度动画或波纹类动效；仅用当前音标格的静态选中态引导视线。
 - 顶部提供显眼直通车：跳过音标，直接背词 →，有基础用户一键直达背词。
+
+### 3.6 视图六：段位（screen-rank）（【v1.0.7 新增】）
+
+- 定位：真实掌握量的百词分档纯数据页（§1.1 解法 4）；§1.1 反游戏化与 §1.2 黑白灰红线同样适用于本页。
+- 段位定义：段位序号 = floor(countMastered ÷ 100) + 1（M=0 → 第 1 段，M=100 → 第 2 段，依此累加，每破百升一段）；文案仅用「第 {N} 段」，禁止奖牌、段位昵称、颜色分级。
+- 页面内容（全部来自 core 只读导出，不新增任何写路径）：
+  1. 大字「第 {N} 段」+ 副行「距下一段还差 {100 − M mod 100} 词」（恰好破百的瞬间显示「已解锁第 {N+1} 段」，样式复用满百黑底横幅，静态展示）。
+  2. 真实掌握量 M / 词书总词数 + 百词标尺（复用首页主卡组件）。
+  3. 词池分布：待加强（1/2）{N2} · 陌生（0/2）{N3} · 保级抽检 {N1}（当前词书计数）。
+  4. 星标词汇 {count} · 冷却中 {count}。
+- 禁止：勋章图形、彩带/烟花、连续打卡天数、排行榜、比较性或鼓励性文案、任何动效。
 
 ---
 
@@ -287,3 +379,19 @@ export interface StorageRoot {
      - 每次结算卡收口后触发自动同步：先执行前置检查（GET 远端 progress.json），若发现远端 progressUpdatedAt > lastSyncedRemoteUpdatedAt 且本地亦有未同步变更（local.progressUpdatedAt > lastSyncedRemoteUpdatedAt），立即阻断静默 PUT 并弹出三选确认弹窗，防止跨设备未先拉取即刷题导致的静默覆盖；否则静默 PUT 推送（网络失败静默重试 ≤2 次），成功后刷新 lastSyncedRemoteUpdatedAt。
      - 设置页同步提供手动 立即推送、立即拉取 与 导出/导入备份 入口。
 - S3 轻后端账号同步：维持后置，触发条件后再议（如用户量 >1 万或多设备为强需求）。
+
+### 6.4 耗时遥测稀疏存储（【v1.0.8 新增】）
+
+- 独立存储键 `vocab.timingTelemetry.v1`（不进 `StorageRoot.progress`，可与进度一并导出备份 JSON 的伴生对象）。
+- 结构：`{ schemaVersion: 1, updatedAt, global: TimingTelemetry }`；`global.count===0` 时可不写字面量以减小写盘。
+- 写入：每次构成 `isFastValid` 的作答后 `pushNormalizedSample`；离群样本（≤200ms 或 >8500ms）丢弃。
+- 同步：默认同 §6.1 备份导出可选携带；WebDAV 整包推拉以 `progress.json` 为主，遥测丢失不阻断进度同步，丢失后阈値回退冷启动 3600ms。
+
+### 6.3 进行中本组持久化（【v1.0.7 新增】）
+
+- 独立存储键 `vocab.activeGroup.v1`，独立于 StorageRoot（对齐 §6.2 凭据独立键先例）；schemaVersion 迁移不涉及本键，StorageRoot schema 零变更。
+- 内容结构：`{ deckId, mode, groupSize, wordIds: string[], listCursor: number, updatedAt }`。wordIds 为离开时组内实际待测词序（含已补入词、不含已左滑掌握移除词）；listCursor 为列表当前行下标（0-based）。
+- 写入时机：点击「开始本组」生成组时写入；列表页 onHide / 返回首页 / 切 tab 时写入快照（游标变更不逐帧写）；结算收口或点击「开始本组」重抽时清除。
+- 恢复：「继续学习」按快照重建本组并定位列表游标；4 选 1 作答进度不持久化，恢复后从列表游标处重新发起验收。
+- 边界：本键不参与 §6.2 WebDAV 同步与 §6.1 备份导出（单机心流态，跨设备恢复不定义）；导入备份、WebDAV 覆盖本地或 deckId 与当前词书不一致时视为无效并清除。
+- 词级进度不受本键影响：所有升降级/掌握量仍按 §2.3 即时持久化，释放未完成组不丢失任何学习进度。

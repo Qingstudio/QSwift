@@ -4,7 +4,7 @@
 
 ## 必读
 
-- `/Users/san/minimalist-vocab`
+- `/Users/san/Documents/10-ai/minimalist-vocab`
 - SPEC §2.1 WordItem、§5
 - ARBITRATION C04/C08/C15/C16
 - 原型 `prototype/v10.html` 里的 22 个样例词，仅作字段风格参考，不要把原型里混词性干扰项带进正式数据

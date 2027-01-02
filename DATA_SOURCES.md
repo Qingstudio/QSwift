@@ -23,7 +23,7 @@
 3. **Wiktionary / kaikki.org Wiktextract**：`kaikki_en.jsonl.gz` 体积约 534 MB（解压后数 GB），`pipeline/sources/kaikki_stream.py` 采用**逐行流式读取 + 目标词集合 O(1) 哈希过滤**，绝不整文件加载；仅保留四六级目标词（~6,600 词）的词源/词族线索，输出缓存 `pipeline/sources/cache/kaikki_filtered.jsonl`。
 4. **Kokoro-82M**：仅用于合成离线发音音频，不参与词义与音标生成。
 
-### 四六级四包定义
+### 四六级四包 + 考研包定义
 
 | 词包 | 文件 | 说明 |
 |---|---|---|
@@ -31,6 +31,7 @@
 | CET-4 考纲全量 | `static/data/pack_cet4_full.json` | 四级考纲全部词汇（4,539 词） |
 | CET-6 进阶增量 | `static/data/pack_cet6_inc.json` | 六级考纲严格剔除全部四级词（与 `cet4_full` 零交集） |
 | CET-6 完整词库 | `static/data/pack_cet6_full.json` | 四级 + 六级完整考纲词库（核心高频为全量的精确子集） |
+| 考研考纲全量 | `static/data/pack_kaoyan_full.json` | 考研英语考纲全部词汇（5,039 词，2027 大纲口径，与四六级重合约 90%） |
 
 `morphemeHint`、`rootId` / `roots`、`etymologyNote`、`examMeaning`、`fullMeanings` 与 `distractors` 全部在构建期固化到词包 JSON，前端运行时不联网、不做实时推导。
 
