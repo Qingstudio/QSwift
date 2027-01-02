@@ -56,3 +56,6 @@ __pycache__/
 # pipeline 原始下载缓存（保留说明文件）
 pipeline/raw/*
 !pipeline/raw/SOURCES.md
+
+# 本地代理/工具产物
+.trae-html-share-packages/
