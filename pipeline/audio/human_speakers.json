@@ -1,0 +1,4 @@
+{
+  "_doc": "Lingua Libre 通用英语（LL-Q1860）录音不带口音标签；只有在此人工试听并标注口音的录音者才会被 clean_human.py 采用。格式：{\"speakers\": {\"<用户名>\": {\"accent\": \"us\"|\"uk\", \"note\": \"...\"}}}",
+  "speakers": {}
+}

@@ -1,0 +1,25 @@
+{
+  "_schema": "vocab-enrichment-v1",
+  "_instructions": "每词可选 meaning/mnemonic/distractors/syllables/stressIndex/ipa/audioUrl；填好后重跑 npm run build:cet 自动合并",
+  "deckId": "cet6_core",
+  "batch": 22,
+  "words": {
+    "situated": {},
+    "photoelectric": {},
+    "workpiece": {},
+    "tactics": {},
+    "irrespective": {},
+    "immigrate": {},
+    "endeavor": {},
+    "distill": {},
+    "willful": {},
+    "glamor": {},
+    "armor": {},
+    "telecommunications": {},
+    "maneuver": {},
+    "overpass": {},
+    "odor": {},
+    "esthetic": {},
+    "destined": {}
+  }
+}

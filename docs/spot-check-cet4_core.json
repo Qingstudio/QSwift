@@ -1,0 +1,2283 @@
+{
+  "pack": "pack_cet4_core.json",
+  "totalWords": 4539,
+  "sampleSize": 227,
+  "sampleRatio": 0.05001101564221194,
+  "criticalFlagged": 0,
+  "criticalFlagRate": 0.0,
+  "advisoryMnemonicRuleOnly": 227,
+  "targetCriticalFlagRate": 0.02,
+  "note": "critical=质检阻断；mnemonic_rule_only=待 enrichments 批次润色，不计入 <2% 门槛",
+  "samples": [
+    {
+      "id": "c4_2122",
+      "word": "brick",
+      "meaning": "n. 砖；砖块",
+      "mnemonic": "brick记砖",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2382",
+      "word": "suspicion",
+      "meaning": "n. 怀疑；疑心",
+      "mnemonic": "suspi记怀疑",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1522",
+      "word": "permanent",
+      "meaning": "adj. 永久的；持久的",
+      "mnemonic": "perma记永久的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1889",
+      "word": "anger",
+      "meaning": "n. 怒；愤怒",
+      "mnemonic": "anger记怒",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1206",
+      "word": "spread",
+      "meaning": "v. 传播；扩撒",
+      "mnemonic": "sprea记传播",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1845",
+      "word": "substance",
+      "meaning": "n. 物质；实质",
+      "mnemonic": "subst记物质",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1535",
+      "word": "charity",
+      "meaning": "n. 慈善；施舍",
+      "mnemonic": "chari记慈善",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1067",
+      "word": "actual",
+      "meaning": "adj. 实际的；现行的",
+      "mnemonic": "actua记实际的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0581",
+      "word": "function",
+      "meaning": "v. 功能；运行",
+      "mnemonic": "funct记功能",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4353",
+      "word": "statistic",
+      "meaning": "n. 统计数值；统计资料",
+      "mnemonic": "stati记统计数值",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1753",
+      "word": "frank",
+      "meaning": "adj. 坦白的；直率的",
+      "mnemonic": "frank记坦白的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2414",
+      "word": "molecule",
+      "meaning": "n. 分子；克分子",
+      "mnemonic": "molec记分子",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0246",
+      "word": "position",
+      "meaning": "n. 职位；位置",
+      "mnemonic": "posit记职位",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3536",
+      "word": "roar",
+      "meaning": "v. 吼叫；呼喊",
+      "mnemonic": "roar记吼叫",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1035",
+      "word": "middle",
+      "meaning": "n. 中部",
+      "mnemonic": "middl记中部",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0119",
+      "word": "follow",
+      "meaning": "v. 跟随；结果是",
+      "mnemonic": "follo记跟随",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2260",
+      "word": "wander",
+      "meaning": "v. 漫游；迷路",
+      "mnemonic": "wande记漫游",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1202",
+      "word": "neck",
+      "meaning": "n. 颈；脖子",
+      "mnemonic": "neck记颈",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0696",
+      "word": "drop",
+      "meaning": "v. 使落下；降低",
+      "mnemonic": "drop记使落下",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2150",
+      "word": "movie",
+      "meaning": "n. 电影；电影院",
+      "mnemonic": "movie记电影",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3696",
+      "word": "cue",
+      "meaning": "n. 暗示；信号",
+      "mnemonic": "cue记暗示",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3578",
+      "word": "plug",
+      "meaning": "n. 塞子；插头",
+      "mnemonic": "plug记塞子",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1143",
+      "word": "assess",
+      "meaning": "v. 评价；对估价",
+      "mnemonic": "asses记评价",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2103",
+      "word": "vessel",
+      "meaning": "n. 容器；船",
+      "mnemonic": "vesse记容器",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2915",
+      "word": "grandfather",
+      "meaning": "n. 祖父；外祖父",
+      "mnemonic": "grand记祖父",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1918",
+      "word": "rush",
+      "meaning": "v. 冲；奔",
+      "mnemonic": "rush记冲",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3988",
+      "word": "bruise",
+      "meaning": "n. 青肿；伤痕",
+      "mnemonic": "bruis记青肿",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4504",
+      "word": "catalog",
+      "meaning": "n. 目录；目录册",
+      "mnemonic": "catal记目录",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3520",
+      "word": "constructive",
+      "meaning": "adj. 建设的；建设性的",
+      "mnemonic": "const记建设的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2984",
+      "word": "hazard",
+      "meaning": "n. 危险；公害",
+      "mnemonic": "hazar记危险",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3522",
+      "word": "recreation",
+      "meaning": "n. 娱乐活动；消遣",
+      "mnemonic": "recre记娱乐活动",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2571",
+      "word": "dock",
+      "meaning": "n. 船坞；码头",
+      "mnemonic": "dock记船坞",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0962",
+      "word": "key",
+      "meaning": "n. 钥匙；键",
+      "mnemonic": "key记钥匙",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2835",
+      "word": "horrible",
+      "meaning": "adj. 令人恐惧的；可怕的",
+      "mnemonic": "horri记令人恐惧的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2154",
+      "word": "newly",
+      "meaning": "adv. 新近；最近",
+      "mnemonic": "newly记新近",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3674",
+      "word": "jewel",
+      "meaning": "n. 宝石；宝石饰物",
+      "mnemonic": "jewel记宝石",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1105",
+      "word": "session",
+      "meaning": "n. 开会；会议",
+      "mnemonic": "sessi记开会",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3608",
+      "word": "whip",
+      "meaning": "v. 鞭笞；搅打",
+      "mnemonic": "whip记鞭笞",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3633",
+      "word": "indoor",
+      "meaning": "adv. 在室内；在户内",
+      "mnemonic": "indoo记在室内",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4391",
+      "word": "makeup",
+      "meaning": "n. 化装",
+      "mnemonic": "makeu记化装",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1447",
+      "word": "drawing",
+      "meaning": "n. 图画；素描",
+      "mnemonic": "drawi记图画",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2403",
+      "word": "bike",
+      "meaning": "n. 自行车",
+      "mnemonic": "bike记自行车",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1660",
+      "word": "glad",
+      "meaning": "adj. 高兴的；乐意的",
+      "mnemonic": "glad记高兴的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1470",
+      "word": "vision",
+      "meaning": "n. 视；想象力",
+      "mnemonic": "visio记视",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4282",
+      "word": "measurable",
+      "meaning": "adj. 可测量的",
+      "mnemonic": "measu记可测量的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2919",
+      "word": "commerce",
+      "meaning": "n. 商业；贸易",
+      "mnemonic": "comme记商业",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2076",
+      "word": "broken",
+      "meaning": "adj. 被打碎的；骨折的",
+      "mnemonic": "broke记被打碎的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3041",
+      "word": "rigid",
+      "meaning": "adj. 刚硬的；僵硬的",
+      "mnemonic": "rigid记刚硬的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3764",
+      "word": "creativity",
+      "meaning": "n. 创造力",
+      "mnemonic": "creat记创造力",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2145",
+      "word": "mouse",
+      "meaning": "n. 鼠；耗子",
+      "mnemonic": "mouse记鼠",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2295",
+      "word": "strict",
+      "meaning": "adj. 严格的",
+      "mnemonic": "stric记严格的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3243",
+      "word": "dislike",
+      "meaning": "v. 不喜爱；厌恶",
+      "mnemonic": "disli记不喜爱",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1072",
+      "word": "investigation",
+      "meaning": "n. 调查；调查研究",
+      "mnemonic": "inves记调查",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4022",
+      "word": "envy",
+      "meaning": "v. 妒忌；羡慕",
+      "mnemonic": "envy记妒忌",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4506",
+      "word": "aviate",
+      "meaning": "v. 驾驶飞机",
+      "mnemonic": "aviat记驾驶飞机",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1929",
+      "word": "clock",
+      "meaning": "n. 钟；仪表",
+      "mnemonic": "clock记钟",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1931",
+      "word": "cream",
+      "meaning": "n. 奶油；乳脂",
+      "mnemonic": "cream记奶油",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1594",
+      "word": "unique",
+      "meaning": "adj. 独特的；唯一的",
+      "mnemonic": "uniqu记独特的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3002",
+      "word": "halt",
+      "meaning": "v. 停止；立定",
+      "mnemonic": "halt记停止",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1074",
+      "word": "coffee",
+      "meaning": "n. 咖啡；咖啡茶",
+      "mnemonic": "coffe记咖啡",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0601",
+      "word": "normal",
+      "meaning": "adj. 正常的；普通的",
+      "mnemonic": "norma记正常的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3526",
+      "word": "housewife",
+      "meaning": "n. 家庭主妇",
+      "mnemonic": "house记家庭主妇",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3799",
+      "word": "midst",
+      "meaning": "n. 中部；中间",
+      "mnemonic": "midst记中部",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3193",
+      "word": "ancestor",
+      "meaning": "n. 祖宗；祖先",
+      "mnemonic": "ances记祖宗",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0018",
+      "word": "or",
+      "meaning": "conj. 或；或者",
+      "mnemonic": "or记或",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3476",
+      "word": "bundle",
+      "meaning": "n. 捆；包",
+      "mnemonic": "bundl记捆",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0354",
+      "word": "arm",
+      "meaning": "n. 臂；臂状物",
+      "mnemonic": "arm记臂",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1843",
+      "word": "monitor",
+      "meaning": "v. 监控；监听",
+      "mnemonic": "monit记监控",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1162",
+      "word": "dream",
+      "meaning": "n. 梦；梦想",
+      "mnemonic": "dream记梦",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4080",
+      "word": "calculator",
+      "meaning": "n. 计算器；计算者",
+      "mnemonic": "calcu记计算器",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3647",
+      "word": "odour",
+      "meaning": "n. 气味；香气",
+      "mnemonic": "odour记气味",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2079",
+      "word": "salary",
+      "meaning": "n. 薪金；薪水",
+      "mnemonic": "salar记薪金",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1309",
+      "word": "investigate",
+      "meaning": "v. 调查；研究",
+      "mnemonic": "inves记调查",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3388",
+      "word": "butterfly",
+      "meaning": "n. 蝴蝶",
+      "mnemonic": "butte记蝴蝶",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2059",
+      "word": "dominant",
+      "meaning": "adj. 占优势的；支配的",
+      "mnemonic": "domin记占优势的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2873",
+      "word": "scatter",
+      "meaning": "v. 使消散；撒",
+      "mnemonic": "scatt记使消散",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1664",
+      "word": "protein",
+      "meaning": "n. 蛋白质；朊",
+      "mnemonic": "prote记蛋白质",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3071",
+      "word": "obstacle",
+      "meaning": "n. 阻碍；障碍",
+      "mnemonic": "obsta记阻碍",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4263",
+      "word": "mechanically",
+      "meaning": "adv. 机械地",
+      "mnemonic": "mecha记机械地",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1123",
+      "word": "conversation",
+      "meaning": "n. 会话；非正式会谈",
+      "mnemonic": "conve记会话",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1947",
+      "word": "socialist",
+      "meaning": "n. 社会主义者",
+      "mnemonic": "socia记社会主义者",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4067",
+      "word": "inquire",
+      "meaning": "v. 询问；打听",
+      "mnemonic": "inqui记询问",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1735",
+      "word": "arrival",
+      "meaning": "n. 到达；到来",
+      "mnemonic": "arriv记到达",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0349",
+      "word": "lie",
+      "meaning": "v. 躺；平放",
+      "mnemonic": "lie记躺",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0317",
+      "word": "particularly",
+      "meaning": "adv. 特别；尤其",
+      "mnemonic": "parti记特别",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2944",
+      "word": "relieve",
+      "meaning": "v. 解除；减轻",
+      "mnemonic": "relie记解除",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2797",
+      "word": "accuracy",
+      "meaning": "n. 准确；准确度",
+      "mnemonic": "accur记准确",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1493",
+      "word": "trend",
+      "meaning": "v. 伸向；倾向",
+      "mnemonic": "trend记伸向",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2420",
+      "word": "sole",
+      "meaning": "n. 脚底；鞋底",
+      "mnemonic": "sole记脚底",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1581",
+      "word": "taste",
+      "meaning": "n. 味觉；品味",
+      "mnemonic": "taste记味觉",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1348",
+      "word": "flow",
+      "meaning": "n. 流动",
+      "mnemonic": "flow记流动",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0920",
+      "word": "annual",
+      "meaning": "adj. 每年的；一年一次的",
+      "mnemonic": "annua记每年的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1848",
+      "word": "pipe",
+      "meaning": "n. 管子；导管",
+      "mnemonic": "pipe记管子",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1371",
+      "word": "incident",
+      "meaning": "n. 发生的事；事件",
+      "mnemonic": "incid记发生的事",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0567",
+      "word": "legal",
+      "meaning": "adj. 法律的；合法的",
+      "mnemonic": "legal记法律的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3516",
+      "word": "bulb",
+      "meaning": "n. 电灯泡；球状物",
+      "mnemonic": "bulb记电灯泡",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4451",
+      "word": "doctoral",
+      "meaning": "adj. 博士的",
+      "mnemonic": "docto记博士的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0319",
+      "word": "die",
+      "meaning": "v. 死；死亡",
+      "mnemonic": "die记死",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3602",
+      "word": "procession",
+      "meaning": "n. 队伍；行列",
+      "mnemonic": "proce记队伍",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2811",
+      "word": "forecast",
+      "meaning": "n. 预测；预报",
+      "mnemonic": "forec记预测",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0760",
+      "word": "payment",
+      "meaning": "n. 支付；支付的款项",
+      "mnemonic": "payme记支付",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4314",
+      "word": "eyesight",
+      "meaning": "n. 视力；目力",
+      "mnemonic": "eyesi记视力",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0025",
+      "word": "her",
+      "meaning": "pron. 她；她的",
+      "mnemonic": "her记她",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1037",
+      "word": "judge",
+      "meaning": "n. 法官；裁判员",
+      "mnemonic": "judge记法官",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2545",
+      "word": "float",
+      "meaning": "v. 漂浮；使漂浮",
+      "mnemonic": "float记漂浮",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0996",
+      "word": "additional",
+      "meaning": "adj. 额外的；附加的",
+      "mnemonic": "addit记额外的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3343",
+      "word": "shiver",
+      "meaning": "v. 颤抖；哆嗦",
+      "mnemonic": "shive记颤抖",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2470",
+      "word": "unexpected",
+      "meaning": "adj. 想不到的；意外的",
+      "mnemonic": "unexp记想不到的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2204",
+      "word": "concert",
+      "meaning": "n. 音乐会；演奏会",
+      "mnemonic": "conce记音乐会",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0635",
+      "word": "tend",
+      "meaning": "v. 照管；照料",
+      "mnemonic": "tend记照管",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3850",
+      "word": "blaze",
+      "meaning": "n. 火；闪光",
+      "mnemonic": "blaze记火",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4277",
+      "word": "geographic",
+      "meaning": "adj. 地理的",
+      "mnemonic": "geogr记地理的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3004",
+      "word": "basin",
+      "meaning": "n. 盆；洗脸盆",
+      "mnemonic": "basin记盆",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0294",
+      "word": "therefore",
+      "meaning": "adv. 因此；所以",
+      "mnemonic": "there记因此",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0047",
+      "word": "any",
+      "meaning": "adj. 什么；一些",
+      "mnemonic": "any记什么",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2619",
+      "word": "liberty",
+      "meaning": "n. 自由；释放",
+      "mnemonic": "liber记自由",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2743",
+      "word": "inn",
+      "meaning": "n. 小旅店；小酒店",
+      "mnemonic": "inn记小旅店",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1271",
+      "word": "treaty",
+      "meaning": "n. 条约；协议",
+      "mnemonic": "treat记条约",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4068",
+      "word": "pollute",
+      "meaning": "v. 弄脏；污染",
+      "mnemonic": "pollu记弄脏",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4365",
+      "word": "brim",
+      "meaning": "n. 边；边缘",
+      "mnemonic": "brim记边",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4233",
+      "word": "hesitant",
+      "meaning": "adj. 犹豫的；吞吞吐吐的",
+      "mnemonic": "hesit记犹豫的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3885",
+      "word": "microcomputer",
+      "meaning": "n. 微型计算机；微机",
+      "mnemonic": "micro记微型计算机",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1828",
+      "word": "global",
+      "meaning": "adj. 全球的；全世界的",
+      "mnemonic": "globa记全球的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1698",
+      "word": "reputation",
+      "meaning": "n. 名气；名声",
+      "mnemonic": "reput记名气",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2430",
+      "word": "distinctive",
+      "meaning": "adj. 独特的；与众不同的",
+      "mnemonic": "disti记独特的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0261",
+      "word": "britain",
+      "meaning": "n. 不列颠；英国",
+      "mnemonic": "brita记不列颠",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3082",
+      "word": "pin",
+      "meaning": "n. 针；饰针",
+      "mnemonic": "pin记针",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4108",
+      "word": "utmost",
+      "meaning": "adj. 最远的",
+      "mnemonic": "utmos记最远的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1287",
+      "word": "captain",
+      "meaning": "n. 陆军上尉；队长",
+      "mnemonic": "capta记陆军上尉",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1200",
+      "word": "concentration",
+      "meaning": "n. 集中；专注",
+      "mnemonic": "conce记集中",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2117",
+      "word": "sensible",
+      "meaning": "adj. 明智的；感觉得到的",
+      "mnemonic": "sensi记明智的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3485",
+      "word": "ribbon",
+      "meaning": "n. 缎带；丝带",
+      "mnemonic": "ribbo记缎带",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1763",
+      "word": "hello",
+      "meaning": "int. 喂",
+      "mnemonic": "hello记喂",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2119",
+      "word": "adjust",
+      "meaning": "v. 调整；调节",
+      "mnemonic": "adjus记调整",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3481",
+      "word": "presently",
+      "meaning": "adv. 一会儿；目前",
+      "mnemonic": "prese记一会儿",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1932",
+      "word": "chemical",
+      "meaning": "adj. 化学的",
+      "mnemonic": "chemi记化学的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2913",
+      "word": "drawer",
+      "meaning": "n. 抽屉",
+      "mnemonic": "drawe记抽屉",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2001",
+      "word": "preference",
+      "meaning": "n. 偏爱；优先",
+      "mnemonic": "prefe记偏爱",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2355",
+      "word": "ambition",
+      "meaning": "n. 雄心；抱负",
+      "mnemonic": "ambit记雄心",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3506",
+      "word": "sausage",
+      "meaning": "n. 香肠；腊肠",
+      "mnemonic": "sausa记香肠",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1670",
+      "word": "healthy",
+      "meaning": "adj. 健康的；有益健康的",
+      "mnemonic": "healt记健康的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2874",
+      "word": "hedge",
+      "meaning": "n. 篱笆；树篱",
+      "mnemonic": "hedge记篱笆",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3486",
+      "word": "wheat",
+      "meaning": "n. 小麦",
+      "mnemonic": "wheat记小麦",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0313",
+      "word": "language",
+      "meaning": "n. 语言；语言课程",
+      "mnemonic": "langu记语言",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2597",
+      "word": "enforce",
+      "meaning": "v. 实施；执行",
+      "mnemonic": "enfor记实施",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3258",
+      "word": "pill",
+      "meaning": "n. 药丸；丸剂",
+      "mnemonic": "pill记药丸",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3774",
+      "word": "hopeful",
+      "meaning": "adj. 有希望的",
+      "mnemonic": "hopef记有希望的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0711",
+      "word": "beyond",
+      "meaning": "prep. 在的那边；远于",
+      "mnemonic": "beyon记在的那边",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0562",
+      "word": "whatever",
+      "meaning": "adv. 任何；无论什么",
+      "mnemonic": "whate记任何",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0374",
+      "word": "explain",
+      "meaning": "v. 解释；为辩解",
+      "mnemonic": "expla记解释",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0034",
+      "word": "out",
+      "meaning": "adv. 出；在外",
+      "mnemonic": "out记出",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2510",
+      "word": "crystal",
+      "meaning": "n. 水晶；结晶体",
+      "mnemonic": "cryst记水晶",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1560",
+      "word": "exception",
+      "meaning": "n. 例外；除外",
+      "mnemonic": "excep记例外",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3683",
+      "word": "accustomed",
+      "meaning": "adj. 惯常的；习惯的",
+      "mnemonic": "accus记惯常的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3939",
+      "word": "pinch",
+      "meaning": "v. 捏；拧",
+      "mnemonic": "pinch记捏",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2727",
+      "word": "horizon",
+      "meaning": "n. 地平线；眼界",
+      "mnemonic": "horiz记地平线",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0503",
+      "word": "pressure",
+      "meaning": "n. 压力；压",
+      "mnemonic": "press记压力",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2372",
+      "word": "inspire",
+      "meaning": "v. 激发；鼓舞",
+      "mnemonic": "inspi记激发",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4326",
+      "word": "accustom",
+      "meaning": "v. 使习惯",
+      "mnemonic": "accus记使习惯",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3564",
+      "word": "entertaining",
+      "meaning": "adj. 有趣的；使人愉快的",
+      "mnemonic": "enter记有趣的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1216",
+      "word": "wave",
+      "meaning": "n. 波；波涛",
+      "mnemonic": "wave记波",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0431",
+      "word": "award",
+      "meaning": "v. 授予；判给",
+      "mnemonic": "award记授予",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0917",
+      "word": "best",
+      "meaning": "adj. 最好的；最大的",
+      "mnemonic": "best记最好的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3020",
+      "word": "electronics",
+      "meaning": "n. 电子学",
+      "mnemonic": "elect记电子学",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1281",
+      "word": "dress",
+      "meaning": "n. 女服；童装",
+      "mnemonic": "dress记女服",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1789",
+      "word": "dependent",
+      "meaning": "adj. 依靠的；依赖的",
+      "mnemonic": "depen记依靠的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2523",
+      "word": "comply",
+      "meaning": "v. 遵从",
+      "mnemonic": "compl记遵从",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2486",
+      "word": "await",
+      "meaning": "v. 等候；期待",
+      "mnemonic": "await记等候",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3182",
+      "word": "solar",
+      "meaning": "adj. 太阳的；日光的",
+      "mnemonic": "solar记太阳的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2384",
+      "word": "inadequate",
+      "meaning": "adj. 不足的；不够的",
+      "mnemonic": "inade记不足的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0274",
+      "word": "decision",
+      "meaning": "n. 决定；决心",
+      "mnemonic": "decis记决定",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2848",
+      "word": "definite",
+      "meaning": "adj. 明确的；肯定的",
+      "mnemonic": "defin记明确的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1051",
+      "word": "introduction",
+      "meaning": "n. 介绍；引进",
+      "mnemonic": "intro记介绍",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0817",
+      "word": "blue",
+      "meaning": "adj. 蓝色的",
+      "mnemonic": "blue记蓝色的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2958",
+      "word": "wisdom",
+      "meaning": "n. 智慧；才智",
+      "mnemonic": "wisdo记智慧",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3620",
+      "word": "stack",
+      "meaning": "n. 堆；垛",
+      "mnemonic": "stack记堆",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3558",
+      "word": "voltage",
+      "meaning": "n. 电压",
+      "mnemonic": "volta记电压",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0357",
+      "word": "parent",
+      "meaning": "n. 父亲；母亲",
+      "mnemonic": "paren记父亲",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2876",
+      "word": "terror",
+      "meaning": "n. 恐怖；惊骇",
+      "mnemonic": "terro记恐怖",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4384",
+      "word": "kilogram",
+      "meaning": "n. 千克；公斤",
+      "mnemonic": "kilog记千克",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2421",
+      "word": "pregnant",
+      "meaning": "adj. 怀孕的；妊娠的",
+      "mnemonic": "pregn记怀孕的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1060",
+      "word": "cheap",
+      "meaning": "adj. 廉价的；劣质的",
+      "mnemonic": "cheap记廉价的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0403",
+      "word": "structure",
+      "meaning": "n. 结构；构造",
+      "mnemonic": "struc记结构",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2644",
+      "word": "bureau",
+      "meaning": "n. 局；司",
+      "mnemonic": "burea记局",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1366",
+      "word": "clean",
+      "meaning": "adj. 清洁的；纯洁的",
+      "mnemonic": "clean记清洁的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4468",
+      "word": "connectivity",
+      "meaning": "n. 连接；联系",
+      "mnemonic": "conne记连接",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1030",
+      "word": "forty",
+      "meaning": "n. 四十；第四十",
+      "mnemonic": "forty记四十",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0041",
+      "word": "give",
+      "meaning": "v. 做；作",
+      "mnemonic": "give记做",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2033",
+      "word": "tube",
+      "meaning": "n. 管；电子管",
+      "mnemonic": "tube记管",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1227",
+      "word": "scientific",
+      "meaning": "adj. 科学的",
+      "mnemonic": "scien记科学的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0735",
+      "word": "cold",
+      "meaning": "adj. 冷的；冷淡的",
+      "mnemonic": "cold记冷的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3924",
+      "word": "fertile",
+      "meaning": "adj. 肥沃的；多产的",
+      "mnemonic": "ferti记肥沃的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3045",
+      "word": "shed",
+      "meaning": "v. 流出；散发",
+      "mnemonic": "shed记流出",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0577",
+      "word": "final",
+      "meaning": "adj. 最后的；决定性的",
+      "mnemonic": "final记最后的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2827",
+      "word": "legend",
+      "meaning": "n. 传奇；传说",
+      "mnemonic": "legen记传奇",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2164",
+      "word": "pleasant",
+      "meaning": "adj. 令人愉快的；舒适的",
+      "mnemonic": "pleas记令人愉快的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1752",
+      "word": "efficiency",
+      "meaning": "n. 效率；功效",
+      "mnemonic": "effic记效率",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0385",
+      "word": "relationship",
+      "meaning": "n. 关系；联系",
+      "mnemonic": "relat记关系",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1949",
+      "word": "split",
+      "meaning": "v. 劈开；被劈开",
+      "mnemonic": "split记劈开",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1956",
+      "word": "confident",
+      "meaning": "adj. 确信的；自信的",
+      "mnemonic": "confi记确信的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4259",
+      "word": "weld",
+      "meaning": "v. 焊接；熔接",
+      "mnemonic": "weld记焊接",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3609",
+      "word": "rocket",
+      "meaning": "n. 火箭；n",
+      "mnemonic": "rocke记火箭",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1598",
+      "word": "interpret",
+      "meaning": "v. 解释；说明",
+      "mnemonic": "inter记解释",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3221",
+      "word": "senate",
+      "meaning": "n. 参议院；上院",
+      "mnemonic": "senat记参议院",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0445",
+      "word": "production",
+      "meaning": "n. 生产；产品",
+      "mnemonic": "produ记生产",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4482",
+      "word": "easygoing",
+      "meaning": "adj. 脾气随和的；温和的",
+      "mnemonic": "easyg记脾气随和的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0426",
+      "word": "amount",
+      "meaning": "n. 总数；数量",
+      "mnemonic": "amoun记总数",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0946",
+      "word": "consideration",
+      "meaning": "n. 考虑；思考",
+      "mnemonic": "consi记考虑",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1124",
+      "word": "prince",
+      "meaning": "n. 王子；亲王",
+      "mnemonic": "princ记王子",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4374",
+      "word": "cashier",
+      "meaning": "n. 出纳",
+      "mnemonic": "cashi记出纳",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3038",
+      "word": "calm",
+      "meaning": "adj. 静的；平静的",
+      "mnemonic": "calm记静的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4372",
+      "word": "durability",
+      "meaning": "n. 持久",
+      "mnemonic": "durab记持久",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3249",
+      "word": "corn",
+      "meaning": "n. 谷物；小麦",
+      "mnemonic": "corn记谷物",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2454",
+      "word": "latin",
+      "meaning": "adj. 拉丁的",
+      "mnemonic": "latin记拉丁的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1221",
+      "word": "instruction",
+      "meaning": "n. 命令；指示",
+      "mnemonic": "instr记命令",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4469",
+      "word": "dialog",
+      "meaning": "n. 对话；对白",
+      "mnemonic": "dialo记对话",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2441",
+      "word": "greet",
+      "meaning": "v. 问候；招呼",
+      "mnemonic": "greet记问候",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2137",
+      "word": "psychological",
+      "meaning": "adj. 心理上的；心理的",
+      "mnemonic": "psych记心理上的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0712",
+      "word": "regard",
+      "meaning": "v. 把看作；尊敬",
+      "mnemonic": "regar记把看作",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_3053",
+      "word": "tyre",
+      "meaning": "n. 轮胎；车胎",
+      "mnemonic": "tyre记轮胎",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0427",
+      "word": "bit",
+      "meaning": "n. 一点；一些",
+      "mnemonic": "bit记一点",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0250",
+      "word": "bad",
+      "meaning": "adj. 坏的；恶的",
+      "mnemonic": "bad记坏的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_1369",
+      "word": "passage",
+      "meaning": "n. 通过；通路",
+      "mnemonic": "passa记通过",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0128",
+      "word": "next",
+      "meaning": "adj. 紧接的；贴近的",
+      "mnemonic": "next记紧接的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_0878",
+      "word": "beautiful",
+      "meaning": "adj. 美的；美丽的",
+      "mnemonic": "beaut记美的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_4294",
+      "word": "volt",
+      "meaning": "n. 伏特；伏",
+      "mnemonic": "volt记伏特",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "c4_2223",
+      "word": "timber",
+      "meaning": "n. 木材；原木",
+      "mnemonic": "timbe记木材",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    }
+  ]
+}

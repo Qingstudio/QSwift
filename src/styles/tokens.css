@@ -1,0 +1,90 @@
+:root {
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --surface-option: #f6f7f9;
+  --option-badge-bg: #e9edf4;
+  --option-badge-ink: #64748b;
+  --listen-bg: #eceef2;
+  --pause-bg: #f5f6f8;
+  --ink: #111111;
+  --ink-2: #666666;
+  --ink-3: #999999;
+  --line: #e5e7eb;
+  --line-soft: #f0f1f3;
+  --hairline: rgba(0, 0, 0, 0.06);
+  /* 动态主题色：严格跟随明暗主题变量，不写死炭黑/纯黑 */
+  --accent: var(--ink);
+  --accent-contrast: var(--bg);
+  --mnemonic-bg: #fffbeb;
+  /* 单词列表助记通栏独立使用克制浅灰，不跟随暖黄主题 */
+  --list-mnemonic-bg: #f5f5f7;
+  --mnemonic-border: #fde68a;
+  --mnemonic-ink: #92400e;
+  --star: #f59e0b;
+  --star-bg: #fef3c7;
+  --star-ink: #b45309;
+
+  --hit-bg: #f0fdf4;
+  --hit-border: #16a34a;
+  --hit-pill-bg: #dcfce7;
+  --hit-pill-ink: #15803d;
+
+  --miss-bg: #fef2f2;
+  --miss-border: #dc2626;
+  --miss-pill-bg: #fee2e2;
+  --miss-pill-ink: #b91c1c;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+}
+
+.theme-dark {
+  --bg: #000000;
+  --surface: #111111;
+  --surface-muted: #1a1a1a;
+  --surface-option: #1b1c20;
+  --option-badge-bg: #282b33;
+  --option-badge-ink: #a3a3a3;
+  --listen-bg: #1c1e22;
+  --pause-bg: #141518;
+  --ink: #f5f5f5;
+  --ink-2: #a3a3a3;
+  --ink-3: #6b6b6b;
+  --line: #2a2a2a;
+  --line-soft: #1f1f1f;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --accent: var(--ink);
+  --accent-contrast: var(--bg);
+  --mnemonic-bg: #241f13;
+  --list-mnemonic-bg: #1c1c1e;
+  --mnemonic-border: #5c4a24;
+  --mnemonic-ink: #fcd34d;
+  --star: #fbbf24;
+  --star-bg: #3a2c12;
+  --star-ink: #fbbf24;
+
+  --hit-bg: #0a1f14;
+  --hit-border: #22c55e;
+  --hit-pill-bg: #14532d;
+  --hit-pill-ink: #86efac;
+
+  --miss-bg: #250c0c;
+  --miss-border: #ef4444;
+  --miss-pill-bg: #7f1d1d;
+  --miss-pill-ink: #fca5a5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+page {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "PingFang SC", "Helvetica Neue", sans-serif;
+}

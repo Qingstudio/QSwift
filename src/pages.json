@@ -1,0 +1,57 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "QSwift"
+      }
+    },
+    {
+      "path": "pages/list/list",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "本组词表",
+        "app-plus": {
+          "popGesture": "none",
+          "bounce": "none"
+        }
+      }
+    },
+    {
+      "path": "pages/quiz/quiz",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "4选1验收"
+      }
+    },
+    {
+      "path": "pages/summary/summary",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "本组战报"
+      }
+    },
+    {
+      "path": "pages/phonetics/phonetics",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "音标课堂"
+      }
+    },
+    {
+      "path": "pages/browse/browse",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "词库检索"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "QSwift",
+    "navigationBarBackgroundColor": "#F6F6F4",
+    "backgroundColor": "#F6F6F4"
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "_schema": "vocab-enrichment-v1",
+  "_instructions": "cet4_core 高频前 100 词精修（meaning / mnemonic / distractors / stressIndex）",
+  "deckId": "cet4_core",
+  "batch": 1,
+  "words": {
+    "be": {
+      "meaning": "v. 是；存在",
+      "mnemonic": "be动词表状态：是、存在",
+      "distractors": ["v. 做；执行", "v. 有；拥有", "v. 去；走"]
+    },
+    "of": {
+      "meaning": "prep. 的；属于",
+      "mnemonic": "A of B：B的A表所属",
+      "distractors": ["prep. 为了；给", "prep. 关于；围绕", "prep. 在里面；进入"]
+    },
+    "and": {
+      "meaning": "conj. 和；并且",
+      "mnemonic": "and连接并列项：和与又",
+      "distractors": ["conj. 但是；可是", "conj. 或者；还是", "conj. 如果；假如"]
+    },
+    "a": {
+      "meaning": "art. 一；一个",
+      "mnemonic": "单数名词前加a表示一个",
+      "distractors": ["art. 这个；那个", "art. 某些；一些", "art. 每；各"]
+    },
+    "in": {
+      "meaning": "prep. 在里面；进入",
+      "mnemonic": "in就是画框里面的位置",
+      "distractors": ["prep. 在上方；超过", "prep. 在旁边；被", "prep. 从；来自"]
+    },
+    "have": {
+      "meaning": "v. 有；拥有",
+      "mnemonic": "hand用手抓握=拥有",
+      "distractors": ["v. 需要；必须", "v. 给予；提供", "v. 制作；使"]
+    },
+    "it": {
+      "meaning": "pron. 它；这",
+      "mnemonic": "it指代前面提到的事物",
+      "distractors": ["pron. 他；彼", "pron. 她；对方", "pron. 他们；她们"]
+    },
+    "he": {
+      "meaning": "pron. 他",
+      "mnemonic": "he单数男他，加s成she她",
+      "distractors": ["pron. 她；对方", "pron. 它；这", "pron. 他的"]
+    },
+    "for": {
+      "meaning": "prep. 为了；给",
+      "mnemonic": "for方向指向对象=为了给",
+      "distractors": ["prep. 从；来自", "prep. 关于；围绕", "prep. 在以后；次于"]
+    },
+    "not": {
+      "meaning": "adv. 不；没有",
+      "mnemonic": "not放动词后表否定",
+      "distractors": ["adv. 总是；始终", "adv. 已经；早已", "adv. 也；同样"]
+    },
+    "on": {
+      "meaning": "prep. 在上面；关于",
+      "mnemonic": "on接触表面=在上面",
+      "distractors": ["prep. 在里面；进入", "prep. 在中间", "prep. 在以后；次于"]
+    },
+    "do": {
+      "meaning": "v. 做；干",
+      "mnemonic": "do是最基础的行动动词",
+      "distractors": ["v. 说；讲", "v. 去；走", "v. 看；显得"]
+    },
+    "by": {
+      "meaning": "prep. 在旁边；被",
+      "mnemonic": "by表靠近或被动施动者",
+      "distractors": ["prep. 从；来自", "prep. 为了；给", "prep. 在上方；超过"]
+    },
+    "at": {
+      "meaning": "prep. 在；于",
+      "mnemonic": "at像坐标点=精确时刻地点",
+      "distractors": ["prep. 在里面；进入", "prep. 在上面；关于", "prep. 在旁边；被"]
+    },
+    "but": {
+      "meaning": "conj. 但是；可是",
+      "mnemonic": "but一出口话锋立刻转折",
+      "distractors": ["conj. 因为；由于", "conj. 如果；假如", "conj. 和；并且"]
+    },
+    "his": {
+      "meaning": "pron. 他的",
+      "mnemonic": "he的所属格变体=他的",
+      "distractors": ["pron. 她的", "pron. 它的", "pron. 我的"]
+    },
+    "from": {
+      "meaning": "prep. 从；来自",
+      "mnemonic": "from指向起点=从哪来",
+      "distractors": ["prep. 进入；到", "prep. 为了；给", "prep. 反对；靠着"]
+    },
+    "or": {
+      "meaning": "conj. 或；或者",
+      "mnemonic": "or二选一：不是这个就是那个",
+      "distractors": ["conj. 和；并且", "conj. 但是；可是", "conj. 因为；由于"]
+    },
+    "say": {
+      "meaning": "v. 说；讲",
+      "mnemonic": "say开口说出具体内容",
+      "distractors": ["v. 问；要求", "v. 知道；认识", "v. 感觉；觉得"]
+    },
+    "as": {
+      "meaning": "conj. 当时；因为",
+      "mnemonic": "as同时引出时间与原因",
+      "distractors": ["conj. 但是；可是", "conj. 如果；假如", "conj. 或者；还是"]
+    },
+    "can": {
+      "meaning": "aux. 能；可以",
+      "mnemonic": "can表能力与许可=能",
+      "distractors": ["aux. 必须；一定", "aux. 可能；也许", "aux. 应当；应该"]
+    },
+    "all": {
+      "meaning": "adj. 全部的；所有的",
+      "mnemonic": "all包圆一切=全部的",
+      "distractors": ["adj. 另外的；其余的", "adj. 许多的；大量的", "adj. 自己的；特有的"]
+    },
+    "if": {
+      "meaning": "conj. 如果；假如",
+      "mnemonic": "if引出条件假设句",
+      "distractors": ["conj. 因为；由于", "conj. 但是；可是", "conj. 或者；还是"]
+    },
+    "get": {
+      "meaning": "v. 得到；变得",
+      "mnemonic": "get既表拿到也表状态变化",
+      "distractors": ["v. 给予；提供", "v. 离开；离去", "v. 放；摆"]
+    },
+    "her": {
+      "meaning": "pron. 她；她的",
+      "mnemonic": "she变宾格或所属=她的",
+      "distractors": ["pron. 他的", "pron. 它的", "pron. 我们的"]
+    },
+    "make": {
+      "meaning": "v. 制作；使",
+      "mnemonic": "make动手做出结果或促使",
+      "distractors": ["v. 找到；发现", "v. 离开；离去", "v. 感觉；觉得"]
+    },
+    "go": {
+      "meaning": "v. 去；走",
+      "mnemonic": "go与come相对=往外去",
+      "distractors": ["v. 来；到达", "v. 问；要求", "v. 拥有；有"]
+    },
+    "one": {
+      "meaning": "n. 一；一个",
+      "mnemonic": "one起点数字一，代词指一个",
+      "distractors": ["n. 第一；首位", "n. 数字；数量", "n. 部分；零件"]
+    },
+    "know": {
+      "meaning": "v. 知道；认识",
+      "mnemonic": "k不发音，now当下明白=知道",
+      "distractors": ["v. 想要；希望", "v. 需要；必须", "v. 给予；提供"]
+    },
+    "could": {
+      "meaning": "aux. 能够；可以",
+      "mnemonic": "can的过去式，语气更委婉",
+      "distractors": ["aux. 必须；一定", "aux. 可能；也许", "aux. 愿意；将要"]
+    },
+    "into": {
+      "meaning": "prep. 进入；到里面",
+      "mnemonic": "in里+to向=向里面进入",
+      "distractors": ["prep. 从；来自", "prep. 在上方；超过", "prep. 在旁边；被"]
+    },
+    "its": {
+      "meaning": "pron. 它的",
+      "mnemonic": "it加s不加撇=它的",
+      "distractors": ["pron. 他的", "pron. 她的", "pron. 我的"]
+    },
+    "my": {
+      "meaning": "pron. 我的",
+      "mnemonic": "I的所属形=我的",
+      "distractors": ["pron. 我们的", "pron. 他的", "pron. 它的"]
+    },
+    "out": {
+      "meaning": "adv. 向外；在外面",
+      "mnemonic": "out与in相反=出门在外",
+      "distractors": ["adv. 向下；在下面", "adv. 向后；返回", "adv. 这里；向这里"]
+    },
+    "about": {
+      "meaning": "prep. 关于；大约",
+      "mnemonic": "a在+bout围绕=围绕关于",
+      "distractors": ["prep. 反对；靠着", "prep. 在以后；次于", "prep. 在中间"]
+    },
+    "come": {
+      "meaning": "v. 来；到达",
+      "mnemonic": "come朝着说话人走来",
+      "distractors": ["v. 去；走", "v. 离开；离去", "v. 放；摆"]
+    },
+    "now": {
+      "meaning": "adv. 现在；此刻",
+      "mnemonic": "now此时此刻，和new形近",
+      "distractors": ["adv. 永远不；绝不", "adv. 再；又一次", "adv. 甚至；竟然"]
+    },
+    "no": {
+      "meaning": "adv. 不；并非",
+      "mnemonic": "no直接否决，比not更干脆",
+      "distractors": ["adv. 也；同样", "adv. 只是；刚刚", "adv. 然而；可是"]
+    },
+    "other": {
+      "meaning": "adj. 另外的；其余的",
+      "mnemonic": "other指向范围外另外的",
+      "distractors": ["adj. 全部的；所有的", "adj. 自己的；特有的", "adj. 最后的；上一个"]
+    },
+    "only": {
+      "meaning": "adv. 只；仅仅",
+      "mnemonic": "one一+ly=仅仅只有一个",
+      "distractors": ["adv. 甚至；竟然", "adv. 然而；可是", "adv. 已经；早已"]
+    },
+    "give": {
+      "meaning": "v. 给；提供",
+      "mnemonic": "give与get成对=给出给予",
+      "distractors": ["v. 得到；变得", "v. 找到；发现", "v. 变成；成为"]
+    },
+    "just": {
+      "meaning": "adv. 刚才；只是",
+      "mnemonic": "just卡在点上=刚好只是",
+      "distractors": ["adv. 永远不；绝不", "adv. 然而；可是", "adv. 怎么；怎样"]
+    },
+    "good": {
+      "meaning": "adj. 好的；优秀的",
+      "mnemonic": "good双o圆润=好",
+      "distractors": ["adj. 老的；旧的", "adj. 新的；崭新的", "adj. 高的；高级的"]
+    },
+    "more": {
+      "meaning": "adj. 更多的",
+      "mnemonic": "much/many比较级=更多",
+      "distractors": ["adj. 最多的；大多数", "adj. 全部的；所有的", "adj. 最后的；上一个"]
+    },
+    "people": {
+      "meaning": "n. 人们；民族",
+      "mnemonic": "peo人+ple集合=人们民族",
+      "distractors": ["n. 问题；难题", "n. 公司；同伴", "n. 小组；群体"]
+    },
+    "also": {
+      "meaning": "adv. 也；同样",
+      "mnemonic": "al全+so如此=也同样",
+      "distractors": ["adv. 不；没有", "adv. 永远不；绝不", "adv. 只是；刚刚"]
+    },
+    "any": {
+      "meaning": "adj. 任何的；一些",
+      "mnemonic": "any常用于否定疑问=任何",
+      "distractors": ["adj. 全部的；所有的", "adj. 许多的；大量的", "adj. 另外的；其余的"]
+    },
+    "first": {
+      "meaning": "adj. 第一的；最初的",
+      "mnemonic": "first排头位=第一最初",
+      "distractors": ["adj. 最后的；上一个", "adj. 更多的；另外的", "adj. 高的；高级的"]
+    },
+    "new": {
+      "meaning": "adj. 新的；崭新的",
+      "mnemonic": "new加s变news新消息",
+      "distractors": ["adj. 老的；旧的", "adj. 大的；伟大的", "adj. 好的；优秀的"]
+    },
+    "look": {
+      "meaning": "v. 看；显得",
+      "mnemonic": "双o像两只眼睛在看",
+      "distractors": ["v. 感觉；觉得", "v. 说；讲", "v. 放；摆"]
+    },
+    "may": {
+      "meaning": "aux. 可能；可以",
+      "mnemonic": "may小写表许可或推测",
+      "distractors": ["aux. 必须；一定", "aux. 能；可以", "aux. 应当；应该"]
+    },
+    "like": {
+      "meaning": "v. 喜欢；喜爱",
+      "mnemonic": "like既作喜欢也作像",
+      "distractors": ["v. 想要；希望", "v. 需要；必须", "v. 问；要求"]
+    },
+    "how": {
+      "meaning": "adv. 怎么；怎样",
+      "mnemonic": "how询问方式与程度",
+      "distractors": ["adv. 这里；向这里", "adv. 现在；此刻", "adv. 只；仅仅"]
+    },
+    "man": {
+      "meaning": "n. 男人；人类",
+      "mnemonic": "man单数，men复数男人",
+      "distractors": ["n. 小孩；儿童", "n. 政府；内阁", "n. 地区；面积"]
+    },
+    "find": {
+      "meaning": "v. 找到；发现",
+      "mnemonic": "find寻到，与mind形近",
+      "distractors": ["v. 离开；离去", "v. 给予；提供", "v. 变成；成为"]
+    },
+    "our": {
+      "meaning": "pron. 我们的",
+      "mnemonic": "we的所属形=我们的",
+      "distractors": ["pron. 我的", "pron. 他的", "pron. 她的"]
+    },
+    "want": {
+      "meaning": "v. 想要；希望",
+      "mnemonic": "want心有所求=想要",
+      "distractors": ["v. 需要；必须", "v. 喜欢；喜爱", "v. 知道；认识"]
+    },
+    "day": {
+      "meaning": "n. 天；白昼",
+      "mnemonic": "day白昼一天，与night相对",
+      "distractors": ["n. 生命；生活", "n. 房屋；住宅", "n. 情况；事例"]
+    },
+    "after": {
+      "meaning": "prep. 在以后；次于",
+      "mnemonic": "after排在时间或顺序后面",
+      "distractors": ["prep. 在中间", "prep. 在上方；超过", "prep. 关于；大约"]
+    },
+    "between": {
+      "meaning": "prep. 在两者之间",
+      "mnemonic": "be+tween两=夹在两者间",
+      "distractors": ["prep. 在上方；超过", "prep. 在以后；次于", "prep. 反对；靠着"]
+    },
+    "many": {
+      "meaning": "adj. 许多的",
+      "mnemonic": "many修饰可数复数名词",
+      "distractors": ["adj. 任何的；一些", "adj. 自己的；特有的", "adj. 第一的；最初的"]
+    },
+    "because": {
+      "meaning": "conj. 因为；由于",
+      "mnemonic": "be+cause原因=因为",
+      "distractors": ["conj. 但是；可是", "conj. 如果；假如", "conj. 或者；还是"]
+    },
+    "down": {
+      "meaning": "adv. 向下；在下面",
+      "mnemonic": "down朝低处走，反义up",
+      "distractors": ["adv. 向外；在外面", "adv. 向后；返回", "adv. 这里；向这里"]
+    },
+    "back": {
+      "meaning": "adv. 向后；返回",
+      "mnemonic": "back背部，引申为回到后面",
+      "distractors": ["adv. 向下；在下面", "adv. 向外；在外面", "adv. 现在；此刻"]
+    },
+    "over": {
+      "meaning": "prep. 在上方；超过",
+      "mnemonic": "over跨过头顶=上方超过",
+      "distractors": ["prep. 在里面；进入", "prep. 在旁边；被", "prep. 从；来自"]
+    },
+    "must": {
+      "meaning": "aux. 必须；一定",
+      "mnemonic": "must语气最硬=必须肯定",
+      "distractors": ["aux. 可能；也许", "aux. 能；可以", "aux. 应当；应该"]
+    },
+    "even": {
+      "meaning": "adv. 甚至；竟然",
+      "mnemonic": "even抬高程度=甚至更",
+      "distractors": ["adv. 只；仅仅", "adv. 也；同样", "adv. 永远不；绝不"]
+    },
+    "child": {
+      "meaning": "n. 小孩；儿童",
+      "mnemonic": "child单数，复数children",
+      "distractors": ["n. 男人；人类", "n. 人们；民族", "n. 公司；同伴"]
+    },
+    "put": {
+      "meaning": "v. 放；摆",
+      "mnemonic": "put三态同形，意为放置",
+      "distractors": ["v. 离开；离去", "v. 找到；发现", "v. 问；要求"]
+    },
+    "here": {
+      "meaning": "adv. 这里；向这里",
+      "mnemonic": "t+here成there那里",
+      "distractors": ["adv. 现在；此刻", "adv. 怎么；怎样", "adv. 向后；返回"]
+    },
+    "own": {
+      "meaning": "adj. 自己的",
+      "mnemonic": "own动词拥有，形容词自己的",
+      "distractors": ["adj. 另外的；其余的", "adj. 全部的；所有的", "adj. 崭新的；新的"]
+    },
+    "last": {
+      "meaning": "adj. 最后的；上一个",
+      "mnemonic": "last收尾最后，反义first",
+      "distractors": ["adj. 第一的；最初的", "adj. 最多的；大多数", "adj. 高的；高级的"]
+    },
+    "oh": {
+      "meaning": "int. 哦；呀",
+      "mnemonic": "oh恍然大悟或感叹的语气词",
+      "distractors": ["int. 哎呀；糟糕", "int. 嗨；你好", "int. 嗯；唔"]
+    },
+    "mean": {
+      "meaning": "v. 意思是；意味着",
+      "mnemonic": "mean问含义：What do you mean",
+      "distractors": ["v. 感觉；觉得", "v. 变成；成为", "v. 制作；使"]
+    },
+    "become": {
+      "meaning": "v. 变成；成为",
+      "mnemonic": "be状态+come来=变成",
+      "distractors": ["v. 离开；离去", "v. 给予；提供", "v. 拥有；有"]
+    },
+    "government": {
+      "meaning": "n. 政府；治理",
+      "mnemonic": "govern治理+ment=政府",
+      "distractors": ["n. 公司；商号", "n. 系统；制度", "n. 小组；群体"]
+    },
+    "old": {
+      "meaning": "adj. 老的；旧的",
+      "mnemonic": "old岁数大或年代久远",
+      "distractors": ["adj. 新的；崭新的", "adj. 好的；优秀的", "adj. 大的；伟大的"]
+    },
+    "leave": {
+      "meaning": "v. 离开；留下",
+      "mnemonic": "leave离去，也表留在原地",
+      "distractors": ["v. 来；到达", "v. 变成；成为", "v. 知道；认识"]
+    },
+    "life": {
+      "meaning": "n. 生命；生活",
+      "mnemonic": "life名词，与live动词同源",
+      "distractors": ["n. 天；白昼", "n. 情况；事例", "n. 问题；难题"]
+    },
+    "great": {
+      "meaning": "adj. 伟大的；极好的",
+      "mnemonic": "great比good更强一档",
+      "distractors": ["adj. 老的；旧的", "adj. 高的；高级的", "adj. 许多的"]
+    },
+    "need": {
+      "meaning": "v. 需要；必须",
+      "mnemonic": "need缺什么就需要什么",
+      "distractors": ["v. 想要；希望", "v. 喜欢；喜爱", "v. 问；要求"]
+    },
+    "feel": {
+      "meaning": "v. 感觉；觉得",
+      "mnemonic": "feel双e像细腻的触觉",
+      "distractors": ["v. 看；显得", "v. 知道；认识", "v. 意思是；意味着"]
+    },
+    "system": {
+      "meaning": "n. 系统；制度",
+      "mnemonic": "sys同+stem整体=系统制度",
+      "distractors": ["n. 政府；治理", "n. 数字；数量", "n. 地区；面积"]
+    },
+    "might": {
+      "meaning": "aux. 可能；也许",
+      "mnemonic": "may的弱推测形式=也许",
+      "distractors": ["aux. 必须；一定", "aux. 能；可以", "aux. 应当；应该"]
+    },
+    "case": {
+      "meaning": "n. 情况；事例",
+      "mnemonic": "in case以防万一=情况",
+      "distractors": ["n. 部分；零件", "n. 问题；难题", "n. 房屋；住宅"]
+    },
+    "part": {
+      "meaning": "n. 部分；零件",
+      "mnemonic": "part切分出来的一份",
+      "distractors": ["n. 小组；群体", "n. 系统；制度", "n. 地区；面积"]
+    },
+    "ask": {
+      "meaning": "v. 问；要求",
+      "mnemonic": "ask开口发问或请求",
+      "distractors": ["v. 说；讲", "v. 给予；提供", "v. 放；摆"]
+    },
+    "group": {
+      "meaning": "n. 小组；群体",
+      "mnemonic": "group多人聚成的一组",
+      "distractors": ["n. 公司；商号", "n. 政府；治理", "n. 部分；零件"]
+    },
+    "number": {
+      "meaning": "n. 数字；数量",
+      "mnemonic": "numb+er计数成数字",
+      "distractors": ["n. 系统；制度", "n. 情况；事例", "n. 地区；面积"]
+    },
+    "however": {
+      "meaning": "adv. 然而；不管怎样",
+      "mnemonic": "how怎样+ever无论=然而",
+      "distractors": ["adv. 永远不；绝不", "adv. 再；又一次", "adv. 也；同样"]
+    },
+    "house": {
+      "meaning": "n. 房屋；住宅",
+      "mnemonic": "house砖瓦建筑，home家情感",
+      "distractors": ["n. 地区；面积", "n. 公司；商号", "n. 部分；零件"]
+    },
+    "area": {
+      "meaning": "n. 地区；面积",
+      "mnemonic": "area平面空间=区域面积",
+      "distractors": ["n. 房屋；住宅", "n. 情况；事例", "n. 小组；群体"]
+    },
+    "another": {
+      "meaning": "adj. 另一个的；别的",
+      "mnemonic": "an一+other其他=另一个",
+      "distractors": ["adj. 全部的；所有的", "adj. 自己的；特有的", "adj. 许多的"]
+    },
+    "company": {
+      "meaning": "n. 公司；陪伴",
+      "stressIndex": 0,
+      "mnemonic": "com共+pan面包=同伴公司",
+      "distractors": ["n. 政府；治理", "n. 小组；群体", "n. 房屋；住宅"]
+    },
+    "high": {
+      "meaning": "adj. 高的；高级的",
+      "mnemonic": "high高度位置高，反义low",
+      "distractors": ["adj. 大的；伟大的", "adj. 新的；崭新的", "adj. 最后的；上一个"]
+    },
+    "most": {
+      "meaning": "adj. 最多的；大多数",
+      "mnemonic": "much/many最高级=最多",
+      "distractors": ["adj. 更多的", "adj. 任何的；一些", "adj. 另外的；其余的"]
+    },
+    "problem": {
+      "meaning": "n. 问题；难题",
+      "mnemonic": "pro向前+blem扔=抛出的难题",
+      "distractors": ["n. 情况；事例", "n. 系统；制度", "n. 数字；数量"]
+    },
+    "against": {
+      "meaning": "prep. 反对；靠着",
+      "mnemonic": "a对抗+gainst=反对靠着",
+      "distractors": ["prep. 关于；大约", "prep. 为了；给", "prep. 在两者之间"]
+    },
+    "again": {
+      "meaning": "adv. 再；又一次",
+      "mnemonic": "a+gain获得=再一次出现",
+      "distractors": ["adv. 永远不；绝不", "adv. 现在；此刻", "adv. 只；仅仅"]
+    },
+    "never": {
+      "meaning": "adv. 永不；绝不",
+      "mnemonic": "n否+ever曾经=从不永不",
+      "distractors": ["adv. 再；又一次", "adv. 甚至；竟然", "adv. 刚才；只是"]
+    }
+  }
+}

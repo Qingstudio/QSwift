@@ -1,0 +1,302 @@
+{
+  "government": {
+    "mnemonic": "gov像官府，ern管政=政府"
+  },
+  "system": {
+    "mnemonic": "sys系统+tem整体=体系"
+  },
+  "might": {
+    "mnemonic": "力量大才might能赢"
+  },
+  "part": {
+    "mnemonic": "part部分，局部一块"
+  },
+  "however": {
+    "mnemonic": "how怎样+ever仍然=然而"
+  },
+  "area": {
+    "mnemonic": "area区域，一片面积"
+  },
+  "against": {
+    "mnemonic": "a对抗gainst=反对靠着"
+  },
+  "provide": {
+    "mnemonic": "pro向前+v供=提供供应"
+  },
+  "point": {
+    "mnemonic": "point点，要点尖端"
+  },
+  "follow": {
+    "mnemonic": "fol低+low跟着=跟随"
+  },
+  "within": {
+    "mnemonic": "with在+in内=在内部"
+  },
+  "local": {
+    "mnemonic": "loc地方+al=当地本地"
+  },
+  "state": {
+    "mnemonic": "state州国，状态情形"
+  },
+  "although": {
+    "mnemonic": "al虽然+though尽管"
+  },
+  "fact": {
+    "mnemonic": "fact事实，真相当作真"
+  },
+  "social": {
+    "mnemonic": "soc社会+ial=社交的"
+  },
+  "business": {
+    "mnemonic": "busi忙+ness=商业生意"
+  },
+  "power": {
+    "mnemonic": "power权力，力量动力"
+  },
+  "interest": {
+    "mnemonic": "inter相互+est=利益兴趣"
+  },
+  "national": {
+    "mnemonic": "nation国家+al=全国"
+  },
+  "level": {
+    "mnemonic": "level水平，同高齐平"
+  },
+  "include": {
+    "mnemonic": "in纳入+clude关=包括"
+  },
+  "perhaps": {
+    "mnemonic": "per每个+haps或许"
+  },
+  "policy": {
+    "mnemonic": "pol政+icy文件=政策方针"
+  },
+  "council": {
+    "mnemonic": "coun议+cil集合=委员会"
+  },
+  "court": {
+    "mnemonic": "court法院，庭院求爱"
+  },
+  "allow": {
+    "mnemonic": "al给+low低=允许容许"
+  },
+  "effect": {
+    "mnemonic": "ef出+fect做=效果影响"
+  },
+  "lead": {
+    "mnemonic": "lead引领，铅线领导"
+  },
+  "result": {
+    "mnemonic": "re回+sult跳=结果"
+  },
+  "happen": {
+    "mnemonic": "happ偶然+en成=发生"
+  },
+  "line": {
+    "mnemonic": "line线，排队成行"
+  },
+  "law": {
+    "mnemonic": "law法律，规则律法"
+  },
+  "later": {
+    "mnemonic": "later更晚，以后再说"
+  },
+  "authority": {
+    "mnemonic": "author作者+ity权=当局"
+  },
+  "appear": {
+    "mnemonic": "ap临近+pear现=出现"
+  },
+  "political": {
+    "mnemonic": "polit政治+ical=政治"
+  },
+  "minister": {
+    "mnemonic": "mini小+ster人=部长"
+  },
+  "produce": {
+    "mnemonic": "pro向前+duce引=生产"
+  },
+  "rate": {
+    "mnemonic": "rate比率，评价速度"
+  },
+  "general": {
+    "mnemonic": "gen通用+eral=一般将军"
+  },
+  "war": {
+    "mnemonic": "war战争，武力对抗"
+  },
+  "offer": {
+    "mnemonic": "of向+fer带=提供报价"
+  },
+  "view": {
+    "mnemonic": "view视野，观点看法"
+  },
+  "consider": {
+    "mnemonic": "con共+sider看=考虑"
+  },
+  "term": {
+    "mnemonic": "term学期，术语期限"
+  },
+  "towards": {
+    "mnemonic": "tow朝+ards向=朝向对于"
+  },
+  "public": {
+    "mnemonic": "pub人民+lic=公众公开"
+  },
+  "require": {
+    "mnemonic": "re再+quire求=需要要求"
+  },
+  "continue": {
+    "mnemonic": "con继续+tin持=持续"
+  },
+  "period": {
+    "mnemonic": "peri周围+od=时期"
+  },
+  "figure": {
+    "mnemonic": "fig塑形+ure=数字人物"
+  },
+  "society": {
+    "mnemonic": "soc社会+ety=社会群体"
+  },
+  "centre": {
+    "mnemonic": "cent中心+re=中心"
+  },
+  "police": {
+    "mnemonic": "pol政+c走e=警察"
+  },
+  "lose": {
+    "mnemonic": "lose失去，输掉迷路"
+  },
+  "add": {
+    "mnemonic": "add添加，做加法"
+  },
+  "probably": {
+    "mnemonic": "prob可+ably=大概"
+  },
+  "available": {
+    "mnemonic": "avail有用+able=可获得"
+  },
+  "community": {
+    "mnemonic": "com共+mun服务=社区"
+  },
+  "control": {
+    "mnemonic": "con共+trol滚=控制"
+  },
+  "action": {
+    "mnemonic": "act行动+ion=动作"
+  },
+  "issue": {
+    "mnemonic": "issue发行，议题推出"
+  },
+  "process": {
+    "mnemonic": "pro向前+cess走=过程"
+  },
+  "remain": {
+    "mnemonic": "re再+main留=保持剩余"
+  },
+  "position": {
+    "mnemonic": "pos放+ition=位置"
+  },
+  "course": {
+    "mnemonic": "course课程，航线过程"
+  },
+  "education": {
+    "mnemonic": "e出+duc引导=教育"
+  },
+  "actually": {
+    "mnemonic": "act实+ually=事实上"
+  },
+  "type": {
+    "mnemonic": "type类型，打字铸字"
+  },
+  "research": {
+    "mnemonic": "re再+search找=研究"
+  },
+  "value": {
+    "mnemonic": "value价值，重视珍惜"
+  },
+  "force": {
+    "mnemonic": "force力量，强迫迫使"
+  },
+  "act": {
+    "mnemonic": "act行动，扮演法案"
+  },
+  "main": {
+    "mnemonic": "main主要，干线主体"
+  },
+  "less": {
+    "mnemonic": "less更少，不及减"
+  },
+  "decision": {
+    "mnemonic": "de下+cis切=决定"
+  },
+  "industry": {
+    "mnemonic": "ind内+stry勤=工业"
+  },
+  "patient": {
+    "mnemonic": "pat忍+ient人=病人耐心"
+  },
+  "win": {
+    "mnemonic": "win赢，获胜胜利"
+  },
+  "major": {
+    "mnemonic": "major较大，主修专业"
+  },
+  "church": {
+    "mnemonic": "church教堂，教会"
+  },
+  "describe": {
+    "mnemonic": "de下+scribe写=描述"
+  },
+  "condition": {
+    "mnemonic": "con共+dition说=条件"
+  },
+  "economic": {
+    "mnemonic": "eco经济+mic=经济的"
+  },
+  "reach": {
+    "mnemonic": "reach够到，延伸达成"
+  },
+  "upon": {
+    "mnemonic": "up在上+on=在…之上"
+  },
+  "century": {
+    "mnemonic": "cent百+ury=世纪百年"
+  },
+  "therefore": {
+    "mnemonic": "there那里+fore前=因此"
+  },
+  "section": {
+    "mnemonic": "sect切+ion=部分区段"
+  },
+  "activity": {
+    "mnemonic": "act动+ivity=活动"
+  },
+  "death": {
+    "mnemonic": "death死亡，终结"
+  },
+  "sense": {
+    "mnemonic": "sense感觉，意义理智"
+  },
+  "involve": {
+    "mnemonic": "in入+volve卷=涉及"
+  },
+  "sort": {
+    "mnemonic": "sort分类，种类整理"
+  },
+  "likely": {
+    "mnemonic": "like像+ly=很可能"
+  },
+  "staff": {
+    "mnemonic": "staff职员，手杖支撑"
+  },
+  "real": {
+    "mnemonic": "real真实，实际真正"
+  },
+  "team": {
+    "mnemonic": "team团队，协作一队"
+  },
+  "experience": {
+    "mnemonic": "ex出+peri试=经历经验"
+  }
+}

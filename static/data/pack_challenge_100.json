@@ -1,0 +1,2710 @@
+{
+  "meta": {
+    "id": "challenge_100",
+    "name": "100词闪电挑战包",
+    "totalCount": 100,
+    "isBuiltinOffline": true
+  },
+  "words": [
+    {
+      "id": "c100_0001",
+      "deckId": "challenge_100",
+      "word": "government",
+      "syllables": [
+        "gov",
+        "ern",
+        "ment"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɡəvɝmənt/",
+      "ipaUs": "/ˈɡəvɝmənt/",
+      "ipaUk": "/ɡˈʌvənmənt/",
+      "meaning": "n. 政府；内阁",
+      "distractors": [
+        "n. 生产品；物产",
+        "n. 视野；风景",
+        "n. 世纪；百年"
+      ],
+      "mnemonic": "gov像官府，ern管政=政府",
+      "thresholdMs": 4500,
+      "audioFile": "c100_0001_241a6c.mp3",
+      "audioHash": "241a6c",
+      "audioFileUs": "c100_0001_241a6c.mp3",
+      "audioHashUs": "241a6c",
+      "audioFileUk": "c100_0001_88b5ee.mp3",
+      "audioHashUk": "88b5ee"
+    },
+    {
+      "id": "c100_0002",
+      "deckId": "challenge_100",
+      "word": "system",
+      "syllables": [
+        "sys",
+        "tem"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈsɪstəm/",
+      "ipaUs": "/ˈsɪstəm/",
+      "ipaUk": "/sˈɪstəm/",
+      "meaning": "n. 系统；体系",
+      "distractors": [
+        "n. 州；状态",
+        "n. 程序；进行",
+        "n. 会议；委员会"
+      ],
+      "mnemonic": "sys系统+tem整体=体系",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0002_7a7042.mp3",
+      "audioHash": "7a7042",
+      "audioFileUs": "c100_0002_7a7042.mp3",
+      "audioHashUs": "7a7042",
+      "audioFileUk": "c100_0002_283ff4.mp3",
+      "audioHashUk": "283ff4"
+    },
+    {
+      "id": "c100_0003",
+      "deckId": "challenge_100",
+      "word": "might",
+      "syllables": [
+        "might"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈmaɪt/",
+      "ipaUs": "/ˈmaɪt/",
+      "ipaUk": "/mˈaɪt/",
+      "meaning": "n. 力量；权力",
+      "distractors": [
+        "n. 列；线",
+        "n. 种类；方式",
+        "n. 一般；将军"
+      ],
+      "mnemonic": "力量大才might能赢",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0003_210e85.mp3",
+      "audioHash": "210e85",
+      "audioFileUs": "c100_0003_210e85.mp3",
+      "audioHashUs": "210e85",
+      "audioFileUk": "c100_0003_064b7a.mp3",
+      "audioHashUk": "064b7a"
+    },
+    {
+      "id": "c100_0004",
+      "deckId": "challenge_100",
+      "word": "part",
+      "syllables": [
+        "part"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈpɑɹt/",
+      "ipaUs": "/ˈpɑɹt/",
+      "ipaUk": "/pˈɑːt/",
+      "meaning": "n. 部分；局部",
+      "distractors": [
+        "n. 教堂；礼拜",
+        "n. 主修课；成年人",
+        "n. 行动；活动"
+      ],
+      "mnemonic": "part部分，局部一块",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0004_413c6e.mp3",
+      "audioHash": "413c6e",
+      "audioFileUs": "c100_0004_413c6e.mp3",
+      "audioHashUs": "413c6e",
+      "audioFileUk": "c100_0004_dcb719.mp3",
+      "audioHashUk": "dcb719"
+    },
+    {
+      "id": "c100_0005",
+      "deckId": "challenge_100",
+      "word": "however",
+      "syllables": [
+        "how",
+        "ev",
+        "er"
+      ],
+      "stressIndex": 1,
+      "ipa": "/ˌhaʊˈɛvɝ/",
+      "ipaUs": "/ˌhaʊˈɛvɝ/",
+      "ipaUk": "/haʊˈɛvɐ/",
+      "meaning": "adv. 然而；无论如何",
+      "distractors": [
+        "adv. 因此；所以",
+        "adv. 也许；大概",
+        "adv. 几乎"
+      ],
+      "mnemonic": "how怎样+ever仍然=然而",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0005_2f6485.mp3",
+      "audioHash": "2f6485",
+      "audioFileUs": "c100_0005_2f6485.mp3",
+      "audioHashUs": "2f6485",
+      "audioFileUk": "c100_0005_a7e075.mp3",
+      "audioHashUk": "a7e075"
+    },
+    {
+      "id": "c100_0006",
+      "deckId": "challenge_100",
+      "word": "area",
+      "syllables": [
+        "area"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɛɹiə/",
+      "ipaUs": "/ˈɛɹiə/",
+      "ipaUk": "/ˈeəɹiə/",
+      "meaning": "n. 区域；面积",
+      "distractors": [
+        "n. 铅；铅条",
+        "n. 视野；风景",
+        "n. 教堂；礼拜"
+      ],
+      "mnemonic": "area区域，一片面积",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0006_5daf8a.mp3",
+      "audioHash": "5daf8a",
+      "audioFileUs": "c100_0006_5daf8a.mp3",
+      "audioHashUs": "5daf8a",
+      "audioFileUk": "c100_0006_86dad8.mp3",
+      "audioHashUk": "86dad8"
+    },
+    {
+      "id": "c100_0007",
+      "deckId": "challenge_100",
+      "word": "against",
+      "syllables": [
+        "against"
+      ],
+      "stressIndex": 0,
+      "ipa": "/əˈɡeɪnst/",
+      "ipaUs": "/əˈɡeɪnst/",
+      "ipaUk": "/ɐɡˈɛnst/",
+      "meaning": "prep. 反对；对着",
+      "distractors": [
+        "prep. 沿着",
+        "prep. 关于",
+        "prep. 向；对于"
+      ],
+      "mnemonic": "a对抗gainst=反对靠着",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0007_2ff4c5.mp3",
+      "audioHash": "2ff4c5",
+      "audioFileUs": "c100_0007_2ff4c5.mp3",
+      "audioHashUs": "2ff4c5",
+      "audioFileUk": "c100_0007_98ea58.mp3",
+      "audioHashUk": "98ea58"
+    },
+    {
+      "id": "c100_0008",
+      "deckId": "challenge_100",
+      "word": "provide",
+      "syllables": [
+        "pro",
+        "vide"
+      ],
+      "stressIndex": 0,
+      "ipa": "/pɹəˈvaɪd/",
+      "ipaUs": "/pɹəˈvaɪd/",
+      "ipaUk": "/pɹəvˈaɪd/",
+      "meaning": "v. 提供；供应",
+      "distractors": [
+        "v. 出现；显得",
+        "v. 考虑；思考",
+        "v. 遗失；损失"
+      ],
+      "mnemonic": "pro向前+v供=提供供应",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0008_e1147b.mp3",
+      "audioHash": "e1147b",
+      "audioFileUs": "c100_0008_e1147b.mp3",
+      "audioHashUs": "e1147b",
+      "audioFileUk": "c100_0008_05b340.mp3",
+      "audioHashUk": "05b340"
+    },
+    {
+      "id": "c100_0009",
+      "deckId": "challenge_100",
+      "word": "point",
+      "syllables": [
+        "point"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈpɔɪnt/",
+      "ipaUs": "/ˈpɔɪnt/",
+      "ipaUk": "/pˈɔɪnt/",
+      "meaning": "n. 点；小数点",
+      "distractors": [
+        "n. 力量；武力",
+        "n. 主要部分；干线",
+        "n. 主修课；成年人"
+      ],
+      "mnemonic": "point点，要点尖端",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0009_1fa3b7.mp3",
+      "audioHash": "1fa3b7",
+      "audioFileUs": "c100_0009_1fa3b7.mp3",
+      "audioHashUs": "1fa3b7",
+      "audioFileUk": "c100_0009_be6641.mp3",
+      "audioHashUk": "be6641"
+    },
+    {
+      "id": "c100_0010",
+      "deckId": "challenge_100",
+      "word": "follow",
+      "syllables": [
+        "fol",
+        "low"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈfɑɫoʊ/",
+      "ipaUs": "/ˈfɑɫoʊ/",
+      "ipaUk": "/fˈɒləʊ/",
+      "meaning": "v. 跟随；沿行",
+      "distractors": [
+        "v. 考虑；思考",
+        "v. 保持；逗留",
+        "v. 包括；使陷于"
+      ],
+      "mnemonic": "fol低+low跟着=跟随",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0010_43a352.mp3",
+      "audioHash": "43a352",
+      "audioFileUs": "c100_0010_43a352.mp3",
+      "audioHashUs": "43a352",
+      "audioFileUk": "c100_0010_85d479.mp3",
+      "audioHashUk": "85d479"
+    },
+    {
+      "id": "c100_0011",
+      "deckId": "challenge_100",
+      "word": "within",
+      "syllables": [
+        "with",
+        "in"
+      ],
+      "stressIndex": 0,
+      "ipa": "/wɪˈðɪn/",
+      "ipaUs": "/wɪˈðɪn/",
+      "ipaUk": "/wɪðˈɪn/",
+      "meaning": "n. 内部；里头",
+      "distractors": [
+        "n. 经历；经验",
+        "n. 水平；水准",
+        "n. 类型；样式"
+      ],
+      "mnemonic": "with在+in内=在内部",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0011_62220c.mp3",
+      "audioHash": "62220c",
+      "audioFileUs": "c100_0011_62220c.mp3",
+      "audioHashUs": "62220c",
+      "audioFileUk": "c100_0011_5f6756.mp3",
+      "audioHashUk": "5f6756"
+    },
+    {
+      "id": "c100_0012",
+      "deckId": "challenge_100",
+      "word": "local",
+      "syllables": [
+        "lo",
+        "cal"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɫoʊkəɫ/",
+      "ipaUs": "/ˈɫoʊkəɫ/",
+      "ipaUk": "/lˈəʊkəl/",
+      "meaning": "adj. 地方性的；当地的",
+      "distractors": [
+        "adj. 国家的；国立的",
+        "adj. 可利用的；可获得的",
+        "adj. 社会的；群居的"
+      ],
+      "mnemonic": "loc地方+al=当地本地",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0012_7b9491.mp3",
+      "audioHash": "7b9491",
+      "audioFileUs": "c100_0012_7b9491.mp3",
+      "audioHashUs": "7b9491",
+      "audioFileUk": "c100_0012_2a6797.mp3",
+      "audioHashUk": "2a6797"
+    },
+    {
+      "id": "c100_0013",
+      "deckId": "challenge_100",
+      "word": "state",
+      "syllables": [
+        "state"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈsteɪt/",
+      "ipaUs": "/ˈsteɪt/",
+      "ipaUk": "/stˈeɪt/",
+      "meaning": "n. 州；状态",
+      "distractors": [
+        "n. 勤劳；工业",
+        "n. 内部；里头",
+        "n. 生产品；物产"
+      ],
+      "mnemonic": "state州国，状态情形",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0013_c36ae6.mp3",
+      "audioHash": "c36ae6",
+      "audioFileUs": "c100_0013_c36ae6.mp3",
+      "audioHashUs": "c36ae6",
+      "audioFileUk": "c100_0013_b810fc.mp3",
+      "audioHashUk": "b810fc"
+    },
+    {
+      "id": "c100_0014",
+      "deckId": "challenge_100",
+      "word": "although",
+      "syllables": [
+        "al",
+        "though"
+      ],
+      "stressIndex": 1,
+      "ipa": "/ˌɔɫˈðoʊ/",
+      "ipaUs": "/ˌɔɫˈðoʊ/",
+      "ipaUk": "/ɒlðˈəʊ/",
+      "meaning": "conj. 虽然；尽管",
+      "distractors": [
+        "conj. 因为",
+        "conj. 除非",
+        "conj. 既然"
+      ],
+      "mnemonic": "al虽然+though尽管",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0014_9bd626.mp3",
+      "audioHash": "9bd626",
+      "audioFileUs": "c100_0014_9bd626.mp3",
+      "audioHashUs": "9bd626",
+      "audioFileUk": "c100_0014_163a13.mp3",
+      "audioHashUk": "163a13"
+    },
+    {
+      "id": "c100_0015",
+      "deckId": "challenge_100",
+      "word": "fact",
+      "syllables": [
+        "fact"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈfækt/",
+      "ipaUs": "/ˈfækt/",
+      "ipaUk": "/fˈækt/",
+      "meaning": "n. 事实；真实性",
+      "distractors": [
+        "n. 情况；条件",
+        "n. 中心；中心点",
+        "n. 主要部分；干线"
+      ],
+      "mnemonic": "fact事实，真相当作真",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0015_79f359.mp3",
+      "audioHash": "79f359",
+      "audioFileUs": "c100_0015_79f359.mp3",
+      "audioHashUs": "79f359",
+      "audioFileUk": "c100_0015_2c88b7.mp3",
+      "audioHashUk": "2c88b7"
+    },
+    {
+      "id": "c100_0016",
+      "deckId": "challenge_100",
+      "word": "social",
+      "syllables": [
+        "so",
+        "cial"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈsoʊʃəɫ/",
+      "ipaUs": "/ˈsoʊʃəɫ/",
+      "ipaUk": "/sˈəʊʃəl/",
+      "meaning": "adj. 社会的；群居的",
+      "distractors": [
+        "adj. 经济上的；实用的",
+        "adj. 有可能的；合适的",
+        "adj. 真的；真实的"
+      ],
+      "mnemonic": "soc社会+ial=社交的",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0016_f00d5a.mp3",
+      "audioHash": "f00d5a",
+      "audioFileUs": "c100_0016_f00d5a.mp3",
+      "audioHashUs": "f00d5a",
+      "audioFileUk": "c100_0016_2f72b3.mp3",
+      "audioHashUk": "2f72b3"
+    },
+    {
+      "id": "c100_0017",
+      "deckId": "challenge_100",
+      "word": "business",
+      "syllables": [
+        "busi",
+        "ness"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈbɪznəs/",
+      "ipaUs": "/ˈbɪznəs/",
+      "ipaUk": "/bˈɪznəs/",
+      "meaning": "n. 生意；事情",
+      "distractors": [
+        "n. 时期；节段",
+        "n. 伸出；延伸",
+        "n. 价值；价格"
+      ],
+      "mnemonic": "busi忙+ness=商业生意",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0017_94e8d1.mp3",
+      "audioHash": "94e8d1",
+      "audioFileUs": "c100_0017_94e8d1.mp3",
+      "audioHashUs": "94e8d1",
+      "audioFileUk": "c100_0017_7c49db.mp3",
+      "audioHashUk": "7c49db"
+    },
+    {
+      "id": "c100_0018",
+      "deckId": "challenge_100",
+      "word": "power",
+      "syllables": [
+        "pow",
+        "er"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈpaʊɝ/",
+      "ipaUs": "/ˈpaʊɝ/",
+      "ipaUk": "/pˈaʊɐ/",
+      "meaning": "n. 力；体力",
+      "distractors": [
+        "n. 会议；委员会",
+        "n. 警察；警察当局",
+        "n. 时期；节段"
+      ],
+      "mnemonic": "power权力，力量动力",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0018_dc704d.mp3",
+      "audioHash": "dc704d",
+      "audioFileUs": "c100_0018_dc704d.mp3",
+      "audioHashUs": "dc704d",
+      "audioFileUk": "c100_0018_a5ea57.mp3",
+      "audioHashUk": "a5ea57"
+    },
+    {
+      "id": "c100_0019",
+      "deckId": "challenge_100",
+      "word": "interest",
+      "syllables": [
+        "in",
+        "ter",
+        "est"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɪntɝəst/",
+      "ipaUs": "/ˈɪntɝəst/",
+      "ipaUk": "/ˈɪntɹəst/",
+      "meaning": "n. 兴趣；嗜好",
+      "distractors": [
+        "n. 勤劳；工业",
+        "n. 教堂；礼拜",
+        "n. 公众；民众"
+      ],
+      "mnemonic": "inter相互+est=利益兴趣",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0019_61f27c.mp3",
+      "audioHash": "61f27c",
+      "audioFileUs": "c100_0019_61f27c.mp3",
+      "audioHashUs": "61f27c",
+      "audioFileUk": "c100_0019_3c4ab0.mp3",
+      "audioHashUk": "3c4ab0"
+    },
+    {
+      "id": "c100_0020",
+      "deckId": "challenge_100",
+      "word": "national",
+      "syllables": [
+        "na",
+        "tion",
+        "al"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈnæʃənəɫ/",
+      "ipaUs": "/ˈnæʃənəɫ/",
+      "ipaUk": "/nˈæʃənəl/",
+      "meaning": "adj. 国家的；国立的",
+      "distractors": [
+        "adj. 经济上的；实用的",
+        "adj. 社会的；群居的",
+        "adj. 有可能的；合适的"
+      ],
+      "mnemonic": "nation国家+al=全国",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0020_49b9a1.mp3",
+      "audioHash": "49b9a1",
+      "audioFileUs": "c100_0020_49b9a1.mp3",
+      "audioHashUs": "49b9a1",
+      "audioFileUk": "c100_0020_37eddc.mp3",
+      "audioHashUk": "37eddc"
+    },
+    {
+      "id": "c100_0021",
+      "deckId": "challenge_100",
+      "word": "level",
+      "syllables": [
+        "lev",
+        "el"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɫɛvəɫ/",
+      "ipaUs": "/ˈɫɛvəɫ/",
+      "ipaUk": "/lˈɛvəl/",
+      "meaning": "n. 水平；水准",
+      "distractors": [
+        "n. 州；状态",
+        "n. 比率；率",
+        "n. 课程；路线"
+      ],
+      "mnemonic": "level水平，同高齐平",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0021_d7fa62.mp3",
+      "audioHash": "d7fa62",
+      "audioFileUs": "c100_0021_d7fa62.mp3",
+      "audioHashUs": "d7fa62",
+      "audioFileUk": "c100_0021_089c68.mp3",
+      "audioHashUk": "089c68"
+    },
+    {
+      "id": "c100_0022",
+      "deckId": "challenge_100",
+      "word": "include",
+      "syllables": [
+        "in",
+        "clude"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˌɪnˈkɫud/",
+      "ipaUs": "/ˌɪnˈkɫud/",
+      "ipaUk": "/ɪnklˈuːd/",
+      "meaning": "v. 包括；把...算入",
+      "distractors": [
+        "v. 允许；同意给予",
+        "v. 需要；命令",
+        "v. 描述；描绘"
+      ],
+      "mnemonic": "in纳入+clude关=包括",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0022_dc65d2.mp3",
+      "audioHash": "dc65d2",
+      "audioFileUs": "c100_0022_dc65d2.mp3",
+      "audioHashUs": "dc65d2",
+      "audioFileUk": "c100_0022_4d7357.mp3",
+      "audioHashUk": "4d7357"
+    },
+    {
+      "id": "c100_0023",
+      "deckId": "challenge_100",
+      "word": "perhaps",
+      "syllables": [
+        "per",
+        "haps"
+      ],
+      "stressIndex": 0,
+      "ipa": "/pɝˈhæps/",
+      "ipaUs": "/pɝˈhæps/",
+      "ipaUk": "/pəhˈæps/",
+      "meaning": "adv. 也许；大概",
+      "distractors": [
+        "adv. 因此；所以",
+        "adv. 然而；无论如何",
+        "adv. 已经"
+      ],
+      "mnemonic": "per每个+haps或许",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0023_751eb8.mp3",
+      "audioHash": "751eb8",
+      "audioFileUs": "c100_0023_751eb8.mp3",
+      "audioHashUs": "751eb8",
+      "audioFileUk": "c100_0023_91d565.mp3",
+      "audioHashUk": "91d565"
+    },
+    {
+      "id": "c100_0024",
+      "deckId": "challenge_100",
+      "word": "policy",
+      "syllables": [
+        "pol",
+        "i",
+        "cy"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈpɑɫəsi/",
+      "ipaUs": "/ˈpɑɫəsi/",
+      "ipaUk": "/pˈɒlɪsi/",
+      "meaning": "n. 政策；方针",
+      "distractors": [
+        "n. 程序；进行",
+        "n. 结果；成绩",
+        "n. 研究；调查"
+      ],
+      "mnemonic": "pol政+icy文件=政策方针",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0024_2561ae.mp3",
+      "audioHash": "2561ae",
+      "audioFileUs": "c100_0024_2561ae.mp3",
+      "audioHashUs": "2561ae",
+      "audioFileUk": "c100_0024_033048.mp3",
+      "audioHashUk": "033048"
+    },
+    {
+      "id": "c100_0025",
+      "deckId": "challenge_100",
+      "word": "council",
+      "syllables": [
+        "coun",
+        "cil"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈkaʊnsəɫ/",
+      "ipaUs": "/ˈkaʊnsəɫ/",
+      "ipaUk": "/kˈaʊnsəl/",
+      "meaning": "n. 会议；委员会",
+      "distractors": [
+        "n. 病人；承受者",
+        "n. 警察；警察当局",
+        "n. 内部；里头"
+      ],
+      "mnemonic": "coun议+cil集合=委员会",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0025_969e72.mp3",
+      "audioHash": "969e72",
+      "audioFileUs": "c100_0025_969e72.mp3",
+      "audioHashUs": "969e72",
+      "audioFileUk": "c100_0025_2dca35.mp3",
+      "audioHashUk": "2dca35"
+    },
+    {
+      "id": "c100_0026",
+      "deckId": "challenge_100",
+      "word": "court",
+      "syllables": [
+        "court"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈkɔɹt/",
+      "ipaUs": "/ˈkɔɹt/",
+      "ipaUk": "/kˈɔːt/",
+      "meaning": "n. 法院；庭院",
+      "distractors": [
+        "n. 类型；样式",
+        "n. 点；小数点",
+        "n. 感应；感觉"
+      ],
+      "mnemonic": "court法院，庭院求爱",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0026_d63e69.mp3",
+      "audioHash": "d63e69",
+      "audioFileUs": "c100_0026_d63e69.mp3",
+      "audioHashUs": "d63e69",
+      "audioFileUk": "c100_0026_c79388.mp3",
+      "audioHashUk": "c79388"
+    },
+    {
+      "id": "c100_0027",
+      "deckId": "challenge_100",
+      "word": "allow",
+      "syllables": [
+        "al",
+        "low"
+      ],
+      "stressIndex": 1,
+      "ipa": "/əˈɫaʊ/",
+      "ipaUs": "/əˈɫaʊ/",
+      "ipaUk": "/ɐlˈaʊ/",
+      "meaning": "v. 允许；同意给予",
+      "distractors": [
+        "v. 发生；发生",
+        "v. 包括；使陷于",
+        "v. 需要；命令"
+      ],
+      "mnemonic": "al给+low低=允许容许",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0027_e50b08.mp3",
+      "audioHash": "e50b08",
+      "audioFileUs": "c100_0027_e50b08.mp3",
+      "audioHashUs": "e50b08",
+      "audioFileUk": "c100_0027_4ba5c6.mp3",
+      "audioHashUk": "4ba5c6"
+    },
+    {
+      "id": "c100_0028",
+      "deckId": "challenge_100",
+      "word": "effect",
+      "syllables": [
+        "ef",
+        "fect"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈifɛkt/",
+      "ipaUs": "/ˈifɛkt/",
+      "ipaUk": "/ɪfˈɛkt/",
+      "meaning": "n. 结果；影响",
+      "distractors": [
+        "n. 病人；承受者",
+        "n. 价值；价格",
+        "n. 法院；庭院"
+      ],
+      "mnemonic": "ef出+fect做=效果影响",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0028_704b2e.mp3",
+      "audioHash": "704b2e",
+      "audioFileUs": "c100_0028_704b2e.mp3",
+      "audioHashUs": "704b2e",
+      "audioFileUk": "c100_0028_f56577.mp3",
+      "audioHashUk": "f56577"
+    },
+    {
+      "id": "c100_0029",
+      "deckId": "challenge_100",
+      "word": "lead",
+      "syllables": [
+        "lead"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɫɛd/",
+      "ipaUs": "/ˈɫɛd/",
+      "ipaUk": "/lˈiːd/",
+      "meaning": "n. 铅；铅条",
+      "distractors": [
+        "n. 程序；进行",
+        "n. 教育；训练",
+        "n. 公众；民众"
+      ],
+      "mnemonic": "lead引领，铅线领导",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0029_c66491.mp3",
+      "audioHash": "c66491",
+      "audioFileUs": "c100_0029_c66491.mp3",
+      "audioHashUs": "c66491",
+      "audioFileUk": "c100_0029_0fd6c7.mp3",
+      "audioHashUk": "0fd6c7"
+    },
+    {
+      "id": "c100_0030",
+      "deckId": "challenge_100",
+      "word": "result",
+      "syllables": [
+        "re",
+        "sult"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ɹiˈzəɫt/",
+      "ipaUs": "/ɹiˈzəɫt/",
+      "ipaUk": "/ɹɪzˈʌlt/",
+      "meaning": "n. 结果；成绩",
+      "distractors": [
+        "n. 数字；价格",
+        "n. 点；小数点",
+        "n. 区域；面积"
+      ],
+      "mnemonic": "re回+sult跳=结果",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0030_5d919c.mp3",
+      "audioHash": "5d919c",
+      "audioFileUs": "c100_0030_5d919c.mp3",
+      "audioHashUs": "5d919c",
+      "audioFileUk": "c100_0030_348857.mp3",
+      "audioHashUk": "348857"
+    },
+    {
+      "id": "c100_0031",
+      "deckId": "challenge_100",
+      "word": "happen",
+      "syllables": [
+        "hap",
+        "pen"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈhæpən/",
+      "ipaUs": "/ˈhæpən/",
+      "ipaUk": "/hˈæpən/",
+      "meaning": "v. 发生；发生",
+      "distractors": [
+        "v. 保持；逗留",
+        "v. 需要；命令",
+        "v. 提供；供应"
+      ],
+      "mnemonic": "happ偶然+en成=发生",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0031_d3972c.mp3",
+      "audioHash": "d3972c",
+      "audioFileUs": "c100_0031_d3972c.mp3",
+      "audioHashUs": "d3972c",
+      "audioFileUk": "c100_0031_732f95.mp3",
+      "audioHashUk": "732f95"
+    },
+    {
+      "id": "c100_0032",
+      "deckId": "challenge_100",
+      "word": "line",
+      "syllables": [
+        "line"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɫaɪn/",
+      "ipaUs": "/ˈɫaɪn/",
+      "ipaUk": "/lˈaɪn/",
+      "meaning": "n. 列；线",
+      "distractors": [
+        "n. 力；体力",
+        "n. 事实；真实性",
+        "n. 研究；调查"
+      ],
+      "mnemonic": "line线，排队成行",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0032_5ab618.mp3",
+      "audioHash": "5ab618",
+      "audioFileUs": "c100_0032_5ab618.mp3",
+      "audioHashUs": "5ab618",
+      "audioFileUk": "c100_0032_f343c4.mp3",
+      "audioHashUk": "f343c4"
+    },
+    {
+      "id": "c100_0033",
+      "deckId": "challenge_100",
+      "word": "law",
+      "syllables": [
+        "law"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɫɑ/",
+      "ipaUs": "/ˈɫɑ/",
+      "ipaUk": "/lˈɔː/",
+      "meaning": "n. 法律；法则",
+      "distractors": [
+        "n. 事实；真实性",
+        "n. 世纪；百年",
+        "n. 行动；活动"
+      ],
+      "mnemonic": "law法律，规则律法",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0033_5493cf.mp3",
+      "audioHash": "5493cf",
+      "audioFileUs": "c100_0033_5493cf.mp3",
+      "audioHashUs": "5493cf",
+      "audioFileUk": "c100_0033_10d3a3.mp3",
+      "audioHashUk": "10d3a3"
+    },
+    {
+      "id": "c100_0034",
+      "deckId": "challenge_100",
+      "word": "later",
+      "syllables": [
+        "lat",
+        "er"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɫeɪtɝ/",
+      "ipaUs": "/ˈɫeɪtɝ/",
+      "ipaUk": "/lˈeɪtɐ/",
+      "meaning": "adv. 以后；随后",
+      "distractors": [
+        "adv. 也许；大概",
+        "adv. 因此；所以",
+        "adv. 几乎"
+      ],
+      "mnemonic": "later更晚，以后再说",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0034_93b4d3.mp3",
+      "audioHash": "93b4d3",
+      "audioFileUs": "c100_0034_93b4d3.mp3",
+      "audioHashUs": "93b4d3",
+      "audioFileUk": "c100_0034_fdf01a.mp3",
+      "audioHashUk": "fdf01a"
+    },
+    {
+      "id": "c100_0035",
+      "deckId": "challenge_100",
+      "word": "authority",
+      "syllables": [
+        "au",
+        "thor",
+        "i",
+        "ty"
+      ],
+      "stressIndex": 1,
+      "ipa": "/əˈθɔɹəti/",
+      "ipaUs": "/əˈθɔɹəti/",
+      "ipaUk": "/ɐθˈɒɹɪtˌi/",
+      "meaning": "n. 权力；当权者",
+      "distractors": [
+        "n. 类型；样式",
+        "n. 数字；价格",
+        "n. 较少；较小"
+      ],
+      "mnemonic": "author作者+ity权=当局",
+      "thresholdMs": 4320,
+      "audioFile": "c100_0035_902183.mp3",
+      "audioHash": "902183",
+      "audioFileUs": "c100_0035_902183.mp3",
+      "audioHashUs": "902183",
+      "audioFileUk": "c100_0035_503856.mp3",
+      "audioHashUk": "503856"
+    },
+    {
+      "id": "c100_0036",
+      "deckId": "challenge_100",
+      "word": "appear",
+      "syllables": [
+        "ap",
+        "pear"
+      ],
+      "stressIndex": 0,
+      "ipa": "/əˈpɪɹ/",
+      "ipaUs": "/əˈpɪɹ/",
+      "ipaUk": "/ɐpˈiə/",
+      "meaning": "v. 出现；显得",
+      "distractors": [
+        "v. 遗失；损失",
+        "v. 考虑；思考",
+        "v. 跟随；沿行"
+      ],
+      "mnemonic": "ap临近+pear现=出现",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0036_32b064.mp3",
+      "audioHash": "32b064",
+      "audioFileUs": "c100_0036_32b064.mp3",
+      "audioHashUs": "32b064",
+      "audioFileUk": "c100_0036_fc1b31.mp3",
+      "audioHashUk": "fc1b31"
+    },
+    {
+      "id": "c100_0037",
+      "deckId": "challenge_100",
+      "word": "political",
+      "syllables": [
+        "po",
+        "lit",
+        "i",
+        "cal"
+      ],
+      "stressIndex": 1,
+      "ipa": "/pəˈɫɪtəkəɫ/",
+      "ipaUs": "/pəˈɫɪtəkəɫ/",
+      "ipaUk": "/pəlˈɪtɪkəl/",
+      "meaning": "adj. 政治的；政治上的",
+      "distractors": [
+        "adj. 经济上的；实用的",
+        "adj. 国家的；国立的",
+        "adj. 社会的；群居的"
+      ],
+      "mnemonic": "polit政治+ical=政治",
+      "thresholdMs": 4320,
+      "audioFile": "c100_0037_642069.mp3",
+      "audioHash": "642069",
+      "audioFileUs": "c100_0037_642069.mp3",
+      "audioHashUs": "642069",
+      "audioFileUk": "c100_0037_521cb5.mp3",
+      "audioHashUk": "521cb5"
+    },
+    {
+      "id": "c100_0038",
+      "deckId": "challenge_100",
+      "word": "minister",
+      "syllables": [
+        "min",
+        "is",
+        "ter"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈmɪnəstɝ/",
+      "ipaUs": "/ˈmɪnəstɝ/",
+      "ipaUk": "/mˈɪnɪstɐ/",
+      "meaning": "n. 部长；牧师",
+      "distractors": [
+        "n. 教育；训练",
+        "n. 种类；方式",
+        "n. 队；组"
+      ],
+      "mnemonic": "mini小+ster人=部长",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0038_7d98cf.mp3",
+      "audioHash": "7d98cf",
+      "audioFileUs": "c100_0038_7d98cf.mp3",
+      "audioHashUs": "7d98cf",
+      "audioFileUk": "c100_0038_f9be14.mp3",
+      "audioHashUk": "f9be14"
+    },
+    {
+      "id": "c100_0039",
+      "deckId": "challenge_100",
+      "word": "produce",
+      "syllables": [
+        "pro",
+        "duce"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈpɹoʊdus/",
+      "ipaUs": "/ˈpɹoʊdus/",
+      "ipaUk": "/pɹədjˈuːs/",
+      "meaning": "n. 生产品；物产",
+      "distractors": [
+        "n. 比率；率",
+        "n. 感应；感觉",
+        "n. 教堂；礼拜"
+      ],
+      "mnemonic": "pro向前+duce引=生产",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0039_079caf.mp3",
+      "audioHash": "079caf",
+      "audioFileUs": "c100_0039_079caf.mp3",
+      "audioHashUs": "079caf",
+      "audioFileUk": "c100_0039_a8e614.mp3",
+      "audioHashUk": "a8e614"
+    },
+    {
+      "id": "c100_0040",
+      "deckId": "challenge_100",
+      "word": "rate",
+      "syllables": [
+        "rate"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɹeɪt/",
+      "ipaUs": "/ˈɹeɪt/",
+      "ipaUk": "/ɹˈeɪt/",
+      "meaning": "n. 比率；率",
+      "distractors": [
+        "n. 列；线",
+        "n. 社会；社交界",
+        "n. 数字；价格"
+      ],
+      "mnemonic": "rate比率，评价速度",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0040_c60cb7.mp3",
+      "audioHash": "c60cb7",
+      "audioFileUs": "c100_0040_c60cb7.mp3",
+      "audioHashUs": "c60cb7",
+      "audioFileUk": "c100_0040_3919d1.mp3",
+      "audioHashUk": "3919d1"
+    },
+    {
+      "id": "c100_0041",
+      "deckId": "challenge_100",
+      "word": "general",
+      "syllables": [
+        "gen",
+        "er",
+        "al"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈdʒɛnɝəɫ/",
+      "ipaUs": "/ˈdʒɛnɝəɫ/",
+      "ipaUk": "/dʒˈɛnəɹəl/",
+      "meaning": "n. 一般；将军",
+      "distractors": [
+        "n. 控制；管理",
+        "n. 比率；率",
+        "n. 政策；方针"
+      ],
+      "mnemonic": "gen通用+eral=一般将军",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0041_8097ec.mp3",
+      "audioHash": "8097ec",
+      "audioFileUs": "c100_0041_8097ec.mp3",
+      "audioHashUs": "8097ec",
+      "audioFileUk": "c100_0041_558a90.mp3",
+      "audioHashUk": "558a90"
+    },
+    {
+      "id": "c100_0042",
+      "deckId": "challenge_100",
+      "word": "war",
+      "syllables": [
+        "war"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈwɔɹ/",
+      "ipaUs": "/ˈwɔɹ/",
+      "ipaUk": "/wˈɔː/",
+      "meaning": "n. 战争；战争状态",
+      "distractors": [
+        "n. 区域；面积",
+        "n. 兴趣；嗜好",
+        "n. 教育；训练"
+      ],
+      "mnemonic": "war战争，武力对抗",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0042_252443.mp3",
+      "audioHash": "252443",
+      "audioFileUs": "c100_0042_252443.mp3",
+      "audioHashUs": "252443",
+      "audioFileUk": "c100_0042_2bc419.mp3",
+      "audioHashUk": "2bc419"
+    },
+    {
+      "id": "c100_0043",
+      "deckId": "challenge_100",
+      "word": "offer",
+      "syllables": [
+        "of",
+        "fer"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɔfɝ/",
+      "ipaUs": "/ˈɔfɝ/",
+      "ipaUk": "/ˈɒfɐ/",
+      "meaning": "n. 给予(物)；出价",
+      "distractors": [
+        "n. 生意；事情",
+        "n. 公众；民众",
+        "n. 一般；将军"
+      ],
+      "mnemonic": "of向+fer带=提供报价",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0043_7f2e5c.mp3",
+      "audioHash": "7f2e5c",
+      "audioFileUs": "c100_0043_7f2e5c.mp3",
+      "audioHashUs": "7f2e5c",
+      "audioFileUk": "c100_0043_c35743.mp3",
+      "audioHashUk": "c35743"
+    },
+    {
+      "id": "c100_0044",
+      "deckId": "challenge_100",
+      "word": "view",
+      "syllables": [
+        "view"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈvju/",
+      "ipaUs": "/ˈvju/",
+      "ipaUk": "/vjˈuː/",
+      "meaning": "n. 视野；风景",
+      "distractors": [
+        "n. 伸出；延伸",
+        "n. 点；小数点",
+        "n. 情况；条件"
+      ],
+      "mnemonic": "view视野，观点看法",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0044_4c22a5.mp3",
+      "audioHash": "4c22a5",
+      "audioFileUs": "c100_0044_4c22a5.mp3",
+      "audioHashUs": "4c22a5",
+      "audioFileUk": "c100_0044_83d39c.mp3",
+      "audioHashUk": "83d39c"
+    },
+    {
+      "id": "c100_0045",
+      "deckId": "challenge_100",
+      "word": "consider",
+      "syllables": [
+        "con",
+        "sid",
+        "er"
+      ],
+      "stressIndex": 1,
+      "ipa": "/kənˈsɪdɝ/",
+      "ipaUs": "/kənˈsɪdɝ/",
+      "ipaUk": "/kənsˈɪdɐ/",
+      "meaning": "v. 考虑；思考",
+      "distractors": [
+        "v. 出现；显得",
+        "v. 包括；使陷于",
+        "v. 跟随；沿行"
+      ],
+      "mnemonic": "con共+sider看=考虑",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0045_43a2d1.mp3",
+      "audioHash": "43a2d1",
+      "audioFileUs": "c100_0045_43a2d1.mp3",
+      "audioHashUs": "43a2d1",
+      "audioFileUk": "c100_0045_02731c.mp3",
+      "audioHashUk": "02731c"
+    },
+    {
+      "id": "c100_0046",
+      "deckId": "challenge_100",
+      "word": "term",
+      "syllables": [
+        "term"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈtɝm/",
+      "ipaUs": "/ˈtɝm/",
+      "ipaUk": "/tˈɜːm/",
+      "meaning": "n. 术语；专有名词",
+      "distractors": [
+        "n. 种类；方式",
+        "n. 战争；战争状态",
+        "n. 情况；条件"
+      ],
+      "mnemonic": "term学期，术语期限",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0046_58eb45.mp3",
+      "audioHash": "58eb45",
+      "audioFileUs": "c100_0046_58eb45.mp3",
+      "audioHashUs": "58eb45",
+      "audioFileUk": "c100_0046_c8a8b3.mp3",
+      "audioHashUk": "c8a8b3"
+    },
+    {
+      "id": "c100_0047",
+      "deckId": "challenge_100",
+      "word": "towards",
+      "syllables": [
+        "to",
+        "wards"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈtɔɹdz/",
+      "ipaUs": "/ˈtɔɹdz/",
+      "ipaUk": "/tʊwˈɔːdz/",
+      "meaning": "prep. 向；对于",
+      "distractors": [
+        "prep. 关于",
+        "prep. 沿着",
+        "prep. 反对；对着"
+      ],
+      "mnemonic": "tow朝+ards向=朝向对于",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0047_d7faed.mp3",
+      "audioHash": "d7faed",
+      "audioFileUs": "c100_0047_d7faed.mp3",
+      "audioHashUs": "d7faed",
+      "audioFileUk": "c100_0047_a9cb7b.mp3",
+      "audioHashUk": "a9cb7b"
+    },
+    {
+      "id": "c100_0048",
+      "deckId": "challenge_100",
+      "word": "public",
+      "syllables": [
+        "pub",
+        "lic"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈpəbɫɪk/",
+      "ipaUs": "/ˈpəbɫɪk/",
+      "ipaUk": "/pˈʌblɪk/",
+      "meaning": "n. 公众；民众",
+      "distractors": [
+        "n. 力；体力",
+        "n. 感应；感觉",
+        "n. 州；状态"
+      ],
+      "mnemonic": "pub人民+lic=公众公开",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0048_2f9783.mp3",
+      "audioHash": "2f9783",
+      "audioFileUs": "c100_0048_2f9783.mp3",
+      "audioHashUs": "2f9783",
+      "audioFileUk": "c100_0048_c0e577.mp3",
+      "audioHashUk": "c0e577"
+    },
+    {
+      "id": "c100_0049",
+      "deckId": "challenge_100",
+      "word": "require",
+      "syllables": [
+        "re",
+        "quire"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˌɹiˈkwaɪɝ/",
+      "ipaUs": "/ˌɹiˈkwaɪɝ/",
+      "ipaUk": "/ɹɪkwˈaɪə/",
+      "meaning": "v. 需要；命令",
+      "distractors": [
+        "v. 遗失；损失",
+        "v. 允许；同意给予",
+        "v. 包括；使陷于"
+      ],
+      "mnemonic": "re再+quire求=需要要求",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0049_bf2611.mp3",
+      "audioHash": "bf2611",
+      "audioFileUs": "c100_0049_bf2611.mp3",
+      "audioHashUs": "bf2611",
+      "audioFileUk": "c100_0049_a3181f.mp3",
+      "audioHashUk": "a3181f"
+    },
+    {
+      "id": "c100_0050",
+      "deckId": "challenge_100",
+      "word": "continue",
+      "syllables": [
+        "con",
+        "tin",
+        "ue"
+      ],
+      "stressIndex": 1,
+      "ipa": "/kənˈtɪnju/",
+      "ipaUs": "/kənˈtɪnju/",
+      "ipaUk": "/kəntˈɪnjuː/",
+      "meaning": "v. 继续；延续",
+      "distractors": [
+        "v. 跟随；沿行",
+        "v. 发生；发生",
+        "v. 增加；添加"
+      ],
+      "mnemonic": "con继续+tin持=持续",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0050_574c17.mp3",
+      "audioHash": "574c17",
+      "audioFileUs": "c100_0050_574c17.mp3",
+      "audioHashUs": "574c17",
+      "audioFileUk": "c100_0050_357b46.mp3",
+      "audioHashUk": "357b46"
+    },
+    {
+      "id": "c100_0051",
+      "deckId": "challenge_100",
+      "word": "period",
+      "syllables": [
+        "pe",
+        "ri",
+        "od"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈpɪɹiəd/",
+      "ipaUs": "/ˈpɪɹiəd/",
+      "ipaUk": "/pˈiəɹɪəd/",
+      "meaning": "n. 时期；节段",
+      "distractors": [
+        "n. 系统；体系",
+        "n. 政策；方针",
+        "n. 权力；当权者"
+      ],
+      "mnemonic": "peri周围+od=时期",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0051_e967b1.mp3",
+      "audioHash": "e967b1",
+      "audioFileUs": "c100_0051_e967b1.mp3",
+      "audioHashUs": "e967b1",
+      "audioFileUk": "c100_0051_f3c17b.mp3",
+      "audioHashUk": "f3c17b"
+    },
+    {
+      "id": "c100_0052",
+      "deckId": "challenge_100",
+      "word": "figure",
+      "syllables": [
+        "fig",
+        "ure"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈfɪɡjɝ/",
+      "ipaUs": "/ˈfɪɡjɝ/",
+      "ipaUk": "/fˈɪɡɐ/",
+      "meaning": "n. 数字；价格",
+      "distractors": [
+        "n. 发行；问题",
+        "n. 结果；成绩",
+        "n. 会议；委员会"
+      ],
+      "mnemonic": "fig塑形+ure=数字人物",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0052_287e42.mp3",
+      "audioHash": "287e42",
+      "audioFileUs": "c100_0052_287e42.mp3",
+      "audioHashUs": "287e42",
+      "audioFileUk": "c100_0052_98afb2.mp3",
+      "audioHashUk": "98afb2"
+    },
+    {
+      "id": "c100_0053",
+      "deckId": "challenge_100",
+      "word": "society",
+      "syllables": [
+        "so",
+        "ci",
+        "ety"
+      ],
+      "stressIndex": 1,
+      "ipa": "/səˈsaɪəti/",
+      "ipaUs": "/səˈsaɪəti/",
+      "ipaUk": "/səsˈaɪəti/",
+      "meaning": "n. 社会；社交界",
+      "distractors": [
+        "n. 世纪；百年",
+        "n. 列；线",
+        "n. 决定；决心"
+      ],
+      "mnemonic": "soc社会+ety=社会群体",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0053_f8cf3b.mp3",
+      "audioHash": "f8cf3b",
+      "audioFileUs": "c100_0053_f8cf3b.mp3",
+      "audioHashUs": "f8cf3b",
+      "audioFileUk": "c100_0053_3424b8.mp3",
+      "audioHashUk": "3424b8"
+    },
+    {
+      "id": "c100_0054",
+      "deckId": "challenge_100",
+      "word": "centre",
+      "syllables": [
+        "cen",
+        "tre"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈsɛntɝ/",
+      "ipaUs": "/ˈsɛntɝ/",
+      "ipaUk": "/sˈɛntɐ/",
+      "meaning": "n. 中心；中心点",
+      "distractors": [
+        "n. 州；状态",
+        "n. 位置；地位",
+        "n. 视野；风景"
+      ],
+      "mnemonic": "cent中心+re=中心",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0054_d34435.mp3",
+      "audioHash": "d34435",
+      "audioFileUs": "c100_0054_d34435.mp3",
+      "audioHashUs": "d34435",
+      "audioFileUk": "c100_0054_0fe7b4.mp3",
+      "audioHashUk": "0fe7b4"
+    },
+    {
+      "id": "c100_0055",
+      "deckId": "challenge_100",
+      "word": "police",
+      "syllables": [
+        "po",
+        "lice"
+      ],
+      "stressIndex": 0,
+      "ipa": "/pəˈɫis/",
+      "ipaUs": "/pəˈɫis/",
+      "ipaUk": "/pəlˈiːs/",
+      "meaning": "n. 警察；警察当局",
+      "distractors": [
+        "n. 主要部分；干线",
+        "n. 法院；庭院",
+        "n. 教育；训练"
+      ],
+      "mnemonic": "pol政+c走e=警察",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0055_f9e7de.mp3",
+      "audioHash": "f9e7de",
+      "audioFileUs": "c100_0055_f9e7de.mp3",
+      "audioHashUs": "f9e7de",
+      "audioFileUk": "c100_0055_6862ce.mp3",
+      "audioHashUk": "6862ce"
+    },
+    {
+      "id": "c100_0056",
+      "deckId": "challenge_100",
+      "word": "lose",
+      "syllables": [
+        "lose"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɫuz/",
+      "ipaUs": "/ˈɫuz/",
+      "ipaUk": "/lˈuːz/",
+      "meaning": "v. 遗失；损失",
+      "distractors": [
+        "v. 包括；使陷于",
+        "v. 需要；命令",
+        "v. 继续；延续"
+      ],
+      "mnemonic": "lose失去，输掉迷路",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0056_2b3d78.mp3",
+      "audioHash": "2b3d78",
+      "audioFileUs": "c100_0056_2b3d78.mp3",
+      "audioHashUs": "2b3d78",
+      "audioFileUk": "c100_0056_d48c49.mp3",
+      "audioHashUk": "d48c49"
+    },
+    {
+      "id": "c100_0057",
+      "deckId": "challenge_100",
+      "word": "add",
+      "syllables": [
+        "add"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈæd/",
+      "ipaUs": "/ˈæd/",
+      "ipaUk": "/ˈæd/",
+      "meaning": "v. 增加；添加",
+      "distractors": [
+        "v. 包括；使陷于",
+        "v. 提供；供应",
+        "v. 保持；逗留"
+      ],
+      "mnemonic": "add添加，做加法",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0057_4912db.mp3",
+      "audioHash": "4912db",
+      "audioFileUs": "c100_0057_4912db.mp3",
+      "audioHashUs": "4912db",
+      "audioFileUk": "c100_0057_bf75bd.mp3",
+      "audioHashUk": "bf75bd"
+    },
+    {
+      "id": "c100_0058",
+      "deckId": "challenge_100",
+      "word": "probably",
+      "syllables": [
+        "prob",
+        "a",
+        "bly"
+      ],
+      "stressIndex": 2,
+      "ipa": "/ˈpɹɑbəˌbɫi/",
+      "ipaUs": "/ˈpɹɑbəˌbɫi/",
+      "ipaUk": "/pɹˈɒbəbli/",
+      "meaning": "adv. 大概；或许",
+      "distractors": [
+        "adv. 然而；无论如何",
+        "adv. 也许；大概",
+        "adv. 事实上；竟然"
+      ],
+      "mnemonic": "prob可+ably=大概",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0058_119f41.mp3",
+      "audioHash": "119f41",
+      "audioFileUs": "c100_0058_119f41.mp3",
+      "audioHashUs": "119f41",
+      "audioFileUk": "c100_0058_f05589.mp3",
+      "audioHashUk": "f05589"
+    },
+    {
+      "id": "c100_0059",
+      "deckId": "challenge_100",
+      "word": "available",
+      "syllables": [
+        "avail",
+        "able"
+      ],
+      "stressIndex": 0,
+      "ipa": "/əˈveɪɫəbəɫ/",
+      "ipaUs": "/əˈveɪɫəbəɫ/",
+      "ipaUk": "/ɐvˈeɪləbəl/",
+      "meaning": "adj. 可利用的；可获得的",
+      "distractors": [
+        "adj. 有可能的；合适的",
+        "adj. 真的；真实的",
+        "adj. 地方性的；当地的"
+      ],
+      "mnemonic": "avail有用+able=可获得",
+      "thresholdMs": 4320,
+      "audioFile": "c100_0059_ce50b8.mp3",
+      "audioHash": "ce50b8",
+      "audioFileUs": "c100_0059_ce50b8.mp3",
+      "audioHashUs": "ce50b8",
+      "audioFileUk": "c100_0059_3a1673.mp3",
+      "audioHashUk": "3a1673"
+    },
+    {
+      "id": "c100_0060",
+      "deckId": "challenge_100",
+      "word": "community",
+      "syllables": [
+        "com",
+        "mu",
+        "ni",
+        "ty"
+      ],
+      "stressIndex": 1,
+      "ipa": "/kəmˈjunəti/",
+      "ipaUs": "/kəmˈjunəti/",
+      "ipaUk": "/kəmjˈuːnɪtˌi/",
+      "meaning": "n. 社区；公众",
+      "distractors": [
+        "n. 部长；牧师",
+        "n. 兴趣；嗜好",
+        "n. 伸出；延伸"
+      ],
+      "mnemonic": "com共+mun服务=社区",
+      "thresholdMs": 4320,
+      "audioFile": "c100_0060_0ee0a8.mp3",
+      "audioHash": "0ee0a8",
+      "audioFileUs": "c100_0060_0ee0a8.mp3",
+      "audioHashUs": "0ee0a8",
+      "audioFileUk": "c100_0060_e11edf.mp3",
+      "audioHashUk": "e11edf"
+    },
+    {
+      "id": "c100_0061",
+      "deckId": "challenge_100",
+      "word": "control",
+      "syllables": [
+        "con",
+        "trol"
+      ],
+      "stressIndex": 0,
+      "ipa": "/kənˈtɹoʊɫ/",
+      "ipaUs": "/kənˈtɹoʊɫ/",
+      "ipaUk": "/kəntɹˈəʊl/",
+      "meaning": "n. 控制；管理",
+      "distractors": [
+        "n. 系统；体系",
+        "n. 行动；行为",
+        "n. 事实；真实性"
+      ],
+      "mnemonic": "con共+trol滚=控制",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0061_d05a2a.mp3",
+      "audioHash": "d05a2a",
+      "audioFileUs": "c100_0061_d05a2a.mp3",
+      "audioHashUs": "d05a2a",
+      "audioFileUk": "c100_0061_ca467a.mp3",
+      "audioHashUk": "ca467a"
+    },
+    {
+      "id": "c100_0062",
+      "deckId": "challenge_100",
+      "word": "action",
+      "syllables": [
+        "ac",
+        "tion"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈækʃən/",
+      "ipaUs": "/ˈækʃən/",
+      "ipaUk": "/ˈækʃən/",
+      "meaning": "n. 行动；活动",
+      "distractors": [
+        "n. 水平；水准",
+        "n. 较少；较小",
+        "n. 术语；专有名词"
+      ],
+      "mnemonic": "act行动+ion=动作",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0062_cd4ea9.mp3",
+      "audioHash": "cd4ea9",
+      "audioFileUs": "c100_0062_cd4ea9.mp3",
+      "audioHashUs": "cd4ea9",
+      "audioFileUk": "c100_0062_35c6cd.mp3",
+      "audioHashUk": "35c6cd"
+    },
+    {
+      "id": "c100_0063",
+      "deckId": "challenge_100",
+      "word": "issue",
+      "syllables": [
+        "is",
+        "sue"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɪʃu/",
+      "ipaUs": "/ˈɪʃu/",
+      "ipaUk": "/ˈɪʃuː/",
+      "meaning": "n. 发行；问题",
+      "distractors": [
+        "n. 事实；真实性",
+        "n. 权力；当权者",
+        "n. 兴趣；嗜好"
+      ],
+      "mnemonic": "issue发行，议题推出",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0063_8cd993.mp3",
+      "audioHash": "8cd993",
+      "audioFileUs": "c100_0063_8cd993.mp3",
+      "audioHashUs": "8cd993",
+      "audioFileUk": "c100_0063_7b7b1a.mp3",
+      "audioHashUk": "7b7b1a"
+    },
+    {
+      "id": "c100_0064",
+      "deckId": "challenge_100",
+      "word": "process",
+      "syllables": [
+        "process"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈpɹɑˌsɛs/",
+      "ipaUs": "/ˈpɹɑˌsɛs/",
+      "ipaUk": "/pɹˈəʊsɛs/",
+      "meaning": "n. 程序；进行",
+      "distractors": [
+        "n. 铅；铅条",
+        "n. 战争；战争状态",
+        "n. 队；组"
+      ],
+      "mnemonic": "pro向前+cess走=过程",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0064_88639c.mp3",
+      "audioHash": "88639c",
+      "audioFileUs": "c100_0064_88639c.mp3",
+      "audioHashUs": "88639c",
+      "audioFileUk": "c100_0064_ab9652.mp3",
+      "audioHashUk": "ab9652"
+    },
+    {
+      "id": "c100_0065",
+      "deckId": "challenge_100",
+      "word": "remain",
+      "syllables": [
+        "re",
+        "main"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ɹiˈmeɪn/",
+      "ipaUs": "/ɹiˈmeɪn/",
+      "ipaUk": "/ɹɪmˈeɪn/",
+      "meaning": "v. 保持；逗留",
+      "distractors": [
+        "v. 包括；使陷于",
+        "v. 赢得；打胜",
+        "v. 需要；命令"
+      ],
+      "mnemonic": "re再+main留=保持剩余",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0065_1dbc3c.mp3",
+      "audioHash": "1dbc3c",
+      "audioFileUs": "c100_0065_1dbc3c.mp3",
+      "audioHashUs": "1dbc3c",
+      "audioFileUk": "c100_0065_fdc78c.mp3",
+      "audioHashUk": "fdc78c"
+    },
+    {
+      "id": "c100_0066",
+      "deckId": "challenge_100",
+      "word": "position",
+      "syllables": [
+        "po",
+        "si",
+        "tion"
+      ],
+      "stressIndex": 1,
+      "ipa": "/pəˈzɪʃən/",
+      "ipaUs": "/pəˈzɪʃən/",
+      "ipaUk": "/pəzˈɪʃən/",
+      "meaning": "n. 位置；地位",
+      "distractors": [
+        "n. 勤劳；工业",
+        "n. 区域；面积",
+        "n. 生意；事情"
+      ],
+      "mnemonic": "pos放+ition=位置",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0066_29799f.mp3",
+      "audioHash": "29799f",
+      "audioFileUs": "c100_0066_29799f.mp3",
+      "audioHashUs": "29799f",
+      "audioFileUk": "c100_0066_290820.mp3",
+      "audioHashUk": "290820"
+    },
+    {
+      "id": "c100_0067",
+      "deckId": "challenge_100",
+      "word": "course",
+      "syllables": [
+        "course"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈkɔɹs/",
+      "ipaUs": "/ˈkɔɹs/",
+      "ipaUk": "/kˈɔːs/",
+      "meaning": "n. 课程；路线",
+      "distractors": [
+        "n. 教堂；礼拜",
+        "n. 伸出；延伸",
+        "n. 世纪；百年"
+      ],
+      "mnemonic": "course课程，航线过程",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0067_5d8322.mp3",
+      "audioHash": "5d8322",
+      "audioFileUs": "c100_0067_5d8322.mp3",
+      "audioHashUs": "5d8322",
+      "audioFileUk": "c100_0067_cdb13e.mp3",
+      "audioHashUk": "cdb13e"
+    },
+    {
+      "id": "c100_0068",
+      "deckId": "challenge_100",
+      "word": "education",
+      "syllables": [
+        "ed",
+        "u",
+        "ca",
+        "tion"
+      ],
+      "stressIndex": 2,
+      "ipa": "/ˌɛdʒəˈkeɪʃən/",
+      "ipaUs": "/ˌɛdʒəˈkeɪʃən/",
+      "ipaUk": "/ˌɛdʒuːkˈeɪʃən/",
+      "meaning": "n. 教育；训练",
+      "distractors": [
+        "n. 伸出；延伸",
+        "n. 结果；成绩",
+        "n. 战争；战争状态"
+      ],
+      "mnemonic": "e出+duc引导=教育",
+      "thresholdMs": 4320,
+      "audioFile": "c100_0068_57a0f3.mp3",
+      "audioHash": "57a0f3",
+      "audioFileUs": "c100_0068_57a0f3.mp3",
+      "audioHashUs": "57a0f3",
+      "audioFileUk": "c100_0068_a72f04.mp3",
+      "audioHashUk": "a72f04"
+    },
+    {
+      "id": "c100_0069",
+      "deckId": "challenge_100",
+      "word": "actually",
+      "syllables": [
+        "ac",
+        "tu",
+        "al",
+        "ly"
+      ],
+      "stressIndex": 1,
+      "ipa": "/ˈækˌtʃuəɫi/",
+      "ipaUs": "/ˈækˌtʃuəɫi/",
+      "ipaUk": "/ˈæktʃuːəli/",
+      "meaning": "adv. 事实上；竟然",
+      "distractors": [
+        "adv. 然而；无论如何",
+        "adv. 几乎",
+        "adv. 以后；随后"
+      ],
+      "mnemonic": "act实+ually=事实上",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0069_a11ec8.mp3",
+      "audioHash": "a11ec8",
+      "audioFileUs": "c100_0069_a11ec8.mp3",
+      "audioHashUs": "a11ec8",
+      "audioFileUk": "c100_0069_cd9da3.mp3",
+      "audioHashUk": "cd9da3"
+    },
+    {
+      "id": "c100_0070",
+      "deckId": "challenge_100",
+      "word": "type",
+      "syllables": [
+        "type"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈtaɪp/",
+      "ipaUs": "/ˈtaɪp/",
+      "ipaUk": "/tˈaɪp/",
+      "meaning": "n. 类型；样式",
+      "distractors": [
+        "n. 力；体力",
+        "n. 行动；活动",
+        "n. 中心；中心点"
+      ],
+      "mnemonic": "type类型，打字铸字",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0070_27c92d.mp3",
+      "audioHash": "27c92d",
+      "audioFileUs": "c100_0070_27c92d.mp3",
+      "audioHashUs": "27c92d",
+      "audioFileUk": "c100_0070_e0450d.mp3",
+      "audioHashUk": "e0450d"
+    },
+    {
+      "id": "c100_0071",
+      "deckId": "challenge_100",
+      "word": "research",
+      "syllables": [
+        "re",
+        "search"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɹisɝtʃ/",
+      "ipaUs": "/ˈɹisɝtʃ/",
+      "ipaUk": "/ɹɪsˈɜːtʃ/",
+      "meaning": "n. 研究；调查",
+      "distractors": [
+        "n. 州；状态",
+        "n. 部分；局部",
+        "n. 一般；将军"
+      ],
+      "mnemonic": "re再+search找=研究",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0071_d38014.mp3",
+      "audioHash": "d38014",
+      "audioFileUs": "c100_0071_d38014.mp3",
+      "audioHashUs": "d38014",
+      "audioFileUk": "c100_0071_5725a1.mp3",
+      "audioHashUk": "5725a1"
+    },
+    {
+      "id": "c100_0072",
+      "deckId": "challenge_100",
+      "word": "value",
+      "syllables": [
+        "val",
+        "ue"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈvæɫju/",
+      "ipaUs": "/ˈvæɫju/",
+      "ipaUk": "/vˈæljuː/",
+      "meaning": "n. 价值；价格",
+      "distractors": [
+        "n. 世纪；百年",
+        "n. 部长；牧师",
+        "n. 类型；样式"
+      ],
+      "mnemonic": "value价值，重视珍惜",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0072_faa5ca.mp3",
+      "audioHash": "faa5ca",
+      "audioFileUs": "c100_0072_faa5ca.mp3",
+      "audioHashUs": "faa5ca",
+      "audioFileUk": "c100_0072_bf84fc.mp3",
+      "audioHashUk": "bf84fc"
+    },
+    {
+      "id": "c100_0073",
+      "deckId": "challenge_100",
+      "word": "force",
+      "syllables": [
+        "force"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈfɔɹs/",
+      "ipaUs": "/ˈfɔɹs/",
+      "ipaUk": "/fˈɔːs/",
+      "meaning": "n. 力量；武力",
+      "distractors": [
+        "n. 程序；进行",
+        "n. 发行；问题",
+        "n. 教育；训练"
+      ],
+      "mnemonic": "force力量，强迫迫使",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0073_3f4a84.mp3",
+      "audioHash": "3f4a84",
+      "audioFileUs": "c100_0073_3f4a84.mp3",
+      "audioHashUs": "3f4a84",
+      "audioFileUk": "c100_0073_8acb5d.mp3",
+      "audioHashUk": "8acb5d"
+    },
+    {
+      "id": "c100_0074",
+      "deckId": "challenge_100",
+      "word": "act",
+      "syllables": [
+        "act"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈækt/",
+      "ipaUs": "/ˈækt/",
+      "ipaUk": "/ˈækt/",
+      "meaning": "n. 行动；行为",
+      "distractors": [
+        "n. 教堂；礼拜",
+        "n. 法院；庭院",
+        "n. 程序；进行"
+      ],
+      "mnemonic": "act行动，扮演法案",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0074_e31270.mp3",
+      "audioHash": "e31270",
+      "audioFileUs": "c100_0074_e31270.mp3",
+      "audioHashUs": "e31270",
+      "audioFileUk": "c100_0074_f8403e.mp3",
+      "audioHashUk": "f8403e"
+    },
+    {
+      "id": "c100_0075",
+      "deckId": "challenge_100",
+      "word": "main",
+      "syllables": [
+        "main"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈmeɪn/",
+      "ipaUs": "/ˈmeɪn/",
+      "ipaUk": "/mˈeɪn/",
+      "meaning": "n. 主要部分；干线",
+      "distractors": [
+        "n. 部分；局部",
+        "n. 伸出；延伸",
+        "n. 经历；经验"
+      ],
+      "mnemonic": "main主要，干线主体",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0075_5ab699.mp3",
+      "audioHash": "5ab699",
+      "audioFileUs": "c100_0075_5ab699.mp3",
+      "audioHashUs": "5ab699",
+      "audioFileUk": "c100_0075_156c15.mp3",
+      "audioHashUk": "156c15"
+    },
+    {
+      "id": "c100_0076",
+      "deckId": "challenge_100",
+      "word": "less",
+      "syllables": [
+        "less"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɫɛs/",
+      "ipaUs": "/ˈɫɛs/",
+      "ipaUk": "/lˈɛs/",
+      "meaning": "n. 较少；较小",
+      "distractors": [
+        "n. 教堂；礼拜",
+        "n. 一般；将军",
+        "n. 研究；调查"
+      ],
+      "mnemonic": "less更少，不及减",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0076_76f0ac.mp3",
+      "audioHash": "76f0ac",
+      "audioFileUs": "c100_0076_76f0ac.mp3",
+      "audioHashUs": "76f0ac",
+      "audioFileUk": "c100_0076_6032f6.mp3",
+      "audioHashUk": "6032f6"
+    },
+    {
+      "id": "c100_0077",
+      "deckId": "challenge_100",
+      "word": "decision",
+      "syllables": [
+        "de",
+        "ci",
+        "sion"
+      ],
+      "stressIndex": 1,
+      "ipa": "/dɪˈsɪʒən/",
+      "ipaUs": "/dɪˈsɪʒən/",
+      "ipaUk": "/dɪsˈɪʒən/",
+      "meaning": "n. 决定；决心",
+      "distractors": [
+        "n. 部长；牧师",
+        "n. 会议；委员会",
+        "n. 主修课；成年人"
+      ],
+      "mnemonic": "de下+cis切=决定",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0077_e6e36b.mp3",
+      "audioHash": "e6e36b",
+      "audioFileUs": "c100_0077_e6e36b.mp3",
+      "audioHashUs": "e6e36b",
+      "audioFileUk": "c100_0077_5c946f.mp3",
+      "audioHashUk": "5c946f"
+    },
+    {
+      "id": "c100_0078",
+      "deckId": "challenge_100",
+      "word": "industry",
+      "syllables": [
+        "in",
+        "dus",
+        "try"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɪndəstɹi/",
+      "ipaUs": "/ˈɪndəstɹi/",
+      "ipaUk": "/ˈɪndʌstɹˌi/",
+      "meaning": "n. 勤劳；工业",
+      "distractors": [
+        "n. 活动；行动",
+        "n. 行动；活动",
+        "n. 情况；条件"
+      ],
+      "mnemonic": "ind内+stry勤=工业",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0078_f4c37a.mp3",
+      "audioHash": "f4c37a",
+      "audioFileUs": "c100_0078_f4c37a.mp3",
+      "audioHashUs": "f4c37a",
+      "audioFileUk": "c100_0078_a432bc.mp3",
+      "audioHashUk": "a432bc"
+    },
+    {
+      "id": "c100_0079",
+      "deckId": "challenge_100",
+      "word": "patient",
+      "syllables": [
+        "pa",
+        "tient"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈpeɪʃənt/",
+      "ipaUs": "/ˈpeɪʃənt/",
+      "ipaUk": "/pˈeɪʃənt/",
+      "meaning": "n. 病人；承受者",
+      "distractors": [
+        "n. 位置；地位",
+        "n. 内部；里头",
+        "n. 决定；决心"
+      ],
+      "mnemonic": "pat忍+ient人=病人耐心",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0079_95eaba.mp3",
+      "audioHash": "95eaba",
+      "audioFileUs": "c100_0079_95eaba.mp3",
+      "audioHashUs": "95eaba",
+      "audioFileUk": "c100_0079_7aca1b.mp3",
+      "audioHashUk": "7aca1b"
+    },
+    {
+      "id": "c100_0080",
+      "deckId": "challenge_100",
+      "word": "win",
+      "syllables": [
+        "win"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈwɪn/",
+      "ipaUs": "/ˈwɪn/",
+      "ipaUk": "/wˈɪn/",
+      "meaning": "v. 赢得；打胜",
+      "distractors": [
+        "v. 考虑；思考",
+        "v. 跟随；沿行",
+        "v. 继续；延续"
+      ],
+      "mnemonic": "win赢，获胜胜利",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0080_419f93.mp3",
+      "audioHash": "419f93",
+      "audioFileUs": "c100_0080_419f93.mp3",
+      "audioHashUs": "419f93",
+      "audioFileUk": "c100_0080_655c48.mp3",
+      "audioHashUk": "655c48"
+    },
+    {
+      "id": "c100_0081",
+      "deckId": "challenge_100",
+      "word": "major",
+      "syllables": [
+        "ma",
+        "jor"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈmeɪdʒɝ/",
+      "ipaUs": "/ˈmeɪdʒɝ/",
+      "ipaUk": "/mˈeɪdʒɐ/",
+      "meaning": "n. 主修课；成年人",
+      "distractors": [
+        "n. 发行；问题",
+        "n. 课程；路线",
+        "n. 比率；率"
+      ],
+      "mnemonic": "major较大，主修专业",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0081_23c1bf.mp3",
+      "audioHash": "23c1bf",
+      "audioFileUs": "c100_0081_23c1bf.mp3",
+      "audioHashUs": "23c1bf",
+      "audioFileUk": "c100_0081_c709ee.mp3",
+      "audioHashUk": "c709ee"
+    },
+    {
+      "id": "c100_0082",
+      "deckId": "challenge_100",
+      "word": "church",
+      "syllables": [
+        "church"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈtʃɝtʃ/",
+      "ipaUs": "/ˈtʃɝtʃ/",
+      "ipaUk": "/tʃˈɜːtʃ/",
+      "meaning": "n. 教堂；礼拜",
+      "distractors": [
+        "n. 感应；感觉",
+        "n. 一般；将军",
+        "n. 部分；局部"
+      ],
+      "mnemonic": "church教堂，教会",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0082_6a6d1a.mp3",
+      "audioHash": "6a6d1a",
+      "audioFileUs": "c100_0082_6a6d1a.mp3",
+      "audioHashUs": "6a6d1a",
+      "audioFileUk": "c100_0082_cc58cd.mp3",
+      "audioHashUk": "cc58cd"
+    },
+    {
+      "id": "c100_0083",
+      "deckId": "challenge_100",
+      "word": "describe",
+      "syllables": [
+        "de",
+        "scribe"
+      ],
+      "stressIndex": 0,
+      "ipa": "/dɪsˈkɹaɪb/",
+      "ipaUs": "/dɪsˈkɹaɪb/",
+      "ipaUk": "/dɪskɹˈaɪb/",
+      "meaning": "v. 描述；描绘",
+      "distractors": [
+        "v. 提供；供应",
+        "v. 包括；使陷于",
+        "v. 跟随；沿行"
+      ],
+      "mnemonic": "de下+scribe写=描述",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0083_e841f6.mp3",
+      "audioHash": "e841f6",
+      "audioFileUs": "c100_0083_e841f6.mp3",
+      "audioHashUs": "e841f6",
+      "audioFileUk": "c100_0083_cd7440.mp3",
+      "audioHashUk": "cd7440"
+    },
+    {
+      "id": "c100_0084",
+      "deckId": "challenge_100",
+      "word": "condition",
+      "syllables": [
+        "con",
+        "di",
+        "tion"
+      ],
+      "stressIndex": 1,
+      "ipa": "/kənˈdɪʃən/",
+      "ipaUs": "/kənˈdɪʃən/",
+      "ipaUk": "/kəndˈɪʃən/",
+      "meaning": "n. 情况；条件",
+      "distractors": [
+        "n. 一般；将军",
+        "n. 行动；活动",
+        "n. 点；小数点"
+      ],
+      "mnemonic": "con共+dition说=条件",
+      "thresholdMs": 4320,
+      "audioFile": "c100_0084_1b4e83.mp3",
+      "audioHash": "1b4e83",
+      "audioFileUs": "c100_0084_1b4e83.mp3",
+      "audioHashUs": "1b4e83",
+      "audioFileUk": "c100_0084_b4b8e0.mp3",
+      "audioHashUk": "b4b8e0"
+    },
+    {
+      "id": "c100_0085",
+      "deckId": "challenge_100",
+      "word": "economic",
+      "syllables": [
+        "eco",
+        "nom",
+        "ic"
+      ],
+      "stressIndex": 1,
+      "ipa": "/ˌɛkəˈnɑmɪk/",
+      "ipaUs": "/ˌɛkəˈnɑmɪk/",
+      "ipaUk": "/ˌiːkənˈɒmɪk/",
+      "meaning": "adj. 经济上的；实用的",
+      "distractors": [
+        "adj. 国家的；国立的",
+        "adj. 社会的；群居的",
+        "adj. 政治的；政治上的"
+      ],
+      "mnemonic": "eco经济+mic=经济的",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0085_bc0eb4.mp3",
+      "audioHash": "bc0eb4",
+      "audioFileUs": "c100_0085_bc0eb4.mp3",
+      "audioHashUs": "bc0eb4",
+      "audioFileUk": "c100_0085_3a1e1a.mp3",
+      "audioHashUk": "3a1e1a"
+    },
+    {
+      "id": "c100_0086",
+      "deckId": "challenge_100",
+      "word": "reach",
+      "syllables": [
+        "reach"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɹitʃ/",
+      "ipaUs": "/ˈɹitʃ/",
+      "ipaUk": "/ɹˈiːtʃ/",
+      "meaning": "n. 伸出；延伸",
+      "distractors": [
+        "n. 位置；地位",
+        "n. 公众；民众",
+        "n. 时期；节段"
+      ],
+      "mnemonic": "reach够到，延伸达成",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0086_76426a.mp3",
+      "audioHash": "76426a",
+      "audioFileUs": "c100_0086_76426a.mp3",
+      "audioHashUs": "76426a",
+      "audioFileUk": "c100_0086_a9735c.mp3",
+      "audioHashUk": "a9735c"
+    },
+    {
+      "id": "c100_0087",
+      "deckId": "challenge_100",
+      "word": "upon",
+      "syllables": [
+        "up",
+        "on"
+      ],
+      "stressIndex": 0,
+      "ipa": "/əˈpɑn/",
+      "ipaUs": "/əˈpɑn/",
+      "ipaUk": "/əpˈɒn/",
+      "meaning": "prep. 在...之上；迫近",
+      "distractors": [
+        "prep. 反对；对着",
+        "prep. 关于",
+        "prep. 沿着"
+      ],
+      "mnemonic": "up在上+on=在…之上",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0087_938be0.mp3",
+      "audioHash": "938be0",
+      "audioFileUs": "c100_0087_938be0.mp3",
+      "audioHashUs": "938be0",
+      "audioFileUk": "c100_0087_122028.mp3",
+      "audioHashUk": "122028"
+    },
+    {
+      "id": "c100_0088",
+      "deckId": "challenge_100",
+      "word": "century",
+      "syllables": [
+        "cen",
+        "tu",
+        "ry"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈsɛntʃɝi/",
+      "ipaUs": "/ˈsɛntʃɝi/",
+      "ipaUk": "/sˈɛntʃəɹi/",
+      "meaning": "n. 世纪；百年",
+      "distractors": [
+        "n. 勤劳；工业",
+        "n. 州；状态",
+        "n. 会议；委员会"
+      ],
+      "mnemonic": "cent百+ury=世纪百年",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0088_131264.mp3",
+      "audioHash": "131264",
+      "audioFileUs": "c100_0088_131264.mp3",
+      "audioHashUs": "131264",
+      "audioFileUk": "c100_0088_b1a9f3.mp3",
+      "audioHashUk": "b1a9f3"
+    },
+    {
+      "id": "c100_0089",
+      "deckId": "challenge_100",
+      "word": "therefore",
+      "syllables": [
+        "there",
+        "fore"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈðɛɹˌfɔɹ/",
+      "ipaUs": "/ˈðɛɹˌfɔɹ/",
+      "ipaUk": "/ðˈeəfɔː/",
+      "meaning": "adv. 因此；所以",
+      "distractors": [
+        "adv. 大概；或许",
+        "adv. 已经",
+        "adv. 事实上；竟然"
+      ],
+      "mnemonic": "there那里+fore前=因此",
+      "thresholdMs": 4320,
+      "audioFile": "c100_0089_1ed879.mp3",
+      "audioHash": "1ed879",
+      "audioFileUs": "c100_0089_1ed879.mp3",
+      "audioHashUs": "1ed879",
+      "audioFileUk": "c100_0089_c62f1f.mp3",
+      "audioHashUk": "c62f1f"
+    },
+    {
+      "id": "c100_0090",
+      "deckId": "challenge_100",
+      "word": "section",
+      "syllables": [
+        "sec",
+        "tion"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈsɛkʃən/",
+      "ipaUs": "/ˈsɛkʃən/",
+      "ipaUk": "/sˈɛkʃən/",
+      "meaning": "n. 区段；部分",
+      "distractors": [
+        "n. 战争；战争状态",
+        "n. 感应；感觉",
+        "n. 力量；武力"
+      ],
+      "mnemonic": "sect切+ion=部分区段",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0090_877847.mp3",
+      "audioHash": "877847",
+      "audioFileUs": "c100_0090_877847.mp3",
+      "audioHashUs": "877847",
+      "audioFileUk": "c100_0090_987418.mp3",
+      "audioHashUk": "987418"
+    },
+    {
+      "id": "c100_0091",
+      "deckId": "challenge_100",
+      "word": "activity",
+      "syllables": [
+        "ac",
+        "tiv",
+        "i",
+        "ty"
+      ],
+      "stressIndex": 1,
+      "ipa": "/ækˈtɪvəti/",
+      "ipaUs": "/ækˈtɪvəti/",
+      "ipaUk": "/æktˈɪvɪti/",
+      "meaning": "n. 活动；行动",
+      "distractors": [
+        "n. 伸出；延伸",
+        "n. 课程；路线",
+        "n. 时期；节段"
+      ],
+      "mnemonic": "act动+ivity=活动",
+      "thresholdMs": 4140,
+      "audioFile": "c100_0091_201226.mp3",
+      "audioHash": "201226",
+      "audioFileUs": "c100_0091_201226.mp3",
+      "audioHashUs": "201226",
+      "audioFileUk": "c100_0091_706577.mp3",
+      "audioHashUk": "706577"
+    },
+    {
+      "id": "c100_0092",
+      "deckId": "challenge_100",
+      "word": "death",
+      "syllables": [
+        "death"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈdɛθ/",
+      "ipaUs": "/ˈdɛθ/",
+      "ipaUk": "/dˈɛθ/",
+      "meaning": "n. 死亡",
+      "distractors": [
+        "n. 部分；局部",
+        "n. 公众；民众",
+        "n. 研究；调查"
+      ],
+      "mnemonic": "death死亡，终结",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0092_e61e15.mp3",
+      "audioHash": "e61e15",
+      "audioFileUs": "c100_0092_e61e15.mp3",
+      "audioHashUs": "e61e15",
+      "audioFileUk": "c100_0092_bbde1f.mp3",
+      "audioHashUk": "bbde1f"
+    },
+    {
+      "id": "c100_0093",
+      "deckId": "challenge_100",
+      "word": "sense",
+      "syllables": [
+        "sense"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈsɛns/",
+      "ipaUs": "/ˈsɛns/",
+      "ipaUk": "/sˈɛns/",
+      "meaning": "n. 感应；感觉",
+      "distractors": [
+        "n. 结果；成绩",
+        "n. 行动；活动",
+        "n. 战争；战争状态"
+      ],
+      "mnemonic": "sense感觉，意义理智",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0093_991ffa.mp3",
+      "audioHash": "991ffa",
+      "audioFileUs": "c100_0093_991ffa.mp3",
+      "audioHashUs": "991ffa",
+      "audioFileUk": "c100_0093_c129e9.mp3",
+      "audioHashUk": "c129e9"
+    },
+    {
+      "id": "c100_0094",
+      "deckId": "challenge_100",
+      "word": "involve",
+      "syllables": [
+        "in",
+        "volve"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˌɪnˈvɑɫv/",
+      "ipaUs": "/ˌɪnˈvɑɫv/",
+      "ipaUk": "/ɪnvˈɒlv/",
+      "meaning": "v. 包括；使陷于",
+      "distractors": [
+        "v. 赢得；打胜",
+        "v. 继续；延续",
+        "v. 跟随；沿行"
+      ],
+      "mnemonic": "in入+volve卷=涉及",
+      "thresholdMs": 3960,
+      "audioFile": "c100_0094_93cb4b.mp3",
+      "audioHash": "93cb4b",
+      "audioFileUs": "c100_0094_93cb4b.mp3",
+      "audioHashUs": "93cb4b",
+      "audioFileUk": "c100_0094_5fda6b.mp3",
+      "audioHashUk": "5fda6b"
+    },
+    {
+      "id": "c100_0095",
+      "deckId": "challenge_100",
+      "word": "sort",
+      "syllables": [
+        "sort"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈsɔɹt/",
+      "ipaUs": "/ˈsɔɹt/",
+      "ipaUk": "/sˈɔːt/",
+      "meaning": "n. 种类；方式",
+      "distractors": [
+        "n. 位置；地位",
+        "n. 类型；样式",
+        "n. 术语；专有名词"
+      ],
+      "mnemonic": "sort分类，种类整理",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0095_fd375a.mp3",
+      "audioHash": "fd375a",
+      "audioFileUs": "c100_0095_fd375a.mp3",
+      "audioHashUs": "fd375a",
+      "audioFileUk": "c100_0095_206648.mp3",
+      "audioHashUk": "206648"
+    },
+    {
+      "id": "c100_0096",
+      "deckId": "challenge_100",
+      "word": "likely",
+      "syllables": [
+        "like",
+        "ly"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɫaɪkɫi/",
+      "ipaUs": "/ˈɫaɪkɫi/",
+      "ipaUk": "/lˈaɪkli/",
+      "meaning": "adj. 有可能的；合适的",
+      "distractors": [
+        "adj. 政治的；政治上的",
+        "adj. 经济上的；实用的",
+        "adj. 可利用的；可获得的"
+      ],
+      "mnemonic": "like像+ly=很可能",
+      "thresholdMs": 3780,
+      "audioFile": "c100_0096_79e4ac.mp3",
+      "audioHash": "79e4ac",
+      "audioFileUs": "c100_0096_79e4ac.mp3",
+      "audioHashUs": "79e4ac",
+      "audioFileUk": "c100_0096_f6e096.mp3",
+      "audioHashUk": "f6e096"
+    },
+    {
+      "id": "c100_0097",
+      "deckId": "challenge_100",
+      "word": "staff",
+      "syllables": [
+        "staff"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈstæf/",
+      "ipaUs": "/ˈstæf/",
+      "ipaUk": "/stˈɑːf/",
+      "meaning": "n. 全体人员；工作班子",
+      "distractors": [
+        "n. 警察；警察当局",
+        "n. 社会；社交界",
+        "n. 主修课；成年人"
+      ],
+      "mnemonic": "staff职员，手杖支撑",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0097_709761.mp3",
+      "audioHash": "709761",
+      "audioFileUs": "c100_0097_709761.mp3",
+      "audioHashUs": "709761",
+      "audioFileUk": "c100_0097_293793.mp3",
+      "audioHashUk": "293793"
+    },
+    {
+      "id": "c100_0098",
+      "deckId": "challenge_100",
+      "word": "real",
+      "syllables": [
+        "re",
+        "al"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈɹiɫ/",
+      "ipaUs": "/ˈɹiɫ/",
+      "ipaUk": "/ɹˈiəl/",
+      "meaning": "adj. 真的；真实的",
+      "distractors": [
+        "adj. 可利用的；可获得的",
+        "adj. 社会的；群居的",
+        "adj. 地方性的；当地的"
+      ],
+      "mnemonic": "real真实，实际真正",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0098_3a6018.mp3",
+      "audioHash": "3a6018",
+      "audioFileUs": "c100_0098_3a6018.mp3",
+      "audioHashUs": "3a6018",
+      "audioFileUk": "c100_0098_bb66ed.mp3",
+      "audioHashUk": "bb66ed"
+    },
+    {
+      "id": "c100_0099",
+      "deckId": "challenge_100",
+      "word": "team",
+      "syllables": [
+        "team"
+      ],
+      "stressIndex": 0,
+      "ipa": "/ˈtim/",
+      "ipaUs": "/ˈtim/",
+      "ipaUk": "/tˈiːm/",
+      "meaning": "n. 队；组",
+      "distractors": [
+        "n. 水平；水准",
+        "n. 社会；社交界",
+        "n. 感应；感觉"
+      ],
+      "mnemonic": "team团队，协作一队",
+      "thresholdMs": 3600,
+      "audioFile": "c100_0099_27c9f7.mp3",
+      "audioHash": "27c9f7",
+      "audioFileUs": "c100_0099_27c9f7.mp3",
+      "audioHashUs": "27c9f7",
+      "audioFileUk": "c100_0099_7b2462.mp3",
+      "audioHashUk": "7b2462"
+    },
+    {
+      "id": "c100_0100",
+      "deckId": "challenge_100",
+      "word": "experience",
+      "syllables": [
+        "ex",
+        "pe",
+        "ri",
+        "ence"
+      ],
+      "stressIndex": 1,
+      "ipa": "/ɪkˈspɪɹiəns/",
+      "ipaUs": "/ɪkˈspɪɹiəns/",
+      "ipaUk": "/ɛkspˈiəɹɪəns/",
+      "meaning": "n. 经历；经验",
+      "distractors": [
+        "n. 教育；训练",
+        "n. 部分；局部",
+        "n. 系统；体系"
+      ],
+      "mnemonic": "ex出+peri试=经历经验",
+      "thresholdMs": 4500,
+      "audioFile": "c100_0100_356dfb.mp3",
+      "audioHash": "356dfb",
+      "audioFileUs": "c100_0100_356dfb.mp3",
+      "audioHashUs": "356dfb",
+      "audioFileUk": "c100_0100_1c3aee.mp3",
+      "audioHashUk": "1c3aee"
+    }
+  ]
+}

@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>极简背词 · v10 封版终稿原型</title>
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --surface: #FFFFFF;
+    --surface-muted: #F4F4F5;
+    --listen-bg: #ECEEF2;
+    --pause-bg: #F5F6F8;
+    --ink: #111111;
+    --ink-2: #666666;
+    --ink-3: #999999;
+    --line: #E5E7EB;
+    --line-soft: #F0F1F3;
+
+    /* 仅用于 4选1 第二拍语义加强卡 */
+    --hit-bg: #F0FDF4;
+    --hit-border: #16A34A;
+    --hit-pill-bg: #DCFCE7;
+    --hit-pill-ink: #15803D;
+
+    --miss-bg: #FEF2F2;
+    --miss-border: #DC2626;
+    --miss-pill-bg: #FEE2E2;
+    --miss-pill-ink: #B91C1C;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    background: #EAECEF;
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #device-shell {
+    width: 100%;
+    height: 100dvh;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 501px) {
+    #device-shell {
+      width: 375px;
+      height: min(812px, 90dvh);
+      border: 1px solid #D4D6DC;
+      border-radius: 26px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  .kbd-bar {
+    display: none;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--ink-2);
+    letter-spacing: 0.2px;
+  }
+
+  @media (min-width: 501px) {
+    .kbd-bar {
+      display: block;
+    }
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg);
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  /* 通用顶栏 */
+  .topbar {
+    height: 46px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    font-size: 13px;
+    background: var(--surface);
+    z-index: 5;
+  }
+
+  .nav-link {
+    background: none;
+    border: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pill-outline {
+    border: 1px solid var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+
+  .pill-outline.filled {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* 音节圆点与重音加粗 */
+  .syl-dot {
+    color: #B4B8C0;
+    font-weight: 400;
+    margin: 0 1px;
+  }
+
+  .syl-stress {
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  /* ==================== VIEW 1: 极简首页 ==================== */
+  .deck-select {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 8px;
+    max-width: 185px;
+    outline: none;
+  }
+
+  .ms-hero {
+    flex: 1.15;
+    margin: 14px 16px 0;
+    padding: 18px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ms-caption {
+    font-size: 12px;
+    color: var(--ink-2);
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ms-counter {
+    margin: 8px 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ms-counter .num {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1.5px;
+  }
+
+  .ms-counter .denom {
+    font-size: 15px;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+
+  .ruler-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .ruler-fill {
+    height: 100%;
+    background: var(--ink);
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ruler-ticks {
+    margin-top: 7px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ruler-ticks span.active {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .ms-banner {
+    margin-top: 12px;
+    padding: 7px 11px;
+    background: var(--ink);
+    color: #FFFFFF;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+  }
+
+  .ms-banner.show {
+    display: block;
+  }
+
+  .pool-section {
+    flex: 1.05;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .pool-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  .batch-toggle {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .batch-toggle button {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    cursor: pointer;
+  }
+
+  .batch-toggle button.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .pool-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .pool-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pool-chip.selected {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .cta-dock {
+    padding: 8px 16px calc(18px + env(safe-area-inset-bottom));
+    flex-shrink: 0;
+  }
+
+  .btn-cta {
+    width: 100%;
+    height: 58px;
+    background: var(--ink);
+    color: #FFFFFF;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+  }
+
+  .btn-cta:active {
+    opacity: 0.85;
+  }
+
+  /* ==================== VIEW 2: 扫读与静谧跟读清单 ==================== */
+  .ctrl-strip-5 {
+    display: grid;
+    grid-template-columns: 1.15fr 1.15fr 1.25fr 0.72fr 0.72fr;
+    gap: 4px;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    flex-shrink: 0;
+    z-index: 5;
+  }
+
+  .ctrl-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    height: 30px;
+    padding: 0 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ctrl-btn.on {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .swipe-hint-strip {
+    padding: 5px 16px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--surface);
+    font-size: 11px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .swipe-hint-strip.hidden {
+    display: none;
+  }
+
+  .scan-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 104px;
+    background: var(--surface);
+  }
+
+  .swipe-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--surface);
+  }
+
+  .swipe-underlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+
+  .swipe-underlay.underlay-left {
+    background: var(--ink);
+    color: #FFFFFF;
+    justify-content: flex-end;
+    opacity: 1;
+  }
+
+  .swipe-underlay.underlay-right {
+    background: #F2F3F5;
+    color: var(--ink);
+    justify-content: flex-start;
+    opacity: 1;
+  }
+
+  /* 静谧前景行：整行底色 + 左侧 3px 黑线锁定视线，彻底零动效 */
+  .scan-row {
+    position: relative;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    transition: background-color 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    touch-action: pan-y;
+    will-change: transform;
+  }
+
+  .scan-row.dragging {
+    transition: none;
+  }
+
+  .scan-row.active-row {
+    background: var(--pause-bg);
+    box-shadow: inset 3px 0 0 var(--ink);
+  }
+
+  .scan-row.active-row.phase-listen {
+    background: var(--listen-bg);
+  }
+
+  .scan-row.active-row.phase-pause {
+    background: var(--pause-bg);
+  }
+
+  .row-main {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .col-word {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+
+  .word-text {
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+  }
+
+  .ipa-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.2;
+  }
+
+  .ipa-mask {
+    display: inline-block;
+    width: 62px;
+    height: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+
+  .prog-tag {
+    font-size: 10px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .star-mark {
+    font-size: 11px;
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .col-mean {
+    width: 136px;
+    flex-shrink: 0;
+    padding: 8px 0;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .col-mean.masked {
+    height: 30px;
+    background: var(--ink);
+    color: #FFFFFF;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+  }
+
+  .row-mnemonic {
+    padding: 0 0 11px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.45;
+    display: none;
+  }
+
+  .scan-row.active-row .row-mnemonic,
+  .scan-row.starred-row .row-mnemonic {
+    display: block;
+  }
+
+  .undo-toast {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 84px;
+    height: 40px;
+    padding: 0 14px;
+    background: var(--ink);
+    color: #FFFFFF;
+    border-radius: var(--radius-sm);
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 8;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  }
+
+  .undo-toast.show {
+    display: flex;
+  }
+
+  .undo-toast button {
+    background: #FFFFFF;
+    color: var(--ink);
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    cursor: pointer;
+  }
+
+  .list-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.96);
+    z-index: 6;
+  }
+
+  .list-footer .btn-cta {
+    height: 54px;
+  }
+
+  /* ==================== VIEW 3: 4选1 两拍语义加强验收台 ==================== */
+  .progress-rail {
+    width: 100%;
+    height: 3px;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+
+  .progress-rail-fill {
+    height: 100%;
+    background: var(--ink);
+    transition: width 0.22s ease;
+  }
+
+  .rhythm-pill {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+
+  .quiz-upper {
+    flex: 4.1;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .quiz-word {
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.15;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .quiz-ipa-sub {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--ink-2);
+    min-height: 18px;
+  }
+
+  .quiz-tools {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tool-pill {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .tool-pill:active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .quiz-lower {
+    flex: 5.9;
+    padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--bg);
+  }
+
+  .grid-2x2 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .opt-btn {
+    border: 1.5px solid var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+
+  .opt-btn:active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .opt-btn.fast-hit {
+    background: var(--hit-bg);
+    border-color: var(--hit-border);
+    color: var(--hit-pill-ink);
+  }
+
+  .opt-btn.dimmed {
+    border-color: var(--line);
+    color: var(--ink-3);
+  }
+
+  .beat2-stage {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .beat2-stage.show {
+    display: flex;
+  }
+
+  .beat2-card {
+    width: 100%;
+    border-radius: var(--radius-md);
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .beat2-card.state-hit {
+    background: var(--hit-bg);
+    border: 1.5px solid var(--hit-border);
+  }
+
+  .beat2-card.state-miss {
+    background: var(--miss-bg);
+    border: 1.5px solid var(--miss-border);
+    animation: microShake 220ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  @keyframes microShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  .b2-header-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .b2-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .beat2-card.state-hit .b2-status-pill {
+    background: var(--hit-pill-bg);
+    color: var(--hit-pill-ink);
+  }
+
+  .beat2-card.state-miss .b2-status-pill {
+    background: var(--miss-pill-bg);
+    color: var(--miss-pill-ink);
+  }
+
+  .b2-sub-meta {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .b2-wrong-choice {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--miss-pill-ink);
+    text-decoration: line-through;
+    line-height: 1.35;
+    display: none;
+  }
+
+  .beat2-card.state-miss .b2-wrong-choice.visible {
+    display: block;
+  }
+
+  .b2-true-meaning {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .b2-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .beat2-card.state-hit .b2-divider {
+    background: rgba(22, 163, 74, 0.22);
+  }
+
+  .beat2-card.state-miss .b2-divider {
+    background: rgba(220, 38, 38, 0.22);
+  }
+
+  .b2-mnemonic {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.48;
+  }
+
+  .bottom-bar-beat1 {
+    width: 100%;
+    height: 54px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .bottom-bar-beat2 {
+    display: none;
+    width: 100%;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .bottom-bar-beat2.show {
+    display: flex;
+  }
+
+  .btn-forgot {
+    flex: 0 0 32%;
+    height: 56px;
+    border: 1.5px solid var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-next-word {
+    flex: 1;
+    height: 56px;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ==================== VIEW 4: 音标前置课堂 ==================== */
+  .ph-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .ph-tab {
+    padding: 11px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--surface);
+    color: var(--ink);
+    border: none;
+    cursor: pointer;
+  }
+
+  .ph-tab.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .ph-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px;
+    background: var(--bg);
+  }
+
+  .ph-group-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin: 10px 0 6px;
+  }
+
+  .ph-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .ph-cell {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ph-cell.selected {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .ph-card {
+    border-top: 1px solid var(--ink);
+    padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+
+  .ph-ex-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .ph-ex-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 7px 4px;
+    text-align: center;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .ph-ex-card b {
+    font-weight: 900;
+    text-decoration: underline;
+  }
+
+  /* ==================== VIEW 5: 极简数据战报结算卡 ==================== */
+  .summary-wrap {
+    flex: 1;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .milestone-celebrate {
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+  }
+
+  .milestone-celebrate.show {
+    display: block;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px 18px 6px;
+  }
+
+  .summary-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 14px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sum-row:last-child {
+    border-bottom: none;
+  }
+
+  .sum-row strong {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .sum-actions {
+    padding: 8px 16px calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .btn-text-sub {
+    background: none;
+    border: none;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div id="device-shell">
+
+  <!-- ==================== 1. 极简首页 ==================== -->
+  <section id="screen-home" class="screen active">
+    <div class="topbar">
+      <select class="deck-select" id="deck-picker">
+        <option value="challenge_100" selected>100词闪电挑战包</option>
+        <option value="cet4_core">四级高频核心词</option>
+        <option value="cet6_core">六级高频核心词</option>
+      </select>
+      <button type="button" class="pill-outline" id="btn-open-phonetics">音标课堂</button>
+    </div>
+
+    <div class="ms-hero">
+      <div class="ms-caption">
+        <span>已入库真实词汇量</span>
+        <span style="font-size:11px;color:var(--ink-3);">首包离线音频已就绪</span>
+      </div>
+      <div class="ms-counter">
+        <span class="num" id="ms-cur">97</span>
+        <span class="denom">/ <span id="ms-goal">100</span> 词</span>
+      </div>
+      <div class="ruler-track">
+        <div class="ruler-fill" id="ms-bar" style="width: 97%;"></div>
+      </div>
+      <div class="ruler-ticks">
+        <span class="active">0</span>
+        <span id="tick-100">100</span>
+        <span id="tick-200">200</span>
+        <span id="tick-300">300</span>
+      </div>
+      <div class="ms-banner" id="ms-banner">★ 已点亮 100 词里程碑节点！</div>
+    </div>
+
+    <div class="pool-section">
+      <div class="pool-header">
+        <span>三词池调度 · 候补 <strong id="reserve-count" style="color:var(--ink);">12</strong> 词</span>
+        <div class="batch-toggle" id="batch-toggle">
+          <button type="button" class="active" data-size="10">10词/组</button>
+          <button type="button" data-size="20">20词/组</button>
+        </div>
+      </div>
+      <div class="pool-pills" id="pool-pills">
+        <div class="pool-chip selected" data-pool="all"><span>推荐配比</span><span id="cnt-all">10</span></div>
+        <div class="pool-chip" data-pool="2"><span>待加强 (1/2)</span><span id="cnt-2">5</span></div>
+        <div class="pool-chip" data-pool="3"><span>陌生 (0/2)</span><span id="cnt-3">3</span></div>
+        <div class="pool-chip" data-pool="1"><span>保级抽检</span><span id="cnt-1">2</span></div>
+      </div>
+    </div>
+
+    <div class="cta-dock">
+      <button type="button" class="btn-cta" id="btn-start-learn">开始本组 10 词 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 扫读与静谧跟读清单 ==================== -->
+  <section id="screen-list" class="screen">
+    <div class="topbar">
+      <button type="button" class="nav-link" id="btn-list-home">← 首页</button>
+      <strong id="list-title">本组 10 词</strong>
+      <span style="font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;" id="mastered-badge">已掌握 97</span>
+    </div>
+
+    <div class="ctrl-strip-5">
+      <button type="button" class="ctrl-btn" id="toggle-lead"></button>
+      <button type="button" class="ctrl-btn on" id="toggle-rep">连读 2x</button>
+      <button type="button" class="ctrl-btn on" id="toggle-pause">停顿 1.5s</button>
+      <button type="button" class="ctrl-btn on" id="toggle-ipa">音标</button>
+      <button type="button" class="ctrl-btn on" id="toggle-mean">释义</button>
+    </div>
+
+    <div class="swipe-hint-strip" id="swipe-hint-strip">
+      <span>← 左滑掌握并补新词</span>
+      <span>右滑标重点展秘诀 →</span>
+    </div>
+
+    <div class="scan-scroll" id="scan-scroll"></div>
+
+    <div class="undo-toast" id="undo-toast">
+      <span id="undo-text">已掌握并补入新词</span>
+      <button type="button" id="btn-undo-swipe">撤回</button>
+    </div>
+
+    <div class="list-footer">
+      <button type="button" class="btn-cta" id="btn-enter-quiz">开始 4 选 1 验收 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 4选1 两拍语义加强验收台 ==================== -->
+  <section id="screen-quiz" class="screen">
+    <div class="progress-rail">
+      <div class="progress-rail-fill" id="quiz-rail"></div>
+    </div>
+    <div class="topbar">
+      <span id="quiz-step-label" style="font-weight:700;font-variant-numeric:tabular-nums;">1 / 10</span>
+      <button type="button" class="rhythm-pill" id="btn-rhythm">节奏: 逐词加强</button>
+    </div>
+
+    <div class="quiz-upper">
+      <div class="quiz-word" id="q-word">adapt</div>
+      <div class="quiz-ipa-sub" id="q-ipa-sub"></div>
+
+      <div class="quiz-tools">
+        <button type="button" class="tool-pill" id="btn-q-audio">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span>重播</span>
+        </button>
+        <button type="button" class="tool-pill" id="btn-q-ipa">看音标</button>
+      </div>
+    </div>
+
+    <div class="quiz-lower">
+      <div class="grid-2x2" id="q-grid"></div>
+
+      <div class="beat2-stage" id="q-beat2-stage">
+        <div class="beat2-card" id="q-beat2-card">
+          <div class="b2-header-row">
+            <span class="b2-status-pill" id="q-b2-pill">✓ 已命中</span>
+            <span class="b2-sub-meta" id="q-b2-meta">有效命中 +1</span>
+          </div>
+          <div class="b2-wrong-choice" id="q-b2-wrong"></div>
+          <div class="b2-true-meaning" id="q-b2-mean"></div>
+          <div class="b2-divider"></div>
+          <div class="b2-mnemonic" id="q-b2-mnemonic"></div>
+        </div>
+      </div>
+
+      <button type="button" class="bottom-bar-beat1" id="btn-beat1-unknown">不认识 / 看提示</button>
+
+      <div class="bottom-bar-beat2" id="bar-beat2">
+        <button type="button" class="btn-forgot" id="btn-beat2-forgot">记错了</button>
+        <button type="button" class="btn-next-word" id="btn-beat2-next">下一词 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 音标前置课堂 ==================== -->
+  <section id="screen-phonetics" class="screen">
+    <div class="topbar">
+      <button type="button" class="nav-link" id="btn-ph-home">← 首页</button>
+      <button type="button" class="nav-link" id="btn-ph-bypass" style="text-decoration:underline;">跳过音标，直接背词 →</button>
+    </div>
+
+    <div class="ph-tabs">
+      <button type="button" class="ph-tab active" id="tab-ph-chart">48音标表</button>
+      <button type="button" class="ph-tab" id="tab-ph-quiz">通关检验</button>
+    </div>
+
+    <div id="pane-ph-chart" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+      <div class="ph-scroll" id="ph-grid-container"></div>
+      <div class="ph-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="ph-sym" style="font-size:22px;">/æ/</strong>
+          <button type="button" class="tool-pill" id="btn-ph-play">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            <span>发音</span>
+          </button>
+        </div>
+        <div id="ph-tip" style="font-size:12px;color:var(--ink-2);margin-top:6px;"></div>
+        <div class="ph-ex-row" id="ph-examples"></div>
+      </div>
+    </div>
+
+    <div id="pane-ph-quiz" style="display:none;flex-direction:column;flex:1;padding:18px 16px;justify-content:space-between;">
+      <div style="text-align:center;padding-top:28px;">
+        <div id="phq-sub" style="font-size:12px;color:var(--ink-2);">听音辨标 (1 / 2)</div>
+        <div id="phq-prompt" style="margin:22px 0;display:flex;justify-content:center;align-items:center;min-height:44px;"></div>
+        <button type="button" class="tool-pill" id="btn-phq-replay">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span>重听</span>
+        </button>
+      </div>
+      <div class="grid-2x2" id="phq-grid" style="max-height:200px;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 极简数据战报结算卡 ==================== -->
+  <section id="screen-summary" class="screen">
+    <div class="topbar">
+      <strong>本组验收战报</strong>
+      <span style="font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;" id="sum-top-total">已掌握 97</span>
+    </div>
+    <div class="summary-wrap">
+      <div class="milestone-celebrate" id="sum-celebrate">★ 已突破 100 词里程碑节点！</div>
+      <div class="summary-card">
+        <div class="summary-title">
+          <span>回合掌握快照</span>
+          <span style="font-size:12px;font-weight:600;color:var(--ink-2);" id="sum-batch-tag">本组 10 词</span>
+        </div>
+        <div class="sum-row"><span>本轮新入库（突破 2/2）</span><strong id="sum-promo">+0 词</strong></div>
+        <div class="sum-row"><span>进入跨轮巩固（1/2）</span><strong id="sum-consolidate">0 词</strong></div>
+        <div class="sum-row"><span>重点攻坚标记（★）</span><strong id="sum-starred">0 词</strong></div>
+        <div class="sum-row"><span>当前真实掌握总量</span><strong id="sum-now">97 / 100 词</strong></div>
+      </div>
+    </div>
+    <div class="sum-actions">
+      <button type="button" class="btn-cta" id="btn-sum-next-batch">再来一组 10 词 →</button>
+      <button type="button" class="btn-text-sub" id="btn-sum-home">返回首页</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="kbd-bar">快捷键：Space 播音/下一词 · L 领读 · ←/X 左滑掌握补词 · →/S 右滑标星 · Z 撤回 · 1-4 选义</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 10 个初始学习词 */
+  const INITIAL_WORDS = [
+    {
+      id: 'w1', word: 'adapt', syllables: ['ad', 'apt'], stressIndex: 1,
+      ipa: '/əˈdæpt/', meaning: 'v. 适应；改编',
+      distractors: ['v. 收养；采纳', 'adj. 熟练的', 'v. 调整；校准'],
+      mnemonic: 'a像尖角，环境恶劣需适应；o圆润表圆满收养。',
+      validHits: 1, inCooldown: false, thresholdMs: 3800, pool: 2, starred: false
+    },
+    {
+      id: 'w2', word: 'subtle', syllables: ['sub', 'tle'], stressIndex: 0,
+      ipa: '/ˈsʌtl/', meaning: 'adj. 微妙的',
+      distractors: ['adj. 坚固的', 'adj. 突然的', 'adj. 郊区的'],
+      mnemonic: '词中b不发音，读似“萨特”，心思细腻微妙。',
+      validHits: 1, inCooldown: false, thresholdMs: 4100, pool: 2, starred: false
+    },
+    {
+      id: 'w3', word: 'compromise', syllables: ['com', 'pro', 'mise'], stressIndex: 0,
+      ipa: '/ˈkɒmprəmaɪz/', meaning: 'v. 妥协；折中',
+      distractors: ['v. 承诺；保证', 'v. 压缩；浓缩', 'v. 包含；组成'],
+      mnemonic: '共同做出承诺，各退一步就是互相妥协。',
+      validHits: 1, inCooldown: false, thresholdMs: 4400, pool: 2, starred: false
+    },
+    {
+      id: 'w4', word: 'comprehensive', syllables: ['com', 'pre', 'hen', 'sive'], stressIndex: 2,
+      ipa: '/ˌkɒmprɪˈhensɪv/', meaning: 'adj. 全面的',
+      distractors: ['adj. 可理解的', 'adj. 简明的', 'adj. 密集的'],
+      mnemonic: '把所有内容全抓在一起，就是全面综合的。',
+      validHits: 0, inCooldown: false, thresholdMs: 5200, pool: 3, starred: false
+    },
+    {
+      id: 'w5', word: 'hesitate', syllables: ['hes', 'i', 'tate'], stressIndex: 0,
+      ipa: '/ˈhezɪteɪt/', meaning: 'v. 犹豫；踌躇',
+      distractors: ['v. 讨厌；憎恨', 'v. 加速；催促', 'v. 继承；遗传'],
+      mnemonic: '他坐在原地吃不停，拿不定主意一直在犹豫。',
+      validHits: 0, inCooldown: false, thresholdMs: 4000, pool: 3, starred: false
+    },
+    {
+      id: 'w6', word: 'inevitable', syllables: ['in', 'ev', 'i', 'ta', 'ble'], stressIndex: 1,
+      ipa: '/ɪnˈevɪtəbl/', meaning: 'adj. 必然的',
+      distractors: ['adj. 看不见的', 'adj. 嫉妒的', 'adj. 无价的'],
+      mnemonic: '怎么躲也躲不开的事情，注定是必然发生的。',
+      validHits: 0, inCooldown: false, thresholdMs: 4500, pool: 3, starred: false
+    },
+    {
+      id: 'w7', word: 'allocate', syllables: ['al', 'lo', 'cate'], stressIndex: 0,
+      ipa: '/ˈæləkeɪt/', meaning: 'v. 分配；拨出',
+      distractors: ['v. 定位；坐落', 'v. 倡导；拥护', 'v. 缓解；减轻'],
+      mnemonic: '把所有的(al)地方(loc)都划好，就是分配资源。',
+      validHits: 1, inCooldown: true, thresholdMs: 4200, pool: 2, starred: false
+    },
+    {
+      id: 'w8', word: 'tangible', syllables: ['tan', 'gi', 'ble'], stressIndex: 0,
+      ipa: '/ˈtændʒəbl/', meaning: 'adj. 有形的',
+      distractors: ['adj. 脆弱的', 'adj. 混乱的', 'adj. 柔韧的'],
+      mnemonic: '谐音“探知宝”，伸手就能摸得到的有形之物。',
+      validHits: 1, inCooldown: false, thresholdMs: 4100, pool: 2, starred: false
+    },
+    {
+      id: 'w9', word: 'contempt', syllables: ['con', 'tempt'], stressIndex: 1,
+      ipa: '/kənˈtempt/', meaning: 'n. 轻视；蔑视',
+      distractors: ['v. 打算；凝视', 'v. 诱惑；吸引', 'adj. 满足的'],
+      mnemonic: '总去试探别人底线，骨子里透着轻视与傲慢。',
+      validHits: 0, inCooldown: false, thresholdMs: 3900, pool: 1, starred: false
+    },
+    {
+      id: 'w10', word: 'deteriorate', syllables: ['de', 'te', 'ri', 'o', 'rate'], stressIndex: 1,
+      ipa: '/dɪˈtɪəriəreɪt/', meaning: 'v. 恶化；退化',
+      distractors: ['v. 决定；测定', 'v. 装饰；点缀', 'v. 贬低；轻视'],
+      mnemonic: '向下(de)不断拉低等级，局势越来越恶化。',
+      validHits: 0, inCooldown: false, thresholdMs: 5000, pool: 1, starred: false
+    }
+  ];
+
+  /* 12 个候补词池（支持“20词/组”模式及“再来一组”无缝连刷） */
+  const RESERVE_WORDS = [
+    {
+      id: 'r1', word: 'advocate', syllables: ['ad', 'vo', 'cate'], stressIndex: 0,
+      ipa: '/ˈædvəkeɪt/', meaning: 'v. 提倡；拥护',
+      distractors: ['v. 分配；拨出', 'v. 放弃；抛弃', 'v. 加速；促进'],
+      mnemonic: '走上前去大声呼喊(voc)，公开提倡与拥护。',
+      validHits: 1, inCooldown: false, thresholdMs: 4100, pool: 2, starred: false
+    },
+    {
+      id: 'r2', word: 'ambiguous', syllables: ['am', 'big', 'u', 'ous'], stressIndex: 1,
+      ipa: '/æmˈbɪɡjuəs/', meaning: 'adj. 模棱两可的',
+      distractors: ['adj. 雄心勃勃的', 'adj. 宽敞的', 'adj. 匿名的'],
+      mnemonic: '两边(ambi)都能走得通，意思含糊模棱两可。',
+      validHits: 0, inCooldown: false, thresholdMs: 4400, pool: 3, starred: false
+    },
+    {
+      id: 'r3', word: 'coherent', syllables: ['co', 'her', 'ent'], stressIndex: 1,
+      ipa: '/kəʊˈhɪərənt/', meaning: 'adj. 连贯的',
+      distractors: ['adj. 固有的', 'adj. 粘合的', 'adj. 继承的'],
+      mnemonic: '所有观点紧紧粘(her)在一起，逻辑非常连贯。',
+      validHits: 1, inCooldown: false, thresholdMs: 4200, pool: 2, starred: false
+    },
+    {
+      id: 'r4', word: 'diminish', syllables: ['di', 'min', 'ish'], stressIndex: 1,
+      ipa: '/dɪˈmɪnɪʃ/', meaning: 'v. 减少；削弱',
+      distractors: ['v. 区分；辨别', 'v. 支配；控制', 'v. 消除；淘汰'],
+      mnemonic: '词根min表示“迷你变小”，数量不断减少削弱。',
+      validHits: 0, inCooldown: false, thresholdMs: 4100, pool: 3, starred: false
+    },
+    {
+      id: 'r5', word: 'elaborate', syllables: ['e', 'lab', 'o', 'rate'], stressIndex: 1,
+      ipa: '/ɪˈlæbərət/', meaning: 'adj. 详尽的；精巧的',
+      distractors: ['v. 合作；协作', 'v. 蒸发；消失', 'adj. 优雅的'],
+      mnemonic: '在实验室(labor)里反复打磨，成品精巧详尽。',
+      validHits: 1, inCooldown: false, thresholdMs: 4500, pool: 2, starred: false
+    },
+    {
+      id: 'r6', word: 'feasible', syllables: ['fea', 'si', 'ble'], stressIndex: 0,
+      ipa: '/ˈfiːzəbl/', meaning: 'adj. 可行的',
+      distractors: ['adj. 灵活的', 'adj. 易碎的', 'adj. 貌似有理的'],
+      mnemonic: '谐音“非做不可”，说明这个方案完全可行。',
+      validHits: 1, inCooldown: false, thresholdMs: 4100, pool: 2, starred: false
+    },
+    {
+      id: 'r7', word: 'fluctuate', syllables: ['fluc', 'tu', 'ate'], stressIndex: 0,
+      ipa: '/ˈflʌktʃueɪt/', meaning: 'v. 波动；起伏',
+      distractors: ['v. 流动；涌出', 'v. 挫败；阻挠', 'v. 繁荣；兴旺'],
+      mnemonic: '词根fluct表“波浪”，像水面一样上下波动。',
+      validHits: 0, inCooldown: false, thresholdMs: 4300, pool: 3, starred: false
+    },
+    {
+      id: 'r8', word: 'plausible', syllables: ['plau', 'si', 'ble'], stressIndex: 0,
+      ipa: '/ˈplɔːzəbl/', meaning: 'adj. 貌似有理的',
+      distractors: ['adj. 便携的', 'adj. 易碎的', 'adj. 愉快的'],
+      mnemonic: '听起来值得鼓掌(plaus)，其实只是貌似有理。',
+      validHits: 1, inCooldown: false, thresholdMs: 4200, pool: 2, starred: false
+    },
+    {
+      id: 'r9', word: 'reluctant', syllables: ['re', 'luc', 'tant'], stressIndex: 1,
+      ipa: '/rɪˈlʌktənt/', meaning: 'adj. 不情愿的',
+      distractors: ['adj. 相关的', 'adj. 依赖的', 'adj. 冗余的'],
+      mnemonic: '反复(re)挣扎才肯动，心里非常不情愿。',
+      validHits: 0, inCooldown: false, thresholdMs: 4200, pool: 3, starred: false
+    },
+    {
+      id: 'r10', word: 'scrutiny', syllables: ['scru', 'ti', 'ny'], stressIndex: 0,
+      ipa: '/ˈskruːtəni/', meaning: 'n. 详细审查',
+      distractors: ['n. 雕刻；雕塑', 'n. 稀缺；不足', 'n. 策略；计谋'],
+      mnemonic: '像用螺丝刀拆开检查一样，逐寸详细审查。',
+      validHits: 1, inCooldown: false, thresholdMs: 4200, pool: 2, starred: false
+    },
+    {
+      id: 'r11', word: 'transient', syllables: ['tran', 'sient'], stressIndex: 0,
+      ipa: '/ˈtrænziənt/', meaning: 'adj. 短暂的',
+      distractors: ['adj. 透明的', 'adj. 过渡的', 'adj. 卓越的'],
+      mnemonic: '穿(trans)过即逝，停留极其短暂的。',
+      validHits: 0, inCooldown: false, thresholdMs: 4100, pool: 1, starred: false
+    },
+    {
+      id: 'r12', word: 'vulnerable', syllables: ['vul', 'ner', 'a', 'ble'], stressIndex: 0,
+      ipa: '/ˈvʌlnərəbl/', meaning: 'adj. 脆弱的；易受伤的',
+      distractors: ['adj. 宝贵的', 'adj. 志愿的', 'adj. 粗俗的'],
+      mnemonic: '词根vulner表“伤口”，容易受伤的即为脆弱的。',
+      validHits: 0, inCooldown: false, thresholdMs: 4500, pool: 1, starred: false
+    }
+  ];
+
+  /* 48 音素表（单元音 12 + 双元音 8 + 辅音 28） */
+  const PHONETICS = [
+    {
+      group: '单元音 (12)',
+      items: [
+        { sym: '/iː/', tip: '嘴角向两侧裂开微笑状，长音清晰饱满。', ex: [['s', 'ee', ''], ['tr', 'ee', ''], ['m', 'e', '']] },
+        { sym: '/ɪ/', tip: '舌尖抵下齿，舌前部抬高，口型松弛短促。', ex: [['amb', 'i', 'guous'], ['s', 'i', 't'], ['b', 'i', 'g']] },
+        { sym: '/e/', tip: '双唇微扁，上下齿间可容一指，短促发“哎”音。', ex: [['h', 'e', 'sitate'], ['b', 'e', 'd'], ['p', 'e', 'n']] },
+        { sym: '/æ/', tip: '舌尖抵下齿，双唇向两侧扁平张开，可容两指。', ex: [['ad', 'a', 'pt'], ['c', 'a', 't'], ['m', 'a', 'p']] },
+        { sym: '/ɜː/', tip: '舌身平放，舌中部略抬起，长音自然平稳。', ex: [['b', 'ir', 'd'], ['w', 'or', 'k'], ['h', 'er', '']] },
+        { sym: '/ə/', tip: '舌身平放，口腔肌肉完全放松，轻短含糊。', ex: [['', 'a', 'dapt'], ['sof', 'a', ''], ['teach', 'er', '']] },
+        { sym: '/ʌ/', tip: '舌中部微抬，口型自然半开，短促有力发“啊”音。', ex: [['s', 'u', 'btle'], ['c', 'u', 'p'], ['l', 'u', 'ck']] },
+        { sym: '/ɑː/', tip: '口腔充分张大，舌身平放后缩，长音浑厚。', ex: [['c', 'ar', ''], ['f', 'a', 'ther'], ['p', 'ar', 'k']] },
+        { sym: '/uː/', tip: '双唇收圆向前突出，舌后部高抬，长音饱满。', ex: [['f', 'oo', 'd'], ['bl', 'ue', ''], ['m', 'oo', 'n']] },
+        { sym: '/ʊ/', tip: '双唇略收圆放松，舌后部抬起，短促发“乌”音。', ex: [['b', 'oo', 'k'], ['g', 'oo', 'd'], ['p', 'u', 't']] },
+        { sym: '/ɔː/', tip: '双唇收圆向前突出，声带振动发长音。', ex: [['f', 'or', 'm'], ['d', 'oo', 'r'], ['l', 'aw', '']] },
+        { sym: '/ɒ/', tip: '口张大、双唇略收圆，短促有力发“奥”音。', ex: [['ad', 'o', 'pt'], ['h', 'o', 't'], ['l', 'o', 't']] }
+      ]
+    },
+    {
+      group: '双元音 (8)',
+      items: [
+        { sym: '/eɪ/', tip: '由/e/向/ɪ/自然滑动，嘴角微向两侧拉伸。', ex: [['hesit', 'a', 'te'], ['n', 'a', 'me'], ['d', 'a', 'y']] },
+        { sym: '/aɪ/', tip: '由前元音/a/平滑滑向/ɪ/，口型由大到小。', ex: [['comprom', 'i', 'se'], ['b', 'i', 'ke'], ['t', 'i', 'me']] },
+        { sym: '/ɔɪ/', tip: '由圆唇/ɔ/向扁唇/ɪ/自然滑动，前重后轻。', ex: [['b', 'oy', ''], ['t', 'oy', ''], ['v', 'oi', 'ce']] },
+        { sym: '/aʊ/', tip: '由张大口的/a/滑向收圆的/ʊ/，声音饱满。', ex: [['h', 'ou', 'se'], ['n', 'ow', ''], ['l', 'ou', 'd']] },
+        { sym: '/əʊ/', tip: '由中元音/ə/滑向/ʊ/，双唇由扁变圆。', ex: [['all', 'o', 'cate'], ['g', 'o', ''], ['h', 'o', 'me']] },
+        { sym: '/ɪə/', tip: '由短音/ɪ/向中元音/ə/平滑过渡，双唇放松。', ex: [['det', 'e', 'riorate'], ['h', 'ere', ''], ['n', 'ear', '']] },
+        { sym: '/eə/', tip: '由/e/向中元音/ə/滑动，舌尖轻抵下齿。', ex: [['c', 'are', ''], ['h', 'air', ''], ['th', 'ere', '']] },
+        { sym: '/ʊə/', tip: '由短圆唇/ʊ/向放松的/ə/平滑过渡。', ex: [['t', 'our', ''], ['p', 'oor', ''], ['s', 'ure', '']] }
+      ]
+    },
+    {
+      group: '辅音 (28)',
+      items: [
+        { sym: '/p/', tip: '双唇紧闭后突然爆破送气，声带不振动。', ex: [['ada', 'p', 't'], ['p', 'en'], ['ma', 'p', '']] },
+        { sym: '/b/', tip: '双唇紧闭后爆破出声，声带明显振动。', ex: [['', 'b', 'ig'], ['jo', 'b', ''], ['a', 'b', 'le']] },
+        { sym: '/t/', tip: '舌尖紧抵上齿龈后爆破送气，清脆有力。', ex: [['sub', 't', 'le'], ['t', 'ime'], ['si', 't', '']] },
+        { sym: '/d/', tip: '舌尖抵上齿龈后爆破出声，声带振动。', ex: [['a', 'd', 'apt'], ['d', 'ay'], ['be', 'd', '']] },
+        { sym: '/k/', tip: '舌后部抬起抵住软腭后爆破送气，声带不振。', ex: [['allo', 'c', 'ate'], ['k', 'ey'], ['boo', 'k', '']] },
+        { sym: '/g/', tip: '舌后部抵软腭后爆破出声，声带振动。', ex: [['ambi', 'g', 'uous'], ['g', 'o'], ['bi', 'g', '']] },
+        { sym: '/f/', tip: '上齿轻触下唇内侧，气流从唇齿间摩擦送出。', ex: [['', 'f', 'easible'], ['f', 'ood'], ['lea', 'f', '']] },
+        { sym: '/v/', tip: '上齿轻触下唇内侧，气流摩擦出声，声带振动。', ex: [['ine', 'v', 'itable'], ['v', 'ery'], ['lo', 'v', 'e']] },
+        { sym: '/θ/', tip: '舌尖轻伸出上下齿之间，气流摩擦送出，不振动。', ex: [['', 'th', 'ink'], ['ba', 'th', ''], ['ma', 'th', '']] },
+        { sym: '/ð/', tip: '舌尖轻触上下齿间，摩擦发声，声带振动。', ex: [['', 'th', 'is'], ['fa', 'th', 'er'], ['wi', 'th', '']] },
+        { sym: '/s/', tip: '上下齿微合，气流从舌尖与齿龈间摩擦送出。', ex: [['', 's', 'ubtle'], ['s', 'it'], ['bu', 's', '']] },
+        { sym: '/z/', tip: '口型同/s/，声带振动发出清晰浊摩擦音。', ex: [['he', 's', 'itate'], ['z', 'oo'], ['ro', 's', 'e']] },
+        { sym: '/ʃ/', tip: '舌端抬向硬腭前部，双唇略收圆，送气成音。', ex: [['dimini', 'sh', ''], ['fi', 'sh', ''], ['wa', 'sh', '']] },
+        { sym: '/ʒ/', tip: '舌位同/ʃ/，声带振动发出柔和浊摩擦音。', ex: [['vi', 's', 'ion'], ['mea', 's', 'ure'], ['u', 's', 'ual']] },
+        { sym: '/h/', tip: '声门微开，气流不受阻碍自由呼出，声带不振。', ex: [['', 'h', 'esitate'], ['h', 'ome'], ['h', 'ot']] },
+        { sym: '/tʃ/', tip: '舌端抵上齿龈后部，爆破接摩擦，声带不振。', ex: [['', 'ch', 'air'], ['wat', 'ch', ''], ['tea', 'ch', '']] },
+        { sym: '/dʒ/', tip: '舌端抵上齿龈后部，爆破接摩擦，声带振动。', ex: [['tan', 'g', 'ible'], ['j', 'ob'], ['a', 'ge', '']] },
+        { sym: '/tr/', tip: '舌尖卷起抵上齿龈后部，爆破滑向/r/音。', ex: [['', 'tr', 'ee'], ['tr', 'ain'], ['tr', 'y']] },
+        { sym: '/dr/', tip: '舌位同/tr/，爆破滑向/r/音，声带全程振动。', ex: [['', 'dr', 'eam'], ['dr', 'ive'], ['dr', 'ink']] },
+        { sym: '/ts/', tip: '舌尖抵上齿龈爆破后紧接/s/摩擦，声带不振。', ex: [['ca', 'ts', ''], ['si', 'ts', ''], ['ha', 'ts', '']] },
+        { sym: '/dz/', tip: '舌尖抵上齿龈爆破后紧接/z/摩擦，声带振动。', ex: [['be', 'ds', ''], ['han', 'ds', ''], ['bir', 'ds', '']] },
+        { sym: '/m/', tip: '双唇紧闭，气流从鼻腔送出，声带振动。', ex: [['co', 'm', 'promise'], ['m', 'ap'], ['ti', 'm', 'e']] },
+        { sym: '/n/', tip: '舌尖紧抵上齿龈，气流从鼻腔送出，声带振动。', ex: [['cohere', 'n', 't'], ['n', 'ame'], ['pe', 'n', '']] },
+        { sym: '/ŋ/', tip: '舌后部抬起抵软腭，气流从鼻腔送出，声带振动。', ex: [['si', 'ng', ''], ['lo', 'ng', ''], ['ki', 'ng', '']] },
+        { sym: '/l/', tip: '舌尖紧抵上齿龈，气流从舌两侧送出，声带振动。', ex: [['subt', 'le', ''], ['l', 'ook'], ['fu', 'll', '']] },
+        { sym: '/r/', tip: '舌尖向上齿龈后部卷起，不接触上腭，声带振动。', ex: [['elabo', 'r', 'ate'], ['r', 'ed'], ['ca', 'r', '']] },
+        { sym: '/j/', tip: '舌前部向硬腭抬起，迅速滑向后续元音，声带振动。', ex: [['', 'y', 'es'], ['y', 'ou'], ['y', 'ear']] },
+        { sym: '/w/', tip: '双唇收圆突出，舌后部抬高，迅速滑向元音。', ex: [['', 'w', 'ork'], ['w', 'e'], ['w', 'atch']] }
+      ]
+    }
+  ];
+
+  const SVG_PLAY = '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+  const SVG_PAUSE = '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+  const SVG_SPEAKER_LG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+  const PAUSE_STEPS = [1.0, 1.5, 2.2, 3.0];
+
+  const state = {
+    masteredTotal: 97,
+    phoneticsPassed: false,
+    batchSize: 10,
+    poolFilter: 'all',
+    deck: INITIAL_WORDS.map(w => ({ ...w })),
+    reserve: RESERVE_WORDS.map(w => ({ ...w })),
+    showIpa: true,
+    showMean: true,
+    repeat: 2,
+    pauseSec: 1.5,
+    activeRowId: null,
+    leadReading: false,
+    rowPhase: '',
+    hasSwipedOnce: false,
+    revealedIpaIds: new Set(),
+    revealedMeanIds: new Set(),
+    lastSwipeAction: null,
+    undoTimer: null,
+    rhythm: 'reinforce',
+    queue: [],
+    idx: 0,
+    startTs: 0,
+    hintUsed: false,
+    inBeat2: false,
+    lastSnap: null,
+    stats: { valid: 0, promo: 0, stay: 0 },
+    timers: []
+  };
+
+  /* ================= 音频与静谧节奏控制器 ================= */
+  let audioCtx = null;
+  function playSyllableCadence(syllables, stressIndex) {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const count = Math.max(1, Math.min(4, (syllables && syllables.length) || 2));
+
+      for (let i = 0; i < count; i++) {
+        const isStress = i === stressIndex;
+        const offset = i * 0.14;
+        const freq = isStress ? 580 : 450;
+        const vol = isStress ? 0.036 : 0.02;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + offset);
+        gain.gain.setValueAtTime(0.001, now + offset);
+        gain.gain.linearRampToValueAtTime(vol, now + offset + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.095);
+      }
+    } catch (e) {}
+  }
+
+  function clearAllTimers() {
+    state.timers.forEach(t => clearTimeout(t));
+    state.timers = [];
+    try {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+
+  function stopLeadReading() {
+    state.leadReading = false;
+    state.rowPhase = '';
+    clearAllTimers();
+    syncListControls();
+    renderList(false);
+  }
+
+  function speakOnce(item) {
+    const syls = item.syllables || [item.word];
+    const stressIdx = typeof item.stressIndex === 'number' ? item.stressIndex : 0;
+    playSyllableCadence(syls, stressIdx);
+
+    try {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(item.word);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+    } catch (e) {}
+
+    return syls.length * 250 + 340;
+  }
+
+  function syncRowPhaseBackground(id, phase) {
+    const row = document.querySelector(`.scan-row[data-id="${id}"]`);
+    if (!row) return;
+    row.classList.toggle('phase-listen', phase === 'listen');
+    row.classList.toggle('phase-pause', phase === 'pause');
+  }
+
+  function getEffectivePauseMs(word) {
+    const baseMs = state.pauseSec * 1000;
+    const lenBuffer = Math.max(0, word.length - 6) * 80;
+    return baseMs + lenBuffer;
+  }
+
+  function playShadowCycle(item, repeat, targetId, onComplete) {
+    clearAllTimers();
+    let pass = 0;
+
+    const runPass = () => {
+      if (targetId && state.activeRowId !== targetId && !state.leadReading) return;
+      pass++;
+      state.rowPhase = 'listen';
+      if (targetId) syncRowPhaseBackground(targetId, 'listen');
+
+      const speakDuration = speakOnce(item);
+
+      state.timers.push(setTimeout(() => {
+        if (targetId && state.activeRowId !== targetId && !state.leadReading) return;
+        state.rowPhase = 'pause';
+        if (targetId) syncRowPhaseBackground(targetId, 'pause');
+
+        const pauseMs = getEffectivePauseMs(item.word);
+        state.timers.push(setTimeout(() => {
+          if (pass < repeat) {
+            runPass();
+          } else {
+            state.rowPhase = '';
+            if (targetId) syncRowPhaseBackground(targetId, '');
+            if (onComplete) onComplete();
+          }
+        }, pauseMs));
+      }, speakDuration));
+    };
+
+    runPass();
+  }
+
+  /* ================= 渲染工具与词池扩充 ================= */
+  function ensureDeckCapacity(targetCount) {
+    while (state.deck.length < targetCount && state.reserve.length > 0) {
+      state.deck.push({ ...state.reserve.shift() });
+    }
+  }
+
+  function calcFontSize(len, basePx) {
+    if (len >= 13) return Math.round(basePx * 0.78) + 'px';
+    if (len >= 11) return Math.round(basePx * 0.86) + 'px';
+    return basePx + 'px';
+  }
+
+  function formatSyllables(item) {
+    return item.syllables
+      .map((s, idx) => (idx === item.stressIndex ? `<span class="syl-stress">${s}</span>` : s))
+      .join('<span class="syl-dot">·</span>');
+  }
+
+  function switchScreen(id) {
+    stopLeadReading();
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function getVisibleDeck() {
+    if (state.poolFilter === 'all') return state.deck;
+    return state.deck.filter(w => String(w.pool) === state.poolFilter);
+  }
+
+  /* ================= VIEW 1: 极简首页 ================= */
+  function renderHome() {
+    document.getElementById('ms-cur').textContent = state.masteredTotal;
+    const goal = state.masteredTotal < 100 ? 100 : (Math.floor(state.masteredTotal / 100) + 1) * 100;
+    document.getElementById('ms-goal').textContent = goal;
+    document.getElementById('ms-bar').style.width = Math.min(100, (state.masteredTotal / goal) * 100) + '%';
+
+    document.getElementById('tick-100').classList.toggle('active', state.masteredTotal >= 100);
+    document.getElementById('tick-200').classList.toggle('active', state.masteredTotal >= 200);
+    document.getElementById('tick-300').classList.toggle('active', state.masteredTotal >= 300);
+
+    const banner = document.getElementById('ms-banner');
+    if (state.masteredTotal >= 100) {
+      banner.textContent = `★ 已点亮 ${Math.floor(state.masteredTotal / 100) * 100} 词里程碑节点！`;
+      banner.classList.add('show');
+    } else {
+      banner.classList.remove('show');
+    }
+
+    document.getElementById('reserve-count').textContent = state.reserve.length;
+    document.getElementById('cnt-all').textContent = state.deck.length;
+    document.getElementById('cnt-1').textContent = state.deck.filter(w => w.pool === 1).length;
+    document.getElementById('cnt-2').textContent = state.deck.filter(w => w.pool === 2).length;
+    document.getElementById('cnt-3').textContent = state.deck.filter(w => w.pool === 3).length;
+
+    const visibleCount = getVisibleDeck().length;
+    document.getElementById('btn-start-learn').textContent = `开始本组 ${visibleCount} 词 →`;
+
+    const phBtn = document.getElementById('btn-open-phonetics');
+    phBtn.textContent = state.phoneticsPassed ? '音标已通关' : '音标课堂';
+    phBtn.classList.toggle('filled', state.phoneticsPassed);
+  }
+
+  /* ================= VIEW 2: 扫读与静谧跟读清单 ================= */
+  function renderList(scrollToActive) {
+    const container = document.getElementById('scan-scroll');
+    container.innerHTML = '';
+    const visibleItems = getVisibleDeck();
+    document.getElementById('list-title').textContent = `本组 ${visibleItems.length} 词`;
+    document.getElementById('mastered-badge').textContent = `已掌握 ${state.masteredTotal}`;
+    document.getElementById('swipe-hint-strip').classList.toggle('hidden', state.hasSwipedOnce);
+
+    visibleItems.forEach((item) => {
+      const realIndex = state.deck.findIndex(w => w.id === item.id);
+      const isActive = state.activeRowId === item.id;
+      const ipaShown = state.showIpa || state.revealedIpaIds.has(item.id) || isActive || item.starred;
+      const meanShown = state.showMean || state.revealedMeanIds.has(item.id);
+      const progText = item.pool === 1 ? '● 已入库' : (item.validHits === 1 ? '◐ 1/2' : '○ 0/2');
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'swipe-wrapper';
+
+      const underlay = document.createElement('div');
+      underlay.className = 'swipe-underlay';
+
+      const phaseCls = isActive && state.rowPhase ? ` phase-${state.rowPhase}` : '';
+      const row = document.createElement('div');
+      row.className =
+        'scan-row' +
+        (isActive ? ' active-row' + phaseCls : '') +
+        (item.starred ? ' starred-row' : '');
+      row.dataset.id = item.id;
+
+      row.innerHTML = `
+        <div class="row-main">
+          <div class="col-word" data-act="focus">
+            <div class="word-text" style="font-size:${calcFontSize(item.word.length, 18)}">
+              ${isActive ? formatSyllables(item) : item.word}
+            </div>
+            <div class="ipa-line">
+              ${ipaShown ? `<span>${item.ipa}</span>` : `<span class="ipa-mask"></span>`}
+              <span class="prog-tag">${progText}</span>
+              ${item.starred ? '<span class="star-mark">★</span>' : ''}
+            </div>
+          </div>
+          <div class="col-mean ${meanShown ? '' : 'masked'}" data-act="mean">
+            ${meanShown ? item.meaning : '点击查看'}
+          </div>
+        </div>
+        <div class="row-mnemonic">💡 ${item.mnemonic}</div>
+      `;
+
+      attachSwipeHandlers(row, underlay, item, realIndex);
+
+      row.querySelector('[data-act="focus"]').addEventListener('click', () => {
+        if (row.dataset.justSwiped === '1') return;
+        state.activeRowId = item.id;
+        if (!state.showIpa) state.revealedIpaIds.add(item.id);
+        if (state.leadReading) {
+          startLeadFromId(item.id);
+        } else {
+          renderList(false);
+          playShadowCycle(item, state.repeat, item.id, null);
+        }
+      });
+
+      row.querySelector('[data-act="mean"]').addEventListener('click', () => {
+        if (row.dataset.justSwiped === '1') return;
+        if (state.showMean) {
+          state.showMean = false;
+          state.deck.forEach(w => { if (w.id !== item.id) state.revealedMeanIds.add(w.id); });
+          syncListControls();
+        } else {
+          if (state.revealedMeanIds.has(item.id)) state.revealedMeanIds.delete(item.id);
+          else state.revealedMeanIds.add(item.id);
+        }
+        renderList(false);
+      });
+
+      wrapper.appendChild(underlay);
+      wrapper.appendChild(row);
+      container.appendChild(wrapper);
+    });
+
+    if (scrollToActive && state.activeRowId) {
+      const activeEl = container.querySelector(`.scan-row[data-id="${state.activeRowId}"]`);
+      if (activeEl) {
+        activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  function attachSwipeHandlers(row, underlay, item, index) {
+    let startX = 0;
+    let startY = 0;
+    let dx = 0;
+    let tracking = false;
+    let horizontalLocked = false;
+    let vibrated = false;
+    const THRESHOLD = 64;
+
+    const getClientXY = (ev) => {
+      if (ev.touches && ev.touches.length > 0) {
+        return { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+      }
+      return { x: ev.clientX, y: ev.clientY };
+    };
+
+    const onStart = (ev) => {
+      const pt = getClientXY(ev);
+      if (pt.x < 28) return;
+      startX = pt.x;
+      startY = pt.y;
+      dx = 0;
+      tracking = true;
+      horizontalLocked = false;
+      vibrated = false;
+    };
+
+    const onMove = (ev) => {
+      if (!tracking) return;
+      const pt = getClientXY(ev);
+      const rawDx = pt.x - startX;
+      const rawDy = pt.y - startY;
+
+      if (!horizontalLocked) {
+        if (Math.abs(rawDy) > 10 && Math.abs(rawDy) > Math.abs(rawDx)) {
+          tracking = false;
+          return;
+        }
+        if (Math.abs(rawDx) > 12 && Math.abs(rawDx) > Math.abs(rawDy) * 1.5) {
+          horizontalLocked = true;
+          row.classList.add('dragging');
+        } else {
+          return;
+        }
+      }
+
+      if (ev.cancelable) ev.preventDefault();
+      dx = Math.max(-135, Math.min(135, rawDx));
+      row.style.transform = `translateX(${dx}px)`;
+
+      if (dx < -12) {
+        underlay.className = 'swipe-underlay underlay-left';
+        underlay.textContent = dx <= -THRESHOLD ? '✓ 松手掌握并补新词' : '✓ 左滑掌握并补新词';
+      } else if (dx > 12) {
+        underlay.className = 'swipe-underlay underlay-right';
+        const label = item.starred ? '取消重点标记' : '★ 标重点 · 展秘诀';
+        underlay.textContent = dx >= THRESHOLD ? `松手${label}` : label;
+      } else {
+        underlay.className = 'swipe-underlay';
+      }
+
+      if (Math.abs(dx) >= THRESHOLD && !vibrated) {
+        vibrated = true;
+        if (navigator.vibrate) {
+          try { navigator.vibrate(12); } catch (e) {}
+        }
+      }
+    };
+
+    const onEnd = () => {
+      if (!tracking) return;
+      tracking = false;
+      row.classList.remove('dragging');
+
+      if (horizontalLocked) {
+        row.dataset.justSwiped = '1';
+        setTimeout(() => { row.dataset.justSwiped = '0'; }, 80);
+      }
+
+      if (horizontalLocked && dx <= -THRESHOLD) {
+        state.hasSwipedOnce = true;
+        row.style.transform = 'translateX(-100%)';
+        setTimeout(() => executeMasterAndReplace(index), 140);
+      } else if (horizontalLocked && dx >= THRESHOLD) {
+        state.hasSwipedOnce = true;
+        row.style.transform = 'translateX(0px)';
+        underlay.className = 'swipe-underlay';
+        executeToggleStar(index);
+      } else {
+        row.style.transform = 'translateX(0px)';
+        setTimeout(() => { underlay.className = 'swipe-underlay'; }, 180);
+      }
+    };
+
+    row.addEventListener('touchstart', onStart, { passive: true });
+    row.addEventListener('touchmove', onMove, { passive: false });
+    row.addEventListener('touchend', onEnd);
+    row.addEventListener('touchcancel', onEnd);
+
+    row.addEventListener('mousedown', (ev) => {
+      if (ev.button !== 0) return;
+      onStart(ev);
+      const winMove = (e) => onMove(e);
+      const winUp = () => {
+        window.removeEventListener('mousemove', winMove);
+        window.removeEventListener('mouseup', winUp);
+        onEnd();
+      };
+      window.addEventListener('mousemove', winMove);
+      window.addEventListener('mouseup', winUp);
+    });
+  }
+
+  function executeMasterAndReplace(index) {
+    const removed = state.deck[index];
+    if (!removed) return;
+
+    const wasLeading = state.leadReading && state.activeRowId === removed.id;
+    if (state.activeRowId === removed.id) {
+      clearAllTimers();
+      state.rowPhase = '';
+      state.activeRowId = null;
+    }
+
+    state.masteredTotal++;
+    const replacement = state.reserve.length > 0 ? { ...state.reserve.shift() } : null;
+
+    if (replacement) {
+      state.deck.splice(index, 1, replacement);
+    } else {
+      state.deck.splice(index, 1);
+    }
+
+    state.lastSwipeAction = {
+      removedWord: { ...removed },
+      index,
+      replacementId: replacement ? replacement.id : null
+    };
+
+    renderHome();
+    renderList(false);
+    showUndoToast(
+      replacement
+        ? `已掌握「${removed.word}」并补入「${replacement.word}」`
+        : `已掌握「${removed.word}」`
+    );
+
+    if (wasLeading) {
+      const visible = getVisibleDeck();
+      const nextTarget = visible[Math.min(index, visible.length - 1)] || visible[0];
+      if (nextTarget) startLeadFromId(nextTarget.id);
+      else stopLeadReading();
+    }
+  }
+
+  function executeToggleStar(index) {
+    const target = state.deck[index];
+    if (!target) return;
+    target.starred = !target.starred;
+    if (target.starred && target.pool === 1) {
+      target.pool = 2;
+      target.validHits = 1;
+    }
+    playSyllableCadence(['star'], 0);
+    renderHome();
+    renderList(false);
+  }
+
+  function showUndoToast(text) {
+    const toast = document.getElementById('undo-toast');
+    document.getElementById('undo-text').textContent = text;
+    toast.classList.add('show');
+    if (state.undoTimer) clearTimeout(state.undoTimer);
+    state.undoTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      state.lastSwipeAction = null;
+    }, 2800);
+  }
+
+  function undoLastMasterSwipe() {
+    const snap = state.lastSwipeAction;
+    if (!snap) return;
+    if (state.undoTimer) clearTimeout(state.undoTimer);
+    document.getElementById('undo-toast').classList.remove('show');
+
+    state.masteredTotal = Math.max(0, state.masteredTotal - 1);
+    if (snap.replacementId) {
+      const repIdx = state.deck.findIndex(w => w.id === snap.replacementId);
+      if (repIdx !== -1) {
+        const [repItem] = state.deck.splice(repIdx, 1, snap.removedWord);
+        state.reserve.unshift(repItem);
+      } else {
+        state.deck.splice(Math.min(snap.index, state.deck.length), 0, snap.removedWord);
+      }
+    } else {
+      state.deck.splice(Math.min(snap.index, state.deck.length), 0, snap.removedWord);
+    }
+
+    state.lastSwipeAction = null;
+    renderHome();
+    renderList(false);
+  }
+
+  function syncListControls() {
+    const bLead = document.getElementById('toggle-lead');
+    bLead.innerHTML = state.leadReading ? `${SVG_PAUSE}<span>暂停</span>` : `${SVG_PLAY}<span>领读</span>`;
+    bLead.classList.toggle('on', state.leadReading);
+
+    const bRep = document.getElementById('toggle-rep');
+    bRep.textContent = `连读 ${state.repeat}x`;
+    bRep.classList.toggle('on', state.repeat > 1);
+
+    const bPause = document.getElementById('toggle-pause');
+    bPause.textContent = `停顿 ${state.pauseSec.toFixed(1)}s`;
+    bPause.classList.add('on');
+
+    const bIpa = document.getElementById('toggle-ipa');
+    bIpa.classList.toggle('on', state.showIpa);
+
+    const bMean = document.getElementById('toggle-mean');
+    bMean.classList.toggle('on', state.showMean);
+  }
+
+  function startLeadFromId(startId) {
+    const visible = getVisibleDeck();
+    if (visible.length === 0) {
+      stopLeadReading();
+      return;
+    }
+
+    let target = visible[0];
+    if (startId) {
+      const found = visible.find(w => w.id === startId);
+      if (found) target = found;
+    } else if (state.activeRowId) {
+      const found = visible.find(w => w.id === state.activeRowId);
+      if (found) target = found;
+    }
+
+    state.leadReading = true;
+    state.activeRowId = target.id;
+    syncListControls();
+    renderList(true);
+
+    playShadowCycle(target, state.repeat, target.id, () => {
+      if (!state.leadReading) return;
+      const curList = getVisibleDeck();
+      const curIdx = curList.findIndex(w => w.id === target.id);
+      const nextItem = curList[curIdx + 1];
+      if (!nextItem) {
+        stopLeadReading();
+        return;
+      }
+      startLeadFromId(nextItem.id);
+    });
+  }
+
+  /* ================= VIEW 3: 4选1 两拍语义加强验收台 ================= */
+  function startQuiz() {
+    stopLeadReading();
+    const candidates = getVisibleDeck();
+    if (candidates.length === 0) {
+      renderHome();
+      switchScreen('screen-home');
+      return;
+    }
+
+    state.queue = candidates.map(w => ({
+      ...w,
+      isRetry: false,
+      starPassesNeeded: w.starred ? 2 : 1
+    }));
+    state.idx = 0;
+    state.stats = { valid: 0, promo: 0, stay: 0 };
+    switchScreen('screen-quiz');
+    renderBeat1();
+  }
+
+  function renderBeat1() {
+    if (state.idx >= state.queue.length) {
+      renderSummary();
+      return;
+    }
+
+    const q = state.queue[state.idx];
+    state.startTs = performance.now();
+    state.hintUsed = false;
+    state.inBeat2 = false;
+    state.lastSnap = null;
+
+    document.getElementById('quiz-rail').style.width = (((state.idx + 1) / state.queue.length) * 100) + '%';
+    const tag = q.isRetry ? ' · 重测' : (q.starred ? ' · ★重点' : '');
+    document.getElementById('quiz-step-label').textContent = `${state.idx + 1} / ${state.queue.length}${tag}`;
+
+    const wEl = document.getElementById('q-word');
+    wEl.style.fontSize = calcFontSize(q.word.length, 34);
+    wEl.textContent = q.word;
+    wEl.onclick = () => speakOnce(q);
+
+    const ipaSub = document.getElementById('q-ipa-sub');
+    ipaSub.textContent = '';
+
+    const ipaPill = document.getElementById('btn-q-ipa');
+    ipaPill.style.display = 'inline-flex';
+    ipaPill.onclick = () => {
+      state.hintUsed = true;
+      ipaSub.textContent = q.ipa;
+      ipaPill.style.display = 'none';
+      speakOnce(q);
+    };
+
+    document.getElementById('btn-q-audio').onclick = () => speakOnce(q);
+    document.getElementById('q-beat2-stage').classList.remove('show');
+    document.getElementById('bar-beat2').classList.remove('show');
+
+    const grid = document.getElementById('q-grid');
+    grid.style.display = 'grid';
+    grid.innerHTML = '';
+
+    const options = [
+      { text: q.meaning, ok: true },
+      ...q.distractors.map(d => ({ text: d, ok: false }))
+    ].sort(() => Math.random() - 0.5);
+
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.textContent = opt.text;
+      btn.addEventListener('click', () => handleOptionClick(opt, q));
+      grid.appendChild(btn);
+    });
+
+    const btnUnknown = document.getElementById('btn-beat1-unknown');
+    btnUnknown.style.display = 'block';
+    btnUnknown.onclick = () => handleGiveUp(q);
+
+    speakOnce(q);
+  }
+
+  function handleOptionClick(opt, q) {
+    if (state.inBeat2) return;
+    const elapsed = performance.now() - state.startTs;
+    const origin = state.deck.find(w => w.id === q.id);
+
+    if (opt.ok) {
+      const fastValid = !q.isRetry && !state.hintUsed && elapsed <= q.thresholdMs;
+      const prevHits = origin ? origin.validHits : 0;
+      const prevPool = origin ? origin.pool : 2;
+      let promoted = false;
+      let metaText = '';
+
+      if (q.starPassesNeeded > 1) {
+        state.queue.push({ ...q, isRetry: true, starPassesNeeded: 1 });
+        metaText = '★ 重点词 · 末尾再验 1 次';
+      } else if (fastValid && origin) {
+        state.stats.valid++;
+        if (origin.pool !== 1) {
+          if (origin.validHits === 0) {
+            origin.validHits = 1;
+            origin.pool = 2;
+            metaText = '有效命中 1/2 · 留待巩固';
+          } else if (origin.validHits === 1) {
+            if (!origin.inCooldown) {
+              origin.validHits = 2;
+              origin.pool = 1;
+              state.masteredTotal++;
+              state.stats.promo++;
+              promoted = true;
+              metaText = `有效命中 2/2 · 已入库 (${state.masteredTotal})`;
+            } else {
+              metaText = '30分钟冷却中 · 暂不计次';
+            }
+          }
+        } else {
+          metaText = '有效命中 · 保级通过';
+        }
+      } else {
+        state.stats.stay++;
+        if (origin && origin.pool === 3) origin.pool = 2;
+        metaText = q.isRetry ? '重测通过 · 留待巩固' : '提取偏慢 · 留待巩固';
+      }
+
+      state.lastSnap = { origin, prevHits, prevPool, promoted, fastValid };
+
+      if (state.rhythm === 'fast') {
+        state.inBeat2 = true;
+        document.querySelectorAll('#q-grid .opt-btn').forEach(b => {
+          if (b.textContent === q.meaning) b.classList.add('fast-hit');
+          else b.classList.add('dimmed');
+        });
+        state.timers.push(setTimeout(() => {
+          state.idx++;
+          renderBeat1();
+        }, 340));
+        return;
+      }
+
+      enterBeat2({
+        isHit: true,
+        pillText: '✓ 已命中',
+        metaText,
+        wrongText: null
+      }, q);
+    } else {
+      state.stats.stay++;
+      if (origin) {
+        if (origin.pool === 1) {
+          origin.pool = 2;
+          origin.validHits = 1;
+          state.masteredTotal--;
+        } else {
+          origin.pool = 2;
+        }
+      }
+      state.queue.push({ ...q, isRetry: true, starPassesNeeded: 1 });
+
+      enterBeat2({
+        isHit: false,
+        pillText: '✕ 选错了 · 本组重测',
+        metaText: '留待末尾重测',
+        wrongText: opt.text
+      }, q);
+    }
+  }
+
+  function handleGiveUp(q) {
+    if (state.inBeat2) return;
+    const origin = state.deck.find(w => w.id === q.id);
+    state.stats.stay++;
+    if (origin) {
+      if (origin.pool === 1) {
+        origin.pool = 2;
+        origin.validHits = 1;
+        state.masteredTotal--;
+      } else {
+        origin.pool = 2;
+      }
+    }
+    state.queue.push({ ...q, isRetry: true, starPassesNeeded: 1 });
+
+    enterBeat2({
+      isHit: false,
+      pillText: '✕ 不认识 · 本组重测',
+      metaText: '留待末尾重测',
+      wrongText: null
+    }, q);
+  }
+
+  function enterBeat2(res, q) {
+    state.inBeat2 = true;
+
+    document.getElementById('q-word').innerHTML = formatSyllables(q);
+    document.getElementById('q-ipa-sub').textContent = q.ipa;
+    document.getElementById('btn-q-ipa').style.display = 'none';
+
+    document.getElementById('q-grid').style.display = 'none';
+
+    const stage = document.getElementById('q-beat2-stage');
+    const card = document.getElementById('q-beat2-card');
+    stage.classList.add('show');
+
+    card.classList.remove('state-hit', 'state-miss');
+    void card.offsetWidth;
+    card.classList.add(res.isHit ? 'state-hit' : 'state-miss');
+
+    document.getElementById('q-b2-pill').textContent = res.pillText;
+    document.getElementById('q-b2-meta').textContent = res.metaText;
+
+    const wrongEl = document.getElementById('q-b2-wrong');
+    if (res.wrongText) {
+      wrongEl.textContent = `✕ 误选：${res.wrongText}`;
+      wrongEl.classList.add('visible');
+    } else {
+      wrongEl.textContent = '';
+      wrongEl.classList.remove('visible');
+    }
+
+    document.getElementById('q-b2-mean').textContent = q.meaning;
+    document.getElementById('q-b2-mnemonic').textContent = `💡 ${q.mnemonic}`;
+
+    document.getElementById('btn-beat1-unknown').style.display = 'none';
+    const bar2 = document.getElementById('bar-beat2');
+    bar2.classList.add('show');
+
+    const btnForgot = document.getElementById('btn-beat2-forgot');
+    btnForgot.style.display = res.isHit ? 'block' : 'none';
+    btnForgot.onclick = () => handleUndoGuess(q);
+
+    document.getElementById('btn-beat2-next').onclick = () => {
+      state.idx++;
+      renderBeat1();
+    };
+
+    speakOnce(q);
+  }
+
+  function handleUndoGuess(q) {
+    const snap = state.lastSnap;
+    if (!snap) return;
+
+    if (snap.origin) {
+      snap.origin.validHits = snap.prevHits;
+      snap.origin.pool = snap.prevPool === 1 ? 2 : snap.prevPool;
+    }
+    if (snap.promoted) {
+      state.masteredTotal--;
+      state.stats.promo--;
+    }
+    if (snap.fastValid) state.stats.valid--;
+    state.stats.stay++;
+    state.queue.push({ ...q, isRetry: true, starPassesNeeded: 1 });
+    state.lastSnap = null;
+
+    const card = document.getElementById('q-beat2-card');
+    card.classList.remove('state-hit', 'state-miss');
+    void card.offsetWidth;
+    card.classList.add('state-miss');
+
+    document.getElementById('q-b2-pill').textContent = '✕ 记错了 · 本组重测';
+    document.getElementById('q-b2-meta').textContent = '已撤销计数 · 末尾重测';
+    document.getElementById('btn-beat2-forgot').style.display = 'none';
+    speakOnce(q);
+  }
+
+  /* ================= VIEW 5: 极简数据战报结算卡 ================= */
+  function renderSummary() {
+    renderHome();
+    const visible = getVisibleDeck();
+    const consolidateCount = visible.filter(w => w.pool === 2).length;
+    const starredCount = visible.filter(w => w.starred).length;
+    const goal = state.masteredTotal < 100 ? 100 : (Math.floor(state.masteredTotal / 100) + 1) * 100;
+
+    document.getElementById('sum-top-total').textContent = `已掌握 ${state.masteredTotal}`;
+    document.getElementById('sum-celebrate').classList.toggle('show', state.masteredTotal >= 100);
+    document.getElementById('sum-batch-tag').textContent = `本组 ${visible.length} 词`;
+    document.getElementById('sum-promo').textContent = `+${state.stats.promo} 词`;
+    document.getElementById('sum-consolidate').textContent = `${consolidateCount} 词`;
+    document.getElementById('sum-starred').textContent = `${starredCount} 词`;
+    document.getElementById('sum-now').textContent = `${state.masteredTotal} / ${goal} 词`;
+    document.getElementById('btn-sum-next-batch').textContent = `再来一组 ${state.batchSize} 词 →`;
+
+    switchScreen('screen-summary');
+  }
+
+  function startNextFreshBatch() {
+    // 将本组已通过的词轮换出当前组，并从候补池抽取新一轮词
+    const nextDeck = [];
+    while (nextDeck.length < state.batchSize && state.reserve.length > 0) {
+      nextDeck.push({ ...state.reserve.shift() });
+    }
+    const carryOver = state.deck.filter(w => w.pool !== 1 || w.starred);
+    while (nextDeck.length < state.batchSize && carryOver.length > 0) {
+      nextDeck.push(carryOver.shift());
+    }
+    while (nextDeck.length < state.batchSize && state.deck.length > 0) {
+      const candidate = state.deck.shift();
+      if (!nextDeck.some(x => x.id === candidate.id)) nextDeck.push(candidate);
+    }
+
+    state.deck = nextDeck;
+    state.poolFilter = 'all';
+    document.querySelectorAll('.pool-chip').forEach(c => {
+      c.classList.toggle('selected', c.dataset.pool === 'all');
+    });
+    state.activeRowId = null;
+    state.leadReading = false;
+    state.rowPhase = '';
+    renderHome();
+    syncListControls();
+    renderList(false);
+    switchScreen('screen-list');
+  }
+
+  /* ================= VIEW 4: 音标前置课堂 ================= */
+  let phStep = 0;
+  function renderPhoneticsChart() {
+    const wrap = document.getElementById('ph-grid-container');
+    wrap.innerHTML = '';
+    PHONETICS.forEach((g, gi) => {
+      const title = document.createElement('div');
+      title.className = 'ph-group-title';
+      title.textContent = g.group;
+      wrap.appendChild(title);
+
+      const grid = document.createElement('div');
+      grid.className = 'ph-grid';
+      g.items.forEach((it, ii) => {
+        const cell = document.createElement('div');
+        cell.className = 'ph-cell' + (gi === 0 && ii === 0 ? ' selected' : '');
+        cell.textContent = it.sym;
+        cell.addEventListener('click', () => {
+          document.querySelectorAll('.ph-cell').forEach(c => c.classList.remove('selected'));
+          cell.classList.add('selected');
+          selectPhoneme(it);
+          speakOnce({ word: it.ex[0].join(''), syllables: [it.ex[0].join('')], stressIndex: 0 });
+        });
+        grid.appendChild(cell);
+      });
+      wrap.appendChild(grid);
+    });
+    selectPhoneme(PHONETICS[0].items[0]);
+  }
+
+  function selectPhoneme(it) {
+    document.getElementById('ph-sym').textContent = it.sym;
+    document.getElementById('ph-tip').textContent = it.tip;
+    document.getElementById('btn-ph-play').onclick = () =>
+      speakOnce({ word: it.ex[0].join(''), syllables: [it.ex[0].join('')], stressIndex: 0 });
+
+    const exWrap = document.getElementById('ph-examples');
+    exWrap.innerHTML = '';
+    it.ex.forEach(seg => {
+      const card = document.createElement('div');
+      card.className = 'ph-ex-card';
+      card.innerHTML = `${seg[0]}<b>${seg[1]}</b>${seg[2]}`;
+      card.addEventListener('click', () =>
+        speakOnce({ word: seg.join(''), syllables: [seg.join('')], stressIndex: 0 })
+      );
+      exWrap.appendChild(card);
+    });
+  }
+
+  function renderPhoneticsQuiz() {
+    const items = [
+      { sub: '听音辨标 (1 / 2)', isAudio: true, prompt: '', word: 'adapt', ans: '/æ/', opts: ['/æ/', '/e/', '/ɪ/', '/ʌ/'] },
+      { sub: '看标辨词 (2 / 2)', isAudio: false, prompt: '/ˈsʌtl/', word: 'subtle', ans: 'subtle', opts: ['subtle', 'stable', 'sudden', 'suburb'] }
+    ];
+    const cur = items[phStep];
+    document.getElementById('phq-sub').textContent = cur.sub;
+    const promptEl = document.getElementById('phq-prompt');
+    if (cur.isAudio) {
+      promptEl.innerHTML = SVG_SPEAKER_LG;
+    } else {
+      promptEl.innerHTML = `<span style="font-size:32px;font-weight:800;">${cur.prompt}</span>`;
+    }
+    document.getElementById('btn-phq-replay').onclick = () =>
+      speakOnce({ word: cur.word, syllables: [cur.word], stressIndex: 0 });
+
+    const grid = document.getElementById('phq-grid');
+    grid.innerHTML = '';
+    cur.opts.forEach(opt => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt-btn';
+      b.textContent = opt;
+      b.addEventListener('click', () => {
+        if (opt === cur.ans) {
+          b.classList.add('fast-hit');
+          playSyllableCadence(['ok'], 0);
+          state.timers.push(setTimeout(() => {
+            if (phStep === 0) {
+              phStep = 1;
+              renderPhoneticsQuiz();
+            } else {
+              state.phoneticsPassed = true;
+              renderHome();
+              switchScreen('screen-home');
+            }
+          }, 320));
+        } else {
+          b.style.borderColor = 'var(--miss-border)';
+          b.style.background = 'var(--miss-bg)';
+          b.style.color = 'var(--miss-pill-ink)';
+        }
+      });
+      grid.appendChild(b);
+    });
+    speakOnce({ word: cur.word, syllables: [cur.word], stressIndex: 0 });
+  }
+
+  /* ================= 全局按钮与事件绑定 ================= */
+  document.getElementById('btn-open-phonetics').addEventListener('click', () => {
+    renderPhoneticsChart();
+    switchScreen('screen-phonetics');
+  });
+  document.getElementById('btn-ph-home').addEventListener('click', () => {
+    renderHome();
+    switchScreen('screen-home');
+  });
+  document.getElementById('btn-ph-bypass').addEventListener('click', () => {
+    state.phoneticsPassed = true;
+    renderHome();
+    switchScreen('screen-home');
+  });
+  document.getElementById('tab-ph-chart').addEventListener('click', function () {
+    this.classList.add('active');
+    document.getElementById('tab-ph-quiz').classList.remove('active');
+    document.getElementById('pane-ph-chart').style.display = 'flex';
+    document.getElementById('pane-ph-quiz').style.display = 'none';
+  });
+  document.getElementById('tab-ph-quiz').addEventListener('click', function () {
+    this.classList.add('active');
+    document.getElementById('tab-ph-chart').classList.remove('active');
+    document.getElementById('pane-ph-chart').style.display = 'none';
+    document.getElementById('pane-ph-quiz').style.display = 'flex';
+    phStep = 0;
+    renderPhoneticsQuiz();
+  });
+
+  document.querySelectorAll('#batch-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#batch-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const newSize = parseInt(btn.dataset.size, 10);
+      state.batchSize = newSize;
+      if (newSize > state.deck.length) {
+        ensureDeckCapacity(newSize);
+      } else if (newSize < state.deck.length) {
+        const overflow = state.deck.splice(newSize);
+        state.reserve.unshift(...overflow);
+      }
+      renderHome();
+    });
+  });
+
+  document.querySelectorAll('.pool-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.pool-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      state.poolFilter = chip.dataset.pool;
+      renderHome();
+    });
+  });
+
+  document.getElementById('btn-start-learn').addEventListener('click', () => {
+    state.activeRowId = null;
+    state.leadReading = false;
+    state.rowPhase = '';
+    syncListControls();
+    renderList(false);
+    switchScreen('screen-list');
+  });
+  document.getElementById('btn-list-home').addEventListener('click', () => {
+    renderHome();
+    switchScreen('screen-home');
+  });
+
+  document.getElementById('toggle-lead').addEventListener('click', () => {
+    if (state.leadReading) {
+      stopLeadReading();
+    } else {
+      startLeadFromId(state.activeRowId);
+    }
+  });
+
+  document.getElementById('toggle-rep').addEventListener('click', () => {
+    state.repeat = state.repeat === 3 ? 1 : state.repeat + 1;
+    syncListControls();
+    if (state.leadReading && state.activeRowId) {
+      startLeadFromId(state.activeRowId);
+    }
+  });
+
+  document.getElementById('toggle-pause').addEventListener('click', () => {
+    const curIdx = PAUSE_STEPS.indexOf(state.pauseSec);
+    state.pauseSec = PAUSE_STEPS[(curIdx + 1) % PAUSE_STEPS.length];
+    syncListControls();
+  });
+
+  document.getElementById('toggle-ipa').addEventListener('click', () => {
+    state.showIpa = !state.showIpa;
+    if (!state.showIpa) state.revealedIpaIds.clear();
+    syncListControls();
+    renderList(false);
+  });
+
+  document.getElementById('toggle-mean').addEventListener('click', () => {
+    state.showMean = !state.showMean;
+    if (!state.showMean) state.revealedMeanIds.clear();
+    syncListControls();
+    renderList(false);
+  });
+
+  document.getElementById('btn-undo-swipe').addEventListener('click', undoLastMasterSwipe);
+  document.getElementById('btn-enter-quiz').addEventListener('click', startQuiz);
+  document.getElementById('btn-rhythm').addEventListener('click', function () {
+    state.rhythm = state.rhythm === 'reinforce' ? 'fast' : 'reinforce';
+    this.textContent = state.rhythm === 'reinforce' ? '节奏: 逐词加强' : '节奏: 极速连刷';
+  });
+  document.getElementById('btn-sum-next-batch').addEventListener('click', startNextFreshBatch);
+  document.getElementById('btn-sum-home').addEventListener('click', () => {
+    renderHome();
+    switchScreen('screen-home');
+  });
+
+  /* ================= 桌面快捷键 ================= */
+  window.addEventListener('keydown', e => {
+    if (document.getElementById('screen-list').classList.contains('active')) {
+      const visible = getVisibleDeck();
+      const targetItem = state.activeRowId
+        ? (visible.find(w => w.id === state.activeRowId) || visible[0])
+        : visible[0];
+      const realIdx = targetItem ? state.deck.findIndex(w => w.id === targetItem.id) : -1;
+
+      if (e.key.toLowerCase() === 'l') {
+        document.getElementById('toggle-lead').click();
+      } else if (e.code === 'Space' && targetItem) {
+        e.preventDefault();
+        state.activeRowId = targetItem.id;
+        renderList(false);
+        playShadowCycle(targetItem, state.repeat, targetItem.id, null);
+      } else if ((e.key === 'ArrowLeft' || e.key.toLowerCase() === 'x') && realIdx !== -1) {
+        e.preventDefault();
+        executeMasterAndReplace(realIdx);
+      } else if ((e.key === 'ArrowRight' || e.key.toLowerCase() === 's') && realIdx !== -1) {
+        e.preventDefault();
+        executeToggleStar(realIdx);
+      } else if (e.key.toLowerCase() === 'z') {
+        undoLastMasterSwipe();
+      }
+      return;
+    }
+
+    if (!document.getElementById('screen-quiz').classList.contains('active')) return;
+    if (['1', '2', '3', '4'].includes(e.key) && !state.inBeat2) {
+      const btns = document.querySelectorAll('#q-grid .opt-btn');
+      const i = parseInt(e.key, 10) - 1;
+      if (btns[i]) btns[i].click();
+    } else if (e.code === 'Space') {
+      e.preventDefault();
+      if (state.inBeat2) document.getElementById('btn-beat2-next').click();
+      else document.getElementById('btn-q-audio').click();
+    } else if (e.key === 'Enter' && state.inBeat2) {
+      e.preventDefault();
+      document.getElementById('btn-beat2-next').click();
+    } else if (e.key.toLowerCase() === 'z' && state.inBeat2) {
+      const fBtn = document.getElementById('btn-beat2-forgot');
+      if (fBtn.style.display !== 'none') fBtn.click();
+    }
+  });
+
+  syncListControls();
+  renderHome();
+})();
+</script>
+</body>
+</html>

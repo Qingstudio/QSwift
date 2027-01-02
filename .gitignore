@@ -1,0 +1,43 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+
+# Local tooling / build artifacts (not source)
+.cache/
+unpackage/
+.workbuddy/
+.playwright-cli/
+
+# Pipeline downloads (see pipeline/raw/SOURCES.md)
+pipeline/raw/ecdict.csv
+pipeline/raw/cmudict.dict
+# 第二阶段：开源数据源下载缓存（可重新拉取，不入库）
+pipeline/sources/cache/
+
+# P12 Kokoro synth env (models stay local, not in app)
+pipeline/audio/.venv/
+pipeline/audio/.hf/
+pipeline/audio/.torch/
+pipeline/audio/.build_state*.json
+pipeline/audio/.models/
+# Stage 3：真人原声原始缓存 / 检索缓存 / 断点状态（均在 pipeline/.cache/）
+pipeline/.cache/
+# Stage 3：全量双轨音频与离线包构建产物（dist/releases/ 随 dist 一并忽略）
+dist
+*.local
+
+# Editor directories and files
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,0 +1,881 @@
+{
+  "pack": "pack_cet6_inc.json",
+  "totalWords": 2117,
+  "sampleSize": 106,
+  "sampleRatio": 0.050070854983467174,
+  "criticalFlagged": 0,
+  "criticalFlagRate": 0.0,
+  "advisoryMnemonicRuleOnly": 10,
+  "targetCriticalFlagRate": 0.02,
+  "note": "critical=质检阻断；mnemonic_rule_only=待 enrichments 批次润色，不计入 <2% 门槛",
+  "samples": [
+    {
+      "id": "scripture",
+      "word": "scripture",
+      "meaning": "n. 《圣经》；圣书",
+      "mnemonic": "scri记《圣经》",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "eradicate",
+      "word": "eradicate",
+      "meaning": "v. 根除；扑灭",
+      "mnemonic": "erad记根除",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "artillery",
+      "word": "artillery",
+      "meaning": "n. 火炮；大炮",
+      "mnemonic": "arti记火炮",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "blunt",
+      "word": "blunt",
+      "meaning": "adj. 钝的；率直的",
+      "mnemonic": "blun记钝的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "posture",
+      "word": "posture",
+      "meaning": "v. 摆出姿势；装模作样",
+      "mnemonic": "post记摆出姿势",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "void",
+      "word": "void",
+      "meaning": "adj. 无效的；空的",
+      "mnemonic": "void记无效的",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "lure",
+      "word": "lure",
+      "meaning": "v. 吸引；引诱",
+      "mnemonic": "lure记吸引",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "cylinder",
+      "word": "cylinder",
+      "meaning": "n. 圆筒；汽缸",
+      "mnemonic": "cyli记圆筒",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "empirical",
+      "word": "empirical",
+      "meaning": "adj. 经验主义的；以经验为依据的",
+      "mnemonic": "empi记经验主义的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "serial",
+      "word": "serial",
+      "meaning": "adj. 连续的；顺序排列的",
+      "mnemonic": "seri记连续的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "athletics",
+      "word": "athletics",
+      "meaning": "n. 体育运动",
+      "mnemonic": "athl记体育运动",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "defensive",
+      "word": "defensive",
+      "meaning": "adj. 防守的；防御的",
+      "mnemonic": "defe记防守的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "tulip",
+      "word": "tulip",
+      "meaning": "n. 郁金香",
+      "mnemonic": "tuli记郁金香",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "fury",
+      "word": "fury",
+      "meaning": "n. 狂怒；暴怒",
+      "mnemonic": "fury记狂怒",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "potentially",
+      "word": "potentially",
+      "meaning": "adv. 潜在地；可能地",
+      "mnemonic": "pote记潜在地",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "slaughter",
+      "word": "slaughter",
+      "meaning": "v. 屠杀；屠宰",
+      "mnemonic": "slau记屠杀",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "inheritance",
+      "word": "inheritance",
+      "meaning": "n. 继承；遗产",
+      "mnemonic": "inhe记继承",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "lounge",
+      "word": "lounge",
+      "meaning": "n. 休息室；休息厅",
+      "mnemonic": "loun记休息室",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "disregard",
+      "word": "disregard",
+      "meaning": "v. 不管；不顾",
+      "mnemonic": "disr记不管",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "revolutionize",
+      "word": "revolutionize",
+      "meaning": "v. 革命化；向鼓吹革命",
+      "mnemonic": "revo记革命化",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "duplication",
+      "word": "duplication",
+      "meaning": "n. 复制品；副本",
+      "mnemonic": "dupl记复制品",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "batch",
+      "word": "batch",
+      "meaning": "n. 一批；一组",
+      "mnemonic": "batc记一批",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "staple",
+      "word": "staple",
+      "meaning": "adj. 主要的；经常需要的",
+      "mnemonic": "stap记主要的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "reptile",
+      "word": "reptile",
+      "meaning": "n. 爬行动物；爬虫",
+      "mnemonic": "rept记爬行动物",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "mock",
+      "word": "mock",
+      "meaning": "v. 嘲弄；挖苦",
+      "mnemonic": "mock记嘲弄",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "carpentry",
+      "word": "carpentry",
+      "meaning": "n. 木工业；木工手艺",
+      "mnemonic": "carp记木工业",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "layman",
+      "word": "layman",
+      "meaning": "n. 门外汉；外行",
+      "mnemonic": "laym记门外汉",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "eloquent",
+      "word": "eloquent",
+      "meaning": "adj. 口才好的；雄辩的",
+      "mnemonic": "eloq记口才好的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "conqueror",
+      "word": "conqueror",
+      "meaning": "n. 征服者；胜利者",
+      "mnemonic": "conq记征服者",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "triumphant",
+      "word": "triumphant",
+      "meaning": "adj. 得胜的；得意洋洋的",
+      "mnemonic": "triu记得胜的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "articulate",
+      "word": "articulate",
+      "meaning": "adj. 善于表达的；发音清晰的",
+      "mnemonic": "arti记善于表达的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "conformity",
+      "word": "conformity",
+      "meaning": "n. 一致；遵照",
+      "mnemonic": "conf记一致",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "alienate",
+      "word": "alienate",
+      "meaning": "v. 使疏远；使不友好",
+      "mnemonic": "alie记使疏远",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "frock",
+      "word": "frock",
+      "meaning": "n. 连衣裙；女礼服",
+      "mnemonic": "froc记连衣裙",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "amusement",
+      "word": "amusement",
+      "meaning": "n. 乐趣；娱乐",
+      "mnemonic": "amus记乐趣",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "henceforth",
+      "word": "henceforth",
+      "meaning": "adv. 今后；从今以后",
+      "mnemonic": "henc记今后",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "intertwine",
+      "word": "intertwine",
+      "meaning": "v. 交织；纠缠",
+      "mnemonic": "inte记交织",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "transplant",
+      "word": "transplant",
+      "meaning": "v. 移植（器官；皮肤等）",
+      "mnemonic": "tran记移植（器官",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "unpaid",
+      "word": "unpaid",
+      "meaning": "adj. 未付的；无偿的",
+      "mnemonic": "unpa记未付的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "definitive",
+      "word": "definitive",
+      "meaning": "adj. 最可靠的；权威性的",
+      "mnemonic": "defi记最可靠的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "ambiguous",
+      "word": "ambiguous",
+      "meaning": "adj. 模棱两可的；分歧的",
+      "mnemonic": "ambi记模棱两可的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "weaver",
+      "word": "weaver",
+      "meaning": "n. 织布工；编织者",
+      "mnemonic": "weav记织布工",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "vault",
+      "word": "vault",
+      "meaning": "n. 拱顶；地下墓室",
+      "mnemonic": "vaul记拱顶",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "excessively",
+      "word": "excessively",
+      "meaning": "adv. 过分；极端地",
+      "mnemonic": "exce记过分",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "bemoan",
+      "word": "bemoan",
+      "meaning": "v. 抱怨；惋惜",
+      "mnemonic": "bemo记抱怨",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "convene",
+      "word": "convene",
+      "meaning": "v. 开会；集合",
+      "mnemonic": "conv记开会",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "hound",
+      "word": "hound",
+      "meaning": "n. 猎犬",
+      "mnemonic": "houn记猎犬",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "inaugurate",
+      "word": "inaugurate",
+      "meaning": "v. 使就职；开始",
+      "mnemonic": "inau记使就职",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "illuminate",
+      "word": "illuminate",
+      "meaning": "v. 阐释；阐明",
+      "mnemonic": "illu记阐释",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "easter",
+      "word": "easter",
+      "meaning": "n. 复活节",
+      "mnemonic": "east记复活节",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "rein",
+      "word": "rein",
+      "meaning": "n. 缰绳；统治",
+      "mnemonic": "rein记缰绳",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "foil",
+      "word": "foil",
+      "meaning": "n. 金属薄片；陪衬",
+      "mnemonic": "foil记金属薄片",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "swap",
+      "word": "swap",
+      "meaning": "n. 交换；以货易货",
+      "mnemonic": "swap记交换",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "predominant",
+      "word": "predominant",
+      "meaning": "adj. 占优势的；主要的",
+      "mnemonic": "pred记占优势的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "confer",
+      "word": "confer",
+      "meaning": "v. 授予；商谈",
+      "mnemonic": "con-共同；一起+fer带来=授予；商谈",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "spouse",
+      "word": "spouse",
+      "meaning": "n. 配偶",
+      "mnemonic": "spou记配偶",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "graphite",
+      "word": "graphite",
+      "meaning": "n. 石墨；石墨电极",
+      "mnemonic": "grap记石墨",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "decompose",
+      "word": "decompose",
+      "meaning": "v. 腐败；分解",
+      "mnemonic": "deco记腐败",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "generalize",
+      "word": "generalize",
+      "meaning": "v. 概括出；概括",
+      "mnemonic": "gene记概括出",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "white",
+      "word": "white",
+      "meaning": "adj. 白种的；白色的",
+      "mnemonic": "whit记白种的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "utopian",
+      "word": "utopian",
+      "meaning": "adj. 乌托邦的；理想的",
+      "mnemonic": "utop记乌托邦的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "availability",
+      "word": "availability",
+      "meaning": "n. 有效；可得性",
+      "mnemonic": "avai记有效",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "veil",
+      "word": "veil",
+      "meaning": "v. 以面纱遮掩；遮盖",
+      "mnemonic": "veil记以面纱遮掩",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "terrain",
+      "word": "terrain",
+      "meaning": "n. 地形；地势",
+      "mnemonic": "terr记地形",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "seaport",
+      "word": "seaport",
+      "meaning": "n. 海港；港口",
+      "mnemonic": "seap记海港",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "peculiarity",
+      "word": "peculiarity",
+      "meaning": "n. 特性；独特性",
+      "mnemonic": "pecu记特性",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "adore",
+      "word": "adore",
+      "meaning": "v. 崇拜；爱慕",
+      "mnemonic": "ador记崇拜",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "expel",
+      "word": "expel",
+      "meaning": "v. 开除；驱逐",
+      "mnemonic": "ex-出；向外+pel推；驱使=开除；驱逐",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "saturation",
+      "word": "saturation",
+      "meaning": "n. 饱和；浸透",
+      "mnemonic": "satu记饱和",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "dissatisfaction",
+      "word": "dissatisfaction",
+      "meaning": "n. 不满；不平",
+      "mnemonic": "diss记不满",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "feasibility",
+      "word": "feasibility",
+      "meaning": "n. 可行；可行性",
+      "mnemonic": "feas记可行",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "terrify",
+      "word": "terrify",
+      "meaning": "v. 使恐怖；使惊吓",
+      "mnemonic": "terr土地+-ify使…=使恐怖；使惊吓",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "errand",
+      "word": "errand",
+      "meaning": "n. 差使；差事",
+      "mnemonic": "erra记差使",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "cereal",
+      "word": "cereal",
+      "meaning": "n. 谷类；五谷",
+      "mnemonic": "cere记谷类",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "spacious",
+      "word": "spacious",
+      "meaning": "adj. 宽敞的；广阔的",
+      "mnemonic": "spac记宽敞的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "mitten",
+      "word": "mitten",
+      "meaning": "n. 连指手套；拳击手套",
+      "mnemonic": "mitt记连指手套",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "stagger",
+      "word": "stagger",
+      "meaning": "v. 蹒跚；使摇晃",
+      "mnemonic": "stag记蹒跚",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "consultation",
+      "word": "consultation",
+      "meaning": "n. 商议；请教",
+      "mnemonic": "cons记商议",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "edit",
+      "word": "edit",
+      "meaning": "v. 剪辑；编辑",
+      "mnemonic": "edit记剪辑",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "traverse",
+      "word": "traverse",
+      "meaning": "v. 横越；横渡",
+      "mnemonic": "trav记横越",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "crooked",
+      "word": "crooked",
+      "meaning": "adj. 弯的；歪的",
+      "mnemonic": "croo记弯的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "detain",
+      "word": "detain",
+      "meaning": "v. 扣押；拘留",
+      "mnemonic": "deta记扣押",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "intuitive",
+      "word": "intuitive",
+      "meaning": "adj. 直觉的",
+      "mnemonic": "intu记直觉的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "analytical",
+      "word": "analytical",
+      "meaning": "adj. 分析的；善于分析的",
+      "mnemonic": "anal记分析的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "escort",
+      "word": "escort",
+      "meaning": "v. 护卫；护送",
+      "mnemonic": "esco记护卫",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "egyptian",
+      "word": "egyptian",
+      "meaning": "adj. 埃及的；埃及人的",
+      "mnemonic": "egyp记埃及的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "tentative",
+      "word": "tentative",
+      "meaning": "adj. 试探的；试验的",
+      "mnemonic": "tent记试探的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "repay",
+      "word": "repay",
+      "meaning": "v. 偿还；报答",
+      "mnemonic": "repa记偿还",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "contend",
+      "word": "contend",
+      "meaning": "v. 竞争；坚决主张",
+      "mnemonic": "cont记竞争",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "slang",
+      "word": "slang",
+      "meaning": "n. 俚语；行话",
+      "mnemonic": "slan记俚语",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "execution",
+      "word": "execution",
+      "meaning": "n. 实行；执行",
+      "mnemonic": "exec记实行",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "multiplication",
+      "word": "multiplication",
+      "meaning": "n. 乘法；增加",
+      "mnemonic": "mult记乘法",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "hitherto",
+      "word": "hitherto",
+      "meaning": "adv. 迄今；到目前为止",
+      "mnemonic": "hith记迄今",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "designate",
+      "word": "designate",
+      "meaning": "v. 指定；委派",
+      "mnemonic": "desi记指定",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "visit",
+      "word": "visit",
+      "meaning": "v. 拜访；访问",
+      "mnemonic": "visi记拜访",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "erupt",
+      "word": "erupt",
+      "meaning": "v. 喷出；爆发",
+      "mnemonic": "e-出；向外+rupt破；裂=喷出；爆发",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "quantify",
+      "word": "quantify",
+      "meaning": "v. 确定的数量；量化",
+      "mnemonic": "quan记确定的数量",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "destiny",
+      "word": "destiny",
+      "meaning": "n. 命运；天数",
+      "mnemonic": "dest记命运",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "underscore",
+      "word": "underscore",
+      "meaning": "v. 强调；划线于下",
+      "mnemonic": "unde记强调",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "cartridge",
+      "word": "cartridge",
+      "meaning": "n. 弹药筒；弹药",
+      "mnemonic": "cart记弹药筒",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "nominal",
+      "word": "nominal",
+      "meaning": "adj. 名义上的；有名无实的",
+      "mnemonic": "nomi记名义上的",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "scrutiny",
+      "word": "scrutiny",
+      "meaning": "n. 详细检查；仔细观察",
+      "mnemonic": "scru记详细检查",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "invert",
+      "word": "invert",
+      "meaning": "v. 使倒转；使倒置",
+      "mnemonic": "in-向内；不+vert转=使倒转；使倒置",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "notification",
+      "word": "notification",
+      "meaning": "n. 通知；告示",
+      "mnemonic": "noti记通知",
+      "critical": [],
+      "advisory": []
+    },
+    {
+      "id": "ward",
+      "word": "ward",
+      "meaning": "n. 病房；病室",
+      "mnemonic": "ward记病房",
+      "critical": [],
+      "advisory": [
+        "mnemonic_rule_only"
+      ]
+    },
+    {
+      "id": "educational",
+      "word": "educational",
+      "meaning": "adj. 教育的；教育性的",
+      "mnemonic": "educ记教育的",
+      "critical": [],
+      "advisory": []
+    }
+  ]
+}

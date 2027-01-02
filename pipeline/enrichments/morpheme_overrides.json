@@ -1,0 +1,372 @@
+{
+  "prospect": {
+    "hint": "pro-（向前）+ spect（看）→ 前景；展望",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "inspect": {
+    "hint": "in-（向内）+ spect（看）→ 检查；视察",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "respect": {
+    "hint": "re-（再）+ spect（看）→ 尊敬；方面",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "suspect": {
+    "hint": "sus-（在下）+ spect（看）→ 怀疑",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "aspect": {
+    "hint": "a-（向）+ spect（看）→ 方面；外观",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "spectator": {
+    "hint": "spect（看）+ -ator（人）→ 观众；目击者",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "perspective": {
+    "hint": "per-（贯穿）+ spect（看）+ -ive → 视角；透视",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "prospective": {
+    "hint": "pro-（向前）+ spect（看）+ -ive → 未来的；预期的",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "address": {
+    "hint": "ad-（向）+ dress（使直；引导）→ 处理；演讲",
+    "rootId": "dress",
+    "rootMeaning": "整理；引导",
+    "origin": "拉丁语 directus（使直）"
+  },
+  "subject": {
+    "hint": "sub-（在下）+ ject（投）→ 使遭受；使隶属",
+    "rootId": "ject",
+    "rootMeaning": "投掷"
+  },
+  "course": {
+    "hint": "cours（跑）+ -e → 进程；课程",
+    "rootId": "cur/cours",
+    "rootMeaning": "跑；流动"
+  },
+  "adapt": {
+    "hint": "ad-（向）+ apt（适合）→ 使适应；改编",
+    "rootId": "apt",
+    "rootMeaning": "适合",
+    "origin": "拉丁语 aptus（适合）"
+  },
+  "adopt": {
+    "hint": "ad-（向）+ opt（选择）→ 采纳；收养",
+    "rootId": "opt",
+    "rootMeaning": "选择"
+  },
+  "adept": {
+    "hint": "ad-（达到）+ ept（获得）→ 熟练的；内行",
+    "rootId": "apt",
+    "rootMeaning": "适合；获得"
+  },
+  "describe": {
+    "hint": "de-（向下）+ scrib（写）+ -e → 描述；描写",
+    "rootId": "scrib/script",
+    "rootMeaning": "写"
+  },
+  "subscribe": {
+    "hint": "sub-（在下）+ scrib（写）+ -e → 订阅；签署",
+    "rootId": "scrib/script",
+    "rootMeaning": "写"
+  },
+  "prescribe": {
+    "hint": "pre-（预先）+ scrib（写）+ -e → 开处方；规定",
+    "rootId": "scrib/script",
+    "rootMeaning": "写"
+  },
+  "benefit": {
+    "hint": "bene-（好）+ fit（做）→ 益处；得益",
+    "rootId": "fac/fect",
+    "rootMeaning": "做；制造"
+  },
+  "manufacture": {
+    "hint": "manu（手）+ fact（做）+ -ure → 制造；生产",
+    "rootId": "fac/fect",
+    "rootMeaning": "做；制造"
+  },
+  "geography": {
+    "hint": "geo-（地）+ graph（写）+ -y → 地理学",
+    "rootId": "graph/gram",
+    "rootMeaning": "写；画"
+  },
+  "biography": {
+    "hint": "bio-（生命）+ graph（写）+ -y → 传记",
+    "rootId": "graph/gram",
+    "rootMeaning": "写；画"
+  },
+  "photograph": {
+    "hint": "photo-（光）+ graph（写）→ 照片；拍照",
+    "rootId": "photo",
+    "rootMeaning": "光"
+  },
+  "telephone": {
+    "hint": "tele-（远）+ phon（声音）+ -e → 电话",
+    "rootId": "phon",
+    "rootMeaning": "声音"
+  },
+  "microscope": {
+    "hint": "micro-（小）+ scop（看）+ -e → 显微镜",
+    "rootId": "scope",
+    "rootMeaning": "看",
+    "origin": "希腊语 skopein（看）"
+  },
+  "telescope": {
+    "hint": "tele-（远）+ scop（看）+ -e → 望远镜",
+    "rootId": "scope",
+    "rootMeaning": "看",
+    "origin": "希腊语 skopein（看）"
+  },
+  "influence": {
+    "hint": "in-（向内）+ flu（流）+ -ence → 影响；感化",
+    "rootId": "flu/flux",
+    "rootMeaning": "流"
+  },
+  "conference": {
+    "hint": "con-（共同）+ fer（带来）+ -ence → 会议；商谈",
+    "rootId": "fer",
+    "rootMeaning": "带来"
+  },
+  "preference": {
+    "hint": "pre-（前）+ fer（带来）+ -ence → 偏爱；优先",
+    "rootId": "fer",
+    "rootMeaning": "带来"
+  },
+  "transfer": {
+    "hint": "trans-（穿过）+ fer（带来）→ 转移；调动",
+    "rootId": "fer",
+    "rootMeaning": "带来"
+  },
+  "offer": {
+    "hint": "of-（向）+ fer（带来）→ 提供；出价",
+    "rootId": "fer",
+    "rootMeaning": "带来"
+  },
+  "suffer": {
+    "hint": "suf-（在下）+ fer（带来）→ 遭受；忍受",
+    "rootId": "fer",
+    "rootMeaning": "带来"
+  },
+  "differ": {
+    "hint": "dif-（分开）+ fer（带来）→ 不同；相异",
+    "rootId": "fer",
+    "rootMeaning": "带来"
+  },
+  "progress": {
+    "hint": "pro-（向前）+ gress（走）→ 进步；进展",
+    "rootId": "grad/gress",
+    "rootMeaning": "走；步"
+  },
+  "congress": {
+    "hint": "con-（共同）+ gress（走）→ 国会；代表大会",
+    "rootId": "grad/gress",
+    "rootMeaning": "走；步"
+  },
+  "gradual": {
+    "hint": "grad（步）+ -ual（…的）→ 逐渐的",
+    "rootId": "grad/gress",
+    "rootMeaning": "走；步"
+  },
+  "construction": {
+    "hint": "con-（共同）+ struct（建造）+ -ion → 建设；建筑",
+    "rootId": "struct",
+    "rootMeaning": "建造"
+  },
+  "destruction": {
+    "hint": "de-（向下）+ struct（建造）+ -ion → 破坏；毁灭",
+    "rootId": "struct",
+    "rootMeaning": "建造"
+  },
+  "instruction": {
+    "hint": "in-（向内）+ struct（建造）+ -ion → 指导；说明",
+    "rootId": "struct",
+    "rootMeaning": "建造"
+  },
+  "revolution": {
+    "hint": "re-（回）+ volut（卷；转）+ -ion → 革命；旋转",
+    "rootId": "volv",
+    "rootMeaning": "卷；转"
+  },
+  "evolution": {
+    "hint": "e-（出）+ volut（卷；转）+ -ion → 进化；演变",
+    "rootId": "volv",
+    "rootMeaning": "卷；转"
+  },
+  "involve": {
+    "hint": "in-（向内）+ volv（卷）+ -e → 包含；卷入",
+    "rootId": "volv",
+    "rootMeaning": "卷；转"
+  },
+  "solution": {
+    "hint": "solut（解开）+ -ion → 解决办法；溶液",
+    "rootId": "solv",
+    "rootMeaning": "解开；松开"
+  },
+  "resolve": {
+    "hint": "re-（再）+ solv（解开）+ -e → 决心；解决",
+    "rootId": "solv",
+    "rootMeaning": "解开；松开"
+  },
+  "absolute": {
+    "hint": "ab-（离开）+ solut（松开）+ -e → 绝对的；完全的",
+    "rootId": "solv",
+    "rootMeaning": "解开；松开"
+  },
+  "promote": {
+    "hint": "pro-（向前）+ mot（动）+ -e → 促进；晋升",
+    "rootId": "mov/mot",
+    "rootMeaning": "动"
+  },
+  "remote": {
+    "hint": "re-（向后）+ mot（动）+ -e → 遥远的；偏远的",
+    "rootId": "mov/mot",
+    "rootMeaning": "动"
+  },
+  "emotion": {
+    "hint": "e-（出）+ mot（动）+ -ion → 情感；情绪",
+    "rootId": "mov/mot",
+    "rootMeaning": "动"
+  },
+  "remove": {
+    "hint": "re-（离开）+ mov（动）+ -e → 移除；脱掉",
+    "rootId": "mov/mot",
+    "rootMeaning": "动"
+  },
+  "prevent": {
+    "hint": "pre-（预先）+ vent（来）→ 预防；阻止",
+    "rootId": "ven/vent",
+    "rootMeaning": "来"
+  },
+  "convention": {
+    "hint": "con-（共同）+ vent（来）+ -ion → 大会；惯例",
+    "rootId": "ven/vent",
+    "rootMeaning": "来"
+  },
+  "invent": {
+    "hint": "in-（向内）+ vent（来）→ 发明；创造",
+    "rootId": "ven/vent",
+    "rootMeaning": "来"
+  },
+  "survive": {
+    "hint": "sur-（超过）+ viv（活）+ -e → 幸存；比…长寿",
+    "rootId": "viv/vit",
+    "rootMeaning": "生；活"
+  },
+  "vivid": {
+    "hint": "viv（活）+ -id → 生动的；鲜明的",
+    "rootId": "viv/vit",
+    "rootMeaning": "生；活"
+  },
+  "vital": {
+    "hint": "vit（生命）+ -al（…的）→ 至关重要的；生命的",
+    "rootId": "viv/vit",
+    "rootMeaning": "生；活"
+  },
+  "vocabulary": {
+    "hint": "voc（叫；词）+ -abul + -ary → 词汇；词汇表",
+    "rootId": "voc/vok",
+    "rootMeaning": "叫；声音"
+  },
+  "advocate": {
+    "hint": "ad-（向）+ voc（叫）+ -ate → 提倡；拥护者",
+    "rootId": "voc/vok",
+    "rootMeaning": "叫；声音"
+  },
+  "provoke": {
+    "hint": "pro-（向前）+ vok（叫）+ -e → 激起；挑衅",
+    "rootId": "voc/vok",
+    "rootMeaning": "叫；声音"
+  },
+  "attract": {
+    "hint": "at-（向）+ tract（拉）→ 吸引；引起",
+    "rootId": "tract",
+    "rootMeaning": "拉；拖"
+  },
+  "distract": {
+    "hint": "dis-（分开）+ tract（拉）→ 分散；使分心",
+    "rootId": "tract",
+    "rootMeaning": "拉；拖"
+  },
+  "extract": {
+    "hint": "ex-（出）+ tract（拉）→ 提取；摘录",
+    "rootId": "tract",
+    "rootMeaning": "拉；拖"
+  },
+  "contract": {
+    "hint": "con-（共同）+ tract（拉）→ 合同；收缩",
+    "rootId": "tract",
+    "rootMeaning": "拉；拖"
+  },
+  "abstract": {
+    "hint": "abs-（离开）+ tract（拉）→ 抽象的；摘要",
+    "rootId": "tract",
+    "rootMeaning": "拉；拖"
+  },
+  "attractive": {
+    "hint": "at-（向）+ tract（拉）+ -ive → 有吸引力的",
+    "rootId": "tract",
+    "rootMeaning": "拉；拖"
+  },
+  "present": {
+    "hint": "pre-（在前）+ sent（存在）→ 出席的；呈现",
+    "disableAuto": true
+  },
+  "presentation": {
+    "hint": "pre-（在前）+ sent（存在）+ -ation → 展示；呈现",
+    "disableAuto": true
+  },
+  "represent": {
+    "hint": "re-（再）+ present（呈现）→ 代表；表现",
+    "disableAuto": true
+  },
+  "representative": {
+    "hint": "represent（代表）+ -ative（…的/人）→ 代表；典型的",
+    "disableAuto": true
+  },
+  "presence": {
+    "hint": "pre-（在前）+ sent（存在）+ -ence → 出席；存在",
+    "disableAuto": true
+  },
+  "expect": {
+    "hint": "ex-（向外）+ spect（看）→ 期待；预料",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "expectation": {
+    "hint": "expect（期待）+ -ation → 期望；预期",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "unexpected": {
+    "hint": "un-（不）+ expect（预料）+ -ed → 出乎意料的",
+    "rootId": "spect",
+    "rootMeaning": "看"
+  },
+  "evening": {
+    "hint": "",
+    "disableAuto": true
+  },
+  "miner": {
+    "hint": "",
+    "disableAuto": true
+  },
+  "injury": {
+    "hint": "",
+    "disableAuto": true
+  },
+  "examination": {
+    "hint": "",
+    "disableAuto": true
+  }
+}

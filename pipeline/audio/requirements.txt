@@ -1,0 +1,4 @@
+# Kokoro-82M via ONNX runtime (Apache-2.0); avoids shipping PyTorch in dev env
+kokoro-onnx>=0.7.0
+soundfile>=0.12.1
+numpy>=1.26.0

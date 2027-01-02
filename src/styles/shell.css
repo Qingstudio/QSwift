@@ -1,0 +1,38 @@
+/* 隐藏页面外层多余的垂直滚动条 */
+html,
+body,
+page,
+#app {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#app::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* #ifdef H5 */
+@media (min-width: 501px) {
+  body {
+    margin: 0;
+    background: #eaecef !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+  }
+
+  #app {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+}
+/* #endif */
