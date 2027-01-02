@@ -10,9 +10,21 @@ sys.path.insert(0, str(PIPELINE_DIR))
 
 import build_packs  # noqa: E402
 from distractor_lib import generate_distractors, gloss_conflicts, levenshtein  # noqa: E402
-from meaning_lib import build_exam_meaning  # noqa: E402
+from meaning_lib import (  # noqa: E402
+    _parse_ecdict_translation,
+    build_exam_meaning,
+    gloss_is_usable,
+    split_glosses,
+)
 from root_lib import build_morpheme_data, decompose_word, format_hint  # noqa: E402
 from syllable_lib import heuristic_syllables, syllabify  # noqa: E402
+from context_lib import (  # noqa: E402
+    example_contains_target,
+    normalize_enrichment_payload,
+    rare_meaning_duplicates_main,
+    validate_word_example,
+    validate_word_rare_meanings,
+)
 
 
 class IncrementalDedupTest(unittest.TestCase):
@@ -77,6 +89,36 @@ class DistractorTest(unittest.TestCase):
         self.assertEqual(levenshtein("adapt", "adopt"), 1)
         self.assertIn("v. 收养", out["adapt"])
         self.assertIn("v. 适应", out["adopt"])
+
+    def test_fallback_skips_gloss_overlap(self) -> None:
+        entries = [
+            {
+                "word": "a",
+                "pos": "art.",
+                "glosses": ["一个", "每一"],
+                "meaning": "art. 一个；每一",
+                "rank": 1,
+            },
+        ]
+        out = generate_distractors(entries)
+        for d in out["a"]:
+            self.assertNotIn("一个", d)
+
+
+class MeaningParseTest(unittest.TestCase):
+    def test_interj_and_single_char_glosses_parse(self) -> None:
+        groups = _parse_ecdict_translation("interj. 喂, 嘿")
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0]["pos"], "int.")
+        self.assertIn("喂", groups[0]["glosses"])
+        and_g = _parse_ecdict_translation("conj. 和, 与")
+        self.assertTrue(any("和" in g["glosses"] for g in and_g))
+
+    def test_gloss_is_usable_rejects_placeholders_and_kb_junk(self) -> None:
+        self.assertFalse(gloss_is_usable("（释义待补）"))
+        self.assertFalse(gloss_is_usable("在里ad进"))
+        self.assertTrue(gloss_is_usable("和"))
+        self.assertIn("象", split_glosses("象"))
 
 
 class ExamMeaningTest(unittest.TestCase):
@@ -143,6 +185,39 @@ class RootExtractionTest(unittest.TestCase):
         assert dec is not None
         hint = format_hint(dec, ["前景", "展望"])
         self.assertEqual(hint, "pro-（向前）+ spect（看）→ 前景；展望")
+
+
+class ContextEnrichmentTest(unittest.TestCase):
+    def test_example_must_contain_inflected_target(self) -> None:
+        self.assertTrue(example_contains_target("They will address the issue in class tomorrow.", "address"))
+        self.assertTrue(example_contains_target("The plants were watered before dawn broke.", "water"))
+        self.assertFalse(example_contains_target("Students should focus on vocabulary every day.", "address"))
+
+    def test_rare_not_duplicate_meaning(self) -> None:
+        self.assertTrue(rare_meaning_duplicates_main("v. 适应；调整", "v. 适应；调整"))
+        self.assertFalse(rare_meaning_duplicates_main("v. 调整", "v. 适应；调整"))
+
+    def test_validate_optional_fields(self) -> None:
+        good = {
+            "id": "address",
+            "word": "address",
+            "meaning": "n. 地址；演说",
+            "example": {
+                "en": "The president will address the nation on live television tonight.",
+                "zh": "总统今晚将通过电视向全国发表讲话。",
+            },
+            "rareMeanings": ["v. 处理；对付"],
+        }
+        self.assertEqual(validate_word_example(good), [])
+        self.assertEqual(validate_word_rare_meanings(good), [])
+
+    def test_normalize_drops_duplicate_rare(self) -> None:
+        out = normalize_enrichment_payload(
+            {"example": {"en": "We must address this problem in the final exam review.", "zh": "我们必须在期末复习中处理这个问题。"}, "rareMeanings": ["n. 地址；演说"]},
+            meaning="n. 地址；演说",
+        )
+        assert out is not None
+        self.assertEqual(out.get("rareMeanings"), [])
 
 
 class SyllableTest(unittest.TestCase):

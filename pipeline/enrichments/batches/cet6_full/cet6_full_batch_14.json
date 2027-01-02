@@ -4,105 +4,289 @@
   "deckId": "cet6_full",
   "batch": 14,
   "words": {
-    "scandal": {},
-    "assignment": {},
+    "scandal": {
+      "mnemonic": "scand+al=丑闻"
+    },
+    "assignment": {
+      "mnemonic": "assign派+ment=作业"
+    },
     "instruct": {},
-    "intensive": {},
-    "guilt": {},
-    "trader": {},
-    "isolate": {},
-    "horizon": {},
-    "envisage": {},
-    "elegant": {},
-    "concession": {},
-    "resume": {},
+    "intensive": {
+      "mnemonic": "intens强+ive"
+    },
+    "guilt": {
+      "mnemonic": "guilt罪"
+    },
+    "trader": {
+      "mnemonic": "trad+er=商"
+    },
+    "isolate": {
+      "mnemonic": "isol岛+ate=隔离"
+    },
+    "horizon": {
+      "mnemonic": "horiz圈+on=地平"
+    },
+    "envisage": {
+      "mnemonic": "en+visage=想"
+    },
+    "elegant": {
+      "mnemonic": "eleg选+ant=雅"
+    },
+    "concession": {
+      "mnemonic": "concess让+ion"
+    },
+    "resume": {
+      "mnemonic": "re+sume再拿=恢复"
+    },
     "capability": {},
-    "tutor": {},
-    "concrete": {},
-    "instinct": {},
-    "ingredient": {},
-    "eagle": {},
-    "preliminary": {},
-    "divorce": {},
+    "tutor": {
+      "mnemonic": "tut教+or=导"
+    },
+    "concrete": {
+      "mnemonic": "con+crete凝=具体"
+    },
+    "instinct": {
+      "mnemonic": "in+stinct刺=本能"
+    },
+    "ingredient": {
+      "mnemonic": "in+gred入+ient=成分"
+    },
+    "eagle": {
+      "mnemonic": "ea+gle=鹰"
+    },
+    "preliminary": {
+      "mnemonic": "pre+limin门槛+ary=初步"
+    },
+    "divorce": {
+      "mnemonic": "di+vert分转=离异"
+    },
     "vertical": {},
-    "concede": {},
-    "nest": {},
-    "reign": {},
-    "parallel": {},
-    "motivation": {},
-    "influential": {},
+    "concede": {
+      "mnemonic": "con+cede让=承认为真"
+    },
+    "nest": {
+      "mnemonic": "ne+st=窝"
+    },
+    "reign": {
+      "mnemonic": "r+eign=治"
+    },
+    "parallel": {
+      "mnemonic": "para+ll+el=平行"
+    },
+    "motivation": {
+      "mnemonic": "motiv动+ation=激励"
+    },
+    "influential": {
+      "mnemonic": "influ流+ential=影响"
+    },
     "exhibit": {},
-    "clash": {},
-    "tropical": {},
-    "entity": {},
-    "assign": {},
-    "disclose": {},
-    "liberation": {},
-    "update": {},
-    "thesis": {},
-    "regulate": {},
-    "commonwealth": {},
-    "consensus": {},
-    "genetic": {},
-    "peer": {},
-    "subsidiary": {},
-    "incidence": {},
-    "subsidy": {},
-    "autonomy": {},
-    "correlation": {},
+    "clash": {
+      "mnemonic": "cl+ash=撞"
+    },
+    "tropical": {
+      "mnemonic": "tropic带+al=热"
+    },
+    "entity": {
+      "mnemonic": "ent存在+ity"
+    },
+    "assign": {
+      "mnemonic": "as+sign指给=分配"
+    },
+    "disclose": {
+      "mnemonic": "dis+close开=揭"
+    },
+    "liberation": {
+      "mnemonic": "liberat+ion=放"
+    },
+    "update": {
+      "mnemonic": "up+date=更新"
+    },
+    "thesis": {
+      "mnemonic": "th+esis=论"
+    },
+    "regulate": {
+      "mnemonic": "regul规+ate"
+    },
+    "commonwealth": {
+      "mnemonic": "common+wealth"
+    },
+    "consensus": {
+      "mnemonic": "con+sensus同感=共识"
+    },
+    "genetic": {
+      "mnemonic": "gene基因+tic"
+    },
+    "peer": {
+      "mnemonic": "peer=同龄"
+    },
+    "subsidiary": {
+      "mnemonic": "subsidi+ary=辅"
+    },
+    "incidence": {
+      "mnemonic": "in+cid落+ence=率"
+    },
+    "subsidy": {
+      "mnemonic": "sub+sid坐+ y=津贴"
+    },
+    "autonomy": {
+      "mnemonic": "auto自+nom律=自治"
+    },
+    "correlation": {
+      "mnemonic": "cor+relat+ion=关联"
+    },
     "contest": {},
-    "boom": {},
-    "frustration": {},
-    "assemble": {},
-    "striking": {},
-    "harsh": {},
-    "fierce": {},
-    "drain": {},
-    "tribute": {},
-    "surgeon": {},
-    "edit": {},
-    "casualty": {},
-    "beam": {},
-    "tightly": {},
-    "slave": {},
-    "engagement": {},
-    "contemplate": {},
-    "excessive": {},
-    "remainder": {},
-    "intervene": {},
-    "decorate": {},
-    "metropolitan": {},
-    "sensitivity": {},
-    "flavour": {},
-    "embrace": {},
-    "exceptional": {},
-    "descend": {},
-    "grasp": {},
-    "fold": {},
-    "limb": {},
-    "forecast": {},
-    "cling": {},
-    "monster": {},
-    "execution": {},
-    "hostility": {},
-    "compulsory": {},
-    "similarity": {},
-    "fighter": {},
-    "exploration": {},
-    "rating": {},
-    "progressive": {},
-    "terminal": {},
+    "boom": {
+      "mnemonic": "boom隆=激增"
+    },
+    "frustration": {
+      "mnemonic": "frustr挫+ation"
+    },
+    "assemble": {
+      "mnemonic": "as+semble聚=组装"
+    },
+    "striking": {
+      "mnemonic": "stri+king=显著"
+    },
+    "harsh": {
+      "mnemonic": "har+sh=严酷"
+    },
+    "fierce": {
+      "mnemonic": "fier+ce=猛"
+    },
+    "drain": {
+      "mnemonic": "dr+ain排=放水"
+    },
+    "tribute": {
+      "mnemonic": "tribut给+e=贡"
+    },
+    "surgeon": {
+      "mnemonic": "surg手+eon=医生"
+    },
+    "edit": {
+      "mnemonic": "e+dit=编辑"
+    },
+    "casualty": {
+      "mnemonic": "casual落+ty=伤亡"
+    },
+    "beam": {
+      "mnemonic": "be+am=梁"
+    },
+    "tightly": {
+      "mnemonic": "tight紧+ly"
+    },
+    "slave": {
+      "mnemonic": "slav+e=奴"
+    },
+    "engagement": {
+      "mnemonic": "engage约+ment=婚约"
+    },
+    "contemplate": {
+      "mnemonic": "con+templ庙思+ate"
+    },
+    "excessive": {
+      "mnemonic": "excess过+ive"
+    },
+    "remainder": {
+      "mnemonic": "remain+der=余"
+    },
+    "intervene": {
+      "mnemonic": "inter+ven中间=调停"
+    },
+    "decorate": {
+      "mnemonic": "decor美+ate"
+    },
+    "metropolitan": {
+      "mnemonic": "metro母城+politan"
+    },
+    "sensitivity": {
+      "mnemonic": "sensitiv+ity"
+    },
+    "flavour": {
+      "mnemonic": "f+lav+our"
+    },
+    "embrace": {
+      "mnemonic": "em+brace臂抱=拥抱"
+    },
+    "exceptional": {
+      "mnemonic": "exception+al"
+    },
+    "descend": {
+      "mnemonic": "de+scend下=降"
+    },
+    "grasp": {
+      "mnemonic": "gra+sp=抓"
+    },
+    "fold": {
+      "mnemonic": "fold折"
+    },
+    "limb": {
+      "mnemonic": "lim+b=肢"
+    },
+    "forecast": {
+      "mnemonic": "fore+cast=预"
+    },
+    "cling": {
+      "mnemonic": "cl+ing=粘"
+    },
+    "monster": {
+      "mnemonic": "mon+ster=怪"
+    },
+    "execution": {
+      "mnemonic": "execut+ion=执行"
+    },
+    "hostility": {
+      "mnemonic": "hostil+ity"
+    },
+    "compulsory": {
+      "mnemonic": "compuls+ory"
+    },
+    "similarity": {
+      "mnemonic": "simil+arity=似"
+    },
+    "fighter": {
+      "mnemonic": "fight战+er=机"
+    },
+    "exploration": {
+      "mnemonic": "explor勘+ation"
+    },
+    "rating": {
+      "mnemonic": "rate评+ing=品级"
+    },
+    "progressive": {
+      "mnemonic": "progress进+ive"
+    },
+    "terminal": {
+      "mnemonic": "termin端+al"
+    },
     "incur": {},
-    "continental": {},
+    "continental": {
+      "mnemonic": "continent+al"
+    },
     "chronic": {},
-    "primitive": {},
-    "legend": {},
-    "boost": {},
-    "bronze": {},
-    "orchestra": {},
-    "counterpart": {},
-    "alternatively": {},
+    "primitive": {
+      "mnemonic": "primi初+tive"
+    },
+    "legend": {
+      "mnemonic": "leg读+end=传"
+    },
+    "boost": {
+      "mnemonic": "bo+ost=推"
+    },
+    "bronze": {
+      "mnemonic": "bron+ze=铜"
+    },
+    "orchestra": {
+      "mnemonic": "orches+tra=乐"
+    },
+    "counterpart": {
+      "mnemonic": "counter+part=对等"
+    },
+    "alternatively": {
+      "mnemonic": "alternat+ively"
+    },
     "advocate": {},
-    "faculty": {}
+    "faculty": {
+      "mnemonic": "facult能+y=才能"
+    }
   }
 }

@@ -4,105 +4,293 @@
   "deckId": "cet4_core",
   "batch": 15,
   "words": {
-    "count": {},
-    "rare": {},
-    "circle": {},
-    "fast": {},
-    "australia": {},
-    "chain": {},
-    "shot": {},
-    "elderly": {},
-    "hate": {},
-    "anybody": {},
-    "ancient": {},
-    "observation": {},
-    "impression": {},
-    "neighbour": {},
+    "count": {
+      "mnemonic": "count数=认为"
+    },
+    "rare": {
+      "mnemonic": "rare罕"
+    },
+    "circle": {
+      "mnemonic": "circ圆+le"
+    },
+    "fast": {
+      "mnemonic": "fast紧=斋戒快"
+    },
+    "australia": {
+      "mnemonic": "Austral+ia"
+    },
+    "chain": {
+      "mnemonic": "chain链"
+    },
+    "shot": {
+      "mnemonic": "shoot→shot=一击照片"
+    },
+    "elderly": {
+      "mnemonic": "elder长+ly"
+    },
+    "hate": {
+      "mnemonic": "hate=恨"
+    },
+    "anybody": {
+      "mnemonic": "any+body任何人"
+    },
+    "ancient": {
+      "mnemonic": "anci古+ent"
+    },
+    "observation": {
+      "mnemonic": "observ察+ation"
+    },
+    "impression": {
+      "mnemonic": "impress印+ion"
+    },
+    "neighbour": {
+      "mnemonic": "n+eigh+bour"
+    },
     "capable": {},
-    "attach": {},
-    "typical": {},
-    "grand": {},
-    "fashion": {},
-    "coast": {},
-    "atmosphere": {},
-    "roll": {},
-    "mass": {},
+    "attach": {
+      "mnemonic": "at+tach拴上=系"
+    },
+    "typical": {
+      "mnemonic": "typ+ical=典型"
+    },
+    "grand": {
+      "mnemonic": "grand=宏伟"
+    },
+    "fashion": {
+      "mnemonic": "fash做+ion=样子"
+    },
+    "coast": {
+      "mnemonic": "coast=海岸"
+    },
+    "atmosphere": {
+      "mnemonic": "atmo气+sphere球=大气"
+    },
+    "roll": {
+      "mnemonic": "roll滚=名册卷"
+    },
+    "mass": {
+      "mnemonic": "mass团=大量"
+    },
     "revolution": {},
-    "panel": {},
-    "enemy": {},
-    "desk": {},
-    "brief": {},
-    "distinction": {},
-    "lean": {},
-    "mechanism": {},
-    "external": {},
-    "clause": {},
-    "leadership": {},
-    "entire": {},
-    "iron": {},
-    "advance": {},
-    "milk": {},
-    "explore": {},
-    "welfare": {},
-    "meanwhile": {},
-    "nose": {},
-    "bind": {},
-    "engineer": {},
-    "beneath": {},
-    "steal": {},
-    "drawing": {},
-    "accuse": {},
-    "soil": {},
+    "panel": {
+      "mnemonic": "pan板+el=专门小组"
+    },
+    "enemy": {
+      "mnemonic": "en+emy非友=敌"
+    },
+    "desk": {
+      "mnemonic": "desk=书桌"
+    },
+    "brief": {
+      "mnemonic": "brief短=简短"
+    },
+    "distinction": {
+      "mnemonic": "distinct别+ion"
+    },
+    "lean": {
+      "mnemonic": "lean倚斜"
+    },
+    "mechanism": {
+      "mnemonic": "mechan机+ism=机能"
+    },
+    "external": {
+      "mnemonic": "extern外+al"
+    },
+    "clause": {
+      "mnemonic": "claus+e=条"
+    },
+    "leadership": {
+      "mnemonic": "leader+ship=领导"
+    },
+    "entire": {
+      "mnemonic": "entir整+e"
+    },
+    "iron": {
+      "mnemonic": "iron铁=熨"
+    },
+    "advance": {
+      "mnemonic": "ad+vance向前=提前"
+    },
+    "milk": {
+      "mnemonic": "milk=乳"
+    },
+    "explore": {
+      "mnemonic": "ex+plor喊探=探险"
+    },
+    "welfare": {
+      "mnemonic": "wel好+fare=福利"
+    },
+    "meanwhile": {
+      "mnemonic": "mean时+while=同时"
+    },
+    "nose": {
+      "mnemonic": "nose=鼻"
+    },
+    "bind": {
+      "mnemonic": "bind捆"
+    },
+    "engineer": {
+      "mnemonic": "engine机+eer=技师"
+    },
+    "beneath": {
+      "mnemonic": "be+neath在下=低于"
+    },
+    "steal": {
+      "mnemonic": "steal溜=偷"
+    },
+    "drawing": {
+      "mnemonic": "draw画+ing"
+    },
+    "accuse": {
+      "mnemonic": "ac+cuse指责"
+    },
+    "soil": {
+      "mnemonic": "soil=土壤"
+    },
     "motor": {},
-    "tank": {},
-    "origin": {},
-    "grey": {},
-    "beach": {},
-    "accompany": {},
-    "establishment": {},
-    "hence": {},
-    "fan": {},
-    "nineteen": {},
-    "liability": {},
-    "unfortunately": {},
+    "tank": {
+      "mnemonic": "tank罐=水箱"
+    },
+    "origin": {
+      "mnemonic": "orig起+in=由来"
+    },
+    "grey": {
+      "mnemonic": "gr+ey=灰"
+    },
+    "beach": {
+      "mnemonic": "beach=海滩"
+    },
+    "accompany": {
+      "mnemonic": "ac+company随行=陪同"
+    },
+    "establishment": {
+      "mnemonic": "establish立+ment"
+    },
+    "hence": {
+      "mnemonic": "hen+ce=因此"
+    },
+    "fan": {
+      "mnemonic": "fan扇=狂热粉"
+    },
+    "nineteen": {
+      "mnemonic": "nine+teen=19"
+    },
+    "liability": {
+      "mnemonic": "liable责+ity"
+    },
+    "unfortunately": {
+      "mnemonic": "un+fortunate+ly=不幸"
+    },
     "minor": {},
-    "height": {},
-    "gift": {},
-    "constant": {},
-    "ideal": {},
-    "focus": {},
-    "expense": {},
-    "withdraw": {},
-    "vision": {},
-    "significance": {},
-    "severe": {},
-    "citizen": {},
+    "height": {
+      "mnemonic": "high高→height"
+    },
+    "gift": {
+      "mnemonic": "give给→gift=天赋"
+    },
+    "constant": {
+      "mnemonic": "const立稳+ant=持续"
+    },
+    "ideal": {
+      "mnemonic": "idea+l=理想"
+    },
+    "focus": {
+      "mnemonic": "focus焦点聚"
+    },
+    "expense": {
+      "mnemonic": "ex+pense花出去"
+    },
+    "withdraw": {
+      "mnemonic": "with+draw拉回"
+    },
+    "vision": {
+      "mnemonic": "vis看+ion=视力"
+    },
+    "significance": {
+      "mnemonic": "signifi义+ance"
+    },
+    "severe": {
+      "mnemonic": "sever严+e"
+    },
+    "citizen": {
+      "mnemonic": "citi城+zen=市民"
+    },
     "terrible": {},
-    "india": {},
-    "stretch": {},
-    "hurt": {},
-    "prisoner": {},
-    "fuel": {},
-    "bone": {},
-    "palace": {},
-    "vast": {},
-    "champion": {},
-    "exclude": {},
-    "academic": {},
-    "funny": {},
-    "cancer": {},
-    "eighty": {},
-    "editor": {},
-    "christ": {},
+    "india": {
+      "mnemonic": "India=印"
+    },
+    "stretch": {
+      "mnemonic": "stretch拉长=一片"
+    },
+    "hurt": {
+      "mnemonic": "hurt伤=痛心"
+    },
+    "prisoner": {
+      "mnemonic": "prison牢+er=犯人"
+    },
+    "fuel": {
+      "mnemonic": "fuel=燃料"
+    },
+    "bone": {
+      "mnemonic": "bone=骨"
+    },
+    "palace": {
+      "mnemonic": "pal+ace=宫"
+    },
+    "vast": {
+      "mnemonic": "vast=巨"
+    },
+    "champion": {
+      "mnemonic": "champ斗士+ion=冠军"
+    },
+    "exclude": {
+      "mnemonic": "ex+clude关外=排除"
+    },
+    "academic": {
+      "mnemonic": "academ学园+ic"
+    },
+    "funny": {
+      "mnemonic": "fun趣+ny=滑稽"
+    },
+    "cancer": {
+      "mnemonic": "cancer蟹状=癌"
+    },
+    "eighty": {
+      "mnemonic": "eigh+ty=80"
+    },
+    "editor": {
+      "mnemonic": "edit编+or"
+    },
+    "christ": {
+      "mnemonic": "Chr+ist"
+    },
     "convention": {},
-    "ninety": {},
-    "trend": {},
-    "living": {},
-    "switch": {},
-    "lesson": {},
-    "fix": {},
-    "ill": {},
-    "being": {},
-    "outcome": {}
+    "ninety": {
+      "mnemonic": "nin+ety=90"
+    },
+    "trend": {
+      "mnemonic": "trend伸=倾向"
+    },
+    "living": {
+      "mnemonic": "live活+ing=逼真"
+    },
+    "switch": {
+      "mnemonic": "swi分+itch=转换"
+    },
+    "lesson": {
+      "mnemonic": "less教+son=功课"
+    },
+    "fix": {
+      "mnemonic": "fix固定=修理"
+    },
+    "ill": {
+      "mnemonic": "ill病"
+    },
+    "being": {
+      "mnemonic": "be在+ing=生物"
+    },
+    "outcome": {
+      "mnemonic": "out+come出来=结果"
+    }
   }
 }

@@ -4,105 +4,295 @@
   "deckId": "cet4_core",
   "batch": 33,
   "words": {
-    "whale": {},
-    "diverse": {},
-    "towel": {},
-    "surplus": {},
-    "archive": {},
-    "textile": {},
-    "jeans": {},
-    "feedback": {},
-    "actress": {},
-    "cabin": {},
-    "rage": {},
-    "convict": {},
-    "laser": {},
-    "dragon": {},
-    "lace": {},
-    "lab": {},
-    "selective": {},
-    "explicitly": {},
-    "intermediate": {},
-    "vitamin": {},
+    "whale": {
+      "mnemonic": "wh+ale=鲸"
+    },
+    "diverse": {
+      "mnemonic": "di+vers转=各"
+    },
+    "towel": {
+      "mnemonic": "tow+el=巾"
+    },
+    "surplus": {
+      "mnemonic": "sur+plus=余"
+    },
+    "archive": {
+      "mnemonic": "arch+ive=档"
+    },
+    "textile": {
+      "mnemonic": "text织+ile"
+    },
+    "jeans": {
+      "mnemonic": "jea+ns=牛仔"
+    },
+    "feedback": {
+      "mnemonic": "feed+back=馈"
+    },
+    "actress": {
+      "mnemonic": "act+ress=女演员"
+    },
+    "cabin": {
+      "mnemonic": "cabin=舱"
+    },
+    "rage": {
+      "mnemonic": "r+age=怒"
+    },
+    "convict": {
+      "mnemonic": "con+vict证罪=宣判"
+    },
+    "laser": {
+      "mnemonic": "laser=激"
+    },
+    "dragon": {
+      "mnemonic": "drag+on=龙"
+    },
+    "lace": {
+      "mnemonic": "l+ace=带"
+    },
+    "lab": {
+      "mnemonic": "laboratory缩写=室"
+    },
+    "selective": {
+      "mnemonic": "select+ive=选"
+    },
+    "explicitly": {
+      "mnemonic": "explicit+ly=明确"
+    },
+    "intermediate": {
+      "mnemonic": "inter+mediate=中"
+    },
+    "vitamin": {
+      "mnemonic": "vita命+min=维"
+    },
     "senate": {},
-    "characterize": {},
-    "exit": {},
-    "convincing": {},
-    "bargain": {},
-    "steer": {},
-    "patience": {},
-    "carve": {},
-    "renew": {},
-    "parcel": {},
-    "foreigner": {},
-    "crossing": {},
-    "overnight": {},
-    "instant": {},
-    "incredible": {},
-    "exhaust": {},
-    "revise": {},
-    "fantastic": {},
-    "costly": {},
-    "boil": {},
-    "sketch": {},
-    "pronounce": {},
-    "dislike": {},
-    "apology": {},
-    "obey": {},
-    "fond": {},
-    "hammer": {},
-    "gravity": {},
-    "corn": {},
-    "anonymous": {},
-    "tolerate": {},
-    "queue": {},
-    "trigger": {},
-    "optimistic": {},
-    "crush": {},
+    "characterize": {
+      "mnemonic": "character+ize=特征"
+    },
+    "exit": {
+      "mnemonic": "ex+it=出"
+    },
+    "convincing": {
+      "mnemonic": "convin+cing"
+    },
+    "bargain": {
+      "mnemonic": "bar+gain=价"
+    },
+    "steer": {
+      "mnemonic": "st+eer=舵"
+    },
+    "patience": {
+      "mnemonic": "pati忍+ence"
+    },
+    "carve": {
+      "mnemonic": "car+ve=刻"
+    },
+    "renew": {
+      "mnemonic": "re+new=更"
+    },
+    "parcel": {
+      "mnemonic": "parc+el=包"
+    },
+    "foreigner": {
+      "mnemonic": "foreign+er=外"
+    },
+    "crossing": {
+      "mnemonic": "cross+ing=道"
+    },
+    "overnight": {
+      "mnemonic": "over+night=一夜"
+    },
+    "instant": {
+      "mnemonic": "inst+ant=即"
+    },
+    "incredible": {
+      "mnemonic": "in+cred信+ible"
+    },
+    "exhaust": {
+      "mnemonic": "ex+haust抽干=竭"
+    },
+    "revise": {
+      "mnemonic": "re+vis+e=修"
+    },
+    "fantastic": {
+      "mnemonic": "fantas+tic=极好"
+    },
+    "costly": {
+      "mnemonic": "cost贵+ly"
+    },
+    "boil": {
+      "mnemonic": "b+oil=沸"
+    },
+    "sketch": {
+      "mnemonic": "sk+etch=略图"
+    },
+    "pronounce": {
+      "mnemonic": "pro+nounc+e=音"
+    },
+    "dislike": {
+      "mnemonic": "dis+like=厌"
+    },
+    "apology": {
+      "mnemonic": "apo+logy=歉"
+    },
+    "obey": {
+      "mnemonic": "ob+ey=服"
+    },
+    "fond": {
+      "mnemonic": "f+ond=喜"
+    },
+    "hammer": {
+      "mnemonic": "h+ammer=锤"
+    },
+    "gravity": {
+      "mnemonic": "grav重+ity"
+    },
+    "corn": {
+      "mnemonic": "corn=谷"
+    },
+    "anonymous": {
+      "mnemonic": "an+onym名+ous=匿名"
+    },
+    "tolerate": {
+      "mnemonic": "toler忍+ate"
+    },
+    "queue": {
+      "mnemonic": "qu+eue=队"
+    },
+    "trigger": {
+      "mnemonic": "trig扣+ger=引发"
+    },
+    "optimistic": {
+      "mnemonic": "optim+istic=乐观"
+    },
+    "crush": {
+      "mnemonic": "cr+ush=碾"
+    },
     "compel": {},
-    "alert": {},
-    "pill": {},
-    "parade": {},
-    "recorder": {},
-    "polite": {},
-    "foolish": {},
+    "alert": {
+      "mnemonic": "al+ert=警觉"
+    },
+    "pill": {
+      "mnemonic": "pi+ll=丸"
+    },
+    "parade": {
+      "mnemonic": "para+de=行"
+    },
+    "recorder": {
+      "mnemonic": "record+er=录"
+    },
+    "polite": {
+      "mnemonic": "polit+e=礼"
+    },
+    "foolish": {
+      "mnemonic": "fool+ish=愚"
+    },
     "static": {},
-    "mechanic": {},
-    "intake": {},
-    "seemingly": {},
-    "lengthy": {},
-    "fashionable": {},
-    "dip": {},
-    "alike": {},
-    "mercy": {},
-    "trunk": {},
-    "competent": {},
-    "boast": {},
-    "accumulate": {},
-    "humanity": {},
-    "genius": {},
-    "confrontation": {},
-    "scan": {},
-    "crawl": {},
-    "headache": {},
-    "bull": {},
-    "surroundings": {},
+    "mechanic": {
+      "mnemonic": "mechan+ic=工"
+    },
+    "intake": {
+      "mnemonic": "in+take=摄"
+    },
+    "seemingly": {
+      "mnemonic": "seem+ingly=表面"
+    },
+    "lengthy": {
+      "mnemonic": "leng+th+ y"
+    },
+    "fashionable": {
+      "mnemonic": "fashion+able"
+    },
+    "dip": {
+      "mnemonic": "d+ip=浸"
+    },
+    "alike": {
+      "mnemonic": "a+like=同"
+    },
+    "mercy": {
+      "mnemonic": "merc+ y=慈"
+    },
+    "trunk": {
+      "mnemonic": "trun+k=干"
+    },
+    "competent": {
+      "mnemonic": "compet+ent=能"
+    },
+    "boast": {
+      "mnemonic": "bo+ast=夸"
+    },
+    "accumulate": {
+      "mnemonic": "ac+cumul堆+ate"
+    },
+    "humanity": {
+      "mnemonic": "human+ity=人类"
+    },
+    "genius": {
+      "mnemonic": "gen生+ius=才"
+    },
+    "confrontation": {
+      "mnemonic": "confront+ation=抗"
+    },
+    "scan": {
+      "mnemonic": "sc+an=扫"
+    },
+    "crawl": {
+      "mnemonic": "cr+awl=爬"
+    },
+    "headache": {
+      "mnemonic": "head+ache=痛"
+    },
+    "bull": {
+      "mnemonic": "bu+ll=公牛"
+    },
+    "surroundings": {
+      "mnemonic": "surround+ings"
+    },
     "prevail": {},
-    "likewise": {},
-    "wit": {},
-    "respective": {},
-    "probable": {},
-    "miserable": {},
-    "thread": {},
-    "scratch": {},
-    "accusation": {},
-    "unconscious": {},
+    "likewise": {
+      "mnemonic": "like+wise=同样"
+    },
+    "wit": {
+      "mnemonic": "w+it=智"
+    },
+    "respective": {
+      "mnemonic": "respect+ive=各"
+    },
+    "probable": {
+      "mnemonic": "prob+able=概"
+    },
+    "miserable": {
+      "mnemonic": "miser+able"
+    },
+    "thread": {
+      "mnemonic": "thr+ead=线"
+    },
+    "scratch": {
+      "mnemonic": "scrat+ch=抓"
+    },
+    "accusation": {
+      "mnemonic": "accus+ation"
+    },
+    "unconscious": {
+      "mnemonic": "un+conscious"
+    },
     "multiply": {},
-    "fur": {},
-    "amateur": {},
-    "surrender": {},
-    "chemist": {},
-    "penetrate": {},
-    "outlook": {}
+    "fur": {
+      "mnemonic": "f+ur=毛"
+    },
+    "amateur": {
+      "mnemonic": "amat爱+eur=业余"
+    },
+    "surrender": {
+      "mnemonic": "sur+render交=降"
+    },
+    "chemist": {
+      "mnemonic": "chem+ist=化"
+    },
+    "penetrate": {
+      "mnemonic": "pene+trat穿+e"
+    },
+    "outlook": {
+      "mnemonic": "out+look=观"
+    }
   }
 }

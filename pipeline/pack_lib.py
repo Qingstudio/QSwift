@@ -493,6 +493,79 @@ def _is_clean_distractor(m: str) -> bool:
     return True
 
 
+# Curated Chinese gloss synonym groups: two quiz options whose glosses fall
+# into the same group read as paraphrases (e.g. 种类 vs 类型) and must not
+# co-occur in one question, even when no character overlaps.
+SYNONYM_GROUPS: tuple[frozenset[str], ...] = (
+    frozenset({"大概", "或许", "也许", "可能", "很可能"}),
+    frozenset({"种类", "类型", "类别"}),
+    frozenset({"部分", "局部", "区段"}),
+    frozenset({"结果", "成绩"}),
+    frozenset({"行动", "活动", "行为"}),
+    frozenset({"公众", "民众"}),
+    frozenset({"会议", "委员会"}),
+    frozenset({"水平", "水准"}),
+    frozenset({"位置", "地位"}),
+    frozenset({"教育", "训练"}),
+    frozenset({"研究", "调查"}),
+    frozenset({"力", "力量", "体力", "武力", "权力"}),
+    frozenset({"价值", "价格"}),
+    frozenset({"中心", "中心点"}),
+)
+
+_PUNCT_RE = re.compile(r"[\s（）()【】\[\]、,，;；.．…·]+")
+_TOKEN_SPLIT_RE = re.compile(r"[；;、,，]")
+
+# Grammatical function chars: bigrams containing one of these read as
+# syntax, not shared semantics (e.g. 政治上的 vs 经济上的 -> "上的").
+_FUNCTION_CHARS = set("的了之在于是和与或及被把着过们个很都")
+
+
+def norm_gloss(s: str) -> str:
+    return _PUNCT_RE.sub("", s or "")
+
+
+def gloss_tokens(s: str) -> list[str]:
+    return [t for t in (norm_gloss(p) for p in _TOKEN_SPLIT_RE.split(s or "")) if t]
+
+
+def _bigrams(s: str) -> set[str]:
+    return {s[i : i + 2] for i in range(len(s) - 1)}
+
+
+def conflict_reason(a: str, b: str) -> str | None:
+    """Human-readable reason when two quiz option glosses read too alike.
+
+    Operates on bare gloss text (no POS prefix). Flags: substring
+    containment, 2-char bigram overlap (function-char bigrams ignored),
+    exact gloss-token overlap and curated synonym-group co-occurrence.
+    """
+    na, nb = norm_gloss(a), norm_gloss(b)
+    if not na or not nb:
+        return "empty gloss"
+    if na in nb or nb in na:
+        return f"substring overlap {na!r}~{nb!r}"
+    shared = {
+        bg
+        for bg in _bigrams(na) & _bigrams(nb)
+        if bg[0] not in _FUNCTION_CHARS and bg[1] not in _FUNCTION_CHARS
+    }
+    if shared:
+        return f"bigram overlap {sorted(shared)}"
+    ta, tb = set(gloss_tokens(a)), set(gloss_tokens(b))
+    if ta & tb:
+        return f"shared gloss token {sorted(ta & tb)}"
+    for grp in SYNONYM_GROUPS:
+        ga, gb = ta & grp, tb & grp
+        if ga and gb:
+            return f"synonym group {sorted(ga)}~{sorted(gb)} in {sorted(grp)}"
+    return None
+
+
+def options_conflict(a: str, b: str) -> bool:
+    return conflict_reason(a, b) is not None
+
+
 def _pick_distractors(
     *,
     deck_id: str,
@@ -516,28 +589,42 @@ def _pick_distractors(
     if len(distinct_prefix) >= 3:
         candidates = distinct_prefix
 
-    # Prefer similar gloss length so correct answer doesn't stand out by length
+    # Drop candidates whose gloss reads too alike the target (bigram / token /
+    # synonym-group overlap), e.g. probably 大概；很可能 vs perhaps 也许；可能.
+    unrelated = [
+        m for m in candidates if not options_conflict(target_gloss, gloss_text(m))
+    ]
+
     rng = random.Random(f"{deck_id}:{word}")
-    near_len = [m for m in candidates if abs(ulen(gloss_text(m)) - target_len) <= 3]
-    source = near_len if len(near_len) >= 12 else candidates
-    source = sorted(set(source))
-    rng.shuffle(source)
-    picked = source[:3]
+
+    def shuffled(items: list[str]) -> list[str]:
+        out = sorted(set(items))
+        rng.shuffle(out)
+        return out
+
+    # Prefer similar gloss length so correct answer doesn't stand out by length
+    near_len = [m for m in unrelated if abs(ulen(gloss_text(m)) - target_len) <= 3]
+    rest = [m for m in unrelated if m not in set(near_len)]
+    ordered = shuffled(near_len) + shuffled(rest)
+
+    picked: list[str] = []
+    for cand in ordered:
+        # The 3 distractors must also be mutually distinguishable.
+        if any(options_conflict(gloss_text(cand), gloss_text(p)) for p in picked):
+            continue
+        picked.append(cand)
+        if len(picked) == 3:
+            break
     if len(picked) < 3:
-        for m in sorted(set(candidates)):
-            if m not in picked:
-                picked.append(m)
-            if len(picked) == 3:
-                break
+        raise SystemExit(
+            f"not enough conflict-free distractors for {word} pos={meaning_pos_prefix(meaning)}"
+        )
     return picked
 
 
 def default_mnemonic(word: str, meaning: str) -> str:
-    gloss = gloss_text(meaning).split("；")[0]
-    if ulen(gloss) > 8:
-        gloss = gloss[:8]
-    base = f"{word[:5]}记{gloss}"
-    return base[:25] if ulen(base) <= 25 else base[:25]
+    """兜底助记已废弃：无精修数据时返回空，避免「X记Y」式无意义助记。"""
+    return ""
 
 
 def word_id(prefix: str, index: int) -> str:

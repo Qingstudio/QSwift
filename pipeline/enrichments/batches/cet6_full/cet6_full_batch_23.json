@@ -4,105 +4,299 @@
   "deckId": "cet6_full",
   "batch": 23,
   "words": {
-    "detector": {},
-    "senator": {},
-    "citizenship": {},
-    "intercourse": {},
-    "differentiation": {},
-    "sodium": {},
-    "diploma": {},
-    "quantitative": {},
-    "interactive": {},
-    "blink": {},
-    "ion": {},
-    "deteriorate": {},
-    "incapable": {},
-    "forge": {},
-    "oblige": {},
-    "prone": {},
-    "distinctly": {},
-    "ample": {},
-    "token": {},
-    "cynical": {},
-    "naive": {},
-    "badge": {},
-    "foresee": {},
+    "detector": {
+      "mnemonic": "detect+or"
+    },
+    "senator": {
+      "mnemonic": "senat议+or"
+    },
+    "citizenship": {
+      "mnemonic": "citizen+ship"
+    },
+    "intercourse": {
+      "mnemonic": "inter+course=往"
+    },
+    "differentiation": {
+      "mnemonic": "differentia+tion"
+    },
+    "sodium": {
+      "mnemonic": "sod+ium=钠"
+    },
+    "diploma": {
+      "mnemonic": "diplo+ma=凭"
+    },
+    "quantitative": {
+      "mnemonic": "quant+itative"
+    },
+    "interactive": {
+      "mnemonic": "inter+act+ive"
+    },
+    "blink": {
+      "mnemonic": "bl+ink=眨"
+    },
+    "ion": {
+      "mnemonic": "i+on=子"
+    },
+    "deteriorate": {
+      "mnemonic": "deterior+ate=坏"
+    },
+    "incapable": {
+      "mnemonic": "in+capable"
+    },
+    "forge": {
+      "mnemonic": "f+orge=锻"
+    },
+    "oblige": {
+      "mnemonic": "ob+lige=迫"
+    },
+    "prone": {
+      "mnemonic": "pr+one=易于"
+    },
+    "distinctly": {
+      "mnemonic": "distinct+ly"
+    },
+    "ample": {
+      "mnemonic": "a+mple=足"
+    },
+    "token": {
+      "mnemonic": "t+oken=币"
+    },
+    "cynical": {
+      "mnemonic": "cynic+al=愤"
+    },
+    "naive": {
+      "mnemonic": "na+ive=嫩"
+    },
+    "badge": {
+      "mnemonic": "b+adge=徽"
+    },
+    "foresee": {
+      "mnemonic": "fore+see=预"
+    },
     "vacant": {},
-    "spark": {},
-    "gratitude": {},
-    "destructive": {},
-    "destiny": {},
-    "humble": {},
-    "premature": {},
-    "hardship": {},
-    "adhere": {},
-    "invaluable": {},
-    "warfare": {},
-    "shepherd": {},
-    "circus": {},
-    "veteran": {},
-    "speculate": {},
-    "overwhelm": {},
-    "brutal": {},
-    "thrive": {},
-    "surge": {},
-    "slogan": {},
-    "preside": {},
-    "petty": {},
-    "miniature": {},
-    "imminent": {},
-    "testimony": {},
-    "cultivate": {},
-    "feasible": {},
-    "tilt": {},
-    "underestimate": {},
-    "quest": {},
-    "fuss": {},
-    "fascinate": {},
-    "accustomed": {},
+    "spark": {
+      "mnemonic": "sp+ark=火"
+    },
+    "gratitude": {
+      "mnemonic": "grat+itude=感"
+    },
+    "destructive": {
+      "mnemonic": "destruct+ive"
+    },
+    "destiny": {
+      "mnemonic": "destin+ y=命"
+    },
+    "humble": {
+      "mnemonic": "h+umble=谦"
+    },
+    "premature": {
+      "mnemonic": "pre+mature=早"
+    },
+    "hardship": {
+      "mnemonic": "hard+ship=苦"
+    },
+    "adhere": {
+      "mnemonic": "ad+here粘"
+    },
+    "invaluable": {
+      "mnemonic": "in+valu+able"
+    },
+    "warfare": {
+      "mnemonic": "war+fare=战"
+    },
+    "shepherd": {
+      "mnemonic": "shep+herd=牧"
+    },
+    "circus": {
+      "mnemonic": "circ环+us=戏"
+    },
+    "veteran": {
+      "mnemonic": "vet老+eran"
+    },
+    "speculate": {
+      "mnemonic": "specul看+ate=测"
+    },
+    "overwhelm": {
+      "mnemonic": "over+whel+m"
+    },
+    "brutal": {
+      "mnemonic": "br+utal=残"
+    },
+    "thrive": {
+      "mnemonic": "thr+ive=旺"
+    },
+    "surge": {
+      "mnemonic": "s+urge涌"
+    },
+    "slogan": {
+      "mnemonic": "s+logan=号"
+    },
+    "preside": {
+      "mnemonic": "pre+side坐前=主持"
+    },
+    "petty": {
+      "mnemonic": "pe+tt+ y=小"
+    },
+    "miniature": {
+      "mnemonic": "mini小+ature"
+    },
+    "imminent": {
+      "mnemonic": "im+min+ent=逼"
+    },
+    "testimony": {
+      "mnemonic": "testi证+mony"
+    },
+    "cultivate": {
+      "mnemonic": "cult耕+ivate"
+    },
+    "feasible": {
+      "mnemonic": "feas做+ible=行"
+    },
+    "tilt": {
+      "mnemonic": "t+ilt=倾"
+    },
+    "underestimate": {
+      "mnemonic": "under+estimate"
+    },
+    "quest": {
+      "mnemonic": "qu+est=寻"
+    },
+    "fuss": {
+      "mnemonic": "f+uss=怪"
+    },
+    "fascinate": {
+      "mnemonic": "fascin+ate=迷"
+    },
+    "accustomed": {
+      "mnemonic": "accustom+ed"
+    },
     "mansion": {},
-    "manifest": {},
-    "debris": {},
-    "cartoon": {},
+    "manifest": {
+      "mnemonic": "mani手+fest=显"
+    },
+    "debris": {
+      "mnemonic": "de+bris=屑"
+    },
+    "cartoon": {
+      "mnemonic": "cart+oon"
+    },
     "erupt": {},
-    "ambiguous": {},
-    "imprison": {},
-    "sew": {},
-    "gauge": {},
-    "destine": {},
-    "customary": {},
-    "cocktail": {},
-    "breakthrough": {},
-    "bleed": {},
-    "bud": {},
-    "mob": {},
-    "hail": {},
-    "escort": {},
-    "superficial": {},
-    "plausible": {},
-    "meadow": {},
-    "intensify": {},
-    "authentic": {},
-    "antique": {},
-    "resemblance": {},
-    "grove": {},
-    "articulate": {},
-    "poke": {},
-    "collision": {},
-    "ivory": {},
-    "surgical": {},
-    "optimism": {},
-    "peel": {},
-    "reside": {},
-    "litter": {},
-    "idiot": {},
-    "bump": {},
-    "superiority": {},
-    "descendant": {},
-    "rattle": {},
-    "illuminate": {},
-    "safeguard": {},
-    "cruelty": {},
-    "conspicuous": {}
+    "ambiguous": {
+      "mnemonic": "ambi+guous=两可"
+    },
+    "imprison": {
+      "mnemonic": "im+prison=押"
+    },
+    "sew": {
+      "mnemonic": "s+ew=缝"
+    },
+    "gauge": {
+      "mnemonic": "g+auge=量"
+    },
+    "destine": {
+      "mnemonic": "dest+ine=命"
+    },
+    "customary": {
+      "mnemonic": "custom+ary=惯"
+    },
+    "cocktail": {
+      "mnemonic": "cock+tail=鸡尾"
+    },
+    "breakthrough": {
+      "mnemonic": "break+through"
+    },
+    "bleed": {
+      "mnemonic": "bl+eed=血"
+    },
+    "bud": {
+      "mnemonic": "b+ud=芽"
+    },
+    "mob": {
+      "mnemonic": "m+ob=围"
+    },
+    "hail": {
+      "mnemonic": "h+ail=呼"
+    },
+    "escort": {
+      "mnemonic": "es+cort护=卫"
+    },
+    "superficial": {
+      "mnemonic": "super+fic+ial=肤"
+    },
+    "plausible": {
+      "mnemonic": "plaus+ible=似真"
+    },
+    "meadow": {
+      "mnemonic": "me+adow=草地"
+    },
+    "intensify": {
+      "mnemonic": "intens+ify"
+    },
+    "authentic": {
+      "mnemonic": "auth+entic=真"
+    },
+    "antique": {
+      "mnemonic": "anti+que=古"
+    },
+    "resemblance": {
+      "mnemonic": "resembl+ance"
+    },
+    "grove": {
+      "mnemonic": "gr+ove=林"
+    },
+    "articulate": {
+      "mnemonic": "artic+ulate=晰"
+    },
+    "poke": {
+      "mnemonic": "p+oke=戳"
+    },
+    "collision": {
+      "mnemonic": "colli+ion=撞"
+    },
+    "ivory": {
+      "mnemonic": "ivo+ry=牙"
+    },
+    "surgical": {
+      "mnemonic": "surg+ical"
+    },
+    "optimism": {
+      "mnemonic": "optim+ism=乐"
+    },
+    "peel": {
+      "mnemonic": "p+eel=皮"
+    },
+    "reside": {
+      "mnemonic": "re+side=居"
+    },
+    "litter": {
+      "mnemonic": "l+itt+er=乱"
+    },
+    "idiot": {
+      "mnemonic": "idi+ot=痴"
+    },
+    "bump": {
+      "mnemonic": "b+ump=碰"
+    },
+    "superiority": {
+      "mnemonic": "superior+ity"
+    },
+    "descendant": {
+      "mnemonic": "descend+ant=后"
+    },
+    "rattle": {
+      "mnemonic": "r+attle=响"
+    },
+    "illuminate": {
+      "mnemonic": "il+lumin明+ate"
+    },
+    "safeguard": {
+      "mnemonic": "safe+guard=保"
+    },
+    "cruelty": {
+      "mnemonic": "cruel+ ty"
+    },
+    "conspicuous": {
+      "mnemonic": "con+spic看+uous"
+    }
   }
 }

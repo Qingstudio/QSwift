@@ -4,105 +4,293 @@
   "deckId": "cet6_full",
   "batch": 11,
   "words": {
-    "frequent": {},
-    "eliminate": {},
+    "frequent": {
+      "mnemonic": "frequ屡+ent"
+    },
+    "eliminate": {
+      "mnemonic": "e+limin踢出门槛=消除"
+    },
     "destruction": {},
-    "garage": {},
-    "depression": {},
-    "planet": {},
-    "suspend": {},
-    "slope": {},
-    "ally": {},
-    "junction": {},
-    "potentially": {},
+    "garage": {
+      "mnemonic": "gar+age=车库"
+    },
+    "depression": {
+      "mnemonic": "de+press压低+ion"
+    },
+    "planet": {
+      "mnemonic": "planet行星"
+    },
+    "suspend": {
+      "mnemonic": "sus+pens挂=悬"
+    },
+    "slope": {
+      "mnemonic": "slop+e=斜"
+    },
+    "ally": {
+      "mnemonic": "al+ly=结盟"
+    },
+    "junction": {
+      "mnemonic": "junct接+ion"
+    },
+    "potentially": {
+      "mnemonic": "potenti潜+ally"
+    },
     "flexible": {},
-    "compose": {},
-    "conversion": {},
-    "imperial": {},
-    "collective": {},
-    "assurance": {},
-    "registration": {},
-    "terrace": {},
-    "discount": {},
-    "resignation": {},
-    "innovation": {},
-    "revolutionary": {},
-    "particle": {},
-    "notably": {},
-    "remedy": {},
-    "applicant": {},
-    "evaluate": {},
-    "grin": {},
-    "bound": {},
-    "reverse": {},
-    "modest": {},
-    "generous": {},
-    "trick": {},
-    "excuse": {},
-    "cancel": {},
-    "automatic": {},
-    "ambition": {},
-    "entertainment": {},
+    "compose": {
+      "mnemonic": "com+pose合成"
+    },
+    "conversion": {
+      "mnemonic": "convers转+ion"
+    },
+    "imperial": {
+      "mnemonic": "imperi帝+al"
+    },
+    "collective": {
+      "mnemonic": "collect集+ive"
+    },
+    "assurance": {
+      "mnemonic": "assur+ance=把握"
+    },
+    "registration": {
+      "mnemonic": "registr+ation"
+    },
+    "terrace": {
+      "mnemonic": "terr地+ace=台"
+    },
+    "discount": {
+      "mnemonic": "dis+count不算=折"
+    },
+    "resignation": {
+      "mnemonic": "resign+ation=屈从"
+    },
+    "innovation": {
+      "mnemonic": "innov新+ation=改革"
+    },
+    "revolutionary": {
+      "mnemonic": "revolution命+ary"
+    },
+    "particle": {
+      "mnemonic": "parti微+cle=粒"
+    },
+    "notably": {
+      "mnemonic": "notab+le+ly=尤其"
+    },
+    "remedy": {
+      "mnemonic": "re+medy医=治"
+    },
+    "applicant": {
+      "mnemonic": "applic申+ant"
+    },
+    "evaluate": {
+      "mnemonic": "e+valu值+ate=评"
+    },
+    "grin": {
+      "mnemonic": "grin咧嘴"
+    },
+    "bound": {
+      "mnemonic": "b+ound=束"
+    },
+    "reverse": {
+      "mnemonic": "re+verse转回=反向"
+    },
+    "modest": {
+      "mnemonic": "mod度+est=有节制"
+    },
+    "generous": {
+      "mnemonic": "gener生+ous=慷慨"
+    },
+    "trick": {
+      "mnemonic": "trick诡=窍门"
+    },
+    "excuse": {
+      "mnemonic": "ex+cuse外由=原谅"
+    },
+    "cancel": {
+      "mnemonic": "cancell划掉=取消"
+    },
+    "automatic": {
+      "mnemonic": "automat自+ic"
+    },
+    "ambition": {
+      "mnemonic": "ambi两边+ition=抱负"
+    },
+    "entertainment": {
+      "mnemonic": "entertain乐+ment=文娱"
+    },
     "logical": {},
-    "electrical": {},
-    "barely": {},
-    "flame": {},
-    "crash": {},
-    "gross": {},
-    "resort": {},
-    "intense": {},
-    "convince": {},
-    "inspire": {},
-    "shade": {},
-    "disposal": {},
-    "calculation": {},
+    "electrical": {
+      "mnemonic": "electr电+ical"
+    },
+    "barely": {
+      "mnemonic": "bare赤+ly=仅仅"
+    },
+    "flame": {
+      "mnemonic": "flam火+e"
+    },
+    "crash": {
+      "mnemonic": "crash撞=坠毁"
+    },
+    "gross": {
+      "mnemonic": "gross=总"
+    },
+    "resort": {
+      "mnemonic": "re+sort再去=求助"
+    },
+    "intense": {
+      "mnemonic": "in+tens紧=强烈"
+    },
+    "convince": {
+      "mnemonic": "con+vinc服=确信"
+    },
+    "inspire": {
+      "mnemonic": "in+spire吹气=鼓舞"
+    },
+    "shade": {
+      "mnemonic": "shade荫=阴凉"
+    },
+    "disposal": {
+      "mnemonic": "dispos+al=处理"
+    },
+    "calculation": {
+      "mnemonic": "calculat+ion"
+    },
     "dare": {},
-    "valid": {},
-    "suspicion": {},
-    "prompt": {},
-    "inadequate": {},
-    "devise": {},
-    "prominent": {},
-    "condemn": {},
-    "grain": {},
-    "declaration": {},
-    "pop": {},
-    "identification": {},
-    "historic": {},
-    "needle": {},
+    "valid": {
+      "mnemonic": "val值+id=有效"
+    },
+    "suspicion": {
+      "mnemonic": "suspec疑+ion"
+    },
+    "prompt": {
+      "mnemonic": "prom+pt敏捷=敦促"
+    },
+    "inadequate": {
+      "mnemonic": "in+adequat"
+    },
+    "devise": {
+      "mnemonic": "de+vis+e=设计"
+    },
+    "prominent": {
+      "mnemonic": "promin突+ent=杰出"
+    },
+    "condemn": {
+      "mnemonic": "con+demn咒=谴责"
+    },
+    "grain": {
+      "mnemonic": "grain=谷"
+    },
+    "declaration": {
+      "mnemonic": "declar+ation=宣告"
+    },
+    "pop": {
+      "mnemonic": "pop蹦出=流行"
+    },
+    "identification": {
+      "mnemonic": "identif+ication=鉴定"
+    },
+    "historic": {
+      "mnemonic": "histor史+ic=著名"
+    },
+    "needle": {
+      "mnemonic": "ne+ed+le=针"
+    },
     "modify": {},
-    "chapel": {},
-    "youngster": {},
-    "rational": {},
-    "ethnic": {},
-    "conception": {},
-    "attribute": {},
-    "acute": {},
-    "incentive": {},
-    "stimulus": {},
-    "gaze": {},
-    "mortality": {},
-    "federation": {},
-    "hypothesis": {},
-    "molecule": {},
-    "interface": {},
-    "urgent": {},
-    "reliable": {},
-    "identical": {},
-    "isle": {},
-    "pregnant": {},
-    "kit": {},
-    "hesitate": {},
-    "accountant": {},
-    "distinctive": {},
-    "multiple": {},
-    "clinic": {},
-    "tap": {},
-    "liable": {},
+    "chapel": {
+      "mnemonic": "chap+el=小堂"
+    },
+    "youngster": {
+      "mnemonic": "young+ster=青"
+    },
+    "rational": {
+      "mnemonic": "ration理+al=智"
+    },
+    "ethnic": {
+      "mnemonic": "ethn族+ic"
+    },
+    "conception": {
+      "mnemonic": "concept念+ion"
+    },
+    "attribute": {
+      "mnemonic": "at+tribute归=归因"
+    },
+    "acute": {
+      "mnemonic": "ac+ute=尖"
+    },
+    "incentive": {
+      "mnemonic": "incent+ive=动机"
+    },
+    "stimulus": {
+      "mnemonic": "stimul刺+us"
+    },
+    "gaze": {
+      "mnemonic": "gaz+e=凝视"
+    },
+    "mortality": {
+      "mnemonic": "mortal死+ity"
+    },
+    "federation": {
+      "mnemonic": "federa+tion=联"
+    },
+    "hypothesis": {
+      "mnemonic": "hypo下+thesis论=假设"
+    },
+    "molecule": {
+      "mnemonic": "mole块+cule=分子"
+    },
+    "interface": {
+      "mnemonic": "inter+face=面"
+    },
+    "urgent": {
+      "mnemonic": "urg推+ent=急"
+    },
+    "reliable": {
+      "mnemonic": "reli+able=可信"
+    },
+    "identical": {
+      "mnemonic": "ident同+ical"
+    },
+    "isle": {
+      "mnemonic": "i+sle=岛"
+    },
+    "pregnant": {
+      "mnemonic": "pre+gnant先生=怀孕"
+    },
+    "kit": {
+      "mnemonic": "kit=成套用具"
+    },
+    "hesitate": {
+      "mnemonic": "hesit粘着+ate=踌躇"
+    },
+    "accountant": {
+      "mnemonic": "account账+ant=会"
+    },
+    "distinctive": {
+      "mnemonic": "distinct+ive=独特"
+    },
+    "multiple": {
+      "mnemonic": "multi多+ple"
+    },
+    "clinic": {
+      "mnemonic": "clin床+ic=诊所"
+    },
+    "tap": {
+      "mnemonic": "tap轻敲=龙头"
+    },
+    "liable": {
+      "mnemonic": "li+able=易于"
+    },
     "mutual": {},
-    "insight": {},
-    "fence": {},
-    "interior": {},
-    "render": {}
+    "insight": {
+      "mnemonic": "in+sight看进=洞察"
+    },
+    "fence": {
+      "mnemonic": "fend防→fence=栅"
+    },
+    "interior": {
+      "mnemonic": "intern内+or=内地"
+    },
+    "render": {
+      "mnemonic": "rend+er给出=表示"
+    }
   }
 }

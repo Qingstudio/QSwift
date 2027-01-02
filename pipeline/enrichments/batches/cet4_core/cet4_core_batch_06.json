@@ -4,105 +4,289 @@
   "deckId": "cet4_core",
   "batch": 6,
   "words": {
-    "enjoy": {},
-    "despite": {},
+    "enjoy": {
+      "mnemonic": "en+joy喜悦=享受"
+    },
+    "despite": {
+      "mnemonic": "de+spite瞧下=不顾"
+    },
     "pressure": {},
-    "performance": {},
-    "knowledge": {},
-    "plant": {},
-    "june": {},
-    "news": {},
-    "fire": {},
-    "basis": {},
-    "march": {},
-    "further": {},
+    "performance": {
+      "mnemonic": "perform演+ance"
+    },
+    "knowledge": {
+      "mnemonic": "know知+ledge=学识"
+    },
+    "plant": {
+      "mnemonic": "plant种=工厂"
+    },
+    "june": {
+      "mnemonic": "June=六"
+    },
+    "news": {
+      "mnemonic": "new新+s=消息"
+    },
+    "fire": {
+      "mnemonic": "fire=火"
+    },
+    "basis": {
+      "mnemonic": "bas基+is=根据"
+    },
+    "march": {
+      "mnemonic": "March三月=march行军"
+    },
+    "further": {
+      "mnemonic": "fur+ther=更"
+    },
     "introduce": {},
-    "series": {},
-    "garden": {},
-    "eat": {},
-    "environment": {},
-    "better": {},
-    "enter": {},
-    "analysis": {},
-    "arrive": {},
-    "natural": {},
-    "ensure": {},
-    "region": {},
-    "attention": {},
-    "list": {},
-    "statement": {},
-    "pull": {},
-    "relation": {},
-    "principle": {},
+    "series": {
+      "mnemonic": "ser连+ies=系列"
+    },
+    "garden": {
+      "mnemonic": "gard围地+en=花园"
+    },
+    "eat": {
+      "mnemonic": "eat=吃"
+    },
+    "environment": {
+      "mnemonic": "environ环绕+ment"
+    },
+    "better": {
+      "mnemonic": "bet+ter赌更好"
+    },
+    "enter": {
+      "mnemonic": "enter走进去"
+    },
+    "analysis": {
+      "mnemonic": "ana+lys拆开=分析"
+    },
+    "arrive": {
+      "mnemonic": "ar+riv+e到岸"
+    },
+    "natural": {
+      "mnemonic": "natur自然+al"
+    },
+    "ensure": {
+      "mnemonic": "en+sure稳=确保"
+    },
+    "region": {
+      "mnemonic": "reg治+ion=地带"
+    },
+    "attention": {
+      "mnemonic": "attent留心+ion"
+    },
+    "list": {
+      "mnemonic": "list=单子"
+    },
+    "statement": {
+      "mnemonic": "state陈述+ment"
+    },
+    "pull": {
+      "mnemonic": "pull拽拉"
+    },
+    "relation": {
+      "mnemonic": "relate+ion=关系"
+    },
+    "principle": {
+      "mnemonic": "princip首要+le=原则"
+    },
     "demand": {},
-    "labour": {},
-    "choice": {},
-    "near": {},
-    "couple": {},
+    "labour": {
+      "mnemonic": "lab+our=劳"
+    },
+    "choice": {
+      "mnemonic": "choic+e=选择"
+    },
+    "near": {
+      "mnemonic": "near贴近"
+    },
+    "couple": {
+      "mnemonic": "coupl双=夫妻"
+    },
     "refer": {},
-    "capital": {},
-    "hotel": {},
-    "player": {},
-    "above": {},
-    "forward": {},
-    "nine": {},
-    "individual": {},
-    "film": {},
-    "attempt": {},
-    "feature": {},
-    "association": {},
-    "per": {},
-    "income": {},
-    "effort": {},
-    "relate": {},
-    "following": {},
-    "cup": {},
-    "nice": {},
+    "capital": {
+      "mnemonic": "capit头+al=首府资本"
+    },
+    "hotel": {
+      "mnemonic": "hotel=旅馆"
+    },
+    "player": {
+      "mnemonic": "play赛+er=选手"
+    },
+    "above": {
+      "mnemonic": "above在上方"
+    },
+    "forward": {
+      "mnemonic": "fore前+ward=向前"
+    },
+    "nine": {
+      "mnemonic": "nine=九"
+    },
+    "individual": {
+      "mnemonic": "in+divid分+ual=个人"
+    },
+    "film": {
+      "mnemonic": "film胶片=影片"
+    },
+    "attempt": {
+      "mnemonic": "at+tempt试探=尝试"
+    },
+    "feature": {
+      "mnemonic": "feat做+ure=特色"
+    },
+    "association": {
+      "mnemonic": "associ+ation=协会"
+    },
+    "per": {
+      "mnemonic": "per=每"
+    },
+    "income": {
+      "mnemonic": "in+come进来=收入"
+    },
+    "effort": {
+      "mnemonic": "ef出+fort力=卖力"
+    },
+    "relate": {
+      "mnemonic": "re+late带回=联系"
+    },
+    "following": {
+      "mnemonic": "follow接+ing=下列"
+    },
+    "cup": {
+      "mnemonic": "cup=杯"
+    },
+    "nice": {
+      "mnemonic": "nice=美好"
+    },
     "manage": {},
-    "everyone": {},
+    "everyone": {
+      "mnemonic": "every+one人人"
+    },
     "affect": {},
-    "current": {},
-    "technology": {},
-    "identify": {},
-    "please": {},
-    "whatever": {},
-    "difficulty": {},
-    "machine": {},
-    "modern": {},
-    "degree": {},
+    "current": {
+      "mnemonic": "curr流+ent=当下"
+    },
+    "technology": {
+      "mnemonic": "techn技艺+ology=工艺"
+    },
+    "identify": {
+      "mnemonic": "ident同+ify=认出"
+    },
+    "please": {
+      "mnemonic": "pleas+e=取悦"
+    },
+    "whatever": {
+      "mnemonic": "what+ever无论啥"
+    },
+    "difficulty": {
+      "mnemonic": "difficult难+y"
+    },
+    "machine": {
+      "mnemonic": "machin+e=机器"
+    },
+    "modern": {
+      "mnemonic": "modern=现代"
+    },
+    "degree": {
+      "mnemonic": "de+gree步=程度学位"
+    },
     "legal": {},
-    "energy": {},
-    "treatment": {},
-    "cell": {},
-    "growth": {},
-    "finally": {},
-    "mile": {},
-    "compare": {},
-    "lady": {},
-    "happy": {},
-    "final": {},
-    "task": {},
-    "sound": {},
-    "risk": {},
-    "function": {},
-    "provision": {},
-    "county": {},
-    "east": {},
-    "resource": {},
-    "defence": {},
-    "floor": {},
+    "energy": {
+      "mnemonic": "en+erg力+y=精力"
+    },
+    "treatment": {
+      "mnemonic": "treat待+ment=治疗"
+    },
+    "cell": {
+      "mnemonic": "cell小格=细胞"
+    },
+    "growth": {
+      "mnemonic": "grow长+th=增长"
+    },
+    "finally": {
+      "mnemonic": "final终+ly=最后"
+    },
+    "mile": {
+      "mnemonic": "m+ile=里"
+    },
+    "compare": {
+      "mnemonic": "com+pare并列=比较"
+    },
+    "lady": {
+      "mnemonic": "lady=女士"
+    },
+    "happy": {
+      "mnemonic": "hap运+py=快乐"
+    },
+    "final": {
+      "mnemonic": "fin终点+al=最后"
+    },
+    "task": {
+      "mnemonic": "task=任务"
+    },
+    "sound": {
+      "mnemonic": "sound声=健全"
+    },
+    "risk": {
+      "mnemonic": "risk=风险"
+    },
+    "function": {
+      "mnemonic": "funct作用+ion=运行"
+    },
+    "provision": {
+      "mnemonic": "pro+vision预先看=供应"
+    },
+    "county": {
+      "mnemonic": "count郡+y=县"
+    },
+    "east": {
+      "mnemonic": "east=东"
+    },
+    "resource": {
+      "mnemonic": "re+source回源=资源"
+    },
+    "defence": {
+      "mnemonic": "defens+e=防"
+    },
+    "floor": {
+      "mnemonic": "floor=地板楼层"
+    },
     "obtain": {},
-    "announce": {},
-    "red": {},
-    "feeling": {},
-    "response": {},
-    "note": {},
-    "hall": {},
-    "college": {},
-    "horse": {},
-    "myself": {},
-    "character": {},
-    "answer": {},
-    "nor": {}
+    "announce": {
+      "mnemonic": "an+nounce报出=宣布"
+    },
+    "red": {
+      "mnemonic": "red=红"
+    },
+    "feeling": {
+      "mnemonic": "feel觉+ing=感情"
+    },
+    "response": {
+      "mnemonic": "re回+spons答=反应"
+    },
+    "note": {
+      "mnemonic": "note标记=注意到"
+    },
+    "hall": {
+      "mnemonic": "hall=门厅"
+    },
+    "college": {
+      "mnemonic": "colleg+e=学院"
+    },
+    "horse": {
+      "mnemonic": "horse=马"
+    },
+    "myself": {
+      "mnemonic": "my+self亲身"
+    },
+    "character": {
+      "mnemonic": "charact刻印+er=性格"
+    },
+    "answer": {
+      "mnemonic": "an+swer应答=回答"
+    },
+    "nor": {
+      "mnemonic": "nor=也不"
+    }
   }
 }

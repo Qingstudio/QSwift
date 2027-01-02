@@ -4,105 +4,297 @@
   "deckId": "cet4_core",
   "batch": 2,
   "words": {
-    "call": {},
-    "place": {},
-    "hand": {},
-    "much": {},
+    "call": {
+      "mnemonic": "一声call喊出名字"
+    },
+    "place": {
+      "mnemonic": "place放到位=安置"
+    },
+    "hand": {
+      "mnemonic": "五指张开一只hand"
+    },
+    "much": {
+      "mnemonic": "much量头足=非常"
+    },
     "party": {},
-    "each": {},
-    "keep": {},
-    "provide": {},
-    "off": {},
-    "country": {},
-    "point": {},
-    "different": {},
-    "hold": {},
-    "really": {},
-    "large": {},
-    "member": {},
-    "four": {},
-    "always": {},
-    "follow": {},
-    "end": {},
-    "few": {},
+    "each": {
+      "mnemonic": "each一只只分开=各"
+    },
+    "keep": {
+      "mnemonic": "keep握牢不放=保持"
+    },
+    "provide": {
+      "mnemonic": "pro预先+vide看=备好"
+    },
+    "off": {
+      "mnemonic": "on开off关"
+    },
+    "country": {
+      "mnemonic": "country一国之土"
+    },
+    "point": {
+      "mnemonic": "point针尖=要点"
+    },
+    "different": {
+      "mnemonic": "differ不同+ent"
+    },
+    "hold": {
+      "mnemonic": "hold抓在手里"
+    },
+    "really": {
+      "mnemonic": "real真实+ly=实在"
+    },
+    "large": {
+      "mnemonic": "large一大片"
+    },
+    "member": {
+      "mnemonic": "member组织一员"
+    },
+    "four": {
+      "mnemonic": "four=四"
+    },
+    "always": {
+      "mnemonic": "all路+way=一直"
+    },
+    "follow": {
+      "mnemonic": "follow跟在后面"
+    },
+    "end": {
+      "mnemonic": "end收尾一端"
+    },
+    "few": {
+      "mnemonic": "few数得过来=很少"
+    },
     "local": {},
-    "during": {},
-    "begin": {},
-    "bring": {},
-    "although": {},
-    "before": {},
-    "next": {},
-    "family": {},
-    "fact": {},
-    "social": {},
-    "help": {},
-    "quite": {},
-    "five": {},
-    "head": {},
-    "every": {},
-    "month": {},
-    "business": {},
-    "night": {},
-    "long": {},
-    "important": {},
-    "eye": {},
-    "move": {},
-    "question": {},
-    "home": {},
-    "information": {},
-    "play": {},
-    "power": {},
-    "change": {},
-    "pay": {},
-    "both": {},
-    "often": {},
-    "interest": {},
-    "national": {},
-    "money": {},
-    "development": {},
-    "book": {},
-    "water": {},
-    "away": {},
-    "hear": {},
-    "form": {},
-    "level": {},
-    "early": {},
-    "include": {},
-    "car": {},
-    "perhaps": {},
-    "policy": {},
-    "council": {},
-    "believe": {},
-    "market": {},
-    "court": {},
-    "already": {},
-    "possible": {},
-    "allow": {},
-    "nothing": {},
-    "meet": {},
-    "big": {},
+    "during": {
+      "mnemonic": "dur持续+ing=期间"
+    },
+    "begin": {
+      "mnemonic": "begin起步=开始"
+    },
+    "bring": {
+      "mnemonic": "bring随身带来"
+    },
+    "although": {
+      "mnemonic": "though让步加al"
+    },
+    "before": {
+      "mnemonic": "fore在前=以前"
+    },
+    "next": {
+      "mnemonic": "next紧挨的下一个"
+    },
+    "family": {
+      "mnemonic": "family=父母子女一屋"
+    },
+    "fact": {
+      "mnemonic": "fact做成的事=事实"
+    },
+    "social": {
+      "mnemonic": "soci同伴+al=社交"
+    },
+    "help": {
+      "mnemonic": "help伸手搭一把"
+    },
+    "quite": {
+      "mnemonic": "quite完全相当"
+    },
+    "five": {
+      "mnemonic": "five=五"
+    },
+    "head": {
+      "mnemonic": "head最上那一头"
+    },
+    "every": {
+      "mnemonic": "every逐个不落"
+    },
+    "month": {
+      "mnemonic": "moon圆缺一轮=月"
+    },
+    "business": {
+      "mnemonic": "busy忙+ness=生意"
+    },
+    "night": {
+      "mnemonic": "night与light相对=夜"
+    },
+    "long": {
+      "mnemonic": "long线拉长=渴望"
+    },
+    "important": {
+      "mnemonic": "import重+ant=分量重"
+    },
+    "eye": {
+      "mnemonic": "两点e夹一根y=眼"
+    },
+    "move": {
+      "mnemonic": "mov动+e=推动"
+    },
+    "question": {
+      "mnemonic": "quest求证+ion=疑问"
+    },
+    "home": {
+      "mnemonic": "home=我的住处"
+    },
+    "information": {
+      "mnemonic": "inform告知+ation"
+    },
+    "play": {
+      "mnemonic": "play拍球嬉戏"
+    },
+    "power": {
+      "mnemonic": "power劲=电力"
+    },
+    "change": {
+      "mnemonic": "change换来换去"
+    },
+    "pay": {
+      "mnemonic": "pay掏钱=支付"
+    },
+    "both": {
+      "mnemonic": "both两个都要"
+    },
+    "often": {
+      "mnemonic": "oft屡次+en=常常"
+    },
+    "interest": {
+      "mnemonic": "inter+rest切身=兴趣"
+    },
+    "national": {
+      "mnemonic": "nation国+al"
+    },
+    "money": {
+      "mnemonic": "money=票子"
+    },
+    "development": {
+      "mnemonic": "develop发展+ment"
+    },
+    "book": {
+      "mnemonic": "book册子可预订"
+    },
+    "water": {
+      "mnemonic": "water=水"
+    },
+    "away": {
+      "mnemonic": "away一路走开"
+    },
+    "hear": {
+      "mnemonic": "hear里有ear=听"
+    },
+    "form": {
+      "mnemonic": "form定形=表格"
+    },
+    "level": {
+      "mnemonic": "level两端平=水平"
+    },
+    "early": {
+      "mnemonic": "early比人先一步"
+    },
+    "include": {
+      "mnemonic": "in里+clude关=包含"
+    },
+    "car": {
+      "mnemonic": "car=小车"
+    },
+    "perhaps": {
+      "mnemonic": "per+haps凭机缘"
+    },
+    "policy": {
+      "mnemonic": "polic+y治国=政策"
+    },
+    "council": {
+      "mnemonic": "coun+cil议事=理事会"
+    },
+    "believe": {
+      "mnemonic": "believe信而不疑"
+    },
+    "market": {
+      "mnemonic": "mark摊位=集市"
+    },
+    "court": {
+      "mnemonic": "court庭院=法院"
+    },
+    "already": {
+      "mnemonic": "al+ready早就绪"
+    },
+    "possible": {
+      "mnemonic": "poss+ible成得了"
+    },
+    "allow": {
+      "mnemonic": "al+low放宽=准许"
+    },
+    "nothing": {
+      "mnemonic": "no+thing=无物"
+    },
+    "meet": {
+      "mnemonic": "meet迎面碰上=满足"
+    },
+    "big": {
+      "mnemonic": "big块头大"
+    },
     "effect": {},
-    "lead": {},
-    "result": {},
-    "live": {},
-    "idea": {},
-    "name": {},
-    "job": {},
-    "body": {},
-    "happen": {},
+    "lead": {
+      "mnemonic": "lead=铅芯"
+    },
+    "result": {
+      "mnemonic": "re弹回+sult=后果"
+    },
+    "live": {
+      "mnemonic": "live活的=现场"
+    },
+    "idea": {
+      "mnemonic": "idea脑中一闪"
+    },
+    "name": {
+      "mnemonic": "name=名字"
+    },
+    "job": {
+      "mnemonic": "job一份活计"
+    },
+    "body": {
+      "mnemonic": "body=身体"
+    },
+    "happen": {
+      "mnemonic": "hap机缘+pen=碰巧"
+    },
     "report": {},
-    "line": {},
-    "law": {},
-    "later": {},
-    "almost": {},
-    "friend": {},
-    "face": {},
-    "carry": {},
-    "authority": {},
-    "himself": {},
-    "far": {},
-    "talk": {},
-    "appear": {},
-    "little": {}
+    "line": {
+      "mnemonic": "line排成线=台词"
+    },
+    "law": {
+      "mnemonic": "law=法条"
+    },
+    "later": {
+      "mnemonic": "late迟+er=后来"
+    },
+    "almost": {
+      "mnemonic": "al+most几乎全"
+    },
+    "friend": {
+      "mnemonic": "fri+end陪你到底"
+    },
+    "face": {
+      "mnemonic": "face=脸面"
+    },
+    "carry": {
+      "mnemonic": "carry肩扛手提"
+    },
+    "authority": {
+      "mnemonic": "author权威+ity=当局"
+    },
+    "himself": {
+      "mnemonic": "him+self亲身"
+    },
+    "far": {
+      "mnemonic": "far隔得远"
+    },
+    "talk": {
+      "mnemonic": "talk与tell同源=讲"
+    },
+    "appear": {
+      "mnemonic": "appear冒出来"
+    },
+    "little": {
+      "mnemonic": "little小小一点"
+    }
   }
 }

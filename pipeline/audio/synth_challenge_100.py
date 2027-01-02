@@ -4,6 +4,13 @@
 Supports US / UK accents with isolated output dirs and metadata:
   static/audio/builtin/us/{wordId}_{hash6}.mp3
   static/audio/builtin/uk/{wordId}_{hash6}.mp3
+
+Variants:
+  --variant normal (default): 常速轨 speed=1.0，回写 audioFileUs / audioFileUk
+  --variant slow            : 原生慢速复听轨 speed=0.85，输出到 {out}/{accent}/slow/，
+                              回写 audioFileUsSlow / audioFileUkSlow（供双读第二遍使用）
+
+Encoding spec (D): 44.1kHz mono / 48kbps MP3，替换旧的 22.05kHz / 24kbps 规格。
 """
 from __future__ import annotations
 
@@ -23,17 +30,26 @@ DEFAULT_PACK = ROOT / "static" / "data" / "pack_challenge_100.json"
 DEFAULT_BUILTIN_ROOT = ROOT / "static" / "audio" / "builtin"
 WORK_DIR = Path(__file__).resolve().parent
 
-TARGET_HZ = 22050
-TARGET_KBPS = "24k"
+TARGET_HZ = 44100
+TARGET_KBPS = "48k"
+# 规格标签写入断点状态：规格/编码变化后旧缓存自动失效并重合成
+SPEC_TAG = f"hz{TARGET_HZ}_b{TARGET_KBPS}"
+# 原生慢速轨的 Kokoro 合成倍速（写入 audioFile*Slow 字段）
+SLOW_SPEED = 0.85
 MODEL_DIR = WORK_DIR / ".models"
 MODEL_ONNX = MODEL_DIR / "kokoro-v1.0.onnx"
 VOICES_BIN = MODEL_DIR / "voices-v1.0.bin"
 
 # Kokoro voice ids are prefixed by accent family: a* = American, b* = British.
+# 统一音色锁（用户 2027-01-02 要求，勿改）：
+#   美音/全部合成音 = af_heart；英音轨 = bf_emma（英音用美音声会使英音发音失效）
+LOCKED_VOICE: dict[str, str] = {"us": "af_heart", "uk": "bf_emma"}
+
 ACCENT_CONFIG: dict[str, dict[str, str]] = {
     "us": {
         "label": "American",
         "lang": "en-us",
+        # 统一音色锁：af_heart 不可更改（用户 2027-01-02 明确要求，全部合成音必须用此声音）
         "default_voice": "af_heart",
         "voice_prefix": "a",
         "file_key": "audioFileUs",
@@ -42,6 +58,8 @@ ACCENT_CONFIG: dict[str, dict[str, str]] = {
         "legacy_hash_key": "audioHash",
         "url_key": "audioUrlUs",
         "legacy_url_key": "audioUrl",
+        "slow_file_key": "audioFileUsSlow",
+        "slow_url_key": "audioUrlUsSlow",
     },
     "uk": {
         "label": "British",
@@ -54,6 +72,8 @@ ACCENT_CONFIG: dict[str, dict[str, str]] = {
         "legacy_hash_key": "",
         "url_key": "audioUrlUk",
         "legacy_url_key": "",
+        "slow_file_key": "audioFileUkSlow",
+        "slow_url_key": "audioUrlUkSlow",
     },
 }
 
@@ -148,17 +168,19 @@ def validate_voice(accent: str, voice: str, voices: list[str]) -> str | None:
     return None
 
 
-def synthesize_word(kokoro, word: str, voice: str, lang: str, sample_rate_holder: list[int]):
-    audio, sr = kokoro.create(word, voice=voice, lang=lang, speed=1.0)
+def synthesize_word(
+    kokoro, word: str, voice: str, lang: str, sample_rate_holder: list[int], speed: float = 1.0
+):
+    audio, sr = kokoro.create(word, voice=voice, lang=lang, speed=speed)
     sample_rate_holder[0] = sr
     return audio
 
 
-def state_path_for(pack: Path, out_dir: Path, accent: str) -> Path:
+def state_path_for(pack: Path, out_dir: Path, accent: str, variant: str = "normal") -> Path:
     stem = pack.stem.replace("pack_", "")
     safe = re.sub(r"[^a-z0-9_]+", "_", stem)
     out_tag = re.sub(r"[^a-z0-9_]+", "_", out_dir.as_posix().replace("/", "_"))
-    return WORK_DIR / f".build_state_{safe}_{accent}_{out_tag[-24:]}.json"
+    return WORK_DIR / f".build_state_{safe}_{accent}_{variant}_{out_tag[-20:]}.json"
 
 
 def load_state(path: Path) -> dict:
@@ -173,10 +195,11 @@ def save_state(path: Path, state: dict) -> None:
     path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def resolve_out_dir(out_arg: Path, accent: str) -> Path:
-    """Default layout: static/audio/builtin/{us|uk}/."""
+def resolve_out_dir(out_arg: Path, accent: str, variant: str = "normal") -> Path:
+    """Default layout: static/audio/builtin/{us|uk}/[slow/]."""
     if out_arg == DEFAULT_BUILTIN_ROOT or out_arg.name == "builtin":
-        return DEFAULT_BUILTIN_ROOT / accent
+        base = DEFAULT_BUILTIN_ROOT / accent
+        return base / "slow" if variant == "slow" else base
     return out_arg
 
 
@@ -232,17 +255,27 @@ def synth_one_accent(
     kokoro,
     sf,
     voices: list[str],
+    variant: str = "normal",
+    speed: float = 1.0,
 ) -> tuple[int, list[str], dict[str, int]]:
     cfg = ACCENT_CONFIG[accent]
     lang = cfg["lang"]
     voice = voice or cfg["default_voice"]
+    locked = LOCKED_VOICE[accent]
+    if voice != locked:
+        err = (
+            f"统一音色已锁定为 {locked}（af_heart 不可更改），"
+            f"拒绝使用 voice={voice} 合成 {accent} 音频"
+        )
+        print(f"ERROR [{accent}]: {err}", file=sys.stderr)
+        return 1, [err], {"added": 0, "skipped": 0, "failed": 1}
     err = validate_voice(accent, voice, voices)
     if err:
         print(f"ERROR [{accent}]: {err}", file=sys.stderr)
         return 1, [err], {"added": 0, "skipped": 0, "failed": 1}
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    state_path = state_path_for(pack_path, out_dir, accent)
+    state_path = state_path_for(pack_path, out_dir, accent, variant)
 
     data = json.loads(pack_path.read_text(encoding="utf-8"))
     words: list[dict] = data.get("words", [])
@@ -258,10 +291,17 @@ def synth_one_accent(
             return 1, ["no matches"], {"added": 0, "skipped": 0, "failed": 1}
 
     label = cfg["label"]
-    print(f"Accent {accent}: Kokoro voice={voice} ({label} English, {lang}) → {out_dir}")
+    print(
+        f"Accent {accent}: Kokoro voice={voice} ({label} English, {lang}) "
+        f"variant={variant} speed={speed} → {out_dir}"
+    )
     wav_sr_holder = [24000]
 
     state = load_state(state_path)
+    if state.get("spec") not in (None, SPEC_TAG):
+        print(f"Spec changed {state.get('spec')} → {SPEC_TAG}; invalidating cached entries")
+        state = {"completed": {}}
+    state["spec"] = SPEC_TAG
     completed: dict = state.setdefault("completed", {})
 
     failures: list[str] = []
@@ -291,7 +331,7 @@ def synth_one_accent(
 
         print(f"[{i:03d}/{len(words)}] {wid} {text:20s}", flush=True)
         try:
-            audio = synthesize_word(kokoro, text, voice, lang, wav_sr_holder)
+            audio = synthesize_word(kokoro, text, voice, lang, wav_sr_holder, speed)
             with tempfile.TemporaryDirectory(dir=WORK_DIR) as td:
                 wav = Path(td) / "raw.wav"
                 sf.write(str(wav), audio, wav_sr_holder[0])
@@ -301,7 +341,7 @@ def synth_one_accent(
                 filename = f"{wid}_{h6}.mp3"
                 dest = out_dir / filename
                 shutil.copy2(tmp_mp3, dest)
-            completed[wid] = {"file": filename, "voice": voice, "lang": lang}
+            completed[wid] = {"file": filename, "voice": voice, "lang": lang, "speed": speed}
             id_to_file[wid] = filename
             added += 1
             kb = dest.stat().st_size / 1024
@@ -319,12 +359,14 @@ def synth_one_accent(
         full = json.loads(pack_path.read_text(encoding="utf-8"))
         deck_id = full.get("meta", {}).get("id", "")
         base = cdn_base.rstrip("/")
-        file_key = cfg["file_key"]
-        hash_key = cfg["hash_key"]
-        url_key = cfg["url_key"]
-        legacy_file_key = cfg.get("legacy_file_key")
-        legacy_hash_key = cfg.get("legacy_hash_key")
-        legacy_url_key = cfg.get("legacy_url_key")
+        is_slow = variant == "slow"
+        file_key = cfg["slow_file_key"] if is_slow else cfg["file_key"]
+        url_key = cfg["slow_url_key"] if is_slow else cfg["url_key"]
+        hash_key = None if is_slow else cfg["hash_key"]
+        legacy_file_key = None if is_slow else cfg.get("legacy_file_key")
+        legacy_hash_key = None if is_slow else cfg.get("legacy_hash_key")
+        legacy_url_key = None if is_slow else cfg.get("legacy_url_key")
+        url_prefix = f"{base}/{deck_id}/{accent}/slow" if is_slow else f"{base}/{deck_id}/{accent}"
         for w in full.get("words", []):
             fn = id_to_file.get(w["id"]) or entry_filename(completed.get(w["id"]))
             if not fn:
@@ -333,12 +375,12 @@ def synth_one_accent(
             if legacy_file_key:
                 w[legacy_file_key] = fn
             h6 = fn.rsplit("_", 1)[-1].removesuffix(".mp3")
-            if len(h6) == 6:
+            if hash_key and len(h6) == 6:
                 w[hash_key] = h6
                 if legacy_hash_key:
                     w[legacy_hash_key] = h6
             if base and deck_id:
-                url = f"{base}/{deck_id}/{accent}/{fn}"
+                url = f"{url_prefix}/{fn}"
                 w[url_key] = url
                 if legacy_url_key:
                     w[legacy_url_key] = url
@@ -346,15 +388,15 @@ def synth_one_accent(
             json.dumps(full, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
-        print(f"Updated {pack_path} ({accent} fields)")
+        print(f"Updated {pack_path} ({accent} {variant} fields)")
 
     mp3s = list(out_dir.glob("*.mp3"))
     total_kb = sum(p.stat().st_size for p in mp3s) / 1024
-    print(f"Builtin [{accent}]: {len(mp3s)} files, {total_kb:.1f} KB total")
-    print(f"Stats [{accent}]: added={added} skipped={skipped} failed={failed}")
-    if accent == "us" and total_kb > 520:
+    print(f"Builtin [{accent}/{variant}]: {len(mp3s)} files, {total_kb:.1f} KB total")
+    print(f"Stats [{accent}/{variant}]: added={added} skipped={skipped} failed={failed}")
+    if accent == "us" and variant == "normal" and total_kb > 1800:
         print(
-            "WARN: US total size >520KB; consider re-run with lower bitrate in synth script.",
+            "WARN: US normal track >1800KB; consider lowering TARGET_KBPS in synth script.",
             file=sys.stderr,
         )
 
@@ -377,12 +419,24 @@ def main() -> int:
         default="all",
         help="Pronunciation accent to synthesize (all = us then uk)",
     )
-    parser.add_argument("--voice-us", default="af_heart", help="Kokoro US voice id")
+    parser.add_argument("--voice-us", default="af_heart", help="Kokoro US voice id（锁定 af_heart，不可更改）")
     parser.add_argument("--voice-uk", default="bf_emma", help="Kokoro UK voice id")
     parser.add_argument(
         "--lang",
         default="",
         help="Override Kokoro lang (en-us | en-gb); only valid with a single accent",
+    )
+    parser.add_argument(
+        "--variant",
+        choices=["normal", "slow"],
+        default="normal",
+        help="normal=常速轨；slow=原生慢速复听轨（默认 speed=0.85，写入 *Slow 字段）",
+    )
+    parser.add_argument(
+        "--speed",
+        type=float,
+        default=None,
+        help=f"Kokoro speed；缺省 normal=1.0 / slow={SLOW_SPEED}",
     )
     parser.add_argument("--only", nargs="*", help="Limit to word ids, e.g. c100_0001")
     parser.add_argument("--force", action="store_true", help="Regenerate even if cached")
@@ -396,6 +450,7 @@ def main() -> int:
 
     accents = ["us", "uk"] if args.accent == "all" else [args.accent]
     voice_by_accent = {"us": args.voice_us, "uk": args.voice_uk}
+    speed = args.speed if args.speed is not None else (SLOW_SPEED if args.variant == "slow" else 1.0)
 
     os.environ.setdefault("HF_HOME", str(WORK_DIR / ".hf"))
     os.environ.setdefault("TORCH_HOME", str(WORK_DIR / ".torch"))
@@ -428,7 +483,7 @@ def main() -> int:
             return 2
         if args.lang:
             ACCENT_CONFIG[accent]["lang"] = args.lang
-        out_dir = resolve_out_dir(args.out, accent)
+        out_dir = resolve_out_dir(args.out, accent, args.variant)
         rc, fails, stats = synth_one_accent(
             pack_path=args.pack,
             out_dir=out_dir,
@@ -441,6 +496,8 @@ def main() -> int:
             kokoro=kokoro,
             sf=sf,
             voices=voices,
+            variant=args.variant,
+            speed=speed,
         )
         if rc != 0:
             exit_code = rc

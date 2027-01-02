@@ -4,105 +4,275 @@
   "deckId": "cet6_full",
   "batch": 2,
   "words": {
-    "various": {},
+    "various": {
+      "mnemonic": "vari变+ous=各种"
+    },
     "represent": {},
     "benefit": {},
-    "factor": {},
-    "argue": {},
-    "charge": {},
-    "pattern": {},
+    "factor": {
+      "mnemonic": "fact做+or=因子"
+    },
+    "argue": {
+      "mnemonic": "argu争+e=辩"
+    },
+    "charge": {
+      "mnemonic": "charge充电=收费指控"
+    },
+    "pattern": {
+      "mnemonic": "patt模子+ern=图案"
+    },
     "present": {},
-    "design": {},
-    "despite": {},
+    "design": {
+      "mnemonic": "de+sign做记号=设计"
+    },
+    "despite": {
+      "mnemonic": "de+spite瞧下=不顾"
+    },
     "pressure": {},
-    "performance": {},
-    "basis": {},
-    "further": {},
+    "performance": {
+      "mnemonic": "perform演+ance"
+    },
+    "basis": {
+      "mnemonic": "bas基+is=根据"
+    },
+    "further": {
+      "mnemonic": "fur+ther=更"
+    },
     "introduce": {},
-    "series": {},
-    "environment": {},
-    "analysis": {},
-    "region": {},
-    "statement": {},
-    "principle": {},
+    "series": {
+      "mnemonic": "ser连+ies=系列"
+    },
+    "environment": {
+      "mnemonic": "environ环绕+ment"
+    },
+    "analysis": {
+      "mnemonic": "ana+lys拆开=分析"
+    },
+    "region": {
+      "mnemonic": "reg治+ion=地带"
+    },
+    "statement": {
+      "mnemonic": "state陈述+ment"
+    },
+    "principle": {
+      "mnemonic": "princip首要+le=原则"
+    },
     "demand": {},
-    "choice": {},
-    "capital": {},
-    "forward": {},
-    "individual": {},
-    "attempt": {},
-    "feature": {},
-    "association": {},
-    "nice": {},
-    "current": {},
-    "identify": {},
+    "choice": {
+      "mnemonic": "choic+e=选择"
+    },
+    "capital": {
+      "mnemonic": "capit头+al=首府资本"
+    },
+    "forward": {
+      "mnemonic": "fore前+ward=向前"
+    },
+    "individual": {
+      "mnemonic": "in+divid分+ual=个人"
+    },
+    "attempt": {
+      "mnemonic": "at+tempt试探=尝试"
+    },
+    "feature": {
+      "mnemonic": "feat做+ure=特色"
+    },
+    "association": {
+      "mnemonic": "associ+ation=协会"
+    },
+    "nice": {
+      "mnemonic": "nice=美好"
+    },
+    "current": {
+      "mnemonic": "curr流+ent=当下"
+    },
+    "identify": {
+      "mnemonic": "ident同+ify=认出"
+    },
     "legal": {},
-    "compare": {},
-    "function": {},
-    "provision": {},
+    "compare": {
+      "mnemonic": "com+pare并列=比较"
+    },
+    "function": {
+      "mnemonic": "funct作用+ion=运行"
+    },
+    "provision": {
+      "mnemonic": "pro+vision预先看=供应"
+    },
     "obtain": {},
-    "announce": {},
-    "response": {},
-    "character": {},
-    "answer": {},
-    "indicate": {},
-    "wonder": {},
-    "economy": {},
-    "previous": {},
-    "maintain": {},
-    "responsibility": {},
-    "avoid": {},
-    "concern": {},
-    "prime": {},
-    "significant": {},
-    "element": {},
-    "determine": {},
-    "fund": {},
-    "outside": {},
+    "announce": {
+      "mnemonic": "an+nounce报出=宣布"
+    },
+    "response": {
+      "mnemonic": "re回+spons答=反应"
+    },
+    "character": {
+      "mnemonic": "charact刻印+er=性格"
+    },
+    "answer": {
+      "mnemonic": "an+swer应答=回答"
+    },
+    "indicate": {
+      "mnemonic": "in+dicate指点=标示"
+    },
+    "wonder": {
+      "mnemonic": "wonder奇=想知道"
+    },
+    "economy": {
+      "mnemonic": "econom节+y=经济"
+    },
+    "previous": {
+      "mnemonic": "pre先+vious=之前的"
+    },
+    "maintain": {
+      "mnemonic": "main手+tain握=维持"
+    },
+    "responsibility": {
+      "mnemonic": "respons应+ibility=责任"
+    },
+    "avoid": {
+      "mnemonic": "a+void弄空=避开"
+    },
+    "concern": {
+      "mnemonic": "con+cern共操心=涉及"
+    },
+    "prime": {
+      "mnemonic": "prim首+e=首要全盛"
+    },
+    "significant": {
+      "mnemonic": "sign标+ific+ant=重要"
+    },
+    "element": {
+      "mnemonic": "elemen+t=元素"
+    },
+    "determine": {
+      "mnemonic": "de+termin界限=下决心"
+    },
+    "fund": {
+      "mnemonic": "fund=基金"
+    },
+    "outside": {
+      "mnemonic": "out+side=外部"
+    },
     "aspect": {},
-    "industrial": {},
+    "industrial": {
+      "mnemonic": "industri工业+al"
+    },
     "remove": {},
-    "visit": {},
-    "baby": {},
-    "box": {},
-    "institution": {},
-    "encourage": {},
-    "specific": {},
-    "appropriate": {},
+    "visit": {
+      "mnemonic": "vis看+it=拜访"
+    },
+    "baby": {
+      "mnemonic": "bab咿呀+y=婴儿"
+    },
+    "box": {
+      "mnemonic": "box=箱盒"
+    },
+    "institution": {
+      "mnemonic": "institut立+ion=制度"
+    },
+    "encourage": {
+      "mnemonic": "en+cour心+age=鼓劲"
+    },
+    "specific": {
+      "mnemonic": "speci种+fic=特定"
+    },
+    "appropriate": {
+      "mnemonic": "ap+propri适合+ate"
+    },
     "reflect": {},
-    "assume": {},
+    "assume": {
+      "mnemonic": "as+sume拿来=假定"
+    },
     "admit": {},
-    "stone": {},
-    "measure": {},
+    "stone": {
+      "mnemonic": "stone=石"
+    },
+    "measure": {
+      "mnemonic": "meas量+ure=措施"
+    },
     "conference": {},
-    "division": {},
-    "replace": {},
-    "procedure": {},
-    "commission": {},
-    "fill": {},
-    "mention": {},
-    "circumstance": {},
-    "client": {},
+    "division": {
+      "mnemonic": "divid分+ion=除法"
+    },
+    "replace": {
+      "mnemonic": "re+place放回=取代"
+    },
+    "procedure": {
+      "mnemonic": "proced走+ure=流程"
+    },
+    "commission": {
+      "mnemonic": "com+miss委=委员会"
+    },
+    "fill": {
+      "mnemonic": "fill填满"
+    },
+    "mention": {
+      "mnemonic": "ment心念+ion=提及"
+    },
+    "circumstance": {
+      "mnemonic": "circum周+stance站=境遇"
+    },
+    "client": {
+      "mnemonic": "cli+ent仰赖=客户"
+    },
     "sector": {},
-    "attack": {},
-    "original": {},
-    "attitude": {},
-    "aware": {},
-    "military": {},
-    "hit": {},
-    "disease": {},
-    "employment": {},
-    "sign": {},
-    "appeal": {},
-    "beyond": {},
-    "professional": {},
-    "item": {},
-    "medium": {},
+    "attack": {
+      "mnemonic": "at+tack去戳=攻击"
+    },
+    "original": {
+      "mnemonic": "origin起+al=最初"
+    },
+    "attitude": {
+      "mnemonic": "aptitude变体=态度"
+    },
+    "aware": {
+      "mnemonic": "awak醒→aware=意识到"
+    },
+    "military": {
+      "mnemonic": "milit兵+ary=军事"
+    },
+    "hit": {
+      "mnemonic": "hit一击=风行"
+    },
+    "disease": {
+      "mnemonic": "dis+ease不安逸=病"
+    },
+    "employment": {
+      "mnemonic": "employ雇+ment"
+    },
+    "sign": {
+      "mnemonic": "sign招牌=迹象"
+    },
+    "appeal": {
+      "mnemonic": "ap+peal招呼=呼吁"
+    },
+    "beyond": {
+      "mnemonic": "bey+ond更远那头"
+    },
+    "professional": {
+      "mnemonic": "profess职业+ional"
+    },
+    "item": {
+      "mnemonic": "item=条项"
+    },
+    "medium": {
+      "mnemonic": "medi中+um=中间"
+    },
     "version": {},
-    "campaign": {},
-    "press": {},
-    "reveal": {},
-    "advantage": {},
-    "ready": {}
+    "campaign": {
+      "mnemonic": "camp营+aign=战役活动"
+    },
+    "press": {
+      "mnemonic": "press压=新闻界"
+    },
+    "reveal": {
+      "mnemonic": "re+veil揭纱=揭露"
+    },
+    "advantage": {
+      "mnemonic": "advant前头+age=占先"
+    },
+    "ready": {
+      "mnemonic": "ready就绪"
+    }
   }
 }

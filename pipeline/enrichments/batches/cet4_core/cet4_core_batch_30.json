@@ -4,105 +4,301 @@
   "deckId": "cet4_core",
   "batch": 30,
   "words": {
-    "tent": {},
-    "helicopter": {},
-    "cave": {},
-    "accessible": {},
-    "inhabitant": {},
-    "classify": {},
-    "sleeve": {},
-    "lamb": {},
-    "drum": {},
-    "comedy": {},
-    "candle": {},
-    "exam": {},
-    "drawer": {},
-    "fist": {},
-    "grandfather": {},
-    "pie": {},
-    "drunk": {},
-    "oven": {},
-    "commerce": {},
-    "equality": {},
-    "transmission": {},
-    "marble": {},
-    "barn": {},
-    "biscuit": {},
-    "collar": {},
-    "fitness": {},
-    "hut": {},
-    "utility": {},
-    "medal": {},
-    "dynamic": {},
-    "chin": {},
-    "sauce": {},
-    "sanction": {},
-    "rally": {},
-    "gay": {},
-    "advisory": {},
-    "indirect": {},
-    "decrease": {},
-    "atom": {},
-    "owl": {},
-    "respondent": {},
-    "electron": {},
-    "seal": {},
-    "relieve": {},
-    "missing": {},
-    "handful": {},
-    "worthwhile": {},
-    "vague": {},
-    "depressed": {},
-    "shallow": {},
-    "portion": {},
-    "powder": {},
-    "conscience": {},
-    "signature": {},
-    "nut": {},
-    "sympathetic": {},
-    "dramatically": {},
-    "wisdom": {},
-    "spoil": {},
-    "regardless": {},
-    "certainty": {},
-    "praise": {},
+    "tent": {
+      "mnemonic": "ten+t=帐"
+    },
+    "helicopter": {
+      "mnemonic": "helic螺+opter翼=直升"
+    },
+    "cave": {
+      "mnemonic": "cav+e=洞"
+    },
+    "accessible": {
+      "mnemonic": "ac+cess近+ible"
+    },
+    "inhabitant": {
+      "mnemonic": "inhabit+ant=户"
+    },
+    "classify": {
+      "mnemonic": "class+ify=分"
+    },
+    "sleeve": {
+      "mnemonic": "slee+ve=袖"
+    },
+    "lamb": {
+      "mnemonic": "l+amb=羊"
+    },
+    "drum": {
+      "mnemonic": "dru+m=鼓"
+    },
+    "comedy": {
+      "mnemonic": "comed欢+ y=喜"
+    },
+    "candle": {
+      "mnemonic": "cand亮+le=烛"
+    },
+    "exam": {
+      "mnemonic": "examination缩=考"
+    },
+    "drawer": {
+      "mnemonic": "draw拉+er=抽屉"
+    },
+    "fist": {
+      "mnemonic": "fi+st=拳"
+    },
+    "grandfather": {
+      "mnemonic": "grand+father=祖父"
+    },
+    "pie": {
+      "mnemonic": "pi+e=饼"
+    },
+    "drunk": {
+      "mnemonic": "dru+nk=醉"
+    },
+    "oven": {
+      "mnemonic": "ov+en=炉"
+    },
+    "commerce": {
+      "mnemonic": "com+merce=商"
+    },
+    "equality": {
+      "mnemonic": "equal等+ity"
+    },
+    "transmission": {
+      "mnemonic": "transmit传+ion"
+    },
+    "marble": {
+      "mnemonic": "marb+le=石"
+    },
+    "barn": {
+      "mnemonic": "bar+n=仓"
+    },
+    "biscuit": {
+      "mnemonic": "bi+scuit二烤=饼"
+    },
+    "collar": {
+      "mnemonic": "coll+ar=领"
+    },
+    "fitness": {
+      "mnemonic": "fit适+ness=健康"
+    },
+    "hut": {
+      "mnemonic": "h+ut=棚"
+    },
+    "utility": {
+      "mnemonic": "util用+ity"
+    },
+    "medal": {
+      "mnemonic": "med+al=章"
+    },
+    "dynamic": {
+      "mnemonic": "dynam力+ic=活力"
+    },
+    "chin": {
+      "mnemonic": "chi+n=下巴"
+    },
+    "sauce": {
+      "mnemonic": "sa+uc+e=汁"
+    },
+    "sanction": {
+      "mnemonic": "sanc圣+tion=批准"
+    },
+    "rally": {
+      "mnemonic": "rall+ y=集"
+    },
+    "gay": {
+      "mnemonic": "gay=快活"
+    },
+    "advisory": {
+      "mnemonic": "advis+ory=劝"
+    },
+    "indirect": {
+      "mnemonic": "in+direct=间"
+    },
+    "decrease": {
+      "mnemonic": "de+creas减"
+    },
+    "atom": {
+      "mnemonic": "a+tom不可分=原子"
+    },
+    "owl": {
+      "mnemonic": "o+wl=鸮"
+    },
+    "respondent": {
+      "mnemonic": "respond应+ent=回答者"
+    },
+    "electron": {
+      "mnemonic": "electr+on=电"
+    },
+    "seal": {
+      "mnemonic": "sea+l=封"
+    },
+    "relieve": {
+      "mnemonic": "re+liev轻=解除"
+    },
+    "missing": {
+      "mnemonic": "miss失+ing"
+    },
+    "handful": {
+      "mnemonic": "hand+ful=一把"
+    },
+    "worthwhile": {
+      "mnemonic": "worth+while=值"
+    },
+    "vague": {
+      "mnemonic": "va+gue=糊"
+    },
+    "depressed": {
+      "mnemonic": "depress压+ed=丧"
+    },
+    "shallow": {
+      "mnemonic": "shal+low=浅"
+    },
+    "portion": {
+      "mnemonic": "port分+ion=一份"
+    },
+    "powder": {
+      "mnemonic": "powd+er=粉"
+    },
+    "conscience": {
+      "mnemonic": "con+sci知+ence=良心"
+    },
+    "signature": {
+      "mnemonic": "sign签+ature"
+    },
+    "nut": {
+      "mnemonic": "nu+t=果"
+    },
+    "sympathetic": {
+      "mnemonic": "sympath+etic=同"
+    },
+    "dramatically": {
+      "mnemonic": "dramatic+ally=戏剧"
+    },
+    "wisdom": {
+      "mnemonic": "wis知+dom=智"
+    },
+    "spoil": {
+      "mnemonic": "sp+oil=坏"
+    },
+    "regardless": {
+      "mnemonic": "regard+less=不顾"
+    },
+    "certainty": {
+      "mnemonic": "certain+ity"
+    },
+    "praise": {
+      "mnemonic": "prai+se=赞"
+    },
     "inspect": {},
-    "distress": {},
-    "fortnight": {},
-    "circulation": {},
-    "tighten": {},
-    "beef": {},
-    "ambitious": {},
-    "absent": {},
-    "straw": {},
-    "lump": {},
+    "distress": {
+      "mnemonic": "di+stress压=痛"
+    },
+    "fortnight": {
+      "mnemonic": "fort+night=两周"
+    },
+    "circulation": {
+      "mnemonic": "circul+ation=循环"
+    },
+    "tighten": {
+      "mnemonic": "tight紧+en"
+    },
+    "beef": {
+      "mnemonic": "be+ef=牛"
+    },
+    "ambitious": {
+      "mnemonic": "ambitio+us=野心"
+    },
+    "absent": {
+      "mnemonic": "ab+sent=缺"
+    },
+    "straw": {
+      "mnemonic": "str+aw=草"
+    },
+    "lump": {
+      "mnemonic": "l+ump=块"
+    },
     "erect": {},
-    "whoever": {},
-    "penny": {},
-    "evidently": {},
-    "destination": {},
-    "blank": {},
-    "mask": {},
-    "enclose": {},
-    "discharge": {},
-    "pump": {},
-    "pan": {},
-    "hazard": {},
-    "log": {},
-    "elephant": {},
-    "ad": {},
-    "seldom": {},
-    "hunt": {},
-    "trail": {},
-    "grief": {},
-    "hook": {},
-    "grandmother": {},
-    "liquid": {},
-    "enquire": {},
-    "restraint": {},
-    "polish": {},
-    "slice": {},
-    "charm": {},
-    "smash": {}
+    "whoever": {
+      "mnemonic": "who+ever=谁"
+    },
+    "penny": {
+      "mnemonic": "p+enn+ y"
+    },
+    "evidently": {
+      "mnemonic": "evident+ly"
+    },
+    "destination": {
+      "mnemonic": "destin定+ation=终点"
+    },
+    "blank": {
+      "mnemonic": "bl+ank=空"
+    },
+    "mask": {
+      "mnemonic": "mask面=遮"
+    },
+    "enclose": {
+      "mnemonic": "en+close=围"
+    },
+    "discharge": {
+      "mnemonic": "dis+charge放=释"
+    },
+    "pump": {
+      "mnemonic": "pum+p=抽"
+    },
+    "pan": {
+      "mnemonic": "pan=锅"
+    },
+    "hazard": {
+      "mnemonic": "haz+ard=险"
+    },
+    "log": {
+      "mnemonic": "log=木"
+    },
+    "elephant": {
+      "mnemonic": "ele+phant=象"
+    },
+    "ad": {
+      "mnemonic": "advertise缩写=广告"
+    },
+    "seldom": {
+      "mnemonic": "seld+om=罕"
+    },
+    "hunt": {
+      "mnemonic": "hun+ t=猎"
+    },
+    "trail": {
+      "mnemonic": "trail迹=小径"
+    },
+    "grief": {
+      "mnemonic": "gri+ef=悲"
+    },
+    "hook": {
+      "mnemonic": "hoo+k=钩"
+    },
+    "grandmother": {
+      "mnemonic": "grand+mother=祖母"
+    },
+    "liquid": {
+      "mnemonic": "liqu流+id"
+    },
+    "enquire": {
+      "mnemonic": "en+quire"
+    },
+    "restraint": {
+      "mnemonic": "re+strain=抑"
+    },
+    "polish": {
+      "mnemonic": "pol+ish=磨光"
+    },
+    "slice": {
+      "mnemonic": "slic+e=薄"
+    },
+    "charm": {
+      "mnemonic": "ch+arm=魅"
+    },
+    "smash": {
+      "mnemonic": "sm+ash=碎"
+    }
   }
 }

@@ -4,105 +4,293 @@
   "deckId": "cet4_core",
   "batch": 32,
   "words": {
-    "beneficial": {},
-    "thrust": {},
-    "lemon": {},
-    "comparative": {},
-    "popularity": {},
-    "lawn": {},
-    "racial": {},
-    "graph": {},
-    "dwelling": {},
-    "heir": {},
-    "slam": {},
-    "diameter": {},
-    "ambassador": {},
-    "protocol": {},
-    "fox": {},
-    "psychologist": {},
-    "i": {},
-    "applicable": {},
-    "corresponding": {},
-    "forehead": {},
-    "migration": {},
-    "diversity": {},
-    "salad": {},
-    "librarian": {},
-    "retailer": {},
-    "rug": {},
-    "worthy": {},
-    "doubtful": {},
+    "beneficial": {
+      "mnemonic": "benefit益+ial"
+    },
+    "thrust": {
+      "mnemonic": "thr+ust=刺"
+    },
+    "lemon": {
+      "mnemonic": "lem+on=柠"
+    },
+    "comparative": {
+      "mnemonic": "comparat+ive"
+    },
+    "popularity": {
+      "mnemonic": "popular+ity=流行"
+    },
+    "lawn": {
+      "mnemonic": "law+n=草坪"
+    },
+    "racial": {
+      "mnemonic": "raci族+al"
+    },
+    "graph": {
+      "mnemonic": "gr+aph=图"
+    },
+    "dwelling": {
+      "mnemonic": "dwell+ing=住"
+    },
+    "heir": {
+      "mnemonic": "h+eir=嗣"
+    },
+    "slam": {
+      "mnemonic": "sl+am=砰"
+    },
+    "diameter": {
+      "mnemonic": "dia+meter=径"
+    },
+    "ambassador": {
+      "mnemonic": "amb+ass+ador=使"
+    },
+    "protocol": {
+      "mnemonic": "proto首+col=礼"
+    },
+    "fox": {
+      "mnemonic": "f+ox=狐"
+    },
+    "psychologist": {
+      "mnemonic": "psycho心+logist"
+    },
+    "i": {
+      "mnemonic": "I=我，永远大写"
+    },
+    "applicable": {
+      "mnemonic": "applic+able"
+    },
+    "corresponding": {
+      "mnemonic": "correspond+ing"
+    },
+    "forehead": {
+      "mnemonic": "fore+head=额"
+    },
+    "migration": {
+      "mnemonic": "migr移+ation"
+    },
+    "diversity": {
+      "mnemonic": "divers异+ity"
+    },
+    "salad": {
+      "mnemonic": "sal盐菜+ad"
+    },
+    "librarian": {
+      "mnemonic": "librar+ian=馆"
+    },
+    "retailer": {
+      "mnemonic": "retail+er=零"
+    },
+    "rug": {
+      "mnemonic": "r+ug=毯"
+    },
+    "worthy": {
+      "mnemonic": "worth+ y=值得"
+    },
+    "doubtful": {
+      "mnemonic": "doubt+ful=疑"
+    },
     "dictate": {},
-    "confuse": {},
-    "protective": {},
-    "promising": {},
-    "forbid": {},
+    "confuse": {
+      "mnemonic": "con+fuse浇混=迷"
+    },
+    "protective": {
+      "mnemonic": "protect+ive=防"
+    },
+    "promising": {
+      "mnemonic": "promis+ing=有希望"
+    },
+    "forbid": {
+      "mnemonic": "for+bid=禁"
+    },
     "tender": {},
-    "disagree": {},
-    "fortunate": {},
-    "behalf": {},
-    "temptation": {},
-    "underline": {},
-    "punish": {},
-    "forth": {},
-    "sack": {},
-    "grid": {},
-    "calendar": {},
-    "width": {},
-    "harmony": {},
-    "deliberate": {},
-    "appreciation": {},
-    "persistent": {},
-    "elaborate": {},
-    "rebuild": {},
-    "slim": {},
-    "circular": {},
-    "ash": {},
-    "eighth": {},
-    "repeatedly": {},
-    "caution": {},
-    "distinguished": {},
-    "sunshine": {},
-    "chat": {},
-    "terribly": {},
-    "embarrassed": {},
-    "furious": {},
-    "bullet": {},
-    "monument": {},
+    "disagree": {
+      "mnemonic": "dis+agree"
+    },
+    "fortunate": {
+      "mnemonic": "fortun+ate=幸"
+    },
+    "behalf": {
+      "mnemonic": "be+half=利益"
+    },
+    "temptation": {
+      "mnemonic": "tempt+ation"
+    },
+    "underline": {
+      "mnemonic": "under+line=划"
+    },
+    "punish": {
+      "mnemonic": "pun+ish=罚"
+    },
+    "forth": {
+      "mnemonic": "for+th=向前"
+    },
+    "sack": {
+      "mnemonic": "s+ack=袋"
+    },
+    "grid": {
+      "mnemonic": "gr+id=网"
+    },
+    "calendar": {
+      "mnemonic": "calend+ar=历"
+    },
+    "width": {
+      "mnemonic": "w+idth=宽"
+    },
+    "harmony": {
+      "mnemonic": "harm+ ony=谐"
+    },
+    "deliberate": {
+      "mnemonic": "de+liber权衡+ate"
+    },
+    "appreciation": {
+      "mnemonic": "appreci+ation=评"
+    },
+    "persistent": {
+      "mnemonic": "persist+ent=坚持"
+    },
+    "elaborate": {
+      "mnemonic": "e+labor做+ate=精"
+    },
+    "rebuild": {
+      "mnemonic": "re+build=重建"
+    },
+    "slim": {
+      "mnemonic": "sl+im=苗条"
+    },
+    "circular": {
+      "mnemonic": "circul+ar=环"
+    },
+    "ash": {
+      "mnemonic": "a+sh=灰"
+    },
+    "eighth": {
+      "mnemonic": "eigh+th=八"
+    },
+    "repeatedly": {
+      "mnemonic": "repeat+edly"
+    },
+    "caution": {
+      "mnemonic": "caut当心+ion"
+    },
+    "distinguished": {
+      "mnemonic": "distinguish+ed=杰"
+    },
+    "sunshine": {
+      "mnemonic": "sun+shine=阳"
+    },
+    "chat": {
+      "mnemonic": "ch+at=聊"
+    },
+    "terribly": {
+      "mnemonic": "terrib+ly=非常"
+    },
+    "embarrassed": {
+      "mnemonic": "embarrass+ed=窘"
+    },
+    "furious": {
+      "mnemonic": "furi怒+ous"
+    },
+    "bullet": {
+      "mnemonic": "bull球+et=弹"
+    },
+    "monument": {
+      "mnemonic": "monu+ment=碑"
+    },
     "prescribe": {},
-    "divine": {},
-    "deed": {},
-    "invisible": {},
-    "despair": {},
-    "donation": {},
-    "invention": {},
-    "contempt": {},
-    "loop": {},
-    "gardener": {},
-    "bat": {},
-    "mysterious": {},
-    "contrary": {},
-    "usage": {},
-    "temper": {},
-    "bee": {},
+    "divine": {
+      "mnemonic": "divin神+e"
+    },
+    "deed": {
+      "mnemonic": "d+eed=行"
+    },
+    "invisible": {
+      "mnemonic": "in+vis+ible=无形"
+    },
+    "despair": {
+      "mnemonic": "dis+spair=绝望"
+    },
+    "donation": {
+      "mnemonic": "don给+ation=捐"
+    },
+    "invention": {
+      "mnemonic": "invent+ion"
+    },
+    "contempt": {
+      "mnemonic": "con+tempt轻=蔑"
+    },
+    "loop": {
+      "mnemonic": "lo+op=环"
+    },
+    "gardener": {
+      "mnemonic": "garden+er=丁"
+    },
+    "bat": {
+      "mnemonic": "ba+t=拍"
+    },
+    "mysterious": {
+      "mnemonic": "myster+ious=秘"
+    },
+    "contrary": {
+      "mnemonic": "contra+ry=反"
+    },
+    "usage": {
+      "mnemonic": "us+age=用"
+    },
+    "temper": {
+      "mnemonic": "temp+er=脾"
+    },
+    "bee": {
+      "mnemonic": "b+ee=蜂"
+    },
     "solar": {},
-    "cage": {},
-    "bounce": {},
-    "realm": {},
-    "mist": {},
-    "awake": {},
-    "headmaster": {},
-    "minus": {},
-    "inappropriate": {},
-    "insufficient": {},
+    "cage": {
+      "mnemonic": "c+age=笼"
+    },
+    "bounce": {
+      "mnemonic": "boun+ce=弹"
+    },
+    "realm": {
+      "mnemonic": "real王+ m=国"
+    },
+    "mist": {
+      "mnemonic": "m+ist=雾"
+    },
+    "awake": {
+      "mnemonic": "a+wake=醒"
+    },
+    "headmaster": {
+      "mnemonic": "head+master"
+    },
+    "minus": {
+      "mnemonic": "min+us=减"
+    },
+    "inappropriate": {
+      "mnemonic": "in+appropriate"
+    },
+    "insufficient": {
+      "mnemonic": "in+sufficient"
+    },
     "conform": {},
-    "ancestor": {},
-    "sunlight": {},
-    "philosopher": {},
-    "feather": {},
-    "mistress": {},
+    "ancestor": {
+      "mnemonic": "an+cest先+or=祖"
+    },
+    "sunlight": {
+      "mnemonic": "sun+light=阳"
+    },
+    "philosopher": {
+      "mnemonic": "philosoph+er"
+    },
+    "feather": {
+      "mnemonic": "feat+her=羽"
+    },
+    "mistress": {
+      "mnemonic": "mistr+ess=妇"
+    },
     "vocabulary": {},
-    "noble": {},
-    "mathematical": {}
+    "noble": {
+      "mnemonic": "nob+le=贵"
+    },
+    "mathematical": {
+      "mnemonic": "mathematic+al"
+    }
   }
 }

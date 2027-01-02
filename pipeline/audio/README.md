@@ -46,8 +46,8 @@ npm test
 | `run.sh` | 创建 venv、装依赖、执行 challenge_100 全量合成 |
 | `run_phonetics.sh` | 重建音标课堂双口音音频 + 校验 + 同步 `src/static` |
 | `download_models.py` | 下载 ONNX 与 voices（缓存到 `.models/`，已 gitignore） |
-| `synth_challenge_100.py` | 读 pack → 合成 US/UK → ffmpeg 24kbps / 22.05kHz / mono → `{wordId}_{hash6}.mp3` → 回写 pack |
-| `synth_phonetics.py` | 合成 48 提示音 + 例词双口音 → `ph_{p\|w}_{slug}_{hash6}.mp3` → 生成 `src/data/phoneticsAudio.ts` |
+| `synth_challenge_100.py` | 读 pack → 合成 US/UK → ffmpeg 48kbps / 44.1kHz / mono → `{wordId}_{hash6}.mp3` → 回写 pack（`--variant slow` 出原生慢速复听轨） |
+| `synth_phonetics.py` | 合成 48 提示音 + 例词双口音（美音 `af_heart` / 英音 `bf_emma`，勿轻改） → `ph_{p\|w}_{slug}_{hash6}.mp3` → 生成 `src/data/phoneticsAudio.ts` |
 | `verify_builtin.py` | 校验 100 条美/英字段与磁盘 MD5 一致、无孤儿文件 |
 | `verify_phonetics.py` | 校验音标课堂 manifest 覆盖、双口音文件 MD5 与无孤儿文件 |
 
@@ -56,8 +56,13 @@ npm test
 ```bash
 # 默认合成双口音（可显式 --accent all / us / uk）
 python pipeline/audio/synth_challenge_100.py --accent all
+# 默认音色（统一音色锁，勿改）：美音 af_heart / 英音 bf_emma
 python pipeline/audio/synth_challenge_100.py --accent uk --voice-uk bf_emma
 python pipeline/audio/synth_challenge_100.py --accent us --voice-us af_heart
+
+# 原生慢速复听轨（Kokoro speed=0.85）：输出 builtin/{us,uk}/slow/，回写 audioFile*Slow
+python pipeline/audio/synth_challenge_100.py --accent all --variant slow
+python pipeline/audio/synth_challenge_100.py --accent all --variant slow --speed 0.82
 
 # 只重做指定词（失败重试）
 python pipeline/audio/synth_challenge_100.py --accent uk --only c100_0007 c100_0050
@@ -68,14 +73,17 @@ python pipeline/audio/synth_challenge_100.py --force
 # 断点：按输出目录分别记录 .build_state_*.json；文件存在且 MD5 hash 与文件名一致则 SKIP
 ```
 
-转码参数（与 SPEC §4.2 对齐）：`libmp3lame -b:a 24k -ar 22050 -ac 1`。
+转码参数：`libmp3lame -b:a 48k -ar 44100 -ac 1`（v1.1 音质升级：由 22.05kHz / 24kbps 提升为 44.1kHz / 48kbps，辅音更清晰；Kokoro 原生 24kHz 输出经 ffmpeg 重采样到 44.1kHz，码率减半损失消失）。慢速轨与常速轨同规格，文件名同样为 `{wordId}_{hash6}.mp3`，靠 `slow/` 子目录区分。
+
+断点状态文件带规格标签（`SPEC_TAG = hz44100_b48k`），规格变更后旧缓存自动失效重合成；慢速轨按 `--variant slow` 独立断点续跑。
 
 ## 体积
 
-- challenge_100：美音约 299 KB + 英音约 252 KB（每词 2–4 KB，双口音合计约 550 KB）。
-- 音标课堂：160 项（43 提示音 + 117 例词）× 双口音约 780 KB（美 430 + 英 349），位于 `static/audio/builtin/{us,uk}/ph_*.mp3`。
+- challenge_100 常速轨：美音 + 英音约 1.1 MB（48kbps 下每词约 5–7 KB）。
+- challenge_100 原生慢速轨：美音 + 英音约 1.3 MB（位于 `static/audio/builtin/{us,uk}/slow/`）。
+- 音标课堂：160 项（43 提示音 + 117 例词）× 双口音约 1.9 MB，位于 `static/audio/builtin/{us,uk}/ph_*.mp3`。
 
-若单口音明显超出预期体积，在 `synth_challenge_100.py` 中将 `TARGET_KBPS` 改为 `20k` 后 `--force` 重跑，**不要**改采样率规格。
+全量词包（CET）的原生慢速轨不进首包，走 `dist/releases/` 离线包按需下载；未安装时前端自动用常速音频 0.78× 降速兜底。
 
 ## 抽检听感
 
@@ -136,16 +144,20 @@ python3 pipeline/audio/package_releases.py --skip-kokoro-synth   # 只重新打�
 python3 pipeline/audio/package_releases.py --packs cet4_full --limit-words 20  # 小样本联调
 ```
 
-- 发布词包默认：`cet4_full`（CET-4 考纲全量 4539）+ `cet6_inc`（CET-6 进阶增量 2117）= 四六级去重全量 6,656 词；可用 `--packs cet4_core,cet4_full,cet6_inc,cet6_full` 增补分层包。
+- 发布词包默认：`cet4_full`（CET-4 考纲全量 4539）+ `cet6_inc`（CET-6 进阶增量 2117）+ `kaoyan_full`（考研考纲全量 5039）= 四六级去重全量 6,656 词 + 考研全量；可用 `--packs cet4_core,cet4_full,cet6_inc,cet6_full` 增补分层包。
+- 跨词包同词复用（`seed_kokoro_from_siblings`）：合成前先把其他词包目录里已有同词录音复制进目标词包目录并写入断点状态，因此 `kaoyan_full` 只对 510 个考研独有词真正调用 Kokoro 合成（其余 4,529 词直接复用四六级录音），双口音增量约 4 分钟。
+- 三条轨道：`kokoro`（常速统一音色）、`kokoro_slow`（原生慢速复听轨，Kokoro speed=0.85）、`human`（真人原声）。全量重跑命令：`npm run audio:releases`（约 2.6 万条合成，耗时数小时，可中断续跑）。
 - Kokoro 合成复用 `synth_challenge_100.py`（自动优先使用 `pipeline/audio/.venv/bin/python`，按输出目录独立断点续传，`--no-pack-write` 不回写词包 JSON）。
+- 合成完成后执行 `npm run audio:merge-packs`，把 `dist/releases/kokoro/` 的 `audioFile*` / `audioHash*` / `audioUrl*` 写回四六级词包 JSON，与 100 词闪电包同音色。
 - 产物位于 `dist/releases/`（已 gitignore）：
 
 ```
 dist/releases/
-  kokoro/{packId}/{accent}/{wordId}_{hash6}.mp3   全量 Kokoro 音频
-  human/{accent}/{wordId}_{hash6}.mp3             通过质检的真人录音（可直接作为 CDN 源）
-  audio_{packId}_{accent}_{track}.zip             离线包（track = kokoro | human）
-  audio_manifest.json                             版本化清单
+  kokoro/{packId}/{accent}/{wordId}_{hash6}.mp3        全量 Kokoro 常速音频
+  kokoro_slow/{packId}/{accent}/{wordId}_{hash6}.mp3   全量 Kokoro 原生慢速复听轨
+  human/{accent}/{wordId}_{hash6}.mp3                  通过质检的真人录音（可直接作为 CDN 源）
+  audio_{packId}_{accent}_{track}.zip                  离线包（track = kokoro | kokoro_slow | human）
+  audio_manifest.json                                  版本化清单
 ```
 
 - 离线包 zip 为确定性打包（固定条目顺序与时间戳，store 模式）；同词不同 wordId（如 `cet4_full` 与 `cet6_full`）的真人录音会自动别名复用。
@@ -176,7 +188,7 @@ gh release create audio-v1 dist/releases/*.zip dist/releases/audio_manifest.json
 
 ## 4. 前端消费链路（代码位置）
 
-- `src/adapters/audio/audioCacheKeys.ts`：双轨缓存 Key `us:human:{wordId}` / `us:kokoro:{wordId}`。
+- `src/adapters/audio/audioCacheKeys.ts`：三轨缓存 Key `us:human:{wordId}` / `us:kokoro:{wordId}` / `us:kokoro_slow:{wordId}`。
 - `src/adapters/audio/audioManifest.ts`：清单解析、状态判定（`missing / invalid / ready`）、URL 拼接、当前生效清单。
 - `src/adapters/audio/fallback.ts`：`unified` 单轨四级链；`human_first` 双轨级联（真人缓存/CDN → Kokoro 缓存/内置/CDN → TTS）。
 - `src/adapters/audio/offlineManager.ts`：清单拉取、`installPack`（fetch 进度 → sha256 校验 → fflate 流式解压 → 逐条写 Cache Storage → IndexedDB 元数据）、取消回滚、删除缓存。

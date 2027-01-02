@@ -4,105 +4,289 @@
   "deckId": "cet6_full",
   "batch": 12,
   "words": {
-    "satellite": {},
+    "satellite": {
+      "mnemonic": "satell+ite=卫星"
+    },
     "induce": {},
-    "competitor": {},
-    "yield": {},
-    "underlying": {},
-    "complexity": {},
-    "coverage": {},
-    "stability": {},
-    "domain": {},
-    "knit": {},
-    "integrate": {},
-    "ruling": {},
-    "marginal": {},
-    "murmur": {},
+    "competitor": {
+      "mnemonic": "competit争+or"
+    },
+    "yield": {
+      "mnemonic": "yield让=产出"
+    },
+    "underlying": {
+      "mnemonic": "under+lying=潜在"
+    },
+    "complexity": {
+      "mnemonic": "complex复+ity"
+    },
+    "coverage": {
+      "mnemonic": "cover盖+age=报道"
+    },
+    "stability": {
+      "mnemonic": "stabil稳+ity"
+    },
+    "domain": {
+      "mnemonic": "dom主+ain=领域"
+    },
+    "knit": {
+      "mnemonic": "kn+it=编"
+    },
+    "integrate": {
+      "mnemonic": "integr全+ate=合体"
+    },
+    "ruling": {
+      "mnemonic": "rul裁+ing"
+    },
+    "marginal": {
+      "mnemonic": "margin+al=边"
+    },
+    "murmur": {
+      "mnemonic": "mur+mur=喃"
+    },
     "server": {},
     "unexpected": {},
-    "sheer": {},
-    "bulk": {},
-    "trap": {},
-    "necessity": {},
-    "grip": {},
-    "exclusive": {},
-    "chase": {},
-    "nursery": {},
-    "superb": {},
+    "sheer": {
+      "mnemonic": "she+er=陡"
+    },
+    "bulk": {
+      "mnemonic": "bu+lk=容"
+    },
+    "trap": {
+      "mnemonic": "trap=陷阱"
+    },
+    "necessity": {
+      "mnemonic": "necess必+ity"
+    },
+    "grip": {
+      "mnemonic": "gr+ip=握紧"
+    },
+    "exclusive": {
+      "mnemonic": "ex+clus独+ive=高级"
+    },
+    "chase": {
+      "mnemonic": "chas+e=追"
+    },
+    "nursery": {
+      "mnemonic": "nurs育+ery=托"
+    },
+    "superb": {
+      "mnemonic": "super+ b=极好"
+    },
     "interrupt": {},
-    "brand": {},
-    "squeeze": {},
-    "overlook": {},
-    "gear": {},
-    "episode": {},
-    "battery": {},
-    "accommodate": {},
-    "shortage": {},
+    "brand": {
+      "mnemonic": "brand烙=商标"
+    },
+    "squeeze": {
+      "mnemonic": "sque+eze压榨"
+    },
+    "overlook": {
+      "mnemonic": "over+look看漏"
+    },
+    "gear": {
+      "mnemonic": "gear=齿轮"
+    },
+    "episode": {
+      "mnemonic": "epi外+sode入=插曲"
+    },
+    "battery": {
+      "mnemonic": "batt打+ery=电池组"
+    },
+    "accommodate": {
+      "mnemonic": "ac+comm+odate=容纳"
+    },
+    "shortage": {
+      "mnemonic": "short短+age"
+    },
     "motive": {},
-    "devote": {},
-    "desirable": {},
-    "undermine": {},
-    "flee": {},
-    "myth": {},
-    "invasion": {},
-    "rhythm": {},
-    "initiate": {},
-    "desert": {},
-    "fiction": {},
-    "romantic": {},
-    "mess": {},
-    "assert": {},
-    "anniversary": {},
+    "devote": {
+      "mnemonic": "de+vot誓+e=奉献"
+    },
+    "desirable": {
+      "mnemonic": "desir+able=可取"
+    },
+    "undermine": {
+      "mnemonic": "under+mine挖=暗破坏"
+    },
+    "flee": {
+      "mnemonic": "fl+ee=逃"
+    },
+    "myth": {
+      "mnemonic": "myth=神"
+    },
+    "invasion": {
+      "mnemonic": "in+vas闯+ion"
+    },
+    "rhythm": {
+      "mnemonic": "rhythm韵"
+    },
+    "initiate": {
+      "mnemonic": "init始+iate=发起"
+    },
+    "desert": {
+      "mnemonic": "de+sert离=抛弃"
+    },
+    "fiction": {
+      "mnemonic": "fict虚构+ion=小说"
+    },
+    "romantic": {
+      "mnemonic": "roman传奇+tic"
+    },
+    "mess": {
+      "mnemonic": "mess=乱"
+    },
+    "assert": {
+      "mnemonic": "as+sert主张=断言"
+    },
+    "anniversary": {
+      "mnemonic": "ann年+vers转+ary=周年"
+    },
     "comply": {},
-    "therapy": {},
-    "controversial": {},
-    "evolve": {},
-    "monopoly": {},
+    "therapy": {
+      "mnemonic": "therap+y=疗法"
+    },
+    "controversial": {
+      "mnemonic": "controvers+ial=有争议"
+    },
+    "evolve": {
+      "mnemonic": "e+volve滚出=进化"
+    },
+    "monopoly": {
+      "mnemonic": "mono独+poly卖=垄断"
+    },
     "insect": {},
-    "rebel": {},
-    "organic": {},
-    "specification": {},
-    "controversy": {},
-    "villa": {},
-    "mutter": {},
-    "emission": {},
-    "physically": {},
-    "clue": {},
-    "straightforward": {},
-    "counter": {},
-    "recruit": {},
-    "float": {},
-    "artificial": {},
-    "tremendous": {},
-    "attendance": {},
-    "fade": {},
-    "tragedy": {},
-    "fraction": {},
-    "rape": {},
-    "reluctant": {},
-    "literally": {},
-    "superior": {},
-    "regarding": {},
-    "echo": {},
-    "disadvantage": {},
-    "mechanical": {},
-    "drift": {},
-    "harbour": {},
-    "dock": {},
-    "uncertain": {},
-    "magnificent": {},
-    "heel": {},
-    "essence": {},
-    "verse": {},
-    "receiver": {},
-    "proposition": {},
-    "theft": {},
-    "triumph": {},
-    "cliff": {},
-    "champagne": {},
+    "rebel": {
+      "mnemonic": "re+bel再战=反叛"
+    },
+    "organic": {
+      "mnemonic": "organ+ic=有机"
+    },
+    "specification": {
+      "mnemonic": "specifica+tion"
+    },
+    "controversy": {
+      "mnemonic": "contro+vers转=争论"
+    },
+    "villa": {
+      "mnemonic": "vil+la=墅"
+    },
+    "mutter": {
+      "mnemonic": "mut+ter低语"
+    },
+    "emission": {
+      "mnemonic": "e+miss发+ion=排放"
+    },
+    "physically": {
+      "mnemonic": "physic身+ally"
+    },
+    "clue": {
+      "mnemonic": "clu+e=线索"
+    },
+    "straightforward": {
+      "mnemonic": "straight+forward=直接"
+    },
+    "counter": {
+      "mnemonic": "count数+er=柜台"
+    },
+    "recruit": {
+      "mnemonic": "re+cruit再添=招募"
+    },
+    "float": {
+      "mnemonic": "flo+at=漂"
+    },
+    "artificial": {
+      "mnemonic": "art艺+ificial=人工"
+    },
+    "tremendous": {
+      "mnemonic": "tremend震+ous=巨大"
+    },
+    "attendance": {
+      "mnemonic": "attend到+ance"
+    },
+    "fade": {
+      "mnemonic": "fade褪=渐消"
+    },
+    "tragedy": {
+      "mnemonic": "trag山羊歌+edy=悲"
+    },
+    "fraction": {
+      "mnemonic": "fract碎+ion=片"
+    },
+    "rape": {
+      "mnemonic": "rap+e=抢夺"
+    },
+    "reluctant": {
+      "mnemonic": "re+luct挣扎+ant=勉强"
+    },
+    "literally": {
+      "mnemonic": "liter字+ally"
+    },
+    "superior": {
+      "mnemonic": "super上+ior=较高"
+    },
+    "regarding": {
+      "mnemonic": "regard+ing=关于"
+    },
+    "echo": {
+      "mnemonic": "echo=回声"
+    },
+    "disadvantage": {
+      "mnemonic": "dis+advantage=弊"
+    },
+    "mechanical": {
+      "mnemonic": "mechan机+ical"
+    },
+    "drift": {
+      "mnemonic": "dri+ft=漂"
+    },
+    "harbour": {
+      "mnemonic": "h+arbour=港"
+    },
+    "dock": {
+      "mnemonic": "do+ck=坞"
+    },
+    "uncertain": {
+      "mnemonic": "un+certain"
+    },
+    "magnificent": {
+      "mnemonic": "magnif+icent=丽"
+    },
+    "heel": {
+      "mnemonic": "heel=脚跟"
+    },
+    "essence": {
+      "mnemonic": "essence=本"
+    },
+    "verse": {
+      "mnemonic": "vers转+e=诗"
+    },
+    "receiver": {
+      "mnemonic": "receiv收+er"
+    },
+    "proposition": {
+      "mnemonic": "proposit+ion=题"
+    },
+    "theft": {
+      "mnemonic": "th+eft=偷"
+    },
+    "triumph": {
+      "mnemonic": "tri+umph=凯旋"
+    },
+    "cliff": {
+      "mnemonic": "cl+iff=崖"
+    },
+    "champagne": {
+      "mnemonic": "champagn+e=香槟"
+    },
     "provoke": {},
-    "loyalty": {},
-    "stimulate": {},
-    "adventure": {}
+    "loyalty": {
+      "mnemonic": "loyal忠+ty"
+    },
+    "stimulate": {
+      "mnemonic": "stimul激+ate"
+    },
+    "adventure": {
+      "mnemonic": "ad+ventur来险=冒险"
+    }
   }
 }

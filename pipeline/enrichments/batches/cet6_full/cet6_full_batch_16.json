@@ -4,105 +4,293 @@
   "deckId": "cet6_full",
   "batch": 16,
   "words": {
-    "lump": {},
+    "lump": {
+      "mnemonic": "l+ump=块"
+    },
     "erect": {},
-    "whoever": {},
-    "rejection": {},
-    "destination": {},
-    "blank": {},
+    "whoever": {
+      "mnemonic": "who+ever=谁"
+    },
+    "rejection": {
+      "mnemonic": "reject+ion=拒"
+    },
+    "destination": {
+      "mnemonic": "destin定+ation=终点"
+    },
+    "blank": {
+      "mnemonic": "bl+ank=空"
+    },
     "verbal": {},
-    "mask": {},
-    "discharge": {},
-    "commence": {},
-    "hazard": {},
-    "log": {},
-    "maturity": {},
-    "precede": {},
-    "legitimate": {},
-    "grief": {},
-    "banker": {},
-    "tuck": {},
-    "hook": {},
-    "abortion": {},
-    "corruption": {},
-    "restraint": {},
-    "polish": {},
-    "slice": {},
-    "charm": {},
-    "alteration": {},
-    "smash": {},
-    "contradiction": {},
-    "suspension": {},
-    "vein": {},
-    "petition": {},
-    "basin": {},
-    "expedition": {},
-    "plea": {},
-    "integrity": {},
-    "commodity": {},
-    "goodness": {},
-    "cluster": {},
-    "auction": {},
-    "supplement": {},
+    "mask": {
+      "mnemonic": "mask面=遮"
+    },
+    "discharge": {
+      "mnemonic": "dis+charge放=释"
+    },
+    "commence": {
+      "mnemonic": "com+menc+e=始"
+    },
+    "hazard": {
+      "mnemonic": "haz+ard=险"
+    },
+    "log": {
+      "mnemonic": "log=木"
+    },
+    "maturity": {
+      "mnemonic": "matur+ity"
+    },
+    "precede": {
+      "mnemonic": "pre+ced先+e"
+    },
+    "legitimate": {
+      "mnemonic": "legit法律+imate=合理"
+    },
+    "grief": {
+      "mnemonic": "gri+ef=悲"
+    },
+    "banker": {
+      "mnemonic": "bank+er=庄"
+    },
+    "tuck": {
+      "mnemonic": "tu+ck=塞"
+    },
+    "hook": {
+      "mnemonic": "hoo+k=钩"
+    },
+    "abortion": {
+      "mnemonic": "abort中止+ion"
+    },
+    "corruption": {
+      "mnemonic": "corrupt腐+ion"
+    },
+    "restraint": {
+      "mnemonic": "re+strain=抑"
+    },
+    "polish": {
+      "mnemonic": "pol+ish=磨光"
+    },
+    "slice": {
+      "mnemonic": "slic+e=薄"
+    },
+    "charm": {
+      "mnemonic": "ch+arm=魅"
+    },
+    "alteration": {
+      "mnemonic": "alter+ation"
+    },
+    "smash": {
+      "mnemonic": "sm+ash=碎"
+    },
+    "contradiction": {
+      "mnemonic": "contra+dict+ion=矛盾"
+    },
+    "suspension": {
+      "mnemonic": "suspens+ion=停"
+    },
+    "vein": {
+      "mnemonic": "ve+in=脉"
+    },
+    "petition": {
+      "mnemonic": "petit求+ion=愿"
+    },
+    "basin": {
+      "mnemonic": "b+asin=盆"
+    },
+    "expedition": {
+      "mnemonic": "ex+ped走+ition=征"
+    },
+    "plea": {
+      "mnemonic": "pl+ea=求"
+    },
+    "integrity": {
+      "mnemonic": "integr全+ity"
+    },
+    "commodity": {
+      "mnemonic": "commod+ity=品"
+    },
+    "goodness": {
+      "mnemonic": "good+ness=德"
+    },
+    "cluster": {
+      "mnemonic": "clust团+er=串"
+    },
+    "auction": {
+      "mnemonic": "auct增+ion=拍"
+    },
+    "supplement": {
+      "mnemonic": "supple补+ment"
+    },
     "profound": {},
-    "depict": {},
-    "tile": {},
+    "depict": {
+      "mnemonic": "de+pic画=描绘"
+    },
+    "tile": {
+      "mnemonic": "t+ile=砖"
+    },
     "manual": {},
     "mining": {},
-    "originate": {},
-    "ankle": {},
-    "moor": {},
-    "embassy": {},
-    "regiment": {},
-    "terrorist": {},
-    "electronics": {},
-    "handicap": {},
-    "defect": {},
-    "segment": {},
-    "mobility": {},
-    "spine": {},
-    "lounge": {},
-    "colonial": {},
-    "magnetic": {},
-    "bureaucracy": {},
-    "ballet": {},
-    "prevention": {},
-    "bowel": {},
-    "thigh": {},
-    "composer": {},
-    "empirical": {},
-    "enthusiastic": {},
-    "loyal": {},
-    "suspicious": {},
-    "fatal": {},
-    "compensate": {},
-    "mobile": {},
-    "rigid": {},
-    "peculiar": {},
-    "neglect": {},
-    "shed": {},
-    "spill": {},
-    "profitable": {},
-    "deprive": {},
-    "warehouse": {},
-    "drown": {},
-    "compact": {},
-    "embark": {},
-    "irrelevant": {},
-    "inspiration": {},
-    "summon": {},
+    "originate": {
+      "mnemonic": "origin源+ate"
+    },
+    "ankle": {
+      "mnemonic": "ank+le=踝"
+    },
+    "moor": {
+      "mnemonic": "m+oor=泊"
+    },
+    "embassy": {
+      "mnemonic": "emba+ss+ y=使馆"
+    },
+    "regiment": {
+      "mnemonic": "regi+ment=团"
+    },
+    "terrorist": {
+      "mnemonic": "terror怖+ist"
+    },
+    "electronics": {
+      "mnemonic": "electron+ics"
+    },
+    "handicap": {
+      "mnemonic": "hand+icap=碍"
+    },
+    "defect": {
+      "mnemonic": "de+fect缺=陷"
+    },
+    "segment": {
+      "mnemonic": "seg切+ment=片段"
+    },
+    "mobility": {
+      "mnemonic": "mobil+ity=动"
+    },
+    "spine": {
+      "mnemonic": "sp+ine=脊"
+    },
+    "lounge": {
+      "mnemonic": "l+ounge=厅"
+    },
+    "colonial": {
+      "mnemonic": "colon垦+ial=殖民"
+    },
+    "magnetic": {
+      "mnemonic": "magnet+ic=磁"
+    },
+    "bureaucracy": {
+      "mnemonic": "bureau+cracy=官僚"
+    },
+    "ballet": {
+      "mnemonic": "bal+let=舞"
+    },
+    "prevention": {
+      "mnemonic": "prevent+ion=阻止"
+    },
+    "bowel": {
+      "mnemonic": "b+owel=肠"
+    },
+    "thigh": {
+      "mnemonic": "thi+gh=股"
+    },
+    "composer": {
+      "mnemonic": "compos+er=曲"
+    },
+    "empirical": {
+      "mnemonic": "empir验+ical"
+    },
+    "enthusiastic": {
+      "mnemonic": "enthusias+tic"
+    },
+    "loyal": {
+      "mnemonic": "loy+al=忠"
+    },
+    "suspicious": {
+      "mnemonic": "suspic疑+ious"
+    },
+    "fatal": {
+      "mnemonic": "fat+al=命"
+    },
+    "compensate": {
+      "mnemonic": "compens补+ate"
+    },
+    "mobile": {
+      "mnemonic": "mob动+ile"
+    },
+    "rigid": {
+      "mnemonic": "r+igid=硬"
+    },
+    "peculiar": {
+      "mnemonic": "pecul私+iar=特有"
+    },
+    "neglect": {
+      "mnemonic": "neg+lect漏=忽"
+    },
+    "shed": {
+      "mnemonic": "sh+ed=流"
+    },
+    "spill": {
+      "mnemonic": "sp+ill=溢"
+    },
+    "profitable": {
+      "mnemonic": "profit+able=图"
+    },
+    "deprive": {
+      "mnemonic": "de+prive夺=剥"
+    },
+    "warehouse": {
+      "mnemonic": "ware+house=库"
+    },
+    "drown": {
+      "mnemonic": "dr+own=溺"
+    },
+    "compact": {
+      "mnemonic": "com+pact打包=紧凑"
+    },
+    "embark": {
+      "mnemonic": "em+bar+k=上船"
+    },
+    "irrelevant": {
+      "mnemonic": "ir+relevant"
+    },
+    "inspiration": {
+      "mnemonic": "inspir+ation=灵感"
+    },
+    "summon": {
+      "mnemonic": "sum+mon召"
+    },
     "manufacture": {},
-    "outlet": {},
-    "rear": {},
-    "passive": {},
-    "interference": {},
-    "symbolic": {},
-    "ritual": {},
-    "skull": {},
-    "overwhelming": {},
-    "widen": {},
-    "obstacle": {},
-    "diminish": {},
-    "stem": {}
+    "outlet": {
+      "mnemonic": "out+let=出"
+    },
+    "rear": {
+      "mnemonic": "re+ar后=养"
+    },
+    "passive": {
+      "mnemonic": "pass受+ive=消极"
+    },
+    "interference": {
+      "mnemonic": "interfer+ence"
+    },
+    "symbolic": {
+      "mnemonic": "symbol+ic=象征"
+    },
+    "ritual": {
+      "mnemonic": "ritu式+al"
+    },
+    "skull": {
+      "mnemonic": "sk+ull=颅"
+    },
+    "overwhelming": {
+      "mnemonic": "over+whel+m+ing=压倒"
+    },
+    "widen": {
+      "mnemonic": "wid宽+en"
+    },
+    "obstacle": {
+      "mnemonic": "ob+st+acle站挡=障"
+    },
+    "diminish": {
+      "mnemonic": "di+mini小+sh"
+    },
+    "stem": {
+      "mnemonic": "stem=茎"
+    }
   }
 }

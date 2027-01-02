@@ -80,6 +80,49 @@ def _espeak_ipa(word: str, lang: str) -> str:
     return ipa
 
 
+_IPA_VOWELS = "aeiouæɑɒɔəɛɪʊʌɜɚ"
+_IPA_CONS = r"[^aeiouæɑɒɔəɛɪʊʌɜɚˈˌ]"  # 辅音（含 r/l 等），不含元音与重音符
+
+
+def _normalize_display_ipa(raw: str, accent: str) -> str:
+    """把 ipa-dict / espeak 的记法归一化到 48 音标表的符号体系。
+
+    - ɹ→r、ɫ→l：字母异体，图表不用
+    - ɐ→ə：ipa-dict UK 用 ɐ 记弱读 schwa（about/sofa/teacher）
+    - ɝ：重读音节 → ɜːr（bird /ˈbɜːrd/）；非重读 → ər（teacher）
+    - ɛr（原 ɛɹ）：后接词尾/辅音为 SQUARE 双元音 → er（hair/chair）；
+      后接元音才是 ɛ+r（very /ˈvɛri/），保持
+    - US：重读音节里的 ə（ipa-dict US 以 ə 记 STRUT）→ ʌ（cup /ˈkʌp/）
+    - UK：ɛ → e（图表 DRESS 记作 /e/）
+    """
+    if not raw:
+        return raw
+    inner = raw.strip("/")
+    inner = inner.replace("ɹ", "r").replace("ɫ", "l").replace("ɐ", "ə")
+    inner = re.sub(rf"([ˈˌ]{_IPA_CONS}*)ɝ", r"\1ɜːr", inner)
+    inner = inner.replace("ɝ", "ər").replace("ɚ", "ər")
+    inner = re.sub(rf"ɛr(?![{_IPA_VOWELS}])", "er", inner)
+    if accent == "us":
+        inner = re.sub(rf"([ˈˌ]{_IPA_CONS}*)ə", r"\1ʌ", inner)
+    else:
+        inner = inner.replace("ɛ", "e").replace("iə", "ɪə")
+        inner = re.sub(r"a(?![ɪʊ])", "æ", inner)  # ipa-dict UK 混用 a/æ（pan→pˈan），双元音 aɪ/aʊ 不动
+    return f"/{inner}/"
+
+
+# 词典（ipa-dict）个别词条的记法与 48 音标表教学口径不一致，按教材口径覆盖：
+# - poor/tour/sure：图表 /ʊə/ 的经典例词，现代 RP 词典多记 ɔː，UK 统一回 ʊə
+# - law/caught：美音 cot-caught 合并方言记 ɑ，非合并词典记 ɔ，与图表 /ɔː/ 对齐
+_IPA_OVERRIDES: dict[str, dict[str, str]] = {
+    "poor": {"uk": "/pˈʊə/", "us": "/ˈpʊr/"},
+    "tour": {"uk": "/tˈʊə/"},
+    "sure": {"uk": "/ʃˈʊə/"},
+    "law": {"us": "/ˈlɔ/"},
+    "caught": {"us": "/ˈkɔt/"},
+    "here": {"us": "/ˈhɪr/"},  # ipa-dict US 记作 /hir/，图表 /ɪə/ 的美音对应 /ɪr/
+}
+
+
 class IpaResolver:
     """Resolves US/UK IPA for a word using cached open dictionaries."""
 
@@ -97,16 +140,21 @@ class IpaResolver:
 
     def resolve_us(self, word: str) -> str:
         w = word.lower()
-        return self._us.get(w) or self._ecdict_phonetic(w) or _espeak_ipa(w, "us") or f"/{w}/"
+        ov = _IPA_OVERRIDES.get(w, {}).get("us")
+        if ov:
+            return ov
+        raw = self._us.get(w) or self._ecdict_phonetic(w) or _espeak_ipa(w, "us")
+        return _normalize_display_ipa(raw, "us") if raw else f"/{w}/"
 
     def resolve_uk(self, word: str) -> str:
         w = word.lower()
-        return (
-            self._uk.get(w)
-            or self._ecdict_phonetic(w)
-            or _espeak_ipa(w, "uk")
-            or self.resolve_us(w)
-        )
+        ov = _IPA_OVERRIDES.get(w, {}).get("uk")
+        if ov:
+            return ov
+        raw = self._uk.get(w) or self._ecdict_phonetic(w) or _espeak_ipa(w, "uk")
+        if raw:
+            return _normalize_display_ipa(raw, "uk")
+        return self.resolve_us(w)
 
     def resolve(self, word: str) -> tuple[str, str]:
         return self.resolve_us(word), self.resolve_uk(word)

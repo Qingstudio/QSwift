@@ -4,105 +4,293 @@
   "deckId": "cet4_core",
   "batch": 28,
   "words": {
-    "giant": {},
-    "wool": {},
-    "steep": {},
-    "nightmare": {},
-    "insert": {},
-    "glory": {},
+    "giant": {
+      "mnemonic": "gi+ant=巨"
+    },
+    "wool": {
+      "mnemonic": "wo+ol=毛"
+    },
+    "steep": {
+      "mnemonic": "ste+ep=陡"
+    },
+    "nightmare": {
+      "mnemonic": "night+mare母马魔=噩梦"
+    },
+    "insert": {
+      "mnemonic": "in+sert插进=嵌"
+    },
+    "glory": {
+      "mnemonic": "glor荣+y"
+    },
     "forever": {},
-    "dull": {},
-    "brave": {},
-    "pity": {},
+    "dull": {
+      "mnemonic": "du+ll=钝"
+    },
+    "brave": {
+      "mnemonic": "bra+ve=勇"
+    },
+    "pity": {
+      "mnemonic": "p+ity=怜"
+    },
     "partial": {},
-    "packet": {},
-    "skilled": {},
-    "lung": {},
-    "cater": {},
-    "teenager": {},
-    "scandal": {},
-    "assignment": {},
-    "marvellous": {},
+    "packet": {
+      "mnemonic": "pack+et=小包"
+    },
+    "skilled": {
+      "mnemonic": "skill+ed=熟练"
+    },
+    "lung": {
+      "mnemonic": "lun+g=肺"
+    },
+    "cater": {
+      "mnemonic": "c+ater=迎合"
+    },
+    "teenager": {
+      "mnemonic": "teen十三+ager=青少年"
+    },
+    "scandal": {
+      "mnemonic": "scand+al=丑闻"
+    },
+    "assignment": {
+      "mnemonic": "assign派+ment=作业"
+    },
+    "marvellous": {
+      "mnemonic": "marv+ell+ous"
+    },
     "instruct": {},
-    "resemble": {},
-    "neat": {},
-    "intensive": {},
-    "guilt": {},
-    "basket": {},
-    "isolate": {},
-    "horizon": {},
-    "elegant": {},
-    "concession": {},
-    "resume": {},
-    "crazy": {},
-    "tutor": {},
-    "concrete": {},
-    "spin": {},
-    "lonely": {},
-    "instinct": {},
-    "ingredient": {},
-    "damp": {},
-    "jet": {},
-    "besides": {},
-    "eagle": {},
-    "preliminary": {},
-    "inn": {},
-    "divorce": {},
-    "diagram": {},
+    "resemble": {
+      "mnemonic": "re+sembl像=相似"
+    },
+    "neat": {
+      "mnemonic": "ne+at=洁"
+    },
+    "intensive": {
+      "mnemonic": "intens强+ive"
+    },
+    "guilt": {
+      "mnemonic": "guilt罪"
+    },
+    "basket": {
+      "mnemonic": "bask+et=篮"
+    },
+    "isolate": {
+      "mnemonic": "isol岛+ate=隔离"
+    },
+    "horizon": {
+      "mnemonic": "horiz圈+on=地平"
+    },
+    "elegant": {
+      "mnemonic": "eleg选+ant=雅"
+    },
+    "concession": {
+      "mnemonic": "concess让+ion"
+    },
+    "resume": {
+      "mnemonic": "re+sume再拿=恢复"
+    },
+    "crazy": {
+      "mnemonic": "craz疯+y"
+    },
+    "tutor": {
+      "mnemonic": "tut教+or=导"
+    },
+    "concrete": {
+      "mnemonic": "con+crete凝=具体"
+    },
+    "spin": {
+      "mnemonic": "sp+in纺=旋转"
+    },
+    "lonely": {
+      "mnemonic": "lone孤+ly"
+    },
+    "instinct": {
+      "mnemonic": "in+stinct刺=本能"
+    },
+    "ingredient": {
+      "mnemonic": "in+gred入+ient=成分"
+    },
+    "damp": {
+      "mnemonic": "d+amp=湿"
+    },
+    "jet": {
+      "mnemonic": "jet射=喷气机"
+    },
+    "besides": {
+      "mnemonic": "beside+s=此外"
+    },
+    "eagle": {
+      "mnemonic": "ea+gle=鹰"
+    },
+    "preliminary": {
+      "mnemonic": "pre+limin门槛+ary=初步"
+    },
+    "inn": {
+      "mnemonic": "in+n=店"
+    },
+    "divorce": {
+      "mnemonic": "di+vert分转=离异"
+    },
+    "diagram": {
+      "mnemonic": "dia+gram=图"
+    },
     "vertical": {},
-    "scholar": {},
-    "fancy": {},
-    "ambulance": {},
-    "concede": {},
-    "sphere": {},
-    "ray": {},
-    "nest": {},
-    "parallel": {},
-    "motivation": {},
-    "influential": {},
+    "scholar": {
+      "mnemonic": "schol学+ar"
+    },
+    "fancy": {
+      "mnemonic": "fan+cy=别致"
+    },
+    "ambulance": {
+      "mnemonic": "ambul走+ance=救护"
+    },
+    "concede": {
+      "mnemonic": "con+cede让=承认为真"
+    },
+    "sphere": {
+      "mnemonic": "spher球+e"
+    },
+    "ray": {
+      "mnemonic": "ra+y=线"
+    },
+    "nest": {
+      "mnemonic": "ne+st=窝"
+    },
+    "parallel": {
+      "mnemonic": "para+ll+el=平行"
+    },
+    "motivation": {
+      "mnemonic": "motiv动+ation=激励"
+    },
+    "influential": {
+      "mnemonic": "influ流+ential=影响"
+    },
     "exhibit": {},
-    "clash": {},
-    "tropical": {},
-    "assign": {},
-    "disclose": {},
-    "liberation": {},
-    "pat": {},
-    "update": {},
-    "tray": {},
-    "regulate": {},
-    "radiation": {},
-    "delegation": {},
-    "consensus": {},
-    "peer": {},
-    "incidence": {},
-    "organism": {},
-    "rescue": {},
+    "clash": {
+      "mnemonic": "cl+ash=撞"
+    },
+    "tropical": {
+      "mnemonic": "tropic带+al=热"
+    },
+    "assign": {
+      "mnemonic": "as+sign指给=分配"
+    },
+    "disclose": {
+      "mnemonic": "dis+close开=揭"
+    },
+    "liberation": {
+      "mnemonic": "liberat+ion=放"
+    },
+    "pat": {
+      "mnemonic": "pa+ t=拍"
+    },
+    "update": {
+      "mnemonic": "up+date=更新"
+    },
+    "tray": {
+      "mnemonic": "tr+a+ y=盘"
+    },
+    "regulate": {
+      "mnemonic": "regul规+ate"
+    },
+    "radiation": {
+      "mnemonic": "radi射+ation"
+    },
+    "delegation": {
+      "mnemonic": "deleg+ation=团"
+    },
+    "consensus": {
+      "mnemonic": "con+sensus同感=共识"
+    },
+    "peer": {
+      "mnemonic": "peer=同龄"
+    },
+    "incidence": {
+      "mnemonic": "in+cid落+ence=率"
+    },
+    "organism": {
+      "mnemonic": "organ+ism=生物体"
+    },
+    "rescue": {
+      "mnemonic": "res+cure=救"
+    },
     "contest": {},
-    "boom": {},
-    "deck": {},
-    "assemble": {},
-    "striking": {},
-    "harsh": {},
-    "fierce": {},
-    "fascinating": {},
-    "explode": {},
-    "drain": {},
-    "peaceful": {},
-    "blanket": {},
-    "diamond": {},
-    "neighbourhood": {},
-    "beam": {},
-    "ours": {},
-    "slave": {},
-    "magic": {},
-    "engagement": {},
-    "excessive": {},
-    "splendid": {},
-    "intervene": {},
-    "decorate": {},
-    "accuracy": {},
-    "orange": {},
-    "clay": {},
-    "flavour": {}
+    "boom": {
+      "mnemonic": "boom隆=激增"
+    },
+    "deck": {
+      "mnemonic": "deck=甲板"
+    },
+    "assemble": {
+      "mnemonic": "as+semble聚=组装"
+    },
+    "striking": {
+      "mnemonic": "stri+king=显著"
+    },
+    "harsh": {
+      "mnemonic": "har+sh=严酷"
+    },
+    "fierce": {
+      "mnemonic": "fier+ce=猛"
+    },
+    "fascinating": {
+      "mnemonic": "fascin迷+ating"
+    },
+    "explode": {
+      "mnemonic": "ex+plode拍开=爆"
+    },
+    "drain": {
+      "mnemonic": "dr+ain排=放水"
+    },
+    "peaceful": {
+      "mnemonic": "peace平+ful"
+    },
+    "blanket": {
+      "mnemonic": "blank白+et=毯"
+    },
+    "diamond": {
+      "mnemonic": "diam+hond=钻"
+    },
+    "neighbourhood": {
+      "mnemonic": "neigh+bour+hood"
+    },
+    "beam": {
+      "mnemonic": "be+am=梁"
+    },
+    "ours": {
+      "mnemonic": "our+s=我们的"
+    },
+    "slave": {
+      "mnemonic": "slav+e=奴"
+    },
+    "magic": {
+      "mnemonic": "mag巫+ic"
+    },
+    "engagement": {
+      "mnemonic": "engage约+ment=婚约"
+    },
+    "excessive": {
+      "mnemonic": "excess过+ive"
+    },
+    "splendid": {
+      "mnemonic": "splend+id=丽"
+    },
+    "intervene": {
+      "mnemonic": "inter+ven中间=调停"
+    },
+    "decorate": {
+      "mnemonic": "decor美+ate"
+    },
+    "accuracy": {
+      "mnemonic": "ac+cur+acy"
+    },
+    "orange": {
+      "mnemonic": "orang+e=橙"
+    },
+    "clay": {
+      "mnemonic": "cl+ay=土"
+    },
+    "flavour": {
+      "mnemonic": "f+lav+our"
+    }
   }
 }

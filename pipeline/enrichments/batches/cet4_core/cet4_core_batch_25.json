@@ -4,105 +4,291 @@
   "deckId": "cet4_core",
   "batch": 25,
   "words": {
-    "needle": {},
+    "needle": {
+      "mnemonic": "ne+ed+le=针"
+    },
     "modify": {},
-    "bike": {},
-    "youngster": {},
-    "rational": {},
-    "bet": {},
-    "attribute": {},
-    "acute": {},
-    "dose": {},
-    "incentive": {},
-    "correspondent": {},
-    "gaze": {},
-    "darling": {},
-    "molecule": {},
-    "urgent": {},
-    "exact": {},
-    "reliable": {},
+    "bike": {
+      "mnemonic": "bi+cycle→bike=车"
+    },
+    "youngster": {
+      "mnemonic": "young+ster=青"
+    },
+    "rational": {
+      "mnemonic": "ration理+al=智"
+    },
+    "bet": {
+      "mnemonic": "bet赌"
+    },
+    "attribute": {
+      "mnemonic": "at+tribute归=归因"
+    },
+    "acute": {
+      "mnemonic": "ac+ute=尖"
+    },
+    "dose": {
+      "mnemonic": "dos+e=剂量"
+    },
+    "incentive": {
+      "mnemonic": "incent+ive=动机"
+    },
+    "correspondent": {
+      "mnemonic": "cor+respond应+ent=通信"
+    },
+    "gaze": {
+      "mnemonic": "gaz+e=凝视"
+    },
+    "darling": {
+      "mnemonic": "dar+ling=亲"
+    },
+    "molecule": {
+      "mnemonic": "mole块+cule=分子"
+    },
+    "urgent": {
+      "mnemonic": "urg推+ent=急"
+    },
+    "exact": {
+      "mnemonic": "ex+act做足=确切"
+    },
+    "reliable": {
+      "mnemonic": "reli+able=可信"
+    },
     "disturb": {},
-    "identical": {},
-    "sole": {},
-    "pregnant": {},
-    "advertisement": {},
-    "hesitate": {},
-    "accountant": {},
-    "satisfactory": {},
-    "admire": {},
-    "tide": {},
-    "explosion": {},
-    "acre": {},
-    "distinctive": {},
-    "atlantic": {},
-    "swallow": {},
-    "multiple": {},
-    "bite": {},
-    "angel": {},
-    "clinic": {},
-    "tap": {},
-    "liable": {},
+    "identical": {
+      "mnemonic": "ident同+ical"
+    },
+    "sole": {
+      "mnemonic": "so+le=底"
+    },
+    "pregnant": {
+      "mnemonic": "pre+gnant先生=怀孕"
+    },
+    "advertisement": {
+      "mnemonic": "advertis+ement"
+    },
+    "hesitate": {
+      "mnemonic": "hesit粘着+ate=踌躇"
+    },
+    "accountant": {
+      "mnemonic": "account账+ant=会"
+    },
+    "satisfactory": {
+      "mnemonic": "satisfac+tory"
+    },
+    "admire": {
+      "mnemonic": "ad+mire惊看=钦佩"
+    },
+    "tide": {
+      "mnemonic": "tide=潮"
+    },
+    "explosion": {
+      "mnemonic": "explo爆+ion"
+    },
+    "acre": {
+      "mnemonic": "a+cre=亩"
+    },
+    "distinctive": {
+      "mnemonic": "distinct+ive=独特"
+    },
+    "atlantic": {
+      "mnemonic": "Atl+ant+ic"
+    },
+    "swallow": {
+      "mnemonic": "swal+low=吞"
+    },
+    "multiple": {
+      "mnemonic": "multi多+ple"
+    },
+    "bite": {
+      "mnemonic": "bit+e=咬"
+    },
+    "angel": {
+      "mnemonic": "angl传信+e=神差"
+    },
+    "clinic": {
+      "mnemonic": "clin床+ic=诊所"
+    },
+    "tap": {
+      "mnemonic": "tap轻敲=龙头"
+    },
+    "liable": {
+      "mnemonic": "li+able=易于"
+    },
     "mutual": {},
-    "insight": {},
-    "greet": {},
-    "curious": {},
-    "removal": {},
-    "fence": {},
-    "cloth": {},
-    "interior": {},
-    "era": {},
-    "ceremony": {},
-    "wholly": {},
-    "render": {},
-    "jewish": {},
-    "laughter": {},
-    "cinema": {},
-    "latin": {},
-    "satellite": {},
+    "insight": {
+      "mnemonic": "in+sight看进=洞察"
+    },
+    "greet": {
+      "mnemonic": "gree+ t=招呼"
+    },
+    "curious": {
+      "mnemonic": "curi关+ous=好奇"
+    },
+    "removal": {
+      "mnemonic": "remov移+al"
+    },
+    "fence": {
+      "mnemonic": "fend防→fence=栅"
+    },
+    "cloth": {
+      "mnemonic": "cloth=布"
+    },
+    "interior": {
+      "mnemonic": "intern内+or=内地"
+    },
+    "era": {
+      "mnemonic": "era=纪元"
+    },
+    "ceremony": {
+      "mnemonic": "cerem+ony=典礼"
+    },
+    "wholly": {
+      "mnemonic": "who+ll+ y=全"
+    },
+    "render": {
+      "mnemonic": "rend+er给出=表示"
+    },
+    "jewish": {
+      "mnemonic": "Jew犹太+ish"
+    },
+    "laughter": {
+      "mnemonic": "laugh笑+ter"
+    },
+    "cinema": {
+      "mnemonic": "cinem+ a=影"
+    },
+    "latin": {
+      "mnemonic": "Latin拉+in"
+    },
+    "satellite": {
+      "mnemonic": "satell+ite=卫星"
+    },
     "induce": {},
-    "nearby": {},
-    "competitor": {},
-    "dictionary": {},
-    "yield": {},
-    "rope": {},
-    "miner": {},
-    "lamp": {},
-    "stability": {},
-    "pond": {},
-    "namely": {},
-    "knit": {},
-    "integrate": {},
-    "fragment": {},
+    "nearby": {
+      "mnemonic": "near近+by"
+    },
+    "competitor": {
+      "mnemonic": "competit争+or"
+    },
+    "dictionary": {
+      "mnemonic": "diction+ary=典"
+    },
+    "yield": {
+      "mnemonic": "yield让=产出"
+    },
+    "rope": {
+      "mnemonic": "rop+e=绳"
+    },
+    "miner": {
+      "mnemonic": "min+er=矿工"
+    },
+    "lamp": {
+      "mnemonic": "lam+p=灯"
+    },
+    "stability": {
+      "mnemonic": "stabil稳+ity"
+    },
+    "pond": {
+      "mnemonic": "pond=池"
+    },
+    "namely": {
+      "mnemonic": "name+ly=即"
+    },
+    "knit": {
+      "mnemonic": "kn+it=编"
+    },
+    "integrate": {
+      "mnemonic": "integr全+ate=合体"
+    },
+    "fragment": {
+      "mnemonic": "frag碎+ment=片"
+    },
     "unexpected": {},
-    "sheer": {},
-    "bulk": {},
-    "clothing": {},
-    "trap": {},
-    "necessity": {},
-    "navy": {},
-    "grip": {},
-    "exclusive": {},
-    "chase": {},
-    "everyday": {},
-    "nursery": {},
-    "illustration": {},
-    "superb": {},
+    "sheer": {
+      "mnemonic": "she+er=陡"
+    },
+    "bulk": {
+      "mnemonic": "bu+lk=容"
+    },
+    "clothing": {
+      "mnemonic": "cloth+ing=衣"
+    },
+    "trap": {
+      "mnemonic": "trap=陷阱"
+    },
+    "necessity": {
+      "mnemonic": "necess必+ity"
+    },
+    "navy": {
+      "mnemonic": "nav+ y"
+    },
+    "grip": {
+      "mnemonic": "gr+ip=握紧"
+    },
+    "exclusive": {
+      "mnemonic": "ex+clus独+ive=高级"
+    },
+    "chase": {
+      "mnemonic": "chas+e=追"
+    },
+    "everyday": {
+      "mnemonic": "every+day=日常"
+    },
+    "nursery": {
+      "mnemonic": "nurs育+ery=托"
+    },
+    "illustration": {
+      "mnemonic": "illustr图+ation"
+    },
+    "superb": {
+      "mnemonic": "super+ b=极好"
+    },
     "interrupt": {},
-    "brand": {},
-    "await": {},
-    "squeeze": {},
-    "overlook": {},
-    "gear": {},
-    "delight": {},
-    "photo": {},
-    "forgive": {},
-    "episode": {},
-    "lion": {},
-    "wound": {},
-    "battery": {},
-    "butter": {},
-    "accommodate": {},
-    "shortage": {},
+    "brand": {
+      "mnemonic": "brand烙=商标"
+    },
+    "await": {
+      "mnemonic": "a+wait=等"
+    },
+    "squeeze": {
+      "mnemonic": "sque+eze压榨"
+    },
+    "overlook": {
+      "mnemonic": "over+look看漏"
+    },
+    "gear": {
+      "mnemonic": "gear=齿轮"
+    },
+    "delight": {
+      "mnemonic": "de+light悦=乐"
+    },
+    "photo": {
+      "mnemonic": "phot照+o"
+    },
+    "forgive": {
+      "mnemonic": "for+give舍给=饶恕"
+    },
+    "episode": {
+      "mnemonic": "epi外+sode入=插曲"
+    },
+    "lion": {
+      "mnemonic": "li+on=狮"
+    },
+    "wound": {
+      "mnemonic": "wund→wound=伤"
+    },
+    "battery": {
+      "mnemonic": "batt打+ery=电池组"
+    },
+    "butter": {
+      "mnemonic": "butt+er=黄油"
+    },
+    "accommodate": {
+      "mnemonic": "ac+comm+odate=容纳"
+    },
+    "shortage": {
+      "mnemonic": "short短+age"
+    },
     "motive": {}
   }
 }

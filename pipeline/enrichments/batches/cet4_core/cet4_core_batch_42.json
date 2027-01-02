@@ -4,105 +4,293 @@
   "deckId": "cet4_core",
   "batch": 42,
   "words": {
-    "apologize": {},
-    "homogeneous": {},
-    "generalization": {},
-    "collaborative": {},
-    "pronoun": {},
-    "semiconductor": {},
-    "lag": {},
-    "utmost": {},
+    "apologize": {
+      "mnemonic": "apolog+ize"
+    },
+    "homogeneous": {
+      "mnemonic": "homo+gene+ous"
+    },
+    "generalization": {
+      "mnemonic": "general+ization"
+    },
+    "collaborative": {
+      "mnemonic": "collabor+ative"
+    },
+    "pronoun": {
+      "mnemonic": "pro+noun=代"
+    },
+    "semiconductor": {
+      "mnemonic": "semi+conductor"
+    },
+    "lag": {
+      "mnemonic": "l+ag=落"
+    },
+    "utmost": {
+      "mnemonic": "ut+m+ost=极"
+    },
     "depress": {},
-    "humorous": {},
-    "worsen": {},
-    "complicate": {},
-    "haste": {},
-    "refreshing": {},
-    "worthless": {},
-    "exceedingly": {},
-    "embarrass": {},
-    "disappoint": {},
+    "humorous": {
+      "mnemonic": "humor+ous"
+    },
+    "worsen": {
+      "mnemonic": "wors+en"
+    },
+    "complicate": {
+      "mnemonic": "com+plic+ate=缠"
+    },
+    "haste": {
+      "mnemonic": "h+ast+e=急"
+    },
+    "refreshing": {
+      "mnemonic": "refresh+ing"
+    },
+    "worthless": {
+      "mnemonic": "worth+less"
+    },
+    "exceedingly": {
+      "mnemonic": "exceed+ingly"
+    },
+    "embarrass": {
+      "mnemonic": "em+bar+ass=窘"
+    },
+    "disappoint": {
+      "mnemonic": "dis+appoint"
+    },
     "vacation": {},
-    "mourn": {},
-    "carpenter": {},
-    "overflow": {},
-    "poisonous": {},
-    "earnest": {},
-    "daring": {},
+    "mourn": {
+      "mnemonic": "m+ourn=哀"
+    },
+    "carpenter": {
+      "mnemonic": "carp+enter=木"
+    },
+    "overflow": {
+      "mnemonic": "over+flow=溢"
+    },
+    "poisonous": {
+      "mnemonic": "poison+ous"
+    },
+    "earnest": {
+      "mnemonic": "earn+est=诚"
+    },
+    "daring": {
+      "mnemonic": "d+aring=胆"
+    },
     "compress": {},
-    "acquaint": {},
-    "pessimistic": {},
-    "troublesome": {},
-    "courageous": {},
-    "gambling": {},
-    "feeble": {},
-    "esteem": {},
-    "improper": {},
-    "lest": {},
-    "plentiful": {},
+    "acquaint": {
+      "mnemonic": "ac+quaint=识"
+    },
+    "pessimistic": {
+      "mnemonic": "pessim+istic"
+    },
+    "troublesome": {
+      "mnemonic": "trouble+some"
+    },
+    "courageous": {
+      "mnemonic": "courage+ous"
+    },
+    "gambling": {
+      "mnemonic": "gambl+ing=赌"
+    },
+    "feeble": {
+      "mnemonic": "f+eeble=弱"
+    },
+    "esteem": {
+      "mnemonic": "es+teem=敬"
+    },
+    "improper": {
+      "mnemonic": "im+proper"
+    },
+    "lest": {
+      "mnemonic": "l+est=免"
+    },
+    "plentiful": {
+      "mnemonic": "plent+iful"
+    },
     "fluent": {},
-    "complacency": {},
-    "fruitful": {},
-    "grocery": {},
-    "graceful": {},
-    "cunning": {},
+    "complacency": {
+      "mnemonic": "com+plac+ency"
+    },
+    "fruitful": {
+      "mnemonic": "fruit+ful"
+    },
+    "grocery": {
+      "mnemonic": "groc+ery=杂"
+    },
+    "graceful": {
+      "mnemonic": "grace+ful"
+    },
+    "cunning": {
+      "mnemonic": "c+unn+ing=猾"
+    },
     "mortal": {},
-    "vain": {},
-    "postage": {},
-    "overtime": {},
-    "orphan": {},
-    "oval": {},
-    "foreseeable": {},
-    "broom": {},
-    "unbearable": {},
-    "brighten": {},
-    "booth": {},
-    "comb": {},
-    "beggar": {},
-    "millimetre": {},
-    "refrigerator": {},
-    "clothe": {},
-    "gym": {},
-    "approximate": {},
-    "limp": {},
-    "crow": {},
-    "amplify": {},
-    "dishonest": {},
-    "hub": {},
-    "skim": {},
-    "waterproof": {},
-    "soda": {},
-    "hostess": {},
-    "gracious": {},
-    "elastic": {},
-    "stale": {},
+    "vain": {
+      "mnemonic": "v+ain=空"
+    },
+    "postage": {
+      "mnemonic": "post+age=邮"
+    },
+    "overtime": {
+      "mnemonic": "over+time"
+    },
+    "orphan": {
+      "mnemonic": "or+phan=孤"
+    },
+    "oval": {
+      "mnemonic": "ov+al=卵"
+    },
+    "foreseeable": {
+      "mnemonic": "foresee+able"
+    },
+    "broom": {
+      "mnemonic": "br+oom=帚"
+    },
+    "unbearable": {
+      "mnemonic": "un+bearable"
+    },
+    "brighten": {
+      "mnemonic": "bright+en"
+    },
+    "booth": {
+      "mnemonic": "b+ooth=摊"
+    },
+    "comb": {
+      "mnemonic": "c+omb=梳"
+    },
+    "beggar": {
+      "mnemonic": "b+egg+ar=丐"
+    },
+    "millimetre": {
+      "mnemonic": "m+illi+metre"
+    },
+    "refrigerator": {
+      "mnemonic": "refriger+ator=冰"
+    },
+    "clothe": {
+      "mnemonic": "cl+oth+e"
+    },
+    "gym": {
+      "mnemonic": "gymnasium缩=馆"
+    },
+    "approximate": {
+      "mnemonic": "ap+prox+imate"
+    },
+    "limp": {
+      "mnemonic": "l+imp=软"
+    },
+    "crow": {
+      "mnemonic": "cr+ow=鸦"
+    },
+    "amplify": {
+      "mnemonic": "ampl+ify=放"
+    },
+    "dishonest": {
+      "mnemonic": "dis+honest"
+    },
+    "hub": {
+      "mnemonic": "h+ub=毂"
+    },
+    "skim": {
+      "mnemonic": "sk+im=掠"
+    },
+    "waterproof": {
+      "mnemonic": "water+proof"
+    },
+    "soda": {
+      "mnemonic": "s+oda=碱"
+    },
+    "hostess": {
+      "mnemonic": "host+ess=女"
+    },
+    "gracious": {
+      "mnemonic": "grac+ious"
+    },
+    "elastic": {
+      "mnemonic": "e+last+ic"
+    },
+    "stale": {
+      "mnemonic": "st+ale=陈"
+    },
     "telegram": {},
-    "knob": {},
-    "hawk": {},
-    "dessert": {},
-    "provocation": {},
-    "durable": {},
-    "baseball": {},
-    "berry": {},
-    "furnace": {},
-    "french": {},
-    "shear": {},
-    "farther": {},
-    "routinely": {},
-    "lantern": {},
-    "rouse": {},
-    "cent": {},
-    "inventor": {},
-    "utilize": {},
-    "necklace": {},
-    "blossom": {},
-    "landlady": {},
-    "overweight": {},
-    "vinegar": {},
-    "brook": {},
-    "cubic": {},
-    "idiom": {},
-    "paw": {},
-    "slit": {}
+    "knob": {
+      "mnemonic": "kn+ob=把"
+    },
+    "hawk": {
+      "mnemonic": "h+awk=鹰"
+    },
+    "dessert": {
+      "mnemonic": "des+sert=甜"
+    },
+    "provocation": {
+      "mnemonic": "provoc+ation"
+    },
+    "durable": {
+      "mnemonic": "dur+able=耐"
+    },
+    "baseball": {
+      "mnemonic": "base+ball=棒"
+    },
+    "berry": {
+      "mnemonic": "b+err+ y=莓"
+    },
+    "furnace": {
+      "mnemonic": "f+urnace=炉"
+    },
+    "french": {
+      "mnemonic": "French法+ch"
+    },
+    "shear": {
+      "mnemonic": "sh+ear=剪"
+    },
+    "farther": {
+      "mnemonic": "far+ther"
+    },
+    "routinely": {
+      "mnemonic": "routine+ly"
+    },
+    "lantern": {
+      "mnemonic": "l+antern=灯"
+    },
+    "rouse": {
+      "mnemonic": "r+ouse=醒"
+    },
+    "cent": {
+      "mnemonic": "c+ent=分"
+    },
+    "inventor": {
+      "mnemonic": "invent+or"
+    },
+    "utilize": {
+      "mnemonic": "util用+ize"
+    },
+    "necklace": {
+      "mnemonic": "neck+lace=链"
+    },
+    "blossom": {
+      "mnemonic": "blo+ssom=花"
+    },
+    "landlady": {
+      "mnemonic": "land+lady"
+    },
+    "overweight": {
+      "mnemonic": "over+weight"
+    },
+    "vinegar": {
+      "mnemonic": "vin+egar=醋"
+    },
+    "brook": {
+      "mnemonic": "br+ook=溪"
+    },
+    "cubic": {
+      "mnemonic": "cub+ic=立"
+    },
+    "idiom": {
+      "mnemonic": "id+iom=语"
+    },
+    "paw": {
+      "mnemonic": "p+aw=爪"
+    },
+    "slit": {
+      "mnemonic": "sl+it=缝"
+    }
   }
 }

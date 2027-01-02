@@ -30,10 +30,14 @@ WORD_RE = re.compile(r'"word"\s*:\s*"([^"]+)"')
 
 
 def load_target_words(paths: list[Path] | None = None) -> set[str]:
-    """Load the ~6,500 CET-4/6 target lemmas from KyleBing raw JSONL files."""
+    """Load the ~7,000 CET-4/6/kaoyan target lemmas from KyleBing raw JSONL files."""
     if paths is None:
         raw_dir = Path(__file__).resolve().parent.parent / "raw"
-        paths = [raw_dir / "kylebing_cet4.jsonl", raw_dir / "kylebing_cet6.jsonl"]
+        paths = [
+            raw_dir / "kylebing_cet4.jsonl",
+            raw_dir / "kylebing_cet6.jsonl",
+            raw_dir / "kylebing_kaoyan.jsonl",
+        ]
     targets: set[str] = set()
     alpha = re.compile(r"^[a-z]+$")
     for path in paths:

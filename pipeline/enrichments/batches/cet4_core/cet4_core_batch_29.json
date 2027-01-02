@@ -5,104 +5,294 @@
   "batch": 29,
   "words": {
     "geography": {},
-    "embrace": {},
-    "surrounding": {},
-    "descend": {},
-    "grasp": {},
-    "fold": {},
-    "supervision": {},
-    "pint": {},
-    "limb": {},
-    "happiness": {},
-    "forecast": {},
-    "translation": {},
-    "memorial": {},
-    "solely": {},
-    "exclusively": {},
-    "conceal": {},
-    "toe": {},
-    "jaw": {},
-    "blade": {},
-    "flash": {},
-    "ridge": {},
-    "liver": {},
-    "progressive": {},
-    "terminal": {},
-    "intensity": {},
-    "primitive": {},
-    "legend": {},
-    "boost": {},
-    "bronze": {},
-    "orchestra": {},
-    "scarcely": {},
+    "embrace": {
+      "mnemonic": "em+brace臂抱=拥抱"
+    },
+    "surrounding": {
+      "mnemonic": "surround+ing=四周"
+    },
+    "descend": {
+      "mnemonic": "de+scend下=降"
+    },
+    "grasp": {
+      "mnemonic": "gra+sp=抓"
+    },
+    "fold": {
+      "mnemonic": "fold折"
+    },
+    "supervision": {
+      "mnemonic": "supervis+ion"
+    },
+    "pint": {
+      "mnemonic": "p+int=脱"
+    },
+    "limb": {
+      "mnemonic": "lim+b=肢"
+    },
+    "happiness": {
+      "mnemonic": "happi+ness"
+    },
+    "forecast": {
+      "mnemonic": "fore+cast=预"
+    },
+    "translation": {
+      "mnemonic": "translat+ion"
+    },
+    "memorial": {
+      "mnemonic": "memor忆+ial"
+    },
+    "solely": {
+      "mnemonic": "sole单+ly"
+    },
+    "exclusively": {
+      "mnemonic": "exclusiv+ely"
+    },
+    "conceal": {
+      "mnemonic": "con+ceal藏"
+    },
+    "toe": {
+      "mnemonic": "to+e=趾"
+    },
+    "jaw": {
+      "mnemonic": "ja+w=颌"
+    },
+    "blade": {
+      "mnemonic": "blad+e=刃"
+    },
+    "flash": {
+      "mnemonic": "flash闪"
+    },
+    "ridge": {
+      "mnemonic": "ri+dge=脊"
+    },
+    "liver": {
+      "mnemonic": "liv+er=肝"
+    },
+    "progressive": {
+      "mnemonic": "progress进+ive"
+    },
+    "terminal": {
+      "mnemonic": "termin端+al"
+    },
+    "intensity": {
+      "mnemonic": "intens烈+ity"
+    },
+    "primitive": {
+      "mnemonic": "primi初+tive"
+    },
+    "legend": {
+      "mnemonic": "leg读+end=传"
+    },
+    "boost": {
+      "mnemonic": "bo+ost=推"
+    },
+    "bronze": {
+      "mnemonic": "bron+ze=铜"
+    },
+    "orchestra": {
+      "mnemonic": "orches+tra=乐"
+    },
+    "scarcely": {
+      "mnemonic": "scarc+ely=几乎不"
+    },
     "advocate": {},
-    "operational": {},
-    "handsome": {},
-    "horrible": {},
-    "faculty": {},
-    "socialism": {},
-    "criticize": {},
-    "facilitate": {},
-    "systematic": {},
-    "downstairs": {},
-    "pardon": {},
-    "republican": {},
-    "tempt": {},
+    "operational": {
+      "mnemonic": "operation+al"
+    },
+    "handsome": {
+      "mnemonic": "hand+some=俊"
+    },
+    "horrible": {
+      "mnemonic": "horr怕+ible"
+    },
+    "faculty": {
+      "mnemonic": "facult能+y=才能"
+    },
+    "socialism": {
+      "mnemonic": "social+ism"
+    },
+    "criticize": {
+      "mnemonic": "critic评+ize"
+    },
+    "facilitate": {
+      "mnemonic": "facil便+itate=促进"
+    },
+    "systematic": {
+      "mnemonic": "system+atic=系统"
+    },
+    "downstairs": {
+      "mnemonic": "down+stairs=楼下"
+    },
+    "pardon": {
+      "mnemonic": "pard+on=赦"
+    },
+    "republican": {
+      "mnemonic": "republic共+an"
+    },
+    "tempt": {
+      "mnemonic": "te+mp+ t=诱"
+    },
     "impress": {},
-    "freely": {},
-    "fortunately": {},
-    "definite": {},
-    "shelter": {},
-    "advertise": {},
-    "nonsense": {},
-    "horn": {},
-    "chaos": {},
-    "nowadays": {},
-    "endless": {},
-    "breakdown": {},
-    "awkward": {},
-    "smart": {},
-    "invariably": {},
-    "flood": {},
-    "dispose": {},
-    "confess": {},
-    "affection": {},
-    "grace": {},
-    "evil": {},
-    "dissolve": {},
-    "precious": {},
-    "miracle": {},
-    "prejudice": {},
-    "shield": {},
-    "wealthy": {},
-    "stiff": {},
-    "scatter": {},
-    "hedge": {},
-    "brass": {},
+    "freely": {
+      "mnemonic": "free+ly=率"
+    },
+    "fortunately": {
+      "mnemonic": "fortun+ately"
+    },
+    "definite": {
+      "mnemonic": "defin+ite=定"
+    },
+    "shelter": {
+      "mnemonic": "shelt掩+er=藏处"
+    },
+    "advertise": {
+      "mnemonic": "advert+ise=宣传"
+    },
+    "nonsense": {
+      "mnemonic": "non+sense=胡说"
+    },
+    "horn": {
+      "mnemonic": "hor+n=角号"
+    },
+    "chaos": {
+      "mnemonic": "cha+os=乱"
+    },
+    "nowadays": {
+      "mnemonic": "now+adays=现"
+    },
+    "endless": {
+      "mnemonic": "end+less=无尽"
+    },
+    "breakdown": {
+      "mnemonic": "break+down=垮"
+    },
+    "awkward": {
+      "mnemonic": "awk+ward=拙"
+    },
+    "smart": {
+      "mnemonic": "smart俏=时髦"
+    },
+    "invariably": {
+      "mnemonic": "invari+ably"
+    },
+    "flood": {
+      "mnemonic": "flo+od=洪"
+    },
+    "dispose": {
+      "mnemonic": "dis+pos+e=丢"
+    },
+    "confess": {
+      "mnemonic": "con+fess全说=供认"
+    },
+    "affection": {
+      "mnemonic": "affect感+ion=爱"
+    },
+    "grace": {
+      "mnemonic": "gr+ace=雅"
+    },
+    "evil": {
+      "mnemonic": "e+vil=恶"
+    },
+    "dissolve": {
+      "mnemonic": "dis+solve溶=解"
+    },
+    "precious": {
+      "mnemonic": "preci价+ous=宝贵"
+    },
+    "miracle": {
+      "mnemonic": "mirac奇+le"
+    },
+    "prejudice": {
+      "mnemonic": "pre+judic先断=偏"
+    },
+    "shield": {
+      "mnemonic": "sh+ield=盾"
+    },
+    "wealthy": {
+      "mnemonic": "wealth富+y"
+    },
+    "stiff": {
+      "mnemonic": "st+iff=僵"
+    },
+    "scatter": {
+      "mnemonic": "scat+ter撒"
+    },
+    "hedge": {
+      "mnemonic": "h+edge=篱"
+    },
+    "brass": {
+      "mnemonic": "br+ass=铜"
+    },
     "terror": {},
-    "neutral": {},
-    "mature": {},
-    "instantly": {},
-    "boring": {},
-    "container": {},
-    "arrow": {},
-    "vanish": {},
-    "script": {},
-    "dot": {},
-    "lively": {},
-    "ladder": {},
-    "reservation": {},
-    "lap": {},
-    "artistic": {},
-    "suck": {},
-    "dump": {},
-    "keeper": {},
-    "hostile": {},
-    "formulate": {},
+    "neutral": {
+      "mnemonic": "neutr两不+al"
+    },
+    "mature": {
+      "mnemonic": "mat熟+ure"
+    },
+    "instantly": {
+      "mnemonic": "instant+ly"
+    },
+    "boring": {
+      "mnemonic": "bor钻+ing=乏"
+    },
+    "container": {
+      "mnemonic": "contain容+er"
+    },
+    "arrow": {
+      "mnemonic": "ar+row=箭"
+    },
+    "vanish": {
+      "mnemonic": "van空+ish=消"
+    },
+    "script": {
+      "mnemonic": "scrip写+ t=稿"
+    },
+    "dot": {
+      "mnemonic": "do+ t=点"
+    },
+    "lively": {
+      "mnemonic": "live+ly=活"
+    },
+    "ladder": {
+      "mnemonic": "ladd+er=梯"
+    },
+    "reservation": {
+      "mnemonic": "reserv订+ation"
+    },
+    "lap": {
+      "mnemonic": "lap=膝部"
+    },
+    "artistic": {
+      "mnemonic": "art艺+istic"
+    },
+    "suck": {
+      "mnemonic": "su+ck=吸"
+    },
+    "dump": {
+      "mnemonic": "dum+p=倒"
+    },
+    "keeper": {
+      "mnemonic": "keep+er=护"
+    },
+    "hostile": {
+      "mnemonic": "host敌+ile"
+    },
+    "formulate": {
+      "mnemonic": "formul+ate=制定"
+    },
     "sponsor": {},
-    "reproduce": {},
-    "correspondence": {},
-    "elbow": {},
-    "creep": {}
+    "reproduce": {
+      "mnemonic": "re+produce=再生"
+    },
+    "correspondence": {
+      "mnemonic": "correspond+ence=函"
+    },
+    "elbow": {
+      "mnemonic": "el+bow=肘"
+    },
+    "creep": {
+      "mnemonic": "cr+eep=爬"
+    }
   }
 }

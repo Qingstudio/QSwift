@@ -83,12 +83,25 @@ def main() -> int:
     )
     all_errs.extend(uk_errs)
 
+    us_slow_errs, us_slow_kb = check_accent(
+        words, "audioFileUsSlow", (), BUILTIN / "us" / "slow", required=True
+    )
+    all_errs.extend(us_slow_errs)
+    uk_slow_errs, uk_slow_kb = check_accent(
+        words, "audioFileUkSlow", (), BUILTIN / "uk" / "slow", required=True
+    )
+    all_errs.extend(uk_slow_errs)
+
     us_names = {w.get("audioFileUs") or w.get("audioFile") for w in words} - {None}
     uk_names = {w.get("audioFileUk") for w in words if w.get("audioFileUk")}
+    us_slow_names = {w.get("audioFileUsSlow") for w in words if w.get("audioFileUsSlow")}
+    uk_slow_names = {w.get("audioFileUkSlow") for w in words if w.get("audioFileUkSlow")}
 
     for label, folder, names in (
         ("us", BUILTIN / "us", us_names),
         ("uk", BUILTIN / "uk", uk_names),
+        ("us/slow", BUILTIN / "us" / "slow", us_slow_names),
+        ("uk/slow", BUILTIN / "uk" / "slow", uk_slow_names),
     ):
         if not folder.is_dir():
             continue
@@ -96,7 +109,10 @@ def main() -> int:
         if extra:
             all_errs.append(f"orphan [{label}] mp3: {extra[:5]}{'…' if len(extra) > 5 else ''}")
 
-    print(f"US builtin: {us_kb / 1024:.1f} KB; UK builtin: {uk_kb / 1024:.1f} KB")
+    print(
+        f"US builtin: {us_kb / 1024:.1f} KB; UK builtin: {uk_kb / 1024:.1f} KB; "
+        f"US slow: {us_slow_kb / 1024:.1f} KB; UK slow: {uk_slow_kb / 1024:.1f} KB"
+    )
     if all_errs:
         for e in all_errs:
             print(f"FAIL {e}", file=sys.stderr)

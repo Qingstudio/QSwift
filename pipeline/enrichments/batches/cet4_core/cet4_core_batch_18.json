@@ -4,105 +4,293 @@
   "deckId": "cet4_core",
   "batch": 18,
   "words": {
-    "habit": {},
-    "golden": {},
-    "friendly": {},
-    "dramatic": {},
-    "abroad": {},
-    "silver": {},
+    "habit": {
+      "mnemonic": "hab+it常持=习惯"
+    },
+    "golden": {
+      "mnemonic": "gold金+en"
+    },
+    "friendly": {
+      "mnemonic": "friend友+ly"
+    },
+    "dramatic": {
+      "mnemonic": "drama戏+atic=注目"
+    },
+    "abroad": {
+      "mnemonic": "a+broad=国外"
+    },
+    "silver": {
+      "mnemonic": "silver=银"
+    },
     "convert": {},
-    "camera": {},
-    "guard": {},
-    "layer": {},
-    "countryside": {},
-    "empire": {},
-    "autumn": {},
-    "conventional": {},
-    "relative": {},
-    "recovery": {},
-    "purchase": {},
+    "camera": {
+      "mnemonic": "camera=相机"
+    },
+    "guard": {
+      "mnemonic": "guard守卫"
+    },
+    "layer": {
+      "mnemonic": "lay铺+er=层"
+    },
+    "countryside": {
+      "mnemonic": "country+side=乡下"
+    },
+    "empire": {
+      "mnemonic": "empir令+e=帝国"
+    },
+    "autumn": {
+      "mnemonic": "autumn=秋"
+    },
+    "conventional": {
+      "mnemonic": "convention+al=传统"
+    },
+    "relative": {
+      "mnemonic": "relat关+ive"
+    },
+    "recovery": {
+      "mnemonic": "recover愈+y"
+    },
+    "purchase": {
+      "mnemonic": "pur+chase追购=买"
+    },
     "submit": {},
-    "urge": {},
-    "voluntary": {},
-    "landscape": {},
-    "distinguish": {},
-    "bomb": {},
-    "inspector": {},
-    "creature": {},
-    "constitute": {},
-    "critic": {},
-    "poll": {},
-    "recession": {},
-    "agriculture": {},
-    "input": {},
-    "shortly": {},
-    "solve": {},
-    "keen": {},
-    "arrival": {},
-    "steel": {},
-    "meat": {},
-    "specifically": {},
-    "preserve": {},
+    "urge": {
+      "mnemonic": "urge催=推进"
+    },
+    "voluntary": {
+      "mnemonic": "volunt愿+ary"
+    },
+    "landscape": {
+      "mnemonic": "land地+scape景"
+    },
+    "distinguish": {
+      "mnemonic": "di+stinguish划=区分"
+    },
+    "bomb": {
+      "mnemonic": "bomb=炸弹"
+    },
+    "inspector": {
+      "mnemonic": "inspect查+or"
+    },
+    "creature": {
+      "mnemonic": "creat造+ure=生物"
+    },
+    "constitute": {
+      "mnemonic": "con+stitut立=组成"
+    },
+    "critic": {
+      "mnemonic": "crit断+ic=评论家"
+    },
+    "poll": {
+      "mnemonic": "poll头=民意"
+    },
+    "recession": {
+      "mnemonic": "recess退+ion"
+    },
+    "agriculture": {
+      "mnemonic": "agri田+cult种+ure"
+    },
+    "input": {
+      "mnemonic": "in+put=投入"
+    },
+    "shortly": {
+      "mnemonic": "short短+ly=立刻"
+    },
+    "solve": {
+      "mnemonic": "sol解+ve=解答"
+    },
+    "keen": {
+      "mnemonic": "ke+en=热"
+    },
+    "arrival": {
+      "mnemonic": "arriv到+al"
+    },
+    "steel": {
+      "mnemonic": "steel=钢"
+    },
+    "meat": {
+      "mnemonic": "meat=肉"
+    },
+    "specifically": {
+      "mnemonic": "specific定+ally=特定"
+    },
+    "preserve": {
+      "mnemonic": "pre+serve预先存=保存"
+    },
     "predict": {},
-    "initially": {},
-    "illness": {},
-    "bread": {},
-    "electricity": {},
-    "silent": {},
-    "penalty": {},
-    "eleven": {},
-    "beer": {},
-    "temporary": {},
+    "initially": {
+      "mnemonic": "initi始+ally"
+    },
+    "illness": {
+      "mnemonic": "ill病+ness"
+    },
+    "bread": {
+      "mnemonic": "bread=面包"
+    },
+    "electricity": {
+      "mnemonic": "electr电+icity"
+    },
+    "silent": {
+      "mnemonic": "sile静+nt"
+    },
+    "penalty": {
+      "mnemonic": "penal罚+ty"
+    },
+    "eleven": {
+      "mnemonic": "ele+ven=十一"
+    },
+    "beer": {
+      "mnemonic": "beer=啤酒"
+    },
+    "temporary": {
+      "mnemonic": "tempor时+ary"
+    },
     "locate": {},
     "perspective": {},
-    "efficiency": {},
-    "frank": {},
-    "drama": {},
-    "cake": {},
-    "wealth": {},
-    "resistance": {},
-    "peak": {},
-    "presentation": {},
-    "muscle": {},
-    "pale": {},
-    "laboratory": {},
-    "hello": {},
-    "federal": {},
-    "shift": {},
-    "owe": {},
-    "mood": {},
-    "gradually": {},
-    "personality": {},
-    "cast": {},
+    "efficiency": {
+      "mnemonic": "ef+fic效+iency"
+    },
+    "frank": {
+      "mnemonic": "fr+ank=坦"
+    },
+    "drama": {
+      "mnemonic": "drama剧"
+    },
+    "cake": {
+      "mnemonic": "cake=糕"
+    },
+    "wealth": {
+      "mnemonic": "weal好+th=富"
+    },
+    "resistance": {
+      "mnemonic": "resist抵+ance"
+    },
+    "peak": {
+      "mnemonic": "peak峰"
+    },
+    "presentation": {
+      "mnemonic": "present示+ation"
+    },
+    "muscle": {
+      "mnemonic": "musculus→muscle肌"
+    },
+    "pale": {
+      "mnemonic": "pale白=浅"
+    },
+    "laboratory": {
+      "mnemonic": "labor劳+atory=室"
+    },
+    "hello": {
+      "mnemonic": "hell+o=喂"
+    },
+    "federal": {
+      "mnemonic": "feder盟+al=联邦"
+    },
+    "shift": {
+      "mnemonic": "shift挪=轮班转变"
+    },
+    "owe": {
+      "mnemonic": "owe欠"
+    },
+    "mood": {
+      "mnemonic": "mood=心情"
+    },
+    "gradually": {
+      "mnemonic": "grad步+ually"
+    },
+    "personality": {
+      "mnemonic": "person人+ality=个性"
+    },
+    "cast": {
+      "mnemonic": "cast投扔"
+    },
     "invest": {},
-    "bay": {},
-    "pour": {},
-    "lock": {},
-    "cloud": {},
-    "zone": {},
-    "possession": {},
-    "cook": {},
-    "dollar": {},
-    "certificate": {},
-    "symptom": {},
-    "custom": {},
-    "dance": {},
-    "angle": {},
-    "coach": {},
-    "philosophy": {},
-    "abuse": {},
-    "alliance": {},
-    "dependent": {},
-    "bid": {},
-    "expansion": {},
-    "radical": {},
-    "competitive": {},
-    "ratio": {},
-    "variable": {},
-    "false": {},
-    "dozen": {},
-    "sensitive": {},
-    "retire": {},
-    "aside": {}
+    "bay": {
+      "mnemonic": "b+ay=湾"
+    },
+    "pour": {
+      "mnemonic": "pour灌倒"
+    },
+    "lock": {
+      "mnemonic": "lock锁"
+    },
+    "cloud": {
+      "mnemonic": "cloud=云"
+    },
+    "zone": {
+      "mnemonic": "zone=区域"
+    },
+    "possession": {
+      "mnemonic": "possess有+ion"
+    },
+    "cook": {
+      "mnemonic": "cook烹"
+    },
+    "dollar": {
+      "mnemonic": "d+ollar=元"
+    },
+    "certificate": {
+      "mnemonic": "cert证+ificate"
+    },
+    "symptom": {
+      "mnemonic": "sym+ptom落下=征候"
+    },
+    "custom": {
+      "mnemonic": "custom=习惯"
+    },
+    "dance": {
+      "mnemonic": "dance舞"
+    },
+    "angle": {
+      "mnemonic": "angle=角"
+    },
+    "coach": {
+      "mnemonic": "coach马车=教练"
+    },
+    "philosophy": {
+      "mnemonic": "philo爱+soph智=哲学"
+    },
+    "abuse": {
+      "mnemonic": "ab+use乱用=滥用"
+    },
+    "alliance": {
+      "mnemonic": "alli结+ance=盟"
+    },
+    "dependent": {
+      "mnemonic": "depend靠+ent"
+    },
+    "bid": {
+      "mnemonic": "bid出价=投标"
+    },
+    "expansion": {
+      "mnemonic": "ex+pand扩+ion"
+    },
+    "radical": {
+      "mnemonic": "radic根+al=基本"
+    },
+    "competitive": {
+      "mnemonic": "competit争+ive"
+    },
+    "ratio": {
+      "mnemonic": "ratio=比"
+    },
+    "variable": {
+      "mnemonic": "vari变+able"
+    },
+    "false": {
+      "mnemonic": "fals假+e"
+    },
+    "dozen": {
+      "mnemonic": "doz二+en=一打"
+    },
+    "sensitive": {
+      "mnemonic": "sens感+itive"
+    },
+    "retire": {
+      "mnemonic": "re+tire退回=退休"
+    },
+    "aside": {
+      "mnemonic": "a+side=旁边"
+    }
   }
 }

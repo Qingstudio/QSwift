@@ -4,105 +4,285 @@
   "deckId": "cet6_full",
   "batch": 4,
   "words": {
-    "objective": {},
-    "largely": {},
-    "arrange": {},
+    "objective": {
+      "mnemonic": "object物+ive=客观"
+    },
+    "largely": {
+      "mnemonic": "large大+ly=大量"
+    },
+    "arrange": {
+      "mnemonic": "ar+range排=筹备"
+    },
     "survive": {},
-    "battle": {},
-    "expert": {},
-    "package": {},
-    "colleague": {},
+    "battle": {
+      "mnemonic": "bat打+tle=战役"
+    },
+    "expert": {
+      "mnemonic": "ex+pert老手=内行"
+    },
+    "package": {
+      "mnemonic": "pack包+age=包裹"
+    },
+    "colleague": {
+      "mnemonic": "col+league同馆=同僚"
+    },
     "complex": {},
-    "concentrate": {},
-    "confidence": {},
-    "insurance": {},
-    "sample": {},
-    "cross": {},
-    "commitment": {},
-    "volume": {},
-    "currently": {},
-    "threat": {},
-    "conflict": {},
-    "legislation": {},
-    "fresh": {},
-    "background": {},
-    "victim": {},
-    "entry": {},
-    "engine": {},
-    "stuff": {},
-    "cabinet": {},
-    "domestic": {},
-    "author": {},
-    "administration": {},
-    "threaten": {},
-    "relief": {},
-    "demonstrate": {},
+    "concentrate": {
+      "mnemonic": "con+centr中心+ate=聚"
+    },
+    "confidence": {
+      "mnemonic": "con+fid信+ence"
+    },
+    "insurance": {
+      "mnemonic": "insur保+ance"
+    },
+    "sample": {
+      "mnemonic": "sampl样=试用"
+    },
+    "cross": {
+      "mnemonic": "cross十=穿过"
+    },
+    "commitment": {
+      "mnemonic": "commit委身+ment=承诺"
+    },
+    "volume": {
+      "mnemonic": "vol卷+ume=册"
+    },
+    "currently": {
+      "mnemonic": "current下+ly=当前"
+    },
+    "threat": {
+      "mnemonic": "threat=威胁"
+    },
+    "conflict": {
+      "mnemonic": "con+flict共打=冲突"
+    },
+    "legislation": {
+      "mnemonic": "legis法+lation=法规"
+    },
+    "fresh": {
+      "mnemonic": "fresh=新鲜"
+    },
+    "background": {
+      "mnemonic": "back后+ground=背景"
+    },
+    "victim": {
+      "mnemonic": "vict被征服=受害者"
+    },
+    "entry": {
+      "mnemonic": "ent入+ry=登记"
+    },
+    "engine": {
+      "mnemonic": "engin+e=引擎"
+    },
+    "stuff": {
+      "mnemonic": "stuff塞满=材料"
+    },
+    "cabinet": {
+      "mnemonic": "cabin舱+et=柜"
+    },
+    "domestic": {
+      "mnemonic": "domest家+ic=本国"
+    },
+    "author": {
+      "mnemonic": "author=作者"
+    },
+    "administration": {
+      "mnemonic": "administrat管+ion=政府"
+    },
+    "threaten": {
+      "mnemonic": "threat吓+en=恐吓"
+    },
+    "relief": {
+      "mnemonic": "re+lief松=缓解"
+    },
+    "demonstrate": {
+      "mnemonic": "demonstrate摆出=证明"
+    },
     "commit": {},
-    "grant": {},
-    "strange": {},
-    "regulation": {},
-    "row": {},
-    "acquire": {},
-    "insist": {},
-    "internal": {},
-    "category": {},
-    "interview": {},
-    "launch": {},
-    "consumer": {},
+    "grant": {
+      "mnemonic": "grant给=允许"
+    },
+    "strange": {
+      "mnemonic": "strang奇+e"
+    },
+    "regulation": {
+      "mnemonic": "regul规+ation"
+    },
+    "row": {
+      "mnemonic": "row排=划"
+    },
+    "acquire": {
+      "mnemonic": "ac+quire求而得=获得"
+    },
+    "insist": {
+      "mnemonic": "in+sist站上=坚持"
+    },
+    "internal": {
+      "mnemonic": "intern内+al"
+    },
+    "category": {
+      "mnemonic": "categ类+ory=种类"
+    },
+    "interview": {
+      "mnemonic": "inter+view=面谈"
+    },
+    "launch": {
+      "mnemonic": "launch=发射发起"
+    },
+    "consumer": {
+      "mnemonic": "consum费+er=用户"
+    },
     "promote": {},
-    "bridge": {},
-    "appearance": {},
-    "potential": {},
-    "construction": {},
-    "session": {},
-    "religious": {},
-    "flat": {},
-    "discipline": {},
-    "contrast": {},
-    "existence": {},
-    "distribution": {},
-    "proper": {},
-    "deliver": {},
+    "bridge": {
+      "mnemonic": "bridge=桥"
+    },
+    "appearance": {
+      "mnemonic": "appear现+ance=外表"
+    },
+    "potential": {
+      "mnemonic": "potent力+ial=潜能"
+    },
+    "construction": {
+      "mnemonic": "construct建+ion"
+    },
+    "session": {
+      "mnemonic": "sess坐+ion=会期"
+    },
+    "religious": {
+      "mnemonic": "relig+ious=虔诚"
+    },
+    "flat": {
+      "mnemonic": "flat平=公寓一套"
+    },
+    "discipline": {
+      "mnemonic": "discip门徒+ine=训练"
+    },
+    "contrast": {
+      "mnemonic": "contra对+st=反差"
+    },
+    "existence": {
+      "mnemonic": "exist存+ence"
+    },
+    "distribution": {
+      "mnemonic": "distribut分+ion"
+    },
+    "proper": {
+      "mnemonic": "prop+er=固有恰当"
+    },
+    "deliver": {
+      "mnemonic": "de+liver交出=投递"
+    },
     "retain": {},
     "audience": {},
-    "theatre": {},
-    "crisis": {},
-    "code": {},
-    "representative": {},
+    "theatre": {
+      "mnemonic": "th+eat+re"
+    },
+    "crisis": {
+      "mnemonic": "cri断+sis=存亡关头"
+    },
+    "code": {
+      "mnemonic": "code=代码"
+    },
+    "representative": {
+      "mnemonic": "represent代+ative"
+    },
     "attract": {},
     "formal": {},
-    "contribute": {},
+    "contribute": {
+      "mnemonic": "con+tribute献=贡献"
+    },
     "reject": {},
-    "hide": {},
-    "flight": {},
-    "assess": {},
-    "pension": {},
-    "consist": {},
-    "unemployment": {},
-    "conservative": {},
-    "asset": {},
-    "challenge": {},
-    "capacity": {},
-    "vary": {},
-    "selection": {},
-    "finance": {},
-    "impose": {},
+    "hide": {
+      "mnemonic": "hide藏"
+    },
+    "flight": {
+      "mnemonic": "fly→flight=航班"
+    },
+    "assess": {
+      "mnemonic": "as+sess坐评=估价"
+    },
+    "pension": {
+      "mnemonic": "pens付+ion"
+    },
+    "consist": {
+      "mnemonic": "con+sist站一起=组成"
+    },
+    "unemployment": {
+      "mnemonic": "un+employ+ment"
+    },
+    "conservative": {
+      "mnemonic": "conserv存+ative=保守"
+    },
+    "asset": {
+      "mnemonic": "as+set够用=资产"
+    },
+    "challenge": {
+      "mnemonic": "challeng+e=质疑"
+    },
+    "capacity": {
+      "mnemonic": "cap装+acity=容量"
+    },
+    "vary": {
+      "mnemonic": "vary变"
+    },
+    "selection": {
+      "mnemonic": "select选+ion"
+    },
+    "finance": {
+      "mnemonic": "fin钱+ance=财政"
+    },
+    "impose": {
+      "mnemonic": "im+pon压上=强加"
+    },
     "address": {},
-    "whereas": {},
-    "initial": {},
-    "definition": {},
-    "substantial": {},
-    "decade": {},
-    "output": {},
-    "ought": {},
-    "offence": {},
-    "tape": {},
-    "concentration": {},
-    "overall": {},
-    "enterprise": {},
-    "recognize": {},
-    "spread": {},
-    "handle": {},
-    "recommend": {}
+    "whereas": {
+      "mnemonic": "where+as=然而"
+    },
+    "initial": {
+      "mnemonic": "init始+ial=词首"
+    },
+    "definition": {
+      "mnemonic": "defin定+ition=释义"
+    },
+    "substantial": {
+      "mnemonic": "substan物+ial=大量"
+    },
+    "decade": {
+      "mnemonic": "dec十+ade=十年"
+    },
+    "output": {
+      "mnemonic": "out+put=产量"
+    },
+    "ought": {
+      "mnemonic": "ought应该"
+    },
+    "offence": {
+      "mnemonic": "off+ence=罪"
+    },
+    "tape": {
+      "mnemonic": "tape带=系捆"
+    },
+    "concentration": {
+      "mnemonic": "concentr聚+ion=专注"
+    },
+    "overall": {
+      "mnemonic": "over+all=罩衫全"
+    },
+    "enterprise": {
+      "mnemonic": "enter+prise握=事业"
+    },
+    "recognize": {
+      "mnemonic": "re+cogn认出=识"
+    },
+    "spread": {
+      "mnemonic": "spread展开=蔓延"
+    },
+    "handle": {
+      "mnemonic": "hand手+le=应付"
+    },
+    "recommend": {
+      "mnemonic": "re+commend托=推荐"
+    }
   }
 }

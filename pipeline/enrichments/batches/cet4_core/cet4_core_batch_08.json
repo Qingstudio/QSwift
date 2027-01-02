@@ -4,105 +4,283 @@
   "deckId": "cet4_core",
   "batch": 8,
   "words": {
-    "disease": {},
-    "employment": {},
-    "sign": {},
-    "refuse": {},
+    "disease": {
+      "mnemonic": "dis+ease不安逸=病"
+    },
+    "employment": {
+      "mnemonic": "employ雇+ment"
+    },
+    "sign": {
+      "mnemonic": "sign招牌=迹象"
+    },
+    "refuse": {
+      "mnemonic": "re+fuse倒回=拒绝"
+    },
     "prevent": {},
     "popular": {},
-    "october": {},
-    "affair": {},
-    "appeal": {},
-    "heavy": {},
-    "beyond": {},
-    "regard": {},
-    "ability": {},
-    "professional": {},
-    "holiday": {},
-    "technique": {},
-    "item": {},
-    "medium": {},
-    "pupil": {},
+    "october": {
+      "mnemonic": "Oct+ober=十"
+    },
+    "affair": {
+      "mnemonic": "af+fair=事情"
+    },
+    "appeal": {
+      "mnemonic": "ap+peal招呼=呼吁"
+    },
+    "heavy": {
+      "mnemonic": "heavy=重"
+    },
+    "beyond": {
+      "mnemonic": "bey+ond更远那头"
+    },
+    "regard": {
+      "mnemonic": "re+gard看=尊重"
+    },
+    "ability": {
+      "mnemonic": "able能+ity=能耐"
+    },
+    "professional": {
+      "mnemonic": "profess职业+ional"
+    },
+    "holiday": {
+      "mnemonic": "holy圣+day=节日"
+    },
+    "technique": {
+      "mnemonic": "techn技艺+ique=技能"
+    },
+    "item": {
+      "mnemonic": "item=条项"
+    },
+    "medium": {
+      "mnemonic": "medi中+um=中间"
+    },
+    "pupil": {
+      "mnemonic": "pupil瞳人=学生"
+    },
     "version": {},
-    "fish": {},
-    "maybe": {},
-    "campaign": {},
-    "okay": {},
-    "lay": {},
-    "direct": {},
-    "press": {},
-    "advice": {},
-    "drug": {},
-    "dark": {},
-    "library": {},
-    "reveal": {},
-    "advantage": {},
+    "fish": {
+      "mnemonic": "fish=鱼"
+    },
+    "maybe": {
+      "mnemonic": "may可+be=也许"
+    },
+    "campaign": {
+      "mnemonic": "camp营+aign=战役活动"
+    },
+    "okay": {
+      "mnemonic": "ok=好"
+    },
+    "lay": {
+      "mnemonic": "lay平放=下蛋"
+    },
+    "direct": {
+      "mnemonic": "di+rect直指=导演"
+    },
+    "press": {
+      "mnemonic": "press压=新闻界"
+    },
+    "advice": {
+      "mnemonic": "ad+vis看+e=劝告"
+    },
+    "drug": {
+      "mnemonic": "drug=药"
+    },
+    "dark": {
+      "mnemonic": "dark=暗"
+    },
+    "library": {
+      "mnemonic": "libr书+ary=藏书"
+    },
+    "reveal": {
+      "mnemonic": "re+veil揭纱=揭露"
+    },
+    "advantage": {
+      "mnemonic": "advant前头+age=占先"
+    },
     "operate": {},
-    "cold": {},
-    "america": {},
-    "immediately": {},
-    "worth": {},
-    "ready": {},
-    "variety": {},
-    "memory": {},
-    "blood": {},
-    "island": {},
-    "culture": {},
-    "january": {},
-    "green": {},
-    "depend": {},
-    "majority": {},
+    "cold": {
+      "mnemonic": "cold=冷"
+    },
+    "america": {
+      "mnemonic": "America=美"
+    },
+    "immediately": {
+      "mnemonic": "immediate+ly=立即"
+    },
+    "worth": {
+      "mnemonic": "worth=值"
+    },
+    "ready": {
+      "mnemonic": "ready就绪"
+    },
+    "variety": {
+      "mnemonic": "vari变+ety=多样"
+    },
+    "memory": {
+      "mnemonic": "memor记+ory=回忆"
+    },
+    "blood": {
+      "mnemonic": "blood=血"
+    },
+    "island": {
+      "mnemonic": "isle+land=岛"
+    },
+    "culture": {
+      "mnemonic": "cult耕培+ure=文化"
+    },
+    "january": {
+      "mnemonic": "Jan+uary=一"
+    },
+    "green": {
+      "mnemonic": "green=绿"
+    },
+    "depend": {
+      "mnemonic": "de+pend挂靠=依赖"
+    },
+    "majority": {
+      "mnemonic": "major大+ity=多数"
+    },
     "extent": {},
-    "enable": {},
-    "competition": {},
-    "bar": {},
-    "parliament": {},
-    "goods": {},
-    "check": {},
-    "complete": {},
+    "enable": {
+      "mnemonic": "en+able=使能够"
+    },
+    "competition": {
+      "mnemonic": "compet争+ition=比赛"
+    },
+    "bar": {
+      "mnemonic": "bar=条酒吧"
+    },
+    "parliament": {
+      "mnemonic": "parl说+ia+ment=议会"
+    },
+    "goods": {
+      "mnemonic": "g+oods=货"
+    },
+    "check": {
+      "mnemonic": "check核查=支票"
+    },
+    "complete": {
+      "mnemonic": "com+plet填满=完工"
+    },
     "access": {},
-    "easily": {},
-    "effective": {},
-    "payment": {},
-    "mouth": {},
-    "independent": {},
-    "facility": {},
-    "survey": {},
-    "reference": {},
-    "german": {},
+    "easily": {
+      "mnemonic": "eas+ily=容易"
+    },
+    "effective": {
+      "mnemonic": "effect效+ive"
+    },
+    "payment": {
+      "mnemonic": "pay付+ment"
+    },
+    "mouth": {
+      "mnemonic": "mouth=嘴"
+    },
+    "independent": {
+      "mnemonic": "in+depend不挂=自主"
+    },
+    "facility": {
+      "mnemonic": "facil便利+ity=设施"
+    },
+    "survey": {
+      "mnemonic": "sur上+vey看=勘测"
+    },
+    "reference": {
+      "mnemonic": "refer+ence=参考"
+    },
+    "german": {
+      "mnemonic": "German德+an"
+    },
     "context": {},
-    "laugh": {},
+    "laugh": {
+      "mnemonic": "laugh=笑"
+    },
     "extend": {},
-    "deep": {},
-    "importance": {},
-    "earth": {},
-    "article": {},
+    "deep": {
+      "mnemonic": "deep=深"
+    },
+    "importance": {
+      "mnemonic": "import重+ance"
+    },
+    "earth": {
+      "mnemonic": "earth=土地球"
+    },
+    "article": {
+      "mnemonic": "artic骨节+le=文章"
+    },
     "object": {},
-    "chair": {},
-    "possibility": {},
-    "interesting": {},
-    "means": {},
-    "notice": {},
-    "card": {},
-    "agency": {},
-    "collection": {},
-    "communication": {},
-    "fifty": {},
-    "considerable": {},
-    "arise": {},
-    "species": {},
-    "left": {},
-    "fit": {},
-    "physical": {},
+    "chair": {
+      "mnemonic": "chair椅=主席"
+    },
+    "possibility": {
+      "mnemonic": "possibl+ity=可能"
+    },
+    "interesting": {
+      "mnemonic": "interest趣+ing"
+    },
+    "means": {
+      "mnemonic": "m+eans=法"
+    },
+    "notice": {
+      "mnemonic": "not知+ice=通知"
+    },
+    "card": {
+      "mnemonic": "card=卡"
+    },
+    "agency": {
+      "mnemonic": "ag做+ency=经办"
+    },
+    "collection": {
+      "mnemonic": "collect集+ion"
+    },
+    "communication": {
+      "mnemonic": "communic通+ation"
+    },
+    "fifty": {
+      "mnemonic": "fif+ty=五十"
+    },
+    "considerable": {
+      "mnemonic": "consider量+able=相当大"
+    },
+    "arise": {
+      "mnemonic": "a+rise起=出现"
+    },
+    "species": {
+      "mnemonic": "speci种+es=类"
+    },
+    "left": {
+      "mnemonic": "left左边=留下"
+    },
+    "fit": {
+      "mnemonic": "fit合适=健康"
+    },
+    "physical": {
+      "mnemonic": "physic身+al=物质"
+    },
     "supply": {},
-    "examine": {},
-    "document": {},
-    "define": {},
-    "responsible": {},
-    "hot": {},
-    "career": {},
+    "examine": {
+      "mnemonic": "ex+amine细量=检查"
+    },
+    "document": {
+      "mnemonic": "doc教+ument=公文"
+    },
+    "define": {
+      "mnemonic": "de+fine定界=下定义"
+    },
+    "responsible": {
+      "mnemonic": "respons应+ible=负责"
+    },
+    "hot": {
+      "mnemonic": "hot=热"
+    },
+    "career": {
+      "mnemonic": "career跑道=生涯"
+    },
     "solution": {},
-    "november": {},
-    "december": {}
+    "november": {
+      "mnemonic": "Nov+ember"
+    },
+    "december": {
+      "mnemonic": "Dec+ember"
+    }
   }
 }

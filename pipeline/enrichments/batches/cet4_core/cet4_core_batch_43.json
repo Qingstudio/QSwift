@@ -4,105 +4,299 @@
   "deckId": "cet4_core",
   "batch": 43,
   "words": {
-    "preventive": {},
-    "volcano": {},
-    "awfully": {},
-    "compute": {},
-    "alloy": {},
-    "yawn": {},
-    "fertilizer": {},
-    "turbine": {},
-    "shriek": {},
-    "overcoat": {},
+    "preventive": {
+      "mnemonic": "prevent+ive"
+    },
+    "volcano": {
+      "mnemonic": "volc+ano=火"
+    },
+    "awfully": {
+      "mnemonic": "awful+ly=很"
+    },
+    "compute": {
+      "mnemonic": "com+put+e=算"
+    },
+    "alloy": {
+      "mnemonic": "al+loy=金"
+    },
+    "yawn": {
+      "mnemonic": "y+awn=哈"
+    },
+    "fertilizer": {
+      "mnemonic": "fertil+izer"
+    },
+    "turbine": {
+      "mnemonic": "turb+ine=机"
+    },
+    "shriek": {
+      "mnemonic": "shr+iek=叫"
+    },
+    "overcoat": {
+      "mnemonic": "over+coat"
+    },
     "candy": {},
-    "automation": {},
-    "transistor": {},
-    "roman": {},
-    "glitter": {},
-    "pluralism": {},
-    "metric": {},
-    "insecure": {},
-    "keenly": {},
-    "providing": {},
-    "cherish": {},
-    "downfall": {},
-    "cripple": {},
-    "yearly": {},
-    "rearrange": {},
-    "amaze": {},
-    "tire": {},
-    "alphabet": {},
-    "stressful": {},
-    "needy": {},
-    "misguided": {},
-    "dampen": {},
-    "hesitant": {},
-    "habitual": {},
-    "refresh": {},
-    "captive": {},
-    "lighten": {},
-    "dictator": {},
-    "vitally": {},
-    "affectionate": {},
-    "automobile": {},
-    "disable": {},
-    "submerge": {},
-    "hasty": {},
-    "tame": {},
-    "bogus": {},
+    "automation": {
+      "mnemonic": "autom+ation"
+    },
+    "transistor": {
+      "mnemonic": "trans+ist+or"
+    },
+    "roman": {
+      "mnemonic": "Rome→roman=罗"
+    },
+    "glitter": {
+      "mnemonic": "gl+itter=闪"
+    },
+    "pluralism": {
+      "mnemonic": "plural+ism"
+    },
+    "metric": {
+      "mnemonic": "metr+ic=米"
+    },
+    "insecure": {
+      "mnemonic": "in+secure"
+    },
+    "keenly": {
+      "mnemonic": "keen+ly"
+    },
+    "providing": {
+      "mnemonic": "provid+ing"
+    },
+    "cherish": {
+      "mnemonic": "ch+erish=珍"
+    },
+    "downfall": {
+      "mnemonic": "down+fall=败"
+    },
+    "cripple": {
+      "mnemonic": "cr+ip+ple=跛"
+    },
+    "yearly": {
+      "mnemonic": "year+ly"
+    },
+    "rearrange": {
+      "mnemonic": "re+arrange"
+    },
+    "amaze": {
+      "mnemonic": "a+maze=惊"
+    },
+    "tire": {
+      "mnemonic": "t+ire=累"
+    },
+    "alphabet": {
+      "mnemonic": "al+pha+bet"
+    },
+    "stressful": {
+      "mnemonic": "stress+ful"
+    },
+    "needy": {
+      "mnemonic": "ne+ed+ y=贫"
+    },
+    "misguided": {
+      "mnemonic": "mis+guided"
+    },
+    "dampen": {
+      "mnemonic": "damp+en=湿"
+    },
+    "hesitant": {
+      "mnemonic": "hesit+ant"
+    },
+    "habitual": {
+      "mnemonic": "habit+ual"
+    },
+    "refresh": {
+      "mnemonic": "re+fresh"
+    },
+    "captive": {
+      "mnemonic": "capt+ive=虏"
+    },
+    "lighten": {
+      "mnemonic": "light+en"
+    },
+    "dictator": {
+      "mnemonic": "dict+ator=独"
+    },
+    "vitally": {
+      "mnemonic": "vital+ly"
+    },
+    "affectionate": {
+      "mnemonic": "affect+ion+ate"
+    },
+    "automobile": {
+      "mnemonic": "auto+mobile"
+    },
+    "disable": {
+      "mnemonic": "dis+able"
+    },
+    "submerge": {
+      "mnemonic": "sub+merge=沉"
+    },
+    "hasty": {
+      "mnemonic": "h+ast+ y"
+    },
+    "tame": {
+      "mnemonic": "t+ame=驯"
+    },
+    "bogus": {
+      "mnemonic": "b+ogus=假"
+    },
     "surpass": {},
-    "nourish": {},
-    "postman": {},
-    "grieve": {},
-    "brute": {},
-    "standpoint": {},
-    "endurance": {},
-    "germ": {},
-    "civilized": {},
-    "mediterranean": {},
-    "singular": {},
-    "bakery": {},
-    "weld": {},
-    "indignant": {},
-    "cloudy": {},
-    "granddaughter": {},
-    "mechanically": {},
-    "succeeding": {},
-    "lame": {},
-    "attentive": {},
-    "ox": {},
-    "inexpensive": {},
-    "grocer": {},
-    "affirmation": {},
-    "conjunction": {},
-    "thirsty": {},
-    "sunrise": {},
-    "blackboard": {},
-    "auto": {},
-    "indefinite": {},
-    "geographic": {},
+    "nourish": {
+      "mnemonic": "n+our+ish=养"
+    },
+    "postman": {
+      "mnemonic": "post+man=邮"
+    },
+    "grieve": {
+      "mnemonic": "gr+ieve=悲"
+    },
+    "brute": {
+      "mnemonic": "br+ut+e=兽"
+    },
+    "standpoint": {
+      "mnemonic": "stand+point=场"
+    },
+    "endurance": {
+      "mnemonic": "endur+ance=耐"
+    },
+    "germ": {
+      "mnemonic": "g+erm=菌"
+    },
+    "civilized": {
+      "mnemonic": "civil+ized"
+    },
+    "mediterranean": {
+      "mnemonic": "medi+terr+anean"
+    },
+    "singular": {
+      "mnemonic": "singul+ar=单"
+    },
+    "bakery": {
+      "mnemonic": "bak+ery=坊"
+    },
+    "weld": {
+      "mnemonic": "w+eld=焊"
+    },
+    "indignant": {
+      "mnemonic": "in+dign+ant"
+    },
+    "cloudy": {
+      "mnemonic": "c+l+oud+ y"
+    },
+    "granddaughter": {
+      "mnemonic": "grand+daughter"
+    },
+    "mechanically": {
+      "mnemonic": "mechan+ically"
+    },
+    "succeeding": {
+      "mnemonic": "succeed+ing"
+    },
+    "lame": {
+      "mnemonic": "l+ame=跛"
+    },
+    "attentive": {
+      "mnemonic": "attent+ive"
+    },
+    "ox": {
+      "mnemonic": "o+x=牛"
+    },
+    "inexpensive": {
+      "mnemonic": "in+expensive"
+    },
+    "grocer": {
+      "mnemonic": "g+roc+er"
+    },
+    "affirmation": {
+      "mnemonic": "affirma+tion"
+    },
+    "conjunction": {
+      "mnemonic": "conjunct+ion"
+    },
+    "thirsty": {
+      "mnemonic": "thirst+ y"
+    },
+    "sunrise": {
+      "mnemonic": "sun+rise=朝"
+    },
+    "blackboard": {
+      "mnemonic": "black+board"
+    },
+    "auto": {
+      "mnemonic": "auto=车"
+    },
+    "indefinite": {
+      "mnemonic": "in+definit+e"
+    },
+    "geographic": {
+      "mnemonic": "geograph+ic"
+    },
     "subtract": {},
-    "steamer": {},
-    "haircut": {},
-    "roast": {},
-    "measurable": {},
-    "vibrate": {},
-    "incline": {},
-    "rotary": {},
-    "garbage": {},
-    "gaol": {},
-    "commencement": {},
-    "cucumber": {},
-    "mosquito": {},
-    "elevator": {},
-    "intentional": {},
-    "symbolize": {},
-    "volt": {},
-    "barber": {},
-    "bosom": {},
-    "sexism": {},
-    "materialism": {},
-    "melon": {},
-    "soluble": {}
+    "steamer": {
+      "mnemonic": "st+eam+er=轮"
+    },
+    "haircut": {
+      "mnemonic": "hair+cut"
+    },
+    "roast": {
+      "mnemonic": "r+oast=烤"
+    },
+    "measurable": {
+      "mnemonic": "measur+able"
+    },
+    "vibrate": {
+      "mnemonic": "vibr+ate=颤"
+    },
+    "incline": {
+      "mnemonic": "in+cline=倾"
+    },
+    "rotary": {
+      "mnemonic": "rot+ary=旋"
+    },
+    "garbage": {
+      "mnemonic": "garb+age=垃"
+    },
+    "gaol": {
+      "mnemonic": "g+aol=狱"
+    },
+    "commencement": {
+      "mnemonic": "commenc+ement"
+    },
+    "cucumber": {
+      "mnemonic": "cuc+um+ber=瓜"
+    },
+    "mosquito": {
+      "mnemonic": "m+osquito=蚊"
+    },
+    "elevator": {
+      "mnemonic": "elevat+or=梯"
+    },
+    "intentional": {
+      "mnemonic": "intention+al"
+    },
+    "symbolize": {
+      "mnemonic": "symbol+ize"
+    },
+    "volt": {
+      "mnemonic": "v+olt=伏"
+    },
+    "barber": {
+      "mnemonic": "b+arber=理"
+    },
+    "bosom": {
+      "mnemonic": "b+osom=胸"
+    },
+    "sexism": {
+      "mnemonic": "sex+ism"
+    },
+    "materialism": {
+      "mnemonic": "materi+al+ism"
+    },
+    "melon": {
+      "mnemonic": "m+elon=瓜"
+    },
+    "soluble": {
+      "mnemonic": "sol+uble=溶"
+    }
   }
 }

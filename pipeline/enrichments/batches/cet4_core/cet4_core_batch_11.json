@@ -4,105 +4,295 @@
   "deckId": "cet4_core",
   "batch": 11,
   "words": {
-    "active": {},
-    "employer": {},
-    "vehicle": {},
-    "debt": {},
-    "somebody": {},
-    "objective": {},
-    "largely": {},
-    "arrange": {},
+    "active": {
+      "mnemonic": "act动+ive=积极"
+    },
+    "employer": {
+      "mnemonic": "employ雇+er=主"
+    },
+    "vehicle": {
+      "mnemonic": "vehic载+le=车"
+    },
+    "debt": {
+      "mnemonic": "debt欠=债"
+    },
+    "somebody": {
+      "mnemonic": "some+body=某人"
+    },
+    "objective": {
+      "mnemonic": "object物+ive=客观"
+    },
+    "largely": {
+      "mnemonic": "large大+ly=大量"
+    },
+    "arrange": {
+      "mnemonic": "ar+range排=筹备"
+    },
     "survive": {},
-    "powerful": {},
-    "hole": {},
-    "battle": {},
-    "farmer": {},
-    "injury": {},
-    "expert": {},
-    "package": {},
-    "nevertheless": {},
-    "colleague": {},
+    "powerful": {
+      "mnemonic": "power力+ful"
+    },
+    "hole": {
+      "mnemonic": "hole=洞"
+    },
+    "battle": {
+      "mnemonic": "bat打+tle=战役"
+    },
+    "farmer": {
+      "mnemonic": "farm田+er=农夫"
+    },
+    "injury": {
+      "mnemonic": "injur伤+y"
+    },
+    "expert": {
+      "mnemonic": "ex+pert老手=内行"
+    },
+    "package": {
+      "mnemonic": "pack包+age=包裹"
+    },
+    "nevertheless": {
+      "mnemonic": "never+the+less=然而"
+    },
+    "colleague": {
+      "mnemonic": "col+league同馆=同僚"
+    },
     "complex": {},
-    "impossible": {},
-    "concentrate": {},
-    "confidence": {},
-    "mainly": {},
-    "generation": {},
-    "lift": {},
-    "phone": {},
-    "insurance": {},
-    "painting": {},
-    "sample": {},
-    "forty": {},
-    "cross": {},
-    "commitment": {},
-    "plus": {},
-    "volume": {},
-    "middle": {},
-    "currently": {},
-    "judge": {},
-    "threat": {},
-    "conflict": {},
-    "legislation": {},
-    "manner": {},
-    "fresh": {},
-    "background": {},
-    "yard": {},
-    "victim": {},
-    "touch": {},
-    "entry": {},
-    "engine": {},
-    "stuff": {},
-    "cabinet": {},
-    "introduction": {},
-    "previously": {},
-    "domestic": {},
-    "author": {},
-    "administration": {},
-    "sexual": {},
+    "impossible": {
+      "mnemonic": "im+possible=办不到"
+    },
+    "concentrate": {
+      "mnemonic": "con+centr中心+ate=聚"
+    },
+    "confidence": {
+      "mnemonic": "con+fid信+ence"
+    },
+    "mainly": {
+      "mnemonic": "main主+ly"
+    },
+    "generation": {
+      "mnemonic": "gener产+ation=一代"
+    },
+    "lift": {
+      "mnemonic": "lift提起"
+    },
+    "phone": {
+      "mnemonic": "phone=电话"
+    },
+    "insurance": {
+      "mnemonic": "insur保+ance"
+    },
+    "painting": {
+      "mnemonic": "paint画+ing=油画"
+    },
+    "sample": {
+      "mnemonic": "sampl样=试用"
+    },
+    "forty": {
+      "mnemonic": "fort+y=四十"
+    },
+    "cross": {
+      "mnemonic": "cross十=穿过"
+    },
+    "commitment": {
+      "mnemonic": "commit委身+ment=承诺"
+    },
+    "plus": {
+      "mnemonic": "plus=加"
+    },
+    "volume": {
+      "mnemonic": "vol卷+ume=册"
+    },
+    "middle": {
+      "mnemonic": "middle=中间"
+    },
+    "currently": {
+      "mnemonic": "current下+ly=当前"
+    },
+    "judge": {
+      "mnemonic": "judg断=法官裁判"
+    },
+    "threat": {
+      "mnemonic": "threat=威胁"
+    },
+    "conflict": {
+      "mnemonic": "con+flict共打=冲突"
+    },
+    "legislation": {
+      "mnemonic": "legis法+lation=法规"
+    },
+    "manner": {
+      "mnemonic": "man做+ner=方式"
+    },
+    "fresh": {
+      "mnemonic": "fresh=新鲜"
+    },
+    "background": {
+      "mnemonic": "back后+ground=背景"
+    },
+    "yard": {
+      "mnemonic": "yard=院子"
+    },
+    "victim": {
+      "mnemonic": "vict被征服=受害者"
+    },
+    "touch": {
+      "mnemonic": "touch触"
+    },
+    "entry": {
+      "mnemonic": "ent入+ry=登记"
+    },
+    "engine": {
+      "mnemonic": "engin+e=引擎"
+    },
+    "stuff": {
+      "mnemonic": "stuff塞满=材料"
+    },
+    "cabinet": {
+      "mnemonic": "cabin舱+et=柜"
+    },
+    "introduction": {
+      "mnemonic": "intro+duct引入+ion"
+    },
+    "previously": {
+      "mnemonic": "prior先+iously=事先"
+    },
+    "domestic": {
+      "mnemonic": "domest家+ic=本国"
+    },
+    "author": {
+      "mnemonic": "author=作者"
+    },
+    "administration": {
+      "mnemonic": "administrat管+ion=政府"
+    },
+    "sexual": {
+      "mnemonic": "sex性+ual"
+    },
     "prefer": {},
-    "ordinary": {},
-    "extremely": {},
-    "cheap": {},
-    "threaten": {},
-    "relief": {},
-    "demonstrate": {},
+    "ordinary": {
+      "mnemonic": "ordin序+ary=平常"
+    },
+    "extremely": {
+      "mnemonic": "extrem极+ely"
+    },
+    "cheap": {
+      "mnemonic": "cheap=廉价"
+    },
+    "threaten": {
+      "mnemonic": "threat吓+en=恐吓"
+    },
+    "relief": {
+      "mnemonic": "re+lief松=缓解"
+    },
+    "demonstrate": {
+      "mnemonic": "demonstrate摆出=证明"
+    },
     "commit": {},
-    "technical": {},
-    "grant": {},
-    "actual": {},
-    "strange": {},
-    "repeat": {},
-    "bus": {},
-    "regulation": {},
-    "investigation": {},
-    "mountain": {},
-    "coffee": {},
-    "wage": {},
-    "row": {},
-    "acquire": {},
-    "insist": {},
-    "feed": {},
-    "fairly": {},
-    "meal": {},
-    "excellent": {},
-    "tradition": {},
-    "internal": {},
-    "category": {},
-    "tour": {},
-    "interview": {},
-    "dinner": {},
-    "traffic": {},
-    "football": {},
-    "exhibition": {},
-    "launch": {},
-    "consumer": {},
-    "sheet": {},
-    "quick": {},
+    "technical": {
+      "mnemonic": "techn技+ical"
+    },
+    "grant": {
+      "mnemonic": "grant给=允许"
+    },
+    "actual": {
+      "mnemonic": "act实+ual=现行"
+    },
+    "strange": {
+      "mnemonic": "strang奇+e"
+    },
+    "repeat": {
+      "mnemonic": "re+peat重说"
+    },
+    "bus": {
+      "mnemonic": "bus=公共汽车"
+    },
+    "regulation": {
+      "mnemonic": "regul规+ation"
+    },
+    "investigation": {
+      "mnemonic": "investigat+ion=调查"
+    },
+    "mountain": {
+      "mnemonic": "mount山+ain"
+    },
+    "coffee": {
+      "mnemonic": "coffee=咖啡"
+    },
+    "wage": {
+      "mnemonic": "wage工钱=开展"
+    },
+    "row": {
+      "mnemonic": "row排=划"
+    },
+    "acquire": {
+      "mnemonic": "ac+quire求而得=获得"
+    },
+    "insist": {
+      "mnemonic": "in+sist站上=坚持"
+    },
+    "feed": {
+      "mnemonic": "feed喂"
+    },
+    "fairly": {
+      "mnemonic": "fair公+ly=相当"
+    },
+    "meal": {
+      "mnemonic": "meal=一餐"
+    },
+    "excellent": {
+      "mnemonic": "excel超出+ent=卓越"
+    },
+    "tradition": {
+      "mnemonic": "trad传+ition"
+    },
+    "internal": {
+      "mnemonic": "intern内+al"
+    },
+    "category": {
+      "mnemonic": "categ类+ory=种类"
+    },
+    "tour": {
+      "mnemonic": "tour转一圈=游历"
+    },
+    "interview": {
+      "mnemonic": "inter+view=面谈"
+    },
+    "dinner": {
+      "mnemonic": "dine餐+er=正餐"
+    },
+    "traffic": {
+      "mnemonic": "traf+fic路上车=交通"
+    },
+    "football": {
+      "mnemonic": "foot+ball=足球"
+    },
+    "exhibition": {
+      "mnemonic": "exhibit展+ion"
+    },
+    "launch": {
+      "mnemonic": "launch=发射发起"
+    },
+    "consumer": {
+      "mnemonic": "consum费+er=用户"
+    },
+    "sheet": {
+      "mnemonic": "sheet=被单纸张"
+    },
+    "quick": {
+      "mnemonic": "quick=快"
+    },
     "promote": {},
-    "bridge": {},
-    "appearance": {},
-    "quiet": {},
-    "potential": {}
+    "bridge": {
+      "mnemonic": "bridge=桥"
+    },
+    "appearance": {
+      "mnemonic": "appear现+ance=外表"
+    },
+    "quiet": {
+      "mnemonic": "quiet=静"
+    },
+    "potential": {
+      "mnemonic": "potent力+ial=潜能"
+    }
   }
 }

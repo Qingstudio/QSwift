@@ -4,105 +4,295 @@
   "deckId": "cet6_full",
   "batch": 8,
   "words": {
-    "abuse": {},
-    "alliance": {},
-    "subsequently": {},
-    "bid": {},
-    "expansion": {},
-    "radical": {},
-    "competitive": {},
-    "sensitive": {},
-    "tendency": {},
-    "deposit": {},
-    "phenomenon": {},
-    "qualification": {},
-    "chip": {},
-    "adequate": {},
-    "awareness": {},
-    "intervention": {},
-    "frequency": {},
-    "global": {},
-    "resist": {},
-    "solid": {},
-    "routine": {},
-    "remarkable": {},
-    "maximum": {},
-    "furniture": {},
-    "brilliant": {},
-    "register": {},
-    "monitor": {},
-    "substance": {},
-    "retirement": {},
-    "duke": {},
-    "pipe": {},
-    "mere": {},
-    "instance": {},
-    "comprehensive": {},
-    "bend": {},
-    "dealer": {},
-    "breach": {},
+    "abuse": {
+      "mnemonic": "ab+use乱用=滥用"
+    },
+    "alliance": {
+      "mnemonic": "alli结+ance=盟"
+    },
+    "subsequently": {
+      "mnemonic": "subsequ+ently"
+    },
+    "bid": {
+      "mnemonic": "bid出价=投标"
+    },
+    "expansion": {
+      "mnemonic": "ex+pand扩+ion"
+    },
+    "radical": {
+      "mnemonic": "radic根+al=基本"
+    },
+    "competitive": {
+      "mnemonic": "competit争+ive"
+    },
+    "sensitive": {
+      "mnemonic": "sens感+itive"
+    },
+    "tendency": {
+      "mnemonic": "tend趋+ency"
+    },
+    "deposit": {
+      "mnemonic": "de+posit放下=存放"
+    },
+    "phenomenon": {
+      "mnemonic": "phen显现+omenon=迹象"
+    },
+    "qualification": {
+      "mnemonic": "qualifica+tion"
+    },
+    "chip": {
+      "mnemonic": "chip=屑片"
+    },
+    "adequate": {
+      "mnemonic": "ad+equat够=胜任"
+    },
+    "awareness": {
+      "mnemonic": "aware知+ness"
+    },
+    "intervention": {
+      "mnemonic": "inter+ven进来+tion=干涉"
+    },
+    "frequency": {
+      "mnemonic": "frequ频+ency"
+    },
+    "global": {
+      "mnemonic": "glob球+al=全球"
+    },
+    "resist": {
+      "mnemonic": "re+sist站回=抗"
+    },
+    "solid": {
+      "mnemonic": "solid实=牢"
+    },
+    "routine": {
+      "mnemonic": "rout路+ine=例行"
+    },
+    "remarkable": {
+      "mnemonic": "remark注目+able"
+    },
+    "maximum": {
+      "mnemonic": "maxim大+um"
+    },
+    "furniture": {
+      "mnemonic": "furnish设+ure"
+    },
+    "brilliant": {
+      "mnemonic": "brilli辉+ant=卓越"
+    },
+    "register": {
+      "mnemonic": "regis记+er=注册"
+    },
+    "monitor": {
+      "mnemonic": "monit警+or=监听"
+    },
+    "substance": {
+      "mnemonic": "sub+stance下站=实质"
+    },
+    "retirement": {
+      "mnemonic": "retire退+ment"
+    },
+    "duke": {
+      "mnemonic": "d+uke=公"
+    },
+    "pipe": {
+      "mnemonic": "pipe=管"
+    },
+    "mere": {
+      "mnemonic": "mere仅=纯粹"
+    },
+    "instance": {
+      "mnemonic": "inst立+ance=例子"
+    },
+    "comprehensive": {
+      "mnemonic": "compreh+ens+ive=全面"
+    },
+    "bend": {
+      "mnemonic": "bend弯"
+    },
+    "dealer": {
+      "mnemonic": "deal交易+er=商"
+    },
+    "breach": {
+      "mnemonic": "br+each=破"
+    },
     "emotion": {},
-    "equation": {},
-    "pace": {},
-    "overcome": {},
-    "behave": {},
-    "rank": {},
-    "disaster": {},
-    "stream": {},
-    "electric": {},
-    "witness": {},
-    "reserve": {},
-    "allowance": {},
-    "mortgage": {},
-    "scope": {},
-    "platform": {},
-    "electronic": {},
-    "paragraph": {},
-    "detect": {},
+    "equation": {
+      "mnemonic": "equa等+ation=式"
+    },
+    "pace": {
+      "mnemonic": "pace步"
+    },
+    "overcome": {
+      "mnemonic": "over+come跨=战胜"
+    },
+    "behave": {
+      "mnemonic": "be+hav+e=举止"
+    },
+    "rank": {
+      "mnemonic": "rank排=级别"
+    },
+    "disaster": {
+      "mnemonic": "dis+astr星坏=灾"
+    },
+    "stream": {
+      "mnemonic": "stream流涌"
+    },
+    "electric": {
+      "mnemonic": "electr电+ic"
+    },
+    "witness": {
+      "mnemonic": "wit知+ness=目击"
+    },
+    "reserve": {
+      "mnemonic": "re+serv存=预订"
+    },
+    "allowance": {
+      "mnemonic": "allow给+ance=贴"
+    },
+    "mortgage": {
+      "mnemonic": "mort死+gage押"
+    },
+    "scope": {
+      "mnemonic": "scope=范围"
+    },
+    "platform": {
+      "mnemonic": "plat平+form=站台"
+    },
+    "electronic": {
+      "mnemonic": "electr电+onic"
+    },
+    "paragraph": {
+      "mnemonic": "para+graph写=段"
+    },
+    "detect": {
+      "mnemonic": "de+tect揭=觉察"
+    },
     "consent": {},
     "visual": {},
     "literary": {},
-    "guitar": {},
-    "interaction": {},
-    "presumably": {},
-    "genuine": {},
-    "guarantee": {},
-    "extreme": {},
-    "priest": {},
-    "sake": {},
-    "drag": {},
-    "host": {},
-    "perception": {},
-    "demonstration": {},
-    "resign": {},
-    "supreme": {},
-    "personnel": {},
-    "oppose": {},
-    "defeat": {},
-    "consumption": {},
-    "classical": {},
-    "province": {},
-    "pause": {},
-    "split": {},
-    "expose": {},
-    "confident": {},
-    "compete": {},
-    "survival": {},
-    "sink": {},
-    "negotiate": {},
-    "workshop": {},
-    "definitely": {},
-    "occupation": {},
-    "catholic": {},
-    "mount": {},
+    "guitar": {
+      "mnemonic": "guit+ar=吉他"
+    },
+    "interaction": {
+      "mnemonic": "inter+act+ion"
+    },
+    "presumably": {
+      "mnemonic": "presum推+ably=大概"
+    },
+    "genuine": {
+      "mnemonic": "genu天生+ine=真"
+    },
+    "guarantee": {
+      "mnemonic": "guarant保+ee"
+    },
+    "extreme": {
+      "mnemonic": "extrem极"
+    },
+    "priest": {
+      "mnemonic": "priest=神父"
+    },
+    "sake": {
+      "mnemonic": "sake=缘故"
+    },
+    "drag": {
+      "mnemonic": "drag拖"
+    },
+    "host": {
+      "mnemonic": "host主=东道"
+    },
+    "perception": {
+      "mnemonic": "percept觉+ion"
+    },
+    "demonstration": {
+      "mnemonic": "demonstr+ation=展示"
+    },
+    "resign": {
+      "mnemonic": "re+sign签回=辞"
+    },
+    "supreme": {
+      "mnemonic": "supre上+me=最高"
+    },
+    "personnel": {
+      "mnemonic": "person+nel=职员"
+    },
+    "oppose": {
+      "mnemonic": "op+pose摆对面=反对"
+    },
+    "defeat": {
+      "mnemonic": "de+feat败其=击败"
+    },
+    "consumption": {
+      "mnemonic": "consum耗+ption"
+    },
+    "classical": {
+      "mnemonic": "class+ical=古典"
+    },
+    "province": {
+      "mnemonic": "prov省+ince"
+    },
+    "pause": {
+      "mnemonic": "pause=中止"
+    },
+    "split": {
+      "mnemonic": "split劈=分裂"
+    },
+    "expose": {
+      "mnemonic": "ex+pose摆外=暴露"
+    },
+    "confident": {
+      "mnemonic": "con+fid信+ent"
+    },
+    "compete": {
+      "mnemonic": "com+pete同场争=赛"
+    },
+    "survival": {
+      "mnemonic": "surviv存+al"
+    },
+    "sink": {
+      "mnemonic": "sink沉=水槽"
+    },
+    "negotiate": {
+      "mnemonic": "negoti+ate=协商"
+    },
+    "workshop": {
+      "mnemonic": "work+shop=车间"
+    },
+    "definitely": {
+      "mnemonic": "definit定+ely"
+    },
+    "occupation": {
+      "mnemonic": "occup占+ation=职"
+    },
+    "catholic": {
+      "mnemonic": "cathol普+ic=天主教"
+    },
+    "mount": {
+      "mnemonic": "mount登=山"
+    },
     "numerous": {},
-    "mission": {},
-    "formula": {},
-    "statistics": {},
-    "install": {},
-    "consultant": {},
-    "distinct": {},
-    "compensation": {},
-    "anxiety": {}
+    "mission": {
+      "mnemonic": "miss派+ion=使命"
+    },
+    "formula": {
+      "mnemonic": "form+ula=式"
+    },
+    "statistics": {
+      "mnemonic": "stat+istics=统计"
+    },
+    "install": {
+      "mnemonic": "in+stall装进=设置"
+    },
+    "consultant": {
+      "mnemonic": "consult询+ant=顾问"
+    },
+    "distinct": {
+      "mnemonic": "di+stinct划=明显"
+    },
+    "compensation": {
+      "mnemonic": "compens补+ation"
+    },
+    "anxiety": {
+      "mnemonic": "anx揪+iety=忧虑"
+    }
   }
 }

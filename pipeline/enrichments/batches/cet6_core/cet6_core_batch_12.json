@@ -4,105 +4,293 @@
   "deckId": "cet6_core",
   "batch": 12,
   "words": {
-    "hamper": {},
-    "reap": {},
-    "doom": {},
-    "peril": {},
-    "satisfactorily": {},
-    "perpetual": {},
-    "pave": {},
-    "multitude": {},
-    "commonplace": {},
-    "void": {},
-    "refrain": {},
-    "nickname": {},
-    "insignificant": {},
-    "heighten": {},
-    "reclaim": {},
-    "misfortune": {},
-    "dispatch": {},
+    "hamper": {
+      "mnemonic": "h+amper=碍"
+    },
+    "reap": {
+      "mnemonic": "r+eap=收"
+    },
+    "doom": {
+      "mnemonic": "d+oom=厄"
+    },
+    "peril": {
+      "mnemonic": "p+eril=险"
+    },
+    "satisfactorily": {
+      "mnemonic": "satisfact+orily"
+    },
+    "perpetual": {
+      "mnemonic": "per+pet+ual"
+    },
+    "pave": {
+      "mnemonic": "p+ave=铺"
+    },
+    "multitude": {
+      "mnemonic": "multi+tude=群"
+    },
+    "commonplace": {
+      "mnemonic": "common+place"
+    },
+    "void": {
+      "mnemonic": "v+oid=空"
+    },
+    "refrain": {
+      "mnemonic": "re+frain抑=免"
+    },
+    "nickname": {
+      "mnemonic": "nick+name=诨"
+    },
+    "insignificant": {
+      "mnemonic": "in+significant"
+    },
+    "heighten": {
+      "mnemonic": "height+en"
+    },
+    "reclaim": {
+      "mnemonic": "re+claim=垦"
+    },
+    "misfortune": {
+      "mnemonic": "mis+fortune"
+    },
+    "dispatch": {
+      "mnemonic": "dis+patch=遣"
+    },
     "comprehend": {},
-    "greed": {},
-    "converge": {},
-    "wedge": {},
-    "extravagant": {},
-    "wield": {},
-    "rewarding": {},
-    "questionable": {},
-    "disgrace": {},
-    "bully": {},
-    "irrational": {},
-    "intricate": {},
-    "outweigh": {},
-    "nurture": {},
+    "greed": {
+      "mnemonic": "gr+eed=贪"
+    },
+    "converge": {
+      "mnemonic": "con+verge聚=合"
+    },
+    "wedge": {
+      "mnemonic": "w+edge=楔"
+    },
+    "extravagant": {
+      "mnemonic": "extra+vag+ant=奢"
+    },
+    "wield": {
+      "mnemonic": "w+ield=挥"
+    },
+    "rewarding": {
+      "mnemonic": "reward+ing"
+    },
+    "questionable": {
+      "mnemonic": "question+able"
+    },
+    "disgrace": {
+      "mnemonic": "dis+grace=耻"
+    },
+    "bully": {
+      "mnemonic": "bu+ll+ y=霸"
+    },
+    "irrational": {
+      "mnemonic": "ir+ration+al"
+    },
+    "intricate": {
+      "mnemonic": "intr+icate=缠"
+    },
+    "outweigh": {
+      "mnemonic": "out+weigh"
+    },
+    "nurture": {
+      "mnemonic": "nurt+ure=育"
+    },
     "spiral": {},
-    "rejoice": {},
-    "prudent": {},
-    "lure": {},
-    "flatter": {},
-    "abrupt": {},
-    "recite": {},
-    "partition": {},
-    "luxurious": {},
-    "chant": {},
-    "slum": {},
-    "eradicate": {},
-    "reckless": {},
-    "roam": {},
-    "ensue": {},
-    "alienate": {},
-    "abandonment": {},
-    "sturdy": {},
+    "rejoice": {
+      "mnemonic": "re+joi+ce=喜"
+    },
+    "prudent": {
+      "mnemonic": "prud+ent=慎"
+    },
+    "lure": {
+      "mnemonic": "l+ure=诱"
+    },
+    "flatter": {
+      "mnemonic": "fl+att+er=奉"
+    },
+    "abrupt": {
+      "mnemonic": "ab+rupt=突"
+    },
+    "recite": {
+      "mnemonic": "re+cit+e=诵"
+    },
+    "partition": {
+      "mnemonic": "part+ition=分"
+    },
+    "luxurious": {
+      "mnemonic": "luxur+ious"
+    },
+    "chant": {
+      "mnemonic": "ch+ant=诵"
+    },
+    "slum": {
+      "mnemonic": "sl+um=窟"
+    },
+    "eradicate": {
+      "mnemonic": "e+rad+icate=除"
+    },
+    "reckless": {
+      "mnemonic": "reck+less=鲁"
+    },
+    "roam": {
+      "mnemonic": "r+oam=游"
+    },
+    "ensue": {
+      "mnemonic": "en+sue=接"
+    },
+    "alienate": {
+      "mnemonic": "alien+ate=疏"
+    },
+    "abandonment": {
+      "mnemonic": "abandon+ment"
+    },
+    "sturdy": {
+      "mnemonic": "st+urdy=牢"
+    },
     "terrify": {},
-    "souvenir": {},
+    "souvenir": {
+      "mnemonic": "sou+venir=念"
+    },
     "rectify": {},
-    "negligible": {},
-    "clamp": {},
-    "bachelor": {},
-    "sensational": {},
-    "repetitive": {},
-    "perimeter": {},
-    "infectious": {},
-    "obscene": {},
-    "martyr": {},
-    "vitality": {},
-    "inaccurate": {},
-    "triumphant": {},
-    "shrewd": {},
-    "recede": {},
-    "disapproval": {},
-    "tub": {},
-    "hack": {},
-    "lash": {},
-    "agitation": {},
-    "excel": {},
-    "adolescent": {},
-    "notoriously": {},
-    "endow": {},
-    "uphold": {},
-    "triple": {},
-    "mingle": {},
-    "butt": {},
-    "sneak": {},
-    "precipitate": {},
-    "adore": {},
+    "negligible": {
+      "mnemonic": "neg+lig+ible"
+    },
+    "clamp": {
+      "mnemonic": "cl+amp=夹"
+    },
+    "bachelor": {
+      "mnemonic": "bach+elor=学"
+    },
+    "sensational": {
+      "mnemonic": "sensat+ional"
+    },
+    "repetitive": {
+      "mnemonic": "repeat+itive"
+    },
+    "perimeter": {
+      "mnemonic": "peri+meter=周"
+    },
+    "infectious": {
+      "mnemonic": "infect+ious"
+    },
+    "obscene": {
+      "mnemonic": "ob+scene=秽"
+    },
+    "martyr": {
+      "mnemonic": "m+artyr=烈"
+    },
+    "vitality": {
+      "mnemonic": "vital+ity"
+    },
+    "inaccurate": {
+      "mnemonic": "in+accurate"
+    },
+    "triumphant": {
+      "mnemonic": "triumph+ant"
+    },
+    "shrewd": {
+      "mnemonic": "shr+ewd=精"
+    },
+    "recede": {
+      "mnemonic": "re+cede退"
+    },
+    "disapproval": {
+      "mnemonic": "dis+approval"
+    },
+    "tub": {
+      "mnemonic": "t+ub=桶"
+    },
+    "hack": {
+      "mnemonic": "h+ack=劈"
+    },
+    "lash": {
+      "mnemonic": "l+ash=鞭"
+    },
+    "agitation": {
+      "mnemonic": "agit+ation=鼓"
+    },
+    "excel": {
+      "mnemonic": "ex+cel=超"
+    },
+    "adolescent": {
+      "mnemonic": "adol+esc+ent=青春期"
+    },
+    "notoriously": {
+      "mnemonic": "notorious+ly"
+    },
+    "endow": {
+      "mnemonic": "en+dow捐=赋"
+    },
+    "uphold": {
+      "mnemonic": "up+hold=护"
+    },
+    "triple": {
+      "mnemonic": "tr+i+ple=三"
+    },
+    "mingle": {
+      "mnemonic": "m+ingle=混"
+    },
+    "butt": {
+      "mnemonic": "bu+tt=桶"
+    },
+    "sneak": {
+      "mnemonic": "sn+eak=溜"
+    },
+    "precipitate": {
+      "mnemonic": "pre+cip+itate"
+    },
+    "adore": {
+      "mnemonic": "a+dore=慕"
+    },
     "literal": {},
-    "turbulent": {},
-    "statesman": {},
-    "unanimous": {},
-    "flap": {},
-    "intellect": {},
-    "grumble": {},
-    "batter": {},
-    "pilgrim": {},
-    "intuitive": {},
-    "plateau": {},
-    "snail": {},
-    "facet": {},
-    "thrash": {},
-    "versatile": {},
+    "turbulent": {
+      "mnemonic": "turb+ulent"
+    },
+    "statesman": {
+      "mnemonic": "states+man"
+    },
+    "unanimous": {
+      "mnemonic": "un+anim+ous"
+    },
+    "flap": {
+      "mnemonic": "fl+ap=拍"
+    },
+    "intellect": {
+      "mnemonic": "intel+lect=智"
+    },
+    "grumble": {
+      "mnemonic": "gr+umble"
+    },
+    "batter": {
+      "mnemonic": "b+atter=击"
+    },
+    "pilgrim": {
+      "mnemonic": "pilg+rim=香"
+    },
+    "intuitive": {
+      "mnemonic": "intu+itive"
+    },
+    "plateau": {
+      "mnemonic": "pl+ateau=原"
+    },
+    "snail": {
+      "mnemonic": "sn+ail=蜗"
+    },
+    "facet": {
+      "mnemonic": "fac面+et"
+    },
+    "thrash": {
+      "mnemonic": "thr+ash=打"
+    },
+    "versatile": {
+      "mnemonic": "versat转+ile"
+    },
     "discern": {},
-    "slaughter": {},
-    "athletic": {}
+    "slaughter": {
+      "mnemonic": "slaugh+ter=屠"
+    },
+    "athletic": {
+      "mnemonic": "athlet+ic=运"
+    }
   }
 }

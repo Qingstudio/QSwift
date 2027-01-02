@@ -4,105 +4,291 @@
   "deckId": "cet6_full",
   "batch": 32,
   "words": {
-    "grocery": {},
-    "contrive": {},
+    "grocery": {
+      "mnemonic": "groc+ery=杂"
+    },
+    "contrive": {
+      "mnemonic": "con+trive=谋"
+    },
     "mortal": {},
-    "ware": {},
-    "triangular": {},
-    "vain": {},
-    "timely": {},
-    "ripple": {},
-    "relegate": {},
-    "moderately": {},
-    "windy": {},
-    "lighter": {},
-    "cradle": {},
+    "ware": {
+      "mnemonic": "w+are=品"
+    },
+    "triangular": {
+      "mnemonic": "tri+angular"
+    },
+    "vain": {
+      "mnemonic": "v+ain=空"
+    },
+    "timely": {
+      "mnemonic": "time+ly=及时"
+    },
+    "ripple": {
+      "mnemonic": "r+ipple=漪"
+    },
+    "relegate": {
+      "mnemonic": "re+leg+ate=降"
+    },
+    "moderately": {
+      "mnemonic": "moderate+ly"
+    },
+    "windy": {
+      "mnemonic": "w+ind+ y"
+    },
+    "lighter": {
+      "mnemonic": "light+er=火"
+    },
+    "cradle": {
+      "mnemonic": "cr+ad+le=篮"
+    },
     "propel": {},
-    "fuse": {},
-    "tack": {},
-    "puff": {},
-    "outnumber": {},
-    "awesome": {},
-    "stout": {},
-    "quarterly": {},
-    "poultry": {},
-    "oval": {},
-    "indignation": {},
-    "hysterical": {},
-    "pertinent": {},
-    "tradesman": {},
-    "prophecy": {},
-    "vent": {},
-    "ingenuity": {},
-    "grease": {},
-    "devour": {},
-    "decidedly": {},
-    "thicken": {},
-    "reel": {},
-    "bust": {},
-    "booth": {},
-    "siren": {},
-    "blueprint": {},
-    "dove": {},
-    "provocative": {},
-    "twilight": {},
-    "hoist": {},
-    "defiance": {},
-    "thorn": {},
+    "fuse": {
+      "mnemonic": "f+use=丝"
+    },
+    "tack": {
+      "mnemonic": "t+ack=钉"
+    },
+    "puff": {
+      "mnemonic": "p+uff=喷"
+    },
+    "outnumber": {
+      "mnemonic": "out+number"
+    },
+    "awesome": {
+      "mnemonic": "awe+some=畏"
+    },
+    "stout": {
+      "mnemonic": "st+out=壮"
+    },
+    "quarterly": {
+      "mnemonic": "quarter+ly"
+    },
+    "poultry": {
+      "mnemonic": "poul+try=禽"
+    },
+    "oval": {
+      "mnemonic": "ov+al=卵"
+    },
+    "indignation": {
+      "mnemonic": "indign+ation"
+    },
+    "hysterical": {
+      "mnemonic": "hyster+ical"
+    },
+    "pertinent": {
+      "mnemonic": "pertin+ent=恰"
+    },
+    "tradesman": {
+      "mnemonic": "trade+s+man"
+    },
+    "prophecy": {
+      "mnemonic": "prophe+cy=言"
+    },
+    "vent": {
+      "mnemonic": "v+ent=口"
+    },
+    "ingenuity": {
+      "mnemonic": "ingen+uity=巧"
+    },
+    "grease": {
+      "mnemonic": "gr+eas+e=脂"
+    },
+    "devour": {
+      "mnemonic": "de+vour吞=食"
+    },
+    "decidedly": {
+      "mnemonic": "decided+ly"
+    },
+    "thicken": {
+      "mnemonic": "thick+en"
+    },
+    "reel": {
+      "mnemonic": "r+eel=卷"
+    },
+    "bust": {
+      "mnemonic": "b+ust=裂"
+    },
+    "booth": {
+      "mnemonic": "b+ooth=摊"
+    },
+    "siren": {
+      "mnemonic": "si+ren=笛"
+    },
+    "blueprint": {
+      "mnemonic": "blue+print=图"
+    },
+    "dove": {
+      "mnemonic": "d+ove=鸽"
+    },
+    "provocative": {
+      "mnemonic": "provoc+ative"
+    },
+    "twilight": {
+      "mnemonic": "twi+light=暮"
+    },
+    "hoist": {
+      "mnemonic": "h+oist=升"
+    },
+    "defiance": {
+      "mnemonic": "defi+ance=抗"
+    },
+    "thorn": {
+      "mnemonic": "th+orn=刺"
+    },
     "simulate": {},
-    "shadowy": {},
-    "regularity": {},
-    "oyster": {},
-    "limp": {},
-    "amplify": {},
-    "dishonest": {},
-    "reaffirm": {},
-    "witty": {},
-    "vulgar": {},
-    "tow": {},
-    "resultant": {},
-    "ornamental": {},
-    "thrilling": {},
-    "ass": {},
-    "hostess": {},
-    "gracious": {},
-    "dizzy": {},
-    "elastic": {},
-    "mesh": {},
-    "permissible": {},
-    "knob": {},
-    "hose": {},
+    "shadowy": {
+      "mnemonic": "shadow+ y"
+    },
+    "regularity": {
+      "mnemonic": "regul+arity"
+    },
+    "oyster": {
+      "mnemonic": "o+yster=蚝"
+    },
+    "limp": {
+      "mnemonic": "l+imp=软"
+    },
+    "amplify": {
+      "mnemonic": "ampl+ify=放"
+    },
+    "dishonest": {
+      "mnemonic": "dis+honest"
+    },
+    "reaffirm": {
+      "mnemonic": "re+affirm"
+    },
+    "witty": {
+      "mnemonic": "w+itt+ y"
+    },
+    "vulgar": {
+      "mnemonic": "v+ul+gar=俗"
+    },
+    "tow": {
+      "mnemonic": "t+ow=拖"
+    },
+    "resultant": {
+      "mnemonic": "result+ant"
+    },
+    "ornamental": {
+      "mnemonic": "orna+mental"
+    },
+    "thrilling": {
+      "mnemonic": "thrill+ing"
+    },
+    "ass": {
+      "mnemonic": "a+ss=蠢"
+    },
+    "hostess": {
+      "mnemonic": "host+ess=女"
+    },
+    "gracious": {
+      "mnemonic": "grac+ious"
+    },
+    "dizzy": {
+      "mnemonic": "d+izz+ y=晕"
+    },
+    "elastic": {
+      "mnemonic": "e+last+ic"
+    },
+    "mesh": {
+      "mnemonic": "m+esh=网"
+    },
+    "permissible": {
+      "mnemonic": "permiss+ible"
+    },
+    "knob": {
+      "mnemonic": "kn+ob=把"
+    },
+    "hose": {
+      "mnemonic": "h+ose=管"
+    },
     "flip": {},
-    "insane": {},
-    "hawk": {},
-    "dessert": {},
-    "therein": {},
-    "extinct": {},
-    "baseball": {},
-    "tangle": {},
-    "fright": {},
+    "insane": {
+      "mnemonic": "in+sane=癫"
+    },
+    "hawk": {
+      "mnemonic": "h+awk=鹰"
+    },
+    "dessert": {
+      "mnemonic": "des+sert=甜"
+    },
+    "therein": {
+      "mnemonic": "there+in"
+    },
+    "extinct": {
+      "mnemonic": "ex+tinct=绝"
+    },
+    "baseball": {
+      "mnemonic": "base+ball=棒"
+    },
+    "tangle": {
+      "mnemonic": "t+angle缠=结"
+    },
+    "fright": {
+      "mnemonic": "fr+ight=吓"
+    },
     "addict": {},
-    "randomly": {},
-    "capsule": {},
-    "unify": {},
-    "advantageous": {},
-    "stroll": {},
-    "huddle": {},
-    "stationery": {},
-    "flask": {},
-    "cosmic": {},
+    "randomly": {
+      "mnemonic": "random+ly"
+    },
+    "capsule": {
+      "mnemonic": "caps+ule=囊"
+    },
+    "unify": {
+      "mnemonic": "un+if+ y"
+    },
+    "advantageous": {
+      "mnemonic": "advant+age+ous"
+    },
+    "stroll": {
+      "mnemonic": "st+roll=步"
+    },
+    "huddle": {
+      "mnemonic": "h+uddle挤"
+    },
+    "stationery": {
+      "mnemonic": "st+ation+ery"
+    },
+    "flask": {
+      "mnemonic": "fl+ask=瓶"
+    },
+    "cosmic": {
+      "mnemonic": "cosm+ic=宇"
+    },
     "sensor": {},
-    "notification": {},
-    "luncheon": {},
-    "turbulence": {},
+    "notification": {
+      "mnemonic": "notifica+tion"
+    },
+    "luncheon": {
+      "mnemonic": "lunch+eon"
+    },
+    "turbulence": {
+      "mnemonic": "turb+ulence"
+    },
     "radiate": {},
-    "porcelain": {},
-    "hum": {},
-    "turtle": {},
-    "comet": {},
-    "ceramic": {},
-    "experimentation": {},
-    "stalk": {},
-    "brightness": {}
+    "porcelain": {
+      "mnemonic": "porc+el+ain=瓷"
+    },
+    "hum": {
+      "mnemonic": "h+um=嗡"
+    },
+    "turtle": {
+      "mnemonic": "t+urtle=龟"
+    },
+    "comet": {
+      "mnemonic": "c+omet=彗"
+    },
+    "ceramic": {
+      "mnemonic": "cer+amic=陶"
+    },
+    "experimentation": {
+      "mnemonic": "experiment+ation"
+    },
+    "stalk": {
+      "mnemonic": "st+alk=茎"
+    },
+    "brightness": {
+      "mnemonic": "bright+ness"
+    }
   }
 }

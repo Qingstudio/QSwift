@@ -4,105 +4,299 @@
   "deckId": "cet4_core",
   "batch": 19,
   "words": {
-    "tendency": {},
-    "core": {},
-    "chamber": {},
-    "honour": {},
-    "deposit": {},
-    "bond": {},
-    "rent": {},
-    "pure": {},
-    "acceptable": {},
-    "emotional": {},
-    "actor": {},
-    "wedding": {},
-    "phenomenon": {},
-    "cigarette": {},
-    "festival": {},
-    "qualification": {},
-    "chip": {},
-    "adequate": {},
-    "essentially": {},
-    "jacket": {},
-    "rapid": {},
-    "kick": {},
-    "awareness": {},
-    "intervention": {},
-    "frequency": {},
-    "kiss": {},
-    "guy": {},
-    "global": {},
-    "resist": {},
-    "solid": {},
-    "fifth": {},
+    "tendency": {
+      "mnemonic": "tend趋+ency"
+    },
+    "core": {
+      "mnemonic": "core=果心核心"
+    },
+    "chamber": {
+      "mnemonic": "cham房+ber=会议室"
+    },
+    "honour": {
+      "mnemonic": "h+on+our=荣"
+    },
+    "deposit": {
+      "mnemonic": "de+posit放下=存放"
+    },
+    "bond": {
+      "mnemonic": "bond绑=联结"
+    },
+    "rent": {
+      "mnemonic": "rent=租"
+    },
+    "pure": {
+      "mnemonic": "pure纯"
+    },
+    "acceptable": {
+      "mnemonic": "accept受+able"
+    },
+    "emotional": {
+      "mnemonic": "emotion情+al"
+    },
+    "actor": {
+      "mnemonic": "act演+or=男演员"
+    },
+    "wedding": {
+      "mnemonic": "wed婚+ding=婚礼"
+    },
+    "phenomenon": {
+      "mnemonic": "phen显现+omenon=迹象"
+    },
+    "cigarette": {
+      "mnemonic": "cigar雪茄+ette小=香烟"
+    },
+    "festival": {
+      "mnemonic": "fest节+ival"
+    },
+    "qualification": {
+      "mnemonic": "qualifica+tion"
+    },
+    "chip": {
+      "mnemonic": "chip=屑片"
+    },
+    "adequate": {
+      "mnemonic": "ad+equat够=胜任"
+    },
+    "essentially": {
+      "mnemonic": "essenti本+ally"
+    },
+    "jacket": {
+      "mnemonic": "jack+et=茄克"
+    },
+    "rapid": {
+      "mnemonic": "rapid=快"
+    },
+    "kick": {
+      "mnemonic": "kick踢"
+    },
+    "awareness": {
+      "mnemonic": "aware知+ness"
+    },
+    "intervention": {
+      "mnemonic": "inter+ven进来+tion=干涉"
+    },
+    "frequency": {
+      "mnemonic": "frequ频+ency"
+    },
+    "kiss": {
+      "mnemonic": "kiss吻"
+    },
+    "guy": {
+      "mnemonic": "guy=家伙"
+    },
+    "global": {
+      "mnemonic": "glob球+al=全球"
+    },
+    "resist": {
+      "mnemonic": "re+sist站回=抗"
+    },
+    "solid": {
+      "mnemonic": "solid实=牢"
+    },
+    "fifth": {
+      "mnemonic": "fif+th=第五"
+    },
     "apart": {},
     "absolute": {},
-    "routine": {},
-    "rough": {},
-    "remarkable": {},
-    "tourist": {},
-    "mixture": {},
-    "maximum": {},
-    "furniture": {},
-    "brilliant": {},
-    "register": {},
-    "monitor": {},
-    "print": {},
-    "substance": {},
-    "breathe": {},
-    "retirement": {},
-    "pipe": {},
-    "mere": {},
-    "instance": {},
-    "comprehensive": {},
-    "celebrate": {},
-    "intelligence": {},
-    "bend": {},
-    "apple": {},
-    "landlord": {},
-    "administrative": {},
-    "throat": {},
-    "wooden": {},
-    "discovery": {},
+    "routine": {
+      "mnemonic": "rout路+ine=例行"
+    },
+    "rough": {
+      "mnemonic": "rough粗"
+    },
+    "remarkable": {
+      "mnemonic": "remark注目+able"
+    },
+    "tourist": {
+      "mnemonic": "tour游+ist=观光"
+    },
+    "mixture": {
+      "mnemonic": "mix混+ture"
+    },
+    "maximum": {
+      "mnemonic": "maxim大+um"
+    },
+    "furniture": {
+      "mnemonic": "furnish设+ure"
+    },
+    "brilliant": {
+      "mnemonic": "brilli辉+ant=卓越"
+    },
+    "register": {
+      "mnemonic": "regis记+er=注册"
+    },
+    "monitor": {
+      "mnemonic": "monit警+or=监听"
+    },
+    "print": {
+      "mnemonic": "print印"
+    },
+    "substance": {
+      "mnemonic": "sub+stance下站=实质"
+    },
+    "breathe": {
+      "mnemonic": "breath气+e=呼吸"
+    },
+    "retirement": {
+      "mnemonic": "retire退+ment"
+    },
+    "pipe": {
+      "mnemonic": "pipe=管"
+    },
+    "mere": {
+      "mnemonic": "mere仅=纯粹"
+    },
+    "instance": {
+      "mnemonic": "inst立+ance=例子"
+    },
+    "comprehensive": {
+      "mnemonic": "compreh+ens+ive=全面"
+    },
+    "celebrate": {
+      "mnemonic": "celebr庆+ate"
+    },
+    "intelligence": {
+      "mnemonic": "intellect智+ence"
+    },
+    "bend": {
+      "mnemonic": "bend弯"
+    },
+    "apple": {
+      "mnemonic": "apple=苹果"
+    },
+    "landlord": {
+      "mnemonic": "land+lord=东"
+    },
+    "administrative": {
+      "mnemonic": "administrat+ive"
+    },
+    "throat": {
+      "mnemonic": "throat喉"
+    },
+    "wooden": {
+      "mnemonic": "wood木+en"
+    },
+    "discovery": {
+      "mnemonic": "discover+y=发现"
+    },
     "emotion": {},
-    "lad": {},
-    "cheek": {},
-    "equation": {},
-    "pace": {},
-    "overcome": {},
-    "behave": {},
-    "rank": {},
-    "entrance": {},
-    "disaster": {},
-    "stream": {},
-    "permission": {},
-    "electric": {},
-    "knife": {},
-    "enquiry": {},
-    "witness": {},
-    "reserve": {},
-    "medicine": {},
-    "hero": {},
-    "cool": {},
-    "swing": {},
-    "hearing": {},
-    "allowance": {},
-    "carpet": {},
-    "mail": {},
-    "judgement": {},
-    "scope": {},
-    "birthday": {},
-    "anger": {},
-    "policeman": {},
-    "platform": {},
-    "curtain": {},
-    "tale": {},
-    "electronic": {},
-    "paragraph": {},
-    "cricket": {},
-    "fun": {},
-    "journal": {},
-    "golf": {},
-    "detect": {}
+    "lad": {
+      "mnemonic": "l+ad=仔"
+    },
+    "cheek": {
+      "mnemonic": "cheek=脸颊"
+    },
+    "equation": {
+      "mnemonic": "equa等+ation=式"
+    },
+    "pace": {
+      "mnemonic": "pace步"
+    },
+    "overcome": {
+      "mnemonic": "over+come跨=战胜"
+    },
+    "behave": {
+      "mnemonic": "be+hav+e=举止"
+    },
+    "rank": {
+      "mnemonic": "rank排=级别"
+    },
+    "entrance": {
+      "mnemonic": "entr入+ance"
+    },
+    "disaster": {
+      "mnemonic": "dis+astr星坏=灾"
+    },
+    "stream": {
+      "mnemonic": "stream流涌"
+    },
+    "permission": {
+      "mnemonic": "permiss许+ion"
+    },
+    "electric": {
+      "mnemonic": "electr电+ic"
+    },
+    "knife": {
+      "mnemonic": "knife刀"
+    },
+    "enquiry": {
+      "mnemonic": "enquir+ y"
+    },
+    "witness": {
+      "mnemonic": "wit知+ness=目击"
+    },
+    "reserve": {
+      "mnemonic": "re+serv存=预订"
+    },
+    "medicine": {
+      "mnemonic": "medic医+ine"
+    },
+    "hero": {
+      "mnemonic": "hero=英雄"
+    },
+    "cool": {
+      "mnemonic": "cool凉=冷静"
+    },
+    "swing": {
+      "mnemonic": "swing摆"
+    },
+    "hearing": {
+      "mnemonic": "hear听+ing"
+    },
+    "allowance": {
+      "mnemonic": "allow给+ance=贴"
+    },
+    "carpet": {
+      "mnemonic": "carp毯+et"
+    },
+    "mail": {
+      "mnemonic": "mail邮"
+    },
+    "judgement": {
+      "mnemonic": "judge+ment"
+    },
+    "scope": {
+      "mnemonic": "scope=范围"
+    },
+    "birthday": {
+      "mnemonic": "birth+day"
+    },
+    "anger": {
+      "mnemonic": "angr怒+er"
+    },
+    "policeman": {
+      "mnemonic": "police+man"
+    },
+    "platform": {
+      "mnemonic": "plat平+form=站台"
+    },
+    "curtain": {
+      "mnemonic": "curt帘+ain"
+    },
+    "tale": {
+      "mnemonic": "tale=传说"
+    },
+    "electronic": {
+      "mnemonic": "electr电+onic"
+    },
+    "paragraph": {
+      "mnemonic": "para+graph写=段"
+    },
+    "cricket": {
+      "mnemonic": "crick+et=蟋"
+    },
+    "fun": {
+      "mnemonic": "fun=乐趣"
+    },
+    "journal": {
+      "mnemonic": "journ日+al=日报"
+    },
+    "golf": {
+      "mnemonic": "golf=高尔夫"
+    },
+    "detect": {
+      "mnemonic": "de+tect揭=觉察"
+    }
   }
 }

@@ -4,105 +4,297 @@
   "deckId": "cet6_core",
   "batch": 17,
   "words": {
-    "yearn": {},
-    "console": {},
-    "vocation": {},
-    "deficient": {},
-    "trifle": {},
-    "insulate": {},
-    "crooked": {},
-    "symmetrical": {},
-    "patriot": {},
-    "redefine": {},
-    "shovel": {},
-    "prick": {},
-    "preview": {},
-    "intersection": {},
-    "purify": {},
-    "inhale": {},
-    "henceforth": {},
-    "fret": {},
-    "filth": {},
-    "cute": {},
-    "momentary": {},
-    "hydraulic": {},
-    "requisite": {},
-    "idealism": {},
-    "assassinate": {},
-    "whisker": {},
-    "prune": {},
-    "ordinarily": {},
-    "deviate": {},
-    "outlaw": {},
-    "closet": {},
-    "atlas": {},
-    "duplication": {},
+    "yearn": {
+      "mnemonic": "y+earn=望"
+    },
+    "console": {
+      "mnemonic": "con+sole=慰"
+    },
+    "vocation": {
+      "mnemonic": "voc+ation=职"
+    },
+    "deficient": {
+      "mnemonic": "de+fic+ient"
+    },
+    "trifle": {
+      "mnemonic": "tr+if+le"
+    },
+    "insulate": {
+      "mnemonic": "insul+ate=隔"
+    },
+    "crooked": {
+      "mnemonic": "crook+ed=弯"
+    },
+    "symmetrical": {
+      "mnemonic": "sym+metric+al"
+    },
+    "patriot": {
+      "mnemonic": "patri+ot=国"
+    },
+    "redefine": {
+      "mnemonic": "re+define"
+    },
+    "shovel": {
+      "mnemonic": "sh+ovel=铲"
+    },
+    "prick": {
+      "mnemonic": "pr+ick=刺"
+    },
+    "preview": {
+      "mnemonic": "pre+view=预"
+    },
+    "intersection": {
+      "mnemonic": "inter+sect+ion"
+    },
+    "purify": {
+      "mnemonic": "pur+ify=纯"
+    },
+    "inhale": {
+      "mnemonic": "in+hale吸"
+    },
+    "henceforth": {
+      "mnemonic": "hence+forth"
+    },
+    "fret": {
+      "mnemonic": "fr+et=恼"
+    },
+    "filth": {
+      "mnemonic": "f+ilth=秽"
+    },
+    "cute": {
+      "mnemonic": "c+ute=乖"
+    },
+    "momentary": {
+      "mnemonic": "moment+ary"
+    },
+    "hydraulic": {
+      "mnemonic": "hydr+aul+ic"
+    },
+    "requisite": {
+      "mnemonic": "requ+is+ite"
+    },
+    "idealism": {
+      "mnemonic": "ideal+ism"
+    },
+    "assassinate": {
+      "mnemonic": "assassin+ate"
+    },
+    "whisker": {
+      "mnemonic": "wh+isk+er"
+    },
+    "prune": {
+      "mnemonic": "pr+un+e=剪"
+    },
+    "ordinarily": {
+      "mnemonic": "ordinar+ily"
+    },
+    "deviate": {
+      "mnemonic": "de+vi+ate=离"
+    },
+    "outlaw": {
+      "mnemonic": "out+law=犯"
+    },
+    "closet": {
+      "mnemonic": "clos+et=橱"
+    },
+    "atlas": {
+      "mnemonic": "at+las=图"
+    },
+    "duplication": {
+      "mnemonic": "duplic+ation"
+    },
     "visualize": {},
-    "pineapple": {},
-    "pickle": {},
-    "certify": {},
-    "watery": {},
-    "sweetness": {},
+    "pineapple": {
+      "mnemonic": "pine+apple=凤梨"
+    },
+    "pickle": {
+      "mnemonic": "p+ickle=泡"
+    },
+    "certify": {
+      "mnemonic": "cert+ify=证"
+    },
+    "watery": {
+      "mnemonic": "w+at+er+ y"
+    },
+    "sweetness": {
+      "mnemonic": "sweet+ness"
+    },
     "refund": {},
-    "milky": {},
-    "repeal": {},
-    "grope": {},
-    "flannel": {},
-    "blunder": {},
-    "tyrant": {},
-    "assertive": {},
-    "streamline": {},
-    "wring": {},
-    "grassy": {},
-    "torment": {},
-    "microscopic": {},
+    "milky": {
+      "mnemonic": "milk+ y=乳"
+    },
+    "repeal": {
+      "mnemonic": "re+pe+al=废"
+    },
+    "grope": {
+      "mnemonic": "gr+ope=摸"
+    },
+    "flannel": {
+      "mnemonic": "fl+annel=绒"
+    },
+    "blunder": {
+      "mnemonic": "bl+under=错"
+    },
+    "tyrant": {
+      "mnemonic": "tyr+ant=暴"
+    },
+    "assertive": {
+      "mnemonic": "assert+ive"
+    },
+    "streamline": {
+      "mnemonic": "stream+line"
+    },
+    "wring": {
+      "mnemonic": "wr+ing=拧"
+    },
+    "grassy": {
+      "mnemonic": "grass+ y"
+    },
+    "torment": {
+      "mnemonic": "tor+ment=苦"
+    },
+    "microscopic": {
+      "mnemonic": "micro+scop+ic"
+    },
     "luminous": {},
-    "bamboo": {},
-    "inaugurate": {},
-    "blacksmith": {},
-    "bazaar": {},
-    "leopard": {},
-    "ginger": {},
-    "peck": {},
-    "diverge": {},
-    "mixer": {},
-    "handout": {},
-    "fragrant": {},
-    "inlet": {},
-    "errand": {},
-    "harp": {},
-    "legislator": {},
-    "diligence": {},
-    "tickle": {},
-    "exclamation": {},
-    "experimentally": {},
-    "irrigation": {},
-    "humidity": {},
-    "combustion": {},
-    "sneer": {},
-    "gramophone": {},
-    "contestant": {},
-    "deport": {},
-    "saturation": {},
-    "femininity": {},
-    "serpent": {},
-    "assimilation": {},
-    "refinery": {},
+    "bamboo": {
+      "mnemonic": "b+amboo=竹"
+    },
+    "inaugurate": {
+      "mnemonic": "in+augur+ate=职"
+    },
+    "blacksmith": {
+      "mnemonic": "black+smith=匠"
+    },
+    "bazaar": {
+      "mnemonic": "b+azaar=市"
+    },
+    "leopard": {
+      "mnemonic": "le+opard=豹"
+    },
+    "ginger": {
+      "mnemonic": "g+inger=姜"
+    },
+    "peck": {
+      "mnemonic": "p+eck=啄"
+    },
+    "diverge": {
+      "mnemonic": "di+verge=岔"
+    },
+    "mixer": {
+      "mnemonic": "mix+er"
+    },
+    "handout": {
+      "mnemonic": "hand+out=舍"
+    },
+    "fragrant": {
+      "mnemonic": "fragr+ant=香"
+    },
+    "inlet": {
+      "mnemonic": "in+let=湾"
+    },
+    "errand": {
+      "mnemonic": "e+rr+and=差"
+    },
+    "harp": {
+      "mnemonic": "h+arp=琴"
+    },
+    "legislator": {
+      "mnemonic": "legisl+ator"
+    },
+    "diligence": {
+      "mnemonic": "dilig+ence=勤"
+    },
+    "tickle": {
+      "mnemonic": "t+ickle=挠"
+    },
+    "exclamation": {
+      "mnemonic": "exclama+tion"
+    },
+    "experimentally": {
+      "mnemonic": "experiment+ally"
+    },
+    "irrigation": {
+      "mnemonic": "irrig+ation"
+    },
+    "humidity": {
+      "mnemonic": "humid+ity"
+    },
+    "combustion": {
+      "mnemonic": "com+bus+tion=燃"
+    },
+    "sneer": {
+      "mnemonic": "sn+eer=嘲"
+    },
+    "gramophone": {
+      "mnemonic": "gram+o+phone"
+    },
+    "contestant": {
+      "mnemonic": "contest+ant"
+    },
+    "deport": {
+      "mnemonic": "de+port=逐"
+    },
+    "saturation": {
+      "mnemonic": "satur+ation"
+    },
+    "femininity": {
+      "mnemonic": "feminin+ity"
+    },
+    "serpent": {
+      "mnemonic": "s+erp+ent=蛇"
+    },
+    "assimilation": {
+      "mnemonic": "assimila+tion"
+    },
+    "refinery": {
+      "mnemonic": "refin+ery"
+    },
     "eclipse": {},
-    "astronomical": {},
-    "shipbuilding": {},
-    "queer": {},
-    "wharf": {},
-    "clatter": {},
-    "frock": {},
-    "botanical": {},
-    "softness": {},
-    "symposium": {},
-    "mobilize": {},
-    "shrill": {},
-    "stabilize": {},
-    "consul": {},
-    "jupiter": {},
-    "propagation": {}
+    "astronomical": {
+      "mnemonic": "astronom+ical"
+    },
+    "shipbuilding": {
+      "mnemonic": "ship+building"
+    },
+    "queer": {
+      "mnemonic": "qu+eer=怪"
+    },
+    "wharf": {
+      "mnemonic": "wh+arf=头"
+    },
+    "clatter": {
+      "mnemonic": "cl+atter=得"
+    },
+    "frock": {
+      "mnemonic": "fr+ock=裙"
+    },
+    "botanical": {
+      "mnemonic": "botan+ical"
+    },
+    "softness": {
+      "mnemonic": "soft+ness"
+    },
+    "symposium": {
+      "mnemonic": "sym+pos+ium"
+    },
+    "mobilize": {
+      "mnemonic": "mobil+ize=动"
+    },
+    "shrill": {
+      "mnemonic": "sh+rill=尖"
+    },
+    "stabilize": {
+      "mnemonic": "stab+il+ize"
+    },
+    "consul": {
+      "mnemonic": "c+onsul=领"
+    },
+    "jupiter": {
+      "mnemonic": "J+upiter"
+    },
+    "propagation": {
+      "mnemonic": "propag+ation"
+    }
   }
 }

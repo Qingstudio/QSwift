@@ -4,105 +4,293 @@
   "deckId": "cet4_core",
   "batch": 24,
   "words": {
-    "outer": {},
-    "machinery": {},
-    "petrol": {},
-    "organ": {},
-    "illegal": {},
-    "carriage": {},
-    "confront": {},
-    "anticipate": {},
-    "nowhere": {},
-    "attraction": {},
-    "frequent": {},
-    "eliminate": {},
+    "outer": {
+      "mnemonic": "out外+er"
+    },
+    "machinery": {
+      "mnemonic": "machin+ery=械"
+    },
+    "petrol": {
+      "mnemonic": "petr+ol=油"
+    },
+    "organ": {
+      "mnemonic": "organ=器官"
+    },
+    "illegal": {
+      "mnemonic": "il+legal=非法"
+    },
+    "carriage": {
+      "mnemonic": "carri+age=车厢"
+    },
+    "confront": {
+      "mnemonic": "con+front迎面"
+    },
+    "anticipate": {
+      "mnemonic": "anti先+cipate拿=预料"
+    },
+    "nowhere": {
+      "mnemonic": "no+where=无处"
+    },
+    "attraction": {
+      "mnemonic": "attract引+ion"
+    },
+    "frequent": {
+      "mnemonic": "frequ屡+ent"
+    },
+    "eliminate": {
+      "mnemonic": "e+limin踢出门槛=消除"
+    },
     "destruction": {},
-    "garage": {},
-    "depression": {},
-    "planet": {},
-    "suspend": {},
-    "undoubtedly": {},
-    "wrap": {},
-    "slope": {},
-    "ally": {},
-    "australian": {},
+    "garage": {
+      "mnemonic": "gar+age=车库"
+    },
+    "depression": {
+      "mnemonic": "de+press压低+ion"
+    },
+    "planet": {
+      "mnemonic": "planet行星"
+    },
+    "suspend": {
+      "mnemonic": "sus+pens挂=悬"
+    },
+    "undoubtedly": {
+      "mnemonic": "undoubt+edly"
+    },
+    "wrap": {
+      "mnemonic": "wrap裹包"
+    },
+    "slope": {
+      "mnemonic": "slop+e=斜"
+    },
+    "ally": {
+      "mnemonic": "al+ly=结盟"
+    },
+    "australian": {
+      "mnemonic": "Australia澳+an"
+    },
     "flexible": {},
-    "compose": {},
-    "conversion": {},
-    "silk": {},
-    "collective": {},
-    "commander": {},
-    "rat": {},
+    "compose": {
+      "mnemonic": "com+pose合成"
+    },
+    "conversion": {
+      "mnemonic": "convers转+ion"
+    },
+    "silk": {
+      "mnemonic": "silk=丝"
+    },
+    "collective": {
+      "mnemonic": "collect集+ive"
+    },
+    "commander": {
+      "mnemonic": "command令+er=司令"
+    },
+    "rat": {
+      "mnemonic": "rat=鼠"
+    },
     "native": {},
-    "exposure": {},
-    "chocolate": {},
-    "discount": {},
-    "essay": {},
-    "experimental": {},
-    "innovation": {},
-    "revolutionary": {},
-    "particle": {},
-    "remedy": {},
-    "applicant": {},
-    "emperor": {},
-    "gulf": {},
-    "evaluate": {},
-    "integration": {},
-    "bound": {},
-    "reverse": {},
-    "modest": {},
-    "invitation": {},
-    "generous": {},
-    "fate": {},
-    "trick": {},
-    "excuse": {},
-    "cancel": {},
-    "automatic": {},
-    "ambition": {},
-    "weekly": {},
-    "entertainment": {},
+    "exposure": {
+      "mnemonic": "ex+pos曝+ure"
+    },
+    "chocolate": {
+      "mnemonic": "chocol+ate"
+    },
+    "discount": {
+      "mnemonic": "dis+count不算=折"
+    },
+    "essay": {
+      "mnemonic": "ess+ay=散文"
+    },
+    "experimental": {
+      "mnemonic": "experiment+al"
+    },
+    "innovation": {
+      "mnemonic": "innov新+ation=改革"
+    },
+    "revolutionary": {
+      "mnemonic": "revolution命+ary"
+    },
+    "particle": {
+      "mnemonic": "parti微+cle=粒"
+    },
+    "remedy": {
+      "mnemonic": "re+medy医=治"
+    },
+    "applicant": {
+      "mnemonic": "applic申+ant"
+    },
+    "emperor": {
+      "mnemonic": "emper+or=帝"
+    },
+    "gulf": {
+      "mnemonic": "gu+lf=湾"
+    },
+    "evaluate": {
+      "mnemonic": "e+valu值+ate=评"
+    },
+    "integration": {
+      "mnemonic": "integr全+ation=综合"
+    },
+    "bound": {
+      "mnemonic": "b+ound=束"
+    },
+    "reverse": {
+      "mnemonic": "re+verse转回=反向"
+    },
+    "modest": {
+      "mnemonic": "mod度+est=有节制"
+    },
+    "invitation": {
+      "mnemonic": "invit请+ation"
+    },
+    "generous": {
+      "mnemonic": "gener生+ous=慷慨"
+    },
+    "fate": {
+      "mnemonic": "fate=天命"
+    },
+    "trick": {
+      "mnemonic": "trick诡=窍门"
+    },
+    "excuse": {
+      "mnemonic": "ex+cuse外由=原谅"
+    },
+    "cancel": {
+      "mnemonic": "cancell划掉=取消"
+    },
+    "automatic": {
+      "mnemonic": "automat自+ic"
+    },
+    "ambition": {
+      "mnemonic": "ambi两边+ition=抱负"
+    },
+    "weekly": {
+      "mnemonic": "week周+ly"
+    },
+    "entertainment": {
+      "mnemonic": "entertain乐+ment=文娱"
+    },
     "logical": {},
-    "harm": {},
-    "electrical": {},
-    "barely": {},
+    "harm": {
+      "mnemonic": "harm伤"
+    },
+    "electrical": {
+      "mnemonic": "electr电+ical"
+    },
+    "barely": {
+      "mnemonic": "bare赤+ly=仅仅"
+    },
     "logic": {},
-    "inspection": {},
-    "flame": {},
-    "bare": {},
-    "crash": {},
-    "gross": {},
-    "accordingly": {},
-    "resort": {},
-    "intense": {},
-    "convince": {},
-    "inspire": {},
-    "shade": {},
-    "loud": {},
-    "disposal": {},
-    "calculation": {},
+    "inspection": {
+      "mnemonic": "inspect查+ion"
+    },
+    "flame": {
+      "mnemonic": "flam火+e"
+    },
+    "bare": {
+      "mnemonic": "bare=赤裸"
+    },
+    "crash": {
+      "mnemonic": "crash撞=坠毁"
+    },
+    "gross": {
+      "mnemonic": "gross=总"
+    },
+    "accordingly": {
+      "mnemonic": "accord+ingly=因此"
+    },
+    "resort": {
+      "mnemonic": "re+sort再去=求助"
+    },
+    "intense": {
+      "mnemonic": "in+tens紧=强烈"
+    },
+    "convince": {
+      "mnemonic": "con+vinc服=确信"
+    },
+    "inspire": {
+      "mnemonic": "in+spire吹气=鼓舞"
+    },
+    "shade": {
+      "mnemonic": "shade荫=阴凉"
+    },
+    "loud": {
+      "mnemonic": "loud=响"
+    },
+    "disposal": {
+      "mnemonic": "dispos+al=处理"
+    },
+    "calculation": {
+      "mnemonic": "calculat+ion"
+    },
     "dare": {},
-    "valid": {},
-    "mineral": {},
-    "fibre": {},
-    "mayor": {},
-    "suspicion": {},
-    "prompt": {},
-    "inadequate": {},
-    "humour": {},
-    "devise": {},
-    "prominent": {},
-    "cotton": {},
-    "condemn": {},
-    "swear": {},
-    "stranger": {},
-    "grain": {},
-    "declaration": {},
-    "pop": {},
-    "pile": {},
-    "identification": {},
-    "rub": {},
-    "historic": {},
-    "spiritual": {},
-    "correspond": {}
+    "valid": {
+      "mnemonic": "val值+id=有效"
+    },
+    "mineral": {
+      "mnemonic": "miner矿+al"
+    },
+    "fibre": {
+      "mnemonic": "f+ibr+e=纤"
+    },
+    "mayor": {
+      "mnemonic": "mayor=市长"
+    },
+    "suspicion": {
+      "mnemonic": "suspec疑+ion"
+    },
+    "prompt": {
+      "mnemonic": "prom+pt敏捷=敦促"
+    },
+    "inadequate": {
+      "mnemonic": "in+adequat"
+    },
+    "humour": {
+      "mnemonic": "h+um+our"
+    },
+    "devise": {
+      "mnemonic": "de+vis+e=设计"
+    },
+    "prominent": {
+      "mnemonic": "promin突+ent=杰出"
+    },
+    "cotton": {
+      "mnemonic": "cott+on=棉"
+    },
+    "condemn": {
+      "mnemonic": "con+demn咒=谴责"
+    },
+    "swear": {
+      "mnemonic": "swe+ar=宣誓"
+    },
+    "stranger": {
+      "mnemonic": "strang陌生+er"
+    },
+    "grain": {
+      "mnemonic": "grain=谷"
+    },
+    "declaration": {
+      "mnemonic": "declar+ation=宣告"
+    },
+    "pop": {
+      "mnemonic": "pop蹦出=流行"
+    },
+    "pile": {
+      "mnemonic": "pile堆"
+    },
+    "identification": {
+      "mnemonic": "identif+ication=鉴定"
+    },
+    "rub": {
+      "mnemonic": "rub擦"
+    },
+    "historic": {
+      "mnemonic": "histor史+ic=著名"
+    },
+    "spiritual": {
+      "mnemonic": "spirit灵+ual"
+    },
+    "correspond": {
+      "mnemonic": "cor+respond=相当"
+    }
   }
 }

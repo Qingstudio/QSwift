@@ -1,0 +1,23 @@
+{
+  "it": {
+    "fullMeanings": [
+      { "pos": "pron.", "glosses": ["它"] }
+    ]
+  },
+  "a": {
+    "fullMeanings": [
+      { "pos": "art.", "glosses": ["一个", "每一"] }
+    ]
+  },
+  "be": {
+    "fullMeanings": [
+      { "pos": "v.", "glosses": ["是", "在", "表示"] },
+      { "pos": "aux.", "glosses": ["已经"] }
+    ]
+  },
+  "i": {
+    "fullMeanings": [
+      { "pos": "pron.", "glosses": ["我"] }
+    ]
+  }
+}

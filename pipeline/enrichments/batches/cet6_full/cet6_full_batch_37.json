@@ -4,105 +4,301 @@
   "deckId": "cet6_full",
   "batch": 37,
   "words": {
-    "thanksgiving": {},
-    "fabrication": {},
-    "fabricate": {},
-    "allergic": {},
-    "melancholy": {},
-    "inanimate": {},
-    "firmness": {},
-    "segregate": {},
-    "gangster": {},
-    "affiliate": {},
-    "scary": {},
-    "senseless": {},
-    "everlasting": {},
-    "trademark": {},
-    "spite": {},
+    "thanksgiving": {
+      "mnemonic": "thanks+giving"
+    },
+    "fabrication": {
+      "mnemonic": "fabric+ation"
+    },
+    "fabricate": {
+      "mnemonic": "fabr+icate=造"
+    },
+    "allergic": {
+      "mnemonic": "aller+g+ic"
+    },
+    "melancholy": {
+      "mnemonic": "melan+chol+ y"
+    },
+    "inanimate": {
+      "mnemonic": "in+anim+ate"
+    },
+    "firmness": {
+      "mnemonic": "firm+ness"
+    },
+    "segregate": {
+      "mnemonic": "segreg+ate=隔"
+    },
+    "gangster": {
+      "mnemonic": "g+ang+ster=匪"
+    },
+    "affiliate": {
+      "mnemonic": "af+fil+iate=附"
+    },
+    "scary": {
+      "mnemonic": "sc+ar+ y"
+    },
+    "senseless": {
+      "mnemonic": "sense+less"
+    },
+    "everlasting": {
+      "mnemonic": "ever+lasting"
+    },
+    "trademark": {
+      "mnemonic": "trade+mark=牌"
+    },
+    "spite": {
+      "mnemonic": "sp+ite=怨"
+    },
     "oppress": {},
-    "stiffness": {},
-    "ranch": {},
-    "barricade": {},
-    "gorilla": {},
-    "tar": {},
-    "mute": {},
-    "reproach": {},
-    "sullen": {},
-    "erroneous": {},
-    "hindrance": {},
-    "fowl": {},
-    "barometer": {},
-    "stairway": {},
-    "hike": {},
-    "edible": {},
-    "coward": {},
-    "wag": {},
-    "subdivide": {},
-    "intelligible": {},
-    "crystallize": {},
-    "stuffy": {},
-    "southwards": {},
-    "nap": {},
-    "longevity": {},
-    "enviable": {},
-    "chronically": {},
-    "proficiency": {},
-    "mismanagement": {},
-    "projector": {},
-    "cosmos": {},
-    "materialize": {},
-    "gust": {},
-    "gnaw": {},
-    "piston": {},
-    "bandit": {},
-    "regenerate": {},
-    "opium": {},
-    "alphabetical": {},
-    "idleness": {},
-    "scarcity": {},
-    "incense": {},
-    "frightful": {},
-    "scoff": {},
-    "publicize": {},
-    "inferiority": {},
-    "epoch": {},
-    "lawsuit": {},
-    "appreciable": {},
-    "beverage": {},
-    "impulsive": {},
+    "stiffness": {
+      "mnemonic": "stiff+ness"
+    },
+    "ranch": {
+      "mnemonic": "r+anch=场"
+    },
+    "barricade": {
+      "mnemonic": "b+ar+ric+ade"
+    },
+    "gorilla": {
+      "mnemonic": "g+orilla=猩"
+    },
+    "tar": {
+      "mnemonic": "t+ar=柏"
+    },
+    "mute": {
+      "mnemonic": "m+ut+e=默"
+    },
+    "reproach": {
+      "mnemonic": "re+proach=责"
+    },
+    "sullen": {
+      "mnemonic": "s+ull+en"
+    },
+    "erroneous": {
+      "mnemonic": "erro+ne+ous"
+    },
+    "hindrance": {
+      "mnemonic": "hindr+ance"
+    },
+    "fowl": {
+      "mnemonic": "f+owl=禽"
+    },
+    "barometer": {
+      "mnemonic": "baro+meter=计"
+    },
+    "stairway": {
+      "mnemonic": "stair+way"
+    },
+    "hike": {
+      "mnemonic": "h+ike=行"
+    },
+    "edible": {
+      "mnemonic": "ed+ible=食"
+    },
+    "coward": {
+      "mnemonic": "c+oward=懦"
+    },
+    "wag": {
+      "mnemonic": "w+ag=摇"
+    },
+    "subdivide": {
+      "mnemonic": "sub+divide"
+    },
+    "intelligible": {
+      "mnemonic": "intellig+ible"
+    },
+    "crystallize": {
+      "mnemonic": "crystal+lize"
+    },
+    "stuffy": {
+      "mnemonic": "st+uff+ y"
+    },
+    "southwards": {
+      "mnemonic": "south+wards"
+    },
+    "nap": {
+      "mnemonic": "n+ap=盹"
+    },
+    "longevity": {
+      "mnemonic": "long+ev+ity=寿"
+    },
+    "enviable": {
+      "mnemonic": "envi+able"
+    },
+    "chronically": {
+      "mnemonic": "chronic+ally"
+    },
+    "proficiency": {
+      "mnemonic": "pro+fic+iency"
+    },
+    "mismanagement": {
+      "mnemonic": "mis+manage+ment"
+    },
+    "projector": {
+      "mnemonic": "pro+ject+or"
+    },
+    "cosmos": {
+      "mnemonic": "c+osmos=宇"
+    },
+    "materialize": {
+      "mnemonic": "material+ize"
+    },
+    "gust": {
+      "mnemonic": "g+ust=阵"
+    },
+    "gnaw": {
+      "mnemonic": "gn+aw=啃"
+    },
+    "piston": {
+      "mnemonic": "p+iston=塞"
+    },
+    "bandit": {
+      "mnemonic": "b+and+it=匪"
+    },
+    "regenerate": {
+      "mnemonic": "re+gener+ate"
+    },
+    "opium": {
+      "mnemonic": "o+pium=片"
+    },
+    "alphabetical": {
+      "mnemonic": "alphabet+ical"
+    },
+    "idleness": {
+      "mnemonic": "idle+ness"
+    },
+    "scarcity": {
+      "mnemonic": "scarce+ity=缺"
+    },
+    "incense": {
+      "mnemonic": "in+cens+e=香"
+    },
+    "frightful": {
+      "mnemonic": "fright+ful"
+    },
+    "scoff": {
+      "mnemonic": "sc+off=嘲"
+    },
+    "publicize": {
+      "mnemonic": "public+ize"
+    },
+    "inferiority": {
+      "mnemonic": "inferior+ity"
+    },
+    "epoch": {
+      "mnemonic": "e+poch=代"
+    },
+    "lawsuit": {
+      "mnemonic": "law+suit=诉"
+    },
+    "appreciable": {
+      "mnemonic": "appreci+able"
+    },
+    "beverage": {
+      "mnemonic": "bev+er+age=饮"
+    },
+    "impulsive": {
+      "mnemonic": "impuls+ive"
+    },
     "proverb": {},
-    "modernize": {},
-    "decode": {},
-    "successively": {},
-    "panther": {},
-    "hustle": {},
-    "oar": {},
-    "jeopardize": {},
-    "scorch": {},
-    "brood": {},
-    "abbreviation": {},
-    "utopian": {},
-    "minibus": {},
-    "sieve": {},
-    "sightseeing": {},
-    "rustle": {},
-    "ideologically": {},
-    "propeller": {},
-    "axle": {},
-    "kernel": {},
-    "abnormally": {},
-    "sanitation": {},
-    "equator": {},
-    "meditate": {},
-    "hush": {},
-    "tulip": {},
-    "magnetism": {},
-    "incompatibility": {},
-    "impurity": {},
-    "untreated": {},
-    "subconscious": {},
-    "pantry": {},
-    "derivation": {},
-    "modulate": {}
+    "modernize": {
+      "mnemonic": "modern+ize"
+    },
+    "decode": {
+      "mnemonic": "de+code=解"
+    },
+    "successively": {
+      "mnemonic": "success+ively"
+    },
+    "panther": {
+      "mnemonic": "p+anth+er"
+    },
+    "hustle": {
+      "mnemonic": "h+ust+le"
+    },
+    "oar": {
+      "mnemonic": "o+ar=桨"
+    },
+    "jeopardize": {
+      "mnemonic": "jeop+ard+ize=危"
+    },
+    "scorch": {
+      "mnemonic": "sc+orch=焦"
+    },
+    "brood": {
+      "mnemonic": "br+ood=窝"
+    },
+    "abbreviation": {
+      "mnemonic": "abbrev+iation"
+    },
+    "utopian": {
+      "mnemonic": "utop+ian=想"
+    },
+    "minibus": {
+      "mnemonic": "mini+bus"
+    },
+    "sieve": {
+      "mnemonic": "s+ieve=筛"
+    },
+    "sightseeing": {
+      "mnemonic": "sight+seeing"
+    },
+    "rustle": {
+      "mnemonic": "r+ustle=沙"
+    },
+    "ideologically": {
+      "mnemonic": "ideolog+ically"
+    },
+    "propeller": {
+      "mnemonic": "propell+er=桨"
+    },
+    "axle": {
+      "mnemonic": "a+xle=轴"
+    },
+    "kernel": {
+      "mnemonic": "k+ernel=核"
+    },
+    "abnormally": {
+      "mnemonic": "ab+normal+ly"
+    },
+    "sanitation": {
+      "mnemonic": "sanit+ation"
+    },
+    "equator": {
+      "mnemonic": "equ+ator=赤"
+    },
+    "meditate": {
+      "mnemonic": "med+it+ate=思"
+    },
+    "hush": {
+      "mnemonic": "h+ush=静"
+    },
+    "tulip": {
+      "mnemonic": "t+ulip=香"
+    },
+    "magnetism": {
+      "mnemonic": "magnet+ism"
+    },
+    "incompatibility": {
+      "mnemonic": "in+compat+ibility"
+    },
+    "impurity": {
+      "mnemonic": "im+purity"
+    },
+    "untreated": {
+      "mnemonic": "un+treat+ed"
+    },
+    "subconscious": {
+      "mnemonic": "sub+conscious"
+    },
+    "pantry": {
+      "mnemonic": "p+antr+ y=柜"
+    },
+    "derivation": {
+      "mnemonic": "deriv+ation"
+    },
+    "modulate": {
+      "mnemonic": "mod+ulate=调"
+    }
   }
 }

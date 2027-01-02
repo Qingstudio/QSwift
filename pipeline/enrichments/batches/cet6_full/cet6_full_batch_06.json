@@ -4,105 +4,291 @@
   "deckId": "cet6_full",
   "batch": 6,
   "words": {
-    "ancient": {},
-    "observation": {},
-    "creation": {},
+    "ancient": {
+      "mnemonic": "anci古+ent"
+    },
+    "observation": {
+      "mnemonic": "observ察+ation"
+    },
+    "creation": {
+      "mnemonic": "creat造+ion"
+    },
     "capable": {},
-    "attach": {},
-    "typical": {},
-    "grand": {},
-    "atmosphere": {},
-    "mass": {},
-    "panel": {},
-    "brief": {},
-    "distinction": {},
-    "mechanism": {},
-    "external": {},
-    "clause": {},
-    "defendant": {},
-    "explore": {},
-    "welfare": {},
-    "ticket": {},
-    "nose": {},
-    "steal": {},
-    "accuse": {},
-    "tank": {},
-    "origin": {},
-    "negotiation": {},
-    "accompany": {},
-    "liability": {},
-    "warning": {},
+    "attach": {
+      "mnemonic": "at+tach拴上=系"
+    },
+    "typical": {
+      "mnemonic": "typ+ical=典型"
+    },
+    "grand": {
+      "mnemonic": "grand=宏伟"
+    },
+    "atmosphere": {
+      "mnemonic": "atmo气+sphere球=大气"
+    },
+    "mass": {
+      "mnemonic": "mass团=大量"
+    },
+    "panel": {
+      "mnemonic": "pan板+el=专门小组"
+    },
+    "brief": {
+      "mnemonic": "brief短=简短"
+    },
+    "distinction": {
+      "mnemonic": "distinct别+ion"
+    },
+    "mechanism": {
+      "mnemonic": "mechan机+ism=机能"
+    },
+    "external": {
+      "mnemonic": "extern外+al"
+    },
+    "clause": {
+      "mnemonic": "claus+e=条"
+    },
+    "defendant": {
+      "mnemonic": "defend辩+ant=被告"
+    },
+    "explore": {
+      "mnemonic": "ex+plor喊探=探险"
+    },
+    "welfare": {
+      "mnemonic": "wel好+fare=福利"
+    },
+    "ticket": {
+      "mnemonic": "tick签+et=票"
+    },
+    "nose": {
+      "mnemonic": "nose=鼻"
+    },
+    "steal": {
+      "mnemonic": "steal溜=偷"
+    },
+    "accuse": {
+      "mnemonic": "ac+cuse指责"
+    },
+    "tank": {
+      "mnemonic": "tank罐=水箱"
+    },
+    "origin": {
+      "mnemonic": "orig起+in=由来"
+    },
+    "negotiation": {
+      "mnemonic": "negoti谈+ation"
+    },
+    "accompany": {
+      "mnemonic": "ac+company随行=陪同"
+    },
+    "liability": {
+      "mnemonic": "liable责+ity"
+    },
+    "warning": {
+      "mnemonic": "warn警+ing"
+    },
     "minor": {},
-    "constant": {},
-    "ideal": {},
-    "focus": {},
-    "expense": {},
-    "withdraw": {},
-    "vision": {},
-    "severe": {},
-    "hurt": {},
-    "fuel": {},
-    "vast": {},
-    "champion": {},
-    "exclude": {},
-    "academic": {},
-    "cancer": {},
-    "christ": {},
+    "constant": {
+      "mnemonic": "const立稳+ant=持续"
+    },
+    "ideal": {
+      "mnemonic": "idea+l=理想"
+    },
+    "focus": {
+      "mnemonic": "focus焦点聚"
+    },
+    "expense": {
+      "mnemonic": "ex+pense花出去"
+    },
+    "withdraw": {
+      "mnemonic": "with+draw拉回"
+    },
+    "vision": {
+      "mnemonic": "vis看+ion=视力"
+    },
+    "severe": {
+      "mnemonic": "sever严+e"
+    },
+    "hurt": {
+      "mnemonic": "hurt伤=痛心"
+    },
+    "fuel": {
+      "mnemonic": "fuel=燃料"
+    },
+    "vast": {
+      "mnemonic": "vast=巨"
+    },
+    "champion": {
+      "mnemonic": "champ斗士+ion=冠军"
+    },
+    "exclude": {
+      "mnemonic": "ex+clude关外=排除"
+    },
+    "academic": {
+      "mnemonic": "academ学园+ic"
+    },
+    "cancer": {
+      "mnemonic": "cancer蟹状=癌"
+    },
+    "christ": {
+      "mnemonic": "Chr+ist"
+    },
     "convention": {},
-    "trend": {},
-    "switch": {},
-    "outcome": {},
-    "justify": {},
-    "signal": {},
-    "diet": {},
-    "comparison": {},
-    "notion": {},
+    "trend": {
+      "mnemonic": "trend伸=倾向"
+    },
+    "switch": {
+      "mnemonic": "swi分+itch=转换"
+    },
+    "outcome": {
+      "mnemonic": "out+come出来=结果"
+    },
+    "justify": {
+      "mnemonic": "just正+ify=证正当"
+    },
+    "signal": {
+      "mnemonic": "sign号+al=示意"
+    },
+    "diet": {
+      "mnemonic": "diet=饮食"
+    },
+    "comparison": {
+      "mnemonic": "compar比+ison"
+    },
+    "notion": {
+      "mnemonic": "not知+ion=概念"
+    },
     "expectation": {},
-    "pursue": {},
-    "achievement": {},
-    "democracy": {},
-    "corporate": {},
-    "gap": {},
-    "occupy": {},
-    "permanent": {},
-    "complaint": {},
-    "plastic": {},
-    "column": {},
-    "territory": {},
-    "independence": {},
-    "crucial": {},
-    "negative": {},
-    "manufacturer": {},
-    "breakfast": {},
+    "pursue": {
+      "mnemonic": "pur+sue追"
+    },
+    "achievement": {
+      "mnemonic": "achiev成+ment"
+    },
+    "democracy": {
+      "mnemonic": "demo民+cracy治=民主"
+    },
+    "corporate": {
+      "mnemonic": "corpor团+ate=法人"
+    },
+    "gap": {
+      "mnemonic": "gap缝=差距"
+    },
+    "occupy": {
+      "mnemonic": "oc+cupy占据"
+    },
+    "permanent": {
+      "mnemonic": "per+man留+ent=持久"
+    },
+    "complaint": {
+      "mnemonic": "complain诉→complaint"
+    },
+    "plastic": {
+      "mnemonic": "plast塑+ic=可塑"
+    },
+    "column": {
+      "mnemonic": "colu柱+mn=专栏"
+    },
+    "territory": {
+      "mnemonic": "terr地+itory=领土"
+    },
+    "independence": {
+      "mnemonic": "in+depend+ence=独立"
+    },
+    "crucial": {
+      "mnemonic": "cruc十架+ial=关键"
+    },
+    "negative": {
+      "mnemonic": "neg否+ative"
+    },
+    "manufacturer": {
+      "mnemonic": "manufactur造+er"
+    },
+    "breakfast": {
+      "mnemonic": "break断+fast斋=早饭"
+    },
     "tenant": {},
-    "inflation": {},
-    "fundamental": {},
-    "complain": {},
-    "virtually": {},
-    "massive": {},
-    "engage": {},
-    "quote": {},
-    "dominate": {},
-    "blame": {},
-    "exception": {},
-    "accommodation": {},
-    "resident": {},
-    "abandon": {},
+    "inflation": {
+      "mnemonic": "inflat胀+ion"
+    },
+    "fundamental": {
+      "mnemonic": "fund本+ament+al"
+    },
+    "complain": {
+      "mnemonic": "com+plain拍胸诉苦"
+    },
+    "virtually": {
+      "mnemonic": "virtual实+ly=几乎"
+    },
+    "massive": {
+      "mnemonic": "mass大+ive=巨大"
+    },
+    "engage": {
+      "mnemonic": "en+gage约上=从事"
+    },
+    "quote": {
+      "mnemonic": "quot取+e=引用"
+    },
+    "dominate": {
+      "mnemonic": "domin主+ate=占首"
+    },
+    "blame": {
+      "mnemonic": "blame责怪"
+    },
+    "exception": {
+      "mnemonic": "except外+ion"
+    },
+    "accommodation": {
+      "mnemonic": "accomm+od+ation=食宿"
+    },
+    "resident": {
+      "mnemonic": "resid住+ent=居民"
+    },
+    "abandon": {
+      "mnemonic": "a+bandon交出去=放弃"
+    },
     "construct": {},
-    "criminal": {},
-    "transaction": {},
-    "contemporary": {},
-    "database": {},
-    "fault": {},
-    "quantity": {},
-    "emergency": {},
-    "mirror": {},
-    "unique": {},
-    "tension": {},
-    "stress": {},
-    "interpret": {},
-    "incorporate": {},
-    "assistance": {},
+    "criminal": {
+      "mnemonic": "crimin罪+al=犯人"
+    },
+    "transaction": {
+      "mnemonic": "trans+action=业务"
+    },
+    "contemporary": {
+      "mnemonic": "con+tempor同代+ary"
+    },
+    "database": {
+      "mnemonic": "data+base=库"
+    },
+    "fault": {
+      "mnemonic": "fault缺"
+    },
+    "quantity": {
+      "mnemonic": "quant量+ity"
+    },
+    "emergency": {
+      "mnemonic": "emerg冒出+ency=急情"
+    },
+    "mirror": {
+      "mnemonic": "mirr看+or=镜"
+    },
+    "unique": {
+      "mnemonic": "uni一+que=唯一"
+    },
+    "tension": {
+      "mnemonic": "tens拉紧+ion"
+    },
+    "stress": {
+      "mnemonic": "stress压=强调"
+    },
+    "interpret": {
+      "mnemonic": "inter+pret说中间=释"
+    },
+    "incorporate": {
+      "mnemonic": "in+corpor体+ate=并入"
+    },
+    "assistance": {
+      "mnemonic": "assist助+ance"
+    },
     "dismiss": {}
   }
 }

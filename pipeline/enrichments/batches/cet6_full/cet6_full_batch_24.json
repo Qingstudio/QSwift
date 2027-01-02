@@ -4,105 +4,297 @@
   "deckId": "cet6_full",
   "batch": 24,
   "words": {
-    "strap": {},
-    "moan": {},
-    "marsh": {},
-    "trait": {},
-    "reconciliation": {},
-    "abnormal": {},
-    "culminate": {},
-    "paradox": {},
-    "prototype": {},
-    "feminine": {},
-    "excursion": {},
-    "cloak": {},
-    "damn": {},
-    "discriminate": {},
-    "upright": {},
-    "pearl": {},
-    "submarine": {},
-    "sideways": {},
-    "athlete": {},
-    "pal": {},
-    "honorary": {},
-    "consequent": {},
-    "bead": {},
-    "entrepreneur": {},
-    "shove": {},
-    "stove": {},
-    "arc": {},
-    "cape": {},
-    "enclosure": {},
-    "pest": {},
-    "vine": {},
-    "splash": {},
-    "suitcase": {},
-    "nil": {},
-    "prohibition": {},
-    "arctic": {},
-    "coupon": {},
-    "chill": {},
-    "analytical": {},
-    "jealousy": {},
-    "retention": {},
-    "curse": {},
-    "heater": {},
-    "fireplace": {},
-    "hug": {},
-    "pragmatic": {},
-    "inference": {},
-    "overlap": {},
-    "heave": {},
-    "deviation": {},
-    "tug": {},
-    "radioactive": {},
-    "reef": {},
-    "mediate": {},
-    "symmetry": {},
-    "giggle": {},
-    "garlic": {},
-    "hiss": {},
-    "insurer": {},
-    "correlate": {},
-    "aerospace": {},
-    "verge": {},
-    "beforehand": {},
-    "foul": {},
-    "dubious": {},
-    "drastic": {},
-    "perfection": {},
-    "imaginary": {},
+    "strap": {
+      "mnemonic": "str+ap=带"
+    },
+    "moan": {
+      "mnemonic": "m+oan=吟"
+    },
+    "marsh": {
+      "mnemonic": "m+arsh=沼"
+    },
+    "trait": {
+      "mnemonic": "tr+ait=性"
+    },
+    "reconciliation": {
+      "mnemonic": "reconcili+ation"
+    },
+    "abnormal": {
+      "mnemonic": "ab+normal"
+    },
+    "culminate": {
+      "mnemonic": "culmin顶+ate"
+    },
+    "paradox": {
+      "mnemonic": "para+dox=悖"
+    },
+    "prototype": {
+      "mnemonic": "proto+type=原"
+    },
+    "feminine": {
+      "mnemonic": "femin女+ine"
+    },
+    "excursion": {
+      "mnemonic": "ex+cur+ion=游"
+    },
+    "cloak": {
+      "mnemonic": "cl+oak=篷"
+    },
+    "damn": {
+      "mnemonic": "d+amn=詈"
+    },
+    "discriminate": {
+      "mnemonic": "dis+crimin+ate=别"
+    },
+    "upright": {
+      "mnemonic": "up+right=直"
+    },
+    "pearl": {
+      "mnemonic": "p+earl=珠"
+    },
+    "submarine": {
+      "mnemonic": "sub+marine=水"
+    },
+    "sideways": {
+      "mnemonic": "side+ways=斜"
+    },
+    "athlete": {
+      "mnemonic": "athl赛+ete=运动员"
+    },
+    "pal": {
+      "mnemonic": "p+al=友"
+    },
+    "honorary": {
+      "mnemonic": "honor+ary"
+    },
+    "consequent": {
+      "mnemonic": "consequ+ent"
+    },
+    "bead": {
+      "mnemonic": "b+ead=珠"
+    },
+    "entrepreneur": {
+      "mnemonic": "entre+prend取+eur=企"
+    },
+    "shove": {
+      "mnemonic": "sh+ove=推"
+    },
+    "stove": {
+      "mnemonic": "st+ove=炉"
+    },
+    "arc": {
+      "mnemonic": "ar+c=弧"
+    },
+    "cape": {
+      "mnemonic": "c+ape=披"
+    },
+    "enclosure": {
+      "mnemonic": "enclos+ure=围"
+    },
+    "pest": {
+      "mnemonic": "p+est=虫"
+    },
+    "vine": {
+      "mnemonic": "v+ine=藤"
+    },
+    "splash": {
+      "mnemonic": "spl+ash=溅"
+    },
+    "suitcase": {
+      "mnemonic": "suit+case=箱"
+    },
+    "nil": {
+      "mnemonic": "n+il=零"
+    },
+    "prohibition": {
+      "mnemonic": "prohibit+ion"
+    },
+    "arctic": {
+      "mnemonic": "arct+ic=北"
+    },
+    "coupon": {
+      "mnemonic": "c+oupon=券"
+    },
+    "chill": {
+      "mnemonic": "ch+ill=冷"
+    },
+    "analytical": {
+      "mnemonic": "analytic+al"
+    },
+    "jealousy": {
+      "mnemonic": "jealous+ y"
+    },
+    "retention": {
+      "mnemonic": "retent+ion=留"
+    },
+    "curse": {
+      "mnemonic": "curs+e=咒"
+    },
+    "heater": {
+      "mnemonic": "heat+er"
+    },
+    "fireplace": {
+      "mnemonic": "fire+place=炉"
+    },
+    "hug": {
+      "mnemonic": "h+ug=抱"
+    },
+    "pragmatic": {
+      "mnemonic": "pragm+atic=务"
+    },
+    "inference": {
+      "mnemonic": "infer+ence=推"
+    },
+    "overlap": {
+      "mnemonic": "over+lap=叠"
+    },
+    "heave": {
+      "mnemonic": "h+eave=起"
+    },
+    "deviation": {
+      "mnemonic": "deviat+ion=偏"
+    },
+    "tug": {
+      "mnemonic": "t+ug=拖"
+    },
+    "radioactive": {
+      "mnemonic": "radio+act+ive"
+    },
+    "reef": {
+      "mnemonic": "r+eef=礁"
+    },
+    "mediate": {
+      "mnemonic": "medi中+ate=调"
+    },
+    "symmetry": {
+      "mnemonic": "sym+metry=称"
+    },
+    "giggle": {
+      "mnemonic": "g+iggle=咯"
+    },
+    "garlic": {
+      "mnemonic": "garl+ic=蒜"
+    },
+    "hiss": {
+      "mnemonic": "h+iss=嘶"
+    },
+    "insurer": {
+      "mnemonic": "insur+er"
+    },
+    "correlate": {
+      "mnemonic": "cor+rel+ate"
+    },
+    "aerospace": {
+      "mnemonic": "aero+space=航"
+    },
+    "verge": {
+      "mnemonic": "v+erge=缘"
+    },
+    "beforehand": {
+      "mnemonic": "before+hand"
+    },
+    "foul": {
+      "mnemonic": "f+oul=脏"
+    },
+    "dubious": {
+      "mnemonic": "dub+ious=疑"
+    },
+    "drastic": {
+      "mnemonic": "dr+astic=烈"
+    },
+    "perfection": {
+      "mnemonic": "perfect+ion"
+    },
+    "imaginary": {
+      "mnemonic": "imagin+ary=虚"
+    },
     "subscribe": {},
-    "compliment": {},
+    "compliment": {
+      "mnemonic": "compli+ment=敬"
+    },
     "contradict": {},
-    "robust": {},
-    "injustice": {},
-    "evenly": {},
-    "dismantle": {},
-    "deepen": {},
-    "rotate": {},
-    "pamphlet": {},
-    "scout": {},
-    "cement": {},
-    "broaden": {},
-    "span": {},
-    "prosperous": {},
-    "preferable": {},
-    "inhabit": {},
-    "skip": {},
-    "plough": {},
-    "pathetic": {},
-    "inclination": {},
-    "deceive": {},
-    "wreck": {},
-    "web": {},
+    "robust": {
+      "mnemonic": "r+obust=壮"
+    },
+    "injustice": {
+      "mnemonic": "in+justice"
+    },
+    "evenly": {
+      "mnemonic": "even+ly=平"
+    },
+    "dismantle": {
+      "mnemonic": "dis+mantl+e=拆"
+    },
+    "deepen": {
+      "mnemonic": "deep+en=深"
+    },
+    "rotate": {
+      "mnemonic": "rot转+ate"
+    },
+    "pamphlet": {
+      "mnemonic": "p+amph+let"
+    },
+    "scout": {
+      "mnemonic": "sc+out=侦"
+    },
+    "cement": {
+      "mnemonic": "c+ement=泥"
+    },
+    "broaden": {
+      "mnemonic": "broad+en=阔"
+    },
+    "span": {
+      "mnemonic": "sp+an=跨"
+    },
+    "prosperous": {
+      "mnemonic": "prosp+er+ous=昌"
+    },
+    "preferable": {
+      "mnemonic": "prefer+able"
+    },
+    "inhabit": {
+      "mnemonic": "in+habit=居"
+    },
+    "skip": {
+      "mnemonic": "sk+ip=跳"
+    },
+    "plough": {
+      "mnemonic": "pl+ough=犁"
+    },
+    "pathetic": {
+      "mnemonic": "path+etic=怜"
+    },
+    "inclination": {
+      "mnemonic": "inclin+ation"
+    },
+    "deceive": {
+      "mnemonic": "de+ceive=骗"
+    },
+    "wreck": {
+      "mnemonic": "wr+eck=残"
+    },
+    "web": {
+      "mnemonic": "w+eb=网"
+    },
     "graphic": {},
     "lever": {},
-    "clearing": {},
-    "famine": {},
-    "proximity": {},
-    "midst": {},
-    "immensely": {},
-    "energetic": {}
+    "clearing": {
+      "mnemonic": "clear+ing"
+    },
+    "famine": {
+      "mnemonic": "fam+ine=饥"
+    },
+    "proximity": {
+      "mnemonic": "proxim+ity=近"
+    },
+    "midst": {
+      "mnemonic": "m+id+st=中"
+    },
+    "immensely": {
+      "mnemonic": "immense+ly"
+    },
+    "energetic": {
+      "mnemonic": "energ+etic=力"
+    }
   }
 }

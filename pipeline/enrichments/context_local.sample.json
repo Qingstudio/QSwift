@@ -1,0 +1,20 @@
+{
+  "_schema": "context-overlay-v1",
+  "_comment": "本地语料映射样例；复制为 context_local.json 或作为 --map 参数传入 enrich_context.py",
+  "words": {
+    "address": {
+      "example": {
+        "en": "The president will address the nation on live television tonight.",
+        "zh": "总统今晚将通过电视向全国发表讲话。"
+      },
+      "rareMeanings": ["v. 处理；对付"]
+    },
+    "book": {
+      "example": {
+        "en": "Students booked their seats early before the library opened each morning.",
+        "zh": "学生们每天在图书馆开放前就预订好了座位。"
+      },
+      "rareMeanings": ["v. 预订"]
+    }
+  }
+}

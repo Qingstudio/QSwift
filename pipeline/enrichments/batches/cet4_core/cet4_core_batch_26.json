@@ -4,105 +4,297 @@
   "deckId": "cet4_core",
   "batch": 26,
   "words": {
-    "devote": {},
-    "desirable": {},
-    "undermine": {},
-    "flee": {},
-    "myth": {},
-    "transformation": {},
-    "invasion": {},
-    "fleet": {},
-    "brush": {},
-    "crystal": {},
-    "rhythm": {},
-    "innocent": {},
-    "initiate": {},
-    "leap": {},
-    "desert": {},
-    "raid": {},
-    "bible": {},
-    "fiction": {},
-    "hardware": {},
-    "romantic": {},
-    "mess": {},
-    "anniversary": {},
+    "devote": {
+      "mnemonic": "de+vot誓+e=奉献"
+    },
+    "desirable": {
+      "mnemonic": "desir+able=可取"
+    },
+    "undermine": {
+      "mnemonic": "under+mine挖=暗破坏"
+    },
+    "flee": {
+      "mnemonic": "fl+ee=逃"
+    },
+    "myth": {
+      "mnemonic": "myth=神"
+    },
+    "transformation": {
+      "mnemonic": "trans+form+ation"
+    },
+    "invasion": {
+      "mnemonic": "in+vas闯+ion"
+    },
+    "fleet": {
+      "mnemonic": "fle+et=舰队"
+    },
+    "brush": {
+      "mnemonic": "brush刷"
+    },
+    "crystal": {
+      "mnemonic": "cryst清+al=晶"
+    },
+    "rhythm": {
+      "mnemonic": "rhythm韵"
+    },
+    "innocent": {
+      "mnemonic": "in+noc无害+ent=无辜"
+    },
+    "initiate": {
+      "mnemonic": "init始+iate=发起"
+    },
+    "leap": {
+      "mnemonic": "le+ap=跳"
+    },
+    "desert": {
+      "mnemonic": "de+sert离=抛弃"
+    },
+    "raid": {
+      "mnemonic": "r+aid=袭"
+    },
+    "bible": {
+      "mnemonic": "bible=圣经"
+    },
+    "fiction": {
+      "mnemonic": "fict虚构+ion=小说"
+    },
+    "hardware": {
+      "mnemonic": "hard+ware=五金"
+    },
+    "romantic": {
+      "mnemonic": "roman传奇+tic"
+    },
+    "mess": {
+      "mnemonic": "mess=乱"
+    },
+    "anniversary": {
+      "mnemonic": "ann年+vers转+ary=周年"
+    },
     "comply": {},
-    "therapy": {},
-    "colony": {},
-    "controversial": {},
-    "evolve": {},
-    "temple": {},
-    "piano": {},
+    "therapy": {
+      "mnemonic": "therap+y=疗法"
+    },
+    "colony": {
+      "mnemonic": "colon垦+ y"
+    },
+    "controversial": {
+      "mnemonic": "controvers+ial=有争议"
+    },
+    "evolve": {
+      "mnemonic": "e+volve滚出=进化"
+    },
+    "temple": {
+      "mnemonic": "templ殿+e"
+    },
+    "piano": {
+      "mnemonic": "piano=钢琴"
+    },
     "insect": {},
-    "rebel": {},
-    "organic": {},
-    "controversy": {},
-    "oral": {},
-    "statistical": {},
-    "mutter": {},
-    "emission": {},
-    "hire": {},
-    "clue": {},
-    "hint": {},
-    "counter": {},
-    "convenient": {},
-    "rumour": {},
-    "recruit": {},
-    "float": {},
-    "artificial": {},
-    "widow": {},
-    "tremendous": {},
-    "flag": {},
-    "attendance": {},
+    "rebel": {
+      "mnemonic": "re+bel再战=反叛"
+    },
+    "organic": {
+      "mnemonic": "organ+ic=有机"
+    },
+    "controversy": {
+      "mnemonic": "contro+vers转=争论"
+    },
+    "oral": {
+      "mnemonic": "or口+al"
+    },
+    "statistical": {
+      "mnemonic": "statistic+al"
+    },
+    "mutter": {
+      "mnemonic": "mut+ter低语"
+    },
+    "emission": {
+      "mnemonic": "e+miss发+ion=排放"
+    },
+    "hire": {
+      "mnemonic": "hire雇"
+    },
+    "clue": {
+      "mnemonic": "clu+e=线索"
+    },
+    "hint": {
+      "mnemonic": "hin+ t=暗示"
+    },
+    "counter": {
+      "mnemonic": "count数+er=柜台"
+    },
+    "convenient": {
+      "mnemonic": "conven+ient=便"
+    },
+    "rumour": {
+      "mnemonic": "r+um+our"
+    },
+    "recruit": {
+      "mnemonic": "re+cruit再添=招募"
+    },
+    "float": {
+      "mnemonic": "flo+at=漂"
+    },
+    "artificial": {
+      "mnemonic": "art艺+ificial=人工"
+    },
+    "widow": {
+      "mnemonic": "wid分+ow=寡"
+    },
+    "tremendous": {
+      "mnemonic": "tremend震+ous=巨大"
+    },
+    "flag": {
+      "mnemonic": "flag=旗"
+    },
+    "attendance": {
+      "mnemonic": "attend到+ance"
+    },
     "uniform": {},
-    "heating": {},
-    "fade": {},
-    "naked": {},
-    "tragedy": {},
-    "fraction": {},
-    "reluctant": {},
-    "superior": {},
-    "regarding": {},
-    "freeze": {},
-    "echo": {},
-    "disadvantage": {},
-    "shore": {},
-    "mud": {},
-    "mechanical": {},
-    "drift": {},
-    "lorry": {},
-    "harbour": {},
-    "warmth": {},
-    "lightly": {},
-    "dock": {},
-    "uncertain": {},
-    "magnificent": {},
-    "heel": {},
-    "beg": {},
-    "landing": {},
-    "ghost": {},
-    "devil": {},
-    "receiver": {},
-    "triumph": {},
-    "gang": {},
-    "toilet": {},
-    "cliff": {},
-    "menu": {},
-    "airline": {},
-    "chemistry": {},
-    "nail": {},
+    "heating": {
+      "mnemonic": "heat+ing=暖"
+    },
+    "fade": {
+      "mnemonic": "fade褪=渐消"
+    },
+    "naked": {
+      "mnemonic": "nak+ed=裸"
+    },
+    "tragedy": {
+      "mnemonic": "trag山羊歌+edy=悲"
+    },
+    "fraction": {
+      "mnemonic": "fract碎+ion=片"
+    },
+    "reluctant": {
+      "mnemonic": "re+luct挣扎+ant=勉强"
+    },
+    "superior": {
+      "mnemonic": "super上+ior=较高"
+    },
+    "regarding": {
+      "mnemonic": "regard+ing=关于"
+    },
+    "freeze": {
+      "mnemonic": "freez冻+e"
+    },
+    "echo": {
+      "mnemonic": "echo=回声"
+    },
+    "disadvantage": {
+      "mnemonic": "dis+advantage=弊"
+    },
+    "shore": {
+      "mnemonic": "shore=岸"
+    },
+    "mud": {
+      "mnemonic": "mu+d=泥"
+    },
+    "mechanical": {
+      "mnemonic": "mechan机+ical"
+    },
+    "drift": {
+      "mnemonic": "dri+ft=漂"
+    },
+    "lorry": {
+      "mnemonic": "l+orry=卡"
+    },
+    "harbour": {
+      "mnemonic": "h+arbour=港"
+    },
+    "warmth": {
+      "mnemonic": "warm暖+th"
+    },
+    "lightly": {
+      "mnemonic": "light轻+ly"
+    },
+    "dock": {
+      "mnemonic": "do+ck=坞"
+    },
+    "uncertain": {
+      "mnemonic": "un+certain"
+    },
+    "magnificent": {
+      "mnemonic": "magnif+icent=丽"
+    },
+    "heel": {
+      "mnemonic": "heel=脚跟"
+    },
+    "beg": {
+      "mnemonic": "be+g=乞求"
+    },
+    "landing": {
+      "mnemonic": "land落+ing=登陆"
+    },
+    "ghost": {
+      "mnemonic": "ghos+ t=魂"
+    },
+    "devil": {
+      "mnemonic": "dev+i+l=魔"
+    },
+    "receiver": {
+      "mnemonic": "receiv收+er"
+    },
+    "triumph": {
+      "mnemonic": "tri+umph=凯旋"
+    },
+    "gang": {
+      "mnemonic": "gang=一帮"
+    },
+    "toilet": {
+      "mnemonic": "toil+et=盥洗"
+    },
+    "cliff": {
+      "mnemonic": "cl+iff=崖"
+    },
+    "menu": {
+      "mnemonic": "menu=菜单"
+    },
+    "airline": {
+      "mnemonic": "air+line=航线"
+    },
+    "chemistry": {
+      "mnemonic": "chem+istry"
+    },
+    "nail": {
+      "mnemonic": "nail钉=指甲"
+    },
     "provoke": {},
-    "loyalty": {},
-    "stimulate": {},
-    "adventure": {},
-    "refusal": {},
-    "chap": {},
-    "colonel": {},
-    "diplomatic": {},
-    "filter": {},
-    "enforce": {},
-    "painter": {},
-    "marine": {},
-    "biological": {}
+    "loyalty": {
+      "mnemonic": "loyal忠+ty"
+    },
+    "stimulate": {
+      "mnemonic": "stimul激+ate"
+    },
+    "adventure": {
+      "mnemonic": "ad+ventur来险=冒险"
+    },
+    "refusal": {
+      "mnemonic": "refus拒+al"
+    },
+    "chap": {
+      "mnemonic": "ch+ap=伙"
+    },
+    "colonel": {
+      "mnemonic": "col+on+el=上校"
+    },
+    "diplomatic": {
+      "mnemonic": "diplom证书+atic=外交"
+    },
+    "filter": {
+      "mnemonic": "filt+er=滤"
+    },
+    "enforce": {
+      "mnemonic": "en+force=执行"
+    },
+    "painter": {
+      "mnemonic": "paint画+er"
+    },
+    "marine": {
+      "mnemonic": "mar海+ine"
+    },
+    "biological": {
+      "mnemonic": "bio生+ological"
+    }
   }
 }

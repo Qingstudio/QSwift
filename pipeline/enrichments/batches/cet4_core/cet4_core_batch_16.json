@@ -4,105 +4,297 @@
   "deckId": "cet4_core",
   "batch": 16,
   "words": {
-    "knock": {},
-    "justify": {},
-    "signal": {},
-    "rail": {},
-    "lawyer": {},
-    "somewhat": {},
-    "comparison": {},
-    "notion": {},
+    "knock": {
+      "mnemonic": "knock敲"
+    },
+    "justify": {
+      "mnemonic": "just正+ify=证正当"
+    },
+    "signal": {
+      "mnemonic": "sign号+al=示意"
+    },
+    "rail": {
+      "mnemonic": "rail杆=轨道"
+    },
+    "lawyer": {
+      "mnemonic": "law法+y+er=律师"
+    },
+    "somewhat": {
+      "mnemonic": "some+what一点儿"
+    },
+    "comparison": {
+      "mnemonic": "compar比+ison"
+    },
+    "notion": {
+      "mnemonic": "not知+ion=概念"
+    },
     "expectation": {},
-    "mine": {},
-    "china": {},
-    "pursue": {},
-    "plenty": {},
-    "achievement": {},
-    "knee": {},
-    "democracy": {},
-    "corporate": {},
-    "surround": {},
-    "gap": {},
-    "appreciate": {},
-    "occupy": {},
-    "permanent": {},
-    "ourselves": {},
-    "complaint": {},
-    "amongst": {},
-    "shock": {},
-    "plastic": {},
-    "plane": {},
-    "passenger": {},
-    "odd": {},
-    "grass": {},
-    "via": {},
-    "somehow": {},
-    "column": {},
-    "charity": {},
-    "territory": {},
-    "independence": {},
-    "least": {},
-    "crucial": {},
-    "inner": {},
-    "negative": {},
-    "manufacturer": {},
-    "brown": {},
-    "breakfast": {},
+    "mine": {
+      "mnemonic": "my→mine=我的"
+    },
+    "china": {
+      "mnemonic": "China→china=瓷"
+    },
+    "pursue": {
+      "mnemonic": "pur+sue追"
+    },
+    "plenty": {
+      "mnemonic": "plen满+ty=充足"
+    },
+    "achievement": {
+      "mnemonic": "achiev成+ment"
+    },
+    "knee": {
+      "mnemonic": "knee=膝"
+    },
+    "democracy": {
+      "mnemonic": "demo民+cracy治=民主"
+    },
+    "corporate": {
+      "mnemonic": "corpor团+ate=法人"
+    },
+    "surround": {
+      "mnemonic": "sur+round围一圈"
+    },
+    "gap": {
+      "mnemonic": "gap缝=差距"
+    },
+    "appreciate": {
+      "mnemonic": "ap+preci价+ate=欣赏"
+    },
+    "occupy": {
+      "mnemonic": "oc+cupy占据"
+    },
+    "permanent": {
+      "mnemonic": "per+man留+ent=持久"
+    },
+    "ourselves": {
+      "mnemonic": "our+selves我们自己"
+    },
+    "complaint": {
+      "mnemonic": "complain诉→complaint"
+    },
+    "amongst": {
+      "mnemonic": "among+st"
+    },
+    "shock": {
+      "mnemonic": "shock震=震惊"
+    },
+    "plastic": {
+      "mnemonic": "plast塑+ic=可塑"
+    },
+    "plane": {
+      "mnemonic": "plan面+e=飞机"
+    },
+    "passenger": {
+      "mnemonic": "pass过+enger=乘客"
+    },
+    "odd": {
+      "mnemonic": "odd奇=单只"
+    },
+    "grass": {
+      "mnemonic": "grass=草"
+    },
+    "via": {
+      "mnemonic": "vi路+a=经过"
+    },
+    "somehow": {
+      "mnemonic": "some+how不知怎么"
+    },
+    "column": {
+      "mnemonic": "colu柱+mn=专栏"
+    },
+    "charity": {
+      "mnemonic": "char爱+ity=施舍"
+    },
+    "territory": {
+      "mnemonic": "terr地+itory=领土"
+    },
+    "independence": {
+      "mnemonic": "in+depend+ence=独立"
+    },
+    "least": {
+      "mnemonic": "least=最少"
+    },
+    "crucial": {
+      "mnemonic": "cruc十架+ial=关键"
+    },
+    "inner": {
+      "mnemonic": "in内+ner=内心"
+    },
+    "negative": {
+      "mnemonic": "neg否+ative"
+    },
+    "manufacturer": {
+      "mnemonic": "manufactur造+er"
+    },
+    "brown": {
+      "mnemonic": "brown=棕"
+    },
+    "breakfast": {
+      "mnemonic": "break断+fast斋=早饭"
+    },
     "permit": {},
-    "similarly": {},
-    "corporation": {},
-    "finding": {},
-    "inflation": {},
-    "fundamental": {},
-    "complain": {},
-    "virtually": {},
-    "massive": {},
-    "engage": {},
-    "quote": {},
-    "paint": {},
-    "dominate": {},
-    "connect": {},
-    "blame": {},
-    "exception": {},
-    "beauty": {},
-    "struggle": {},
-    "accommodation": {},
-    "politician": {},
-    "boundary": {},
-    "topic": {},
-    "resident": {},
-    "abandon": {},
+    "similarly": {
+      "mnemonic": "similar似+ly"
+    },
+    "corporation": {
+      "mnemonic": "corpor团+ation=公司"
+    },
+    "finding": {
+      "mnemonic": "find发现+ing"
+    },
+    "inflation": {
+      "mnemonic": "inflat胀+ion"
+    },
+    "fundamental": {
+      "mnemonic": "fund本+ament+al"
+    },
+    "complain": {
+      "mnemonic": "com+plain拍胸诉苦"
+    },
+    "virtually": {
+      "mnemonic": "virtual实+ly=几乎"
+    },
+    "massive": {
+      "mnemonic": "mass大+ive=巨大"
+    },
+    "engage": {
+      "mnemonic": "en+gage约上=从事"
+    },
+    "quote": {
+      "mnemonic": "quot取+e=引用"
+    },
+    "paint": {
+      "mnemonic": "paint画漆"
+    },
+    "dominate": {
+      "mnemonic": "domin主+ate=占首"
+    },
+    "connect": {
+      "mnemonic": "con+nect绑一起=连"
+    },
+    "blame": {
+      "mnemonic": "blame责怪"
+    },
+    "exception": {
+      "mnemonic": "except外+ion"
+    },
+    "beauty": {
+      "mnemonic": "beau+ty=美"
+    },
+    "struggle": {
+      "mnemonic": "strug挣扎+gle"
+    },
+    "accommodation": {
+      "mnemonic": "accomm+od+ation=食宿"
+    },
+    "politician": {
+      "mnemonic": "politic政+ician=政客"
+    },
+    "boundary": {
+      "mnemonic": "bound界+ary"
+    },
+    "topic": {
+      "mnemonic": "top地题+ic=论题"
+    },
+    "resident": {
+      "mnemonic": "resid住+ent=居民"
+    },
+    "abandon": {
+      "mnemonic": "a+bandon交出去=放弃"
+    },
     "construct": {},
-    "identity": {},
-    "formation": {},
-    "criminal": {},
-    "resolution": {},
-    "transaction": {},
-    "dispute": {},
-    "inquiry": {},
-    "contemporary": {},
-    "kingdom": {},
-    "thinking": {},
-    "fault": {},
-    "taste": {},
-    "badly": {},
-    "camp": {},
-    "alive": {},
-    "phrase": {},
-    "quantity": {},
-    "emergency": {},
-    "angry": {},
-    "pilot": {},
-    "mirror": {},
-    "unknown": {},
-    "naturally": {},
+    "identity": {
+      "mnemonic": "ident同+ity=身份"
+    },
+    "formation": {
+      "mnemonic": "form形+ation"
+    },
+    "criminal": {
+      "mnemonic": "crimin罪+al=犯人"
+    },
+    "resolution": {
+      "mnemonic": "resolut决+ion"
+    },
+    "transaction": {
+      "mnemonic": "trans+action=业务"
+    },
+    "dispute": {
+      "mnemonic": "dis+pute对谈=争"
+    },
+    "inquiry": {
+      "mnemonic": "in+quir询+y"
+    },
+    "contemporary": {
+      "mnemonic": "con+tempor同代+ary"
+    },
+    "kingdom": {
+      "mnemonic": "king王+dom=国"
+    },
+    "thinking": {
+      "mnemonic": "think思+ing"
+    },
+    "fault": {
+      "mnemonic": "fault缺"
+    },
+    "taste": {
+      "mnemonic": "taste味=品味"
+    },
+    "badly": {
+      "mnemonic": "bad差+ly"
+    },
+    "camp": {
+      "mnemonic": "camp=营地"
+    },
+    "alive": {
+      "mnemonic": "a+live=活着"
+    },
+    "phrase": {
+      "mnemonic": "phras说+e=短语"
+    },
+    "quantity": {
+      "mnemonic": "quant量+ity"
+    },
+    "emergency": {
+      "mnemonic": "emerg冒出+ency=急情"
+    },
+    "angry": {
+      "mnemonic": "angr怒+y"
+    },
+    "pilot": {
+      "mnemonic": "pilot驾机=试点"
+    },
+    "mirror": {
+      "mnemonic": "mirr看+or=镜"
+    },
+    "unknown": {
+      "mnemonic": "un+known未知"
+    },
+    "naturally": {
+      "mnemonic": "natur然+ally"
+    },
     "proceed": {},
-    "unique": {},
-    "preparation": {},
-    "tension": {},
-    "stress": {},
-    "interpret": {},
-    "assistance": {},
-    "secondary": {}
+    "unique": {
+      "mnemonic": "uni一+que=唯一"
+    },
+    "preparation": {
+      "mnemonic": "prepar备+ation"
+    },
+    "tension": {
+      "mnemonic": "tens拉紧+ion"
+    },
+    "stress": {
+      "mnemonic": "stress压=强调"
+    },
+    "interpret": {
+      "mnemonic": "inter+pret说中间=释"
+    },
+    "assistance": {
+      "mnemonic": "assist助+ance"
+    },
+    "secondary": {
+      "mnemonic": "second二+ary=次"
+    }
   }
 }

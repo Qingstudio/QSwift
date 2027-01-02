@@ -4,105 +4,297 @@
   "deckId": "cet6_full",
   "batch": 29,
   "words": {
-    "revolve": {},
-    "shorten": {},
-    "blunt": {},
-    "lessen": {},
-    "catastrophe": {},
-    "accidentally": {},
-    "tedious": {},
-    "hamper": {},
-    "evaporate": {},
-    "reap": {},
-    "doom": {},
-    "peril": {},
-    "liner": {},
-    "satisfactorily": {},
-    "prolong": {},
-    "perpetual": {},
-    "pave": {},
-    "multitude": {},
-    "flaw": {},
-    "commonplace": {},
-    "void": {},
-    "refrain": {},
-    "nickname": {},
-    "insignificant": {},
-    "heighten": {},
-    "reclaim": {},
-    "misfortune": {},
-    "harness": {},
-    "economical": {},
-    "dispatch": {},
+    "revolve": {
+      "mnemonic": "re+volve=转"
+    },
+    "shorten": {
+      "mnemonic": "short+en"
+    },
+    "blunt": {
+      "mnemonic": "bl+unt=钝"
+    },
+    "lessen": {
+      "mnemonic": "less+en=减"
+    },
+    "catastrophe": {
+      "mnemonic": "cata+strophe=灾"
+    },
+    "accidentally": {
+      "mnemonic": "accident+ally"
+    },
+    "tedious": {
+      "mnemonic": "ted+ious=乏"
+    },
+    "hamper": {
+      "mnemonic": "h+amper=碍"
+    },
+    "evaporate": {
+      "mnemonic": "e+vapor+ate=蒸"
+    },
+    "reap": {
+      "mnemonic": "r+eap=收"
+    },
+    "doom": {
+      "mnemonic": "d+oom=厄"
+    },
+    "peril": {
+      "mnemonic": "p+eril=险"
+    },
+    "liner": {
+      "mnemonic": "line+er=班"
+    },
+    "satisfactorily": {
+      "mnemonic": "satisfact+orily"
+    },
+    "prolong": {
+      "mnemonic": "pro+long=延"
+    },
+    "perpetual": {
+      "mnemonic": "per+pet+ual"
+    },
+    "pave": {
+      "mnemonic": "p+ave=铺"
+    },
+    "multitude": {
+      "mnemonic": "multi+tude=群"
+    },
+    "flaw": {
+      "mnemonic": "fl+aw=瑕"
+    },
+    "commonplace": {
+      "mnemonic": "common+place"
+    },
+    "void": {
+      "mnemonic": "v+oid=空"
+    },
+    "refrain": {
+      "mnemonic": "re+frain抑=免"
+    },
+    "nickname": {
+      "mnemonic": "nick+name=诨"
+    },
+    "insignificant": {
+      "mnemonic": "in+significant"
+    },
+    "heighten": {
+      "mnemonic": "height+en"
+    },
+    "reclaim": {
+      "mnemonic": "re+claim=垦"
+    },
+    "misfortune": {
+      "mnemonic": "mis+fortune"
+    },
+    "harness": {
+      "mnemonic": "h+arness=挽"
+    },
+    "economical": {
+      "mnemonic": "econom+ical"
+    },
+    "dispatch": {
+      "mnemonic": "dis+patch=遣"
+    },
     "comprehend": {},
-    "greed": {},
-    "friction": {},
-    "endanger": {},
-    "converge": {},
-    "wedge": {},
-    "magnet": {},
-    "hasten": {},
-    "extravagant": {},
-    "wield": {},
-    "rewarding": {},
-    "questionable": {},
-    "disgrace": {},
-    "bully": {},
-    "irrational": {},
-    "contaminate": {},
-    "intricate": {},
-    "outweigh": {},
-    "nurture": {},
-    "indispensable": {},
+    "greed": {
+      "mnemonic": "gr+eed=贪"
+    },
+    "friction": {
+      "mnemonic": "frict+ion=擦"
+    },
+    "endanger": {
+      "mnemonic": "en+danger=危"
+    },
+    "converge": {
+      "mnemonic": "con+verge聚=合"
+    },
+    "wedge": {
+      "mnemonic": "w+edge=楔"
+    },
+    "magnet": {
+      "mnemonic": "m+agnet=磁"
+    },
+    "hasten": {
+      "mnemonic": "h+ast+en"
+    },
+    "extravagant": {
+      "mnemonic": "extra+vag+ant=奢"
+    },
+    "wield": {
+      "mnemonic": "w+ield=挥"
+    },
+    "rewarding": {
+      "mnemonic": "reward+ing"
+    },
+    "questionable": {
+      "mnemonic": "question+able"
+    },
+    "disgrace": {
+      "mnemonic": "dis+grace=耻"
+    },
+    "bully": {
+      "mnemonic": "bu+ll+ y=霸"
+    },
+    "irrational": {
+      "mnemonic": "ir+ration+al"
+    },
+    "contaminate": {
+      "mnemonic": "contam+in+ate"
+    },
+    "intricate": {
+      "mnemonic": "intr+icate=缠"
+    },
+    "outweigh": {
+      "mnemonic": "out+weigh"
+    },
+    "nurture": {
+      "mnemonic": "nurt+ure=育"
+    },
+    "indispensable": {
+      "mnemonic": "in+dispens+able"
+    },
     "spiral": {},
-    "rejoice": {},
-    "prudent": {},
-    "lure": {},
-    "flatter": {},
-    "abrupt": {},
-    "recite": {},
-    "partition": {},
-    "luxurious": {},
-    "chant": {},
-    "slum": {},
-    "eradicate": {},
-    "reckless": {},
-    "roam": {},
-    "greedy": {},
-    "ensue": {},
-    "alienate": {},
-    "abandonment": {},
-    "sturdy": {},
-    "solemn": {},
+    "rejoice": {
+      "mnemonic": "re+joi+ce=喜"
+    },
+    "prudent": {
+      "mnemonic": "prud+ent=慎"
+    },
+    "lure": {
+      "mnemonic": "l+ure=诱"
+    },
+    "flatter": {
+      "mnemonic": "fl+att+er=奉"
+    },
+    "abrupt": {
+      "mnemonic": "ab+rupt=突"
+    },
+    "recite": {
+      "mnemonic": "re+cit+e=诵"
+    },
+    "partition": {
+      "mnemonic": "part+ition=分"
+    },
+    "luxurious": {
+      "mnemonic": "luxur+ious"
+    },
+    "chant": {
+      "mnemonic": "ch+ant=诵"
+    },
+    "slum": {
+      "mnemonic": "sl+um=窟"
+    },
+    "eradicate": {
+      "mnemonic": "e+rad+icate=除"
+    },
+    "reckless": {
+      "mnemonic": "reck+less=鲁"
+    },
+    "roam": {
+      "mnemonic": "r+oam=游"
+    },
+    "greedy": {
+      "mnemonic": "gre+ed+ y=贪"
+    },
+    "ensue": {
+      "mnemonic": "en+sue=接"
+    },
+    "alienate": {
+      "mnemonic": "alien+ate=疏"
+    },
+    "abandonment": {
+      "mnemonic": "abandon+ment"
+    },
+    "sturdy": {
+      "mnemonic": "st+urdy=牢"
+    },
+    "solemn": {
+      "mnemonic": "so+lemn=严"
+    },
     "terrify": {},
-    "souvenir": {},
+    "souvenir": {
+      "mnemonic": "sou+venir=念"
+    },
     "rectify": {},
-    "negligible": {},
-    "clamp": {},
-    "bachelor": {},
-    "sensational": {},
-    "repetitive": {},
-    "perimeter": {},
-    "brisk": {},
-    "infectious": {},
-    "advisable": {},
-    "obscene": {},
-    "martyr": {},
-    "vitality": {},
-    "slippery": {},
-    "inaccurate": {},
-    "triumphant": {},
-    "shrewd": {},
-    "recede": {},
-    "persistence": {},
-    "disapproval": {},
-    "tub": {},
-    "hack": {},
-    "lash": {},
-    "agitation": {},
-    "excel": {},
-    "adolescent": {},
-    "notoriously": {},
-    "endow": {}
+    "negligible": {
+      "mnemonic": "neg+lig+ible"
+    },
+    "clamp": {
+      "mnemonic": "cl+amp=夹"
+    },
+    "bachelor": {
+      "mnemonic": "bach+elor=学"
+    },
+    "sensational": {
+      "mnemonic": "sensat+ional"
+    },
+    "repetitive": {
+      "mnemonic": "repeat+itive"
+    },
+    "perimeter": {
+      "mnemonic": "peri+meter=周"
+    },
+    "brisk": {
+      "mnemonic": "br+isk=活"
+    },
+    "infectious": {
+      "mnemonic": "infect+ious"
+    },
+    "advisable": {
+      "mnemonic": "advis+able"
+    },
+    "obscene": {
+      "mnemonic": "ob+scene=秽"
+    },
+    "martyr": {
+      "mnemonic": "m+artyr=烈"
+    },
+    "vitality": {
+      "mnemonic": "vital+ity"
+    },
+    "slippery": {
+      "mnemonic": "slipp+ery"
+    },
+    "inaccurate": {
+      "mnemonic": "in+accurate"
+    },
+    "triumphant": {
+      "mnemonic": "triumph+ant"
+    },
+    "shrewd": {
+      "mnemonic": "shr+ewd=精"
+    },
+    "recede": {
+      "mnemonic": "re+cede退"
+    },
+    "persistence": {
+      "mnemonic": "persist+ence"
+    },
+    "disapproval": {
+      "mnemonic": "dis+approval"
+    },
+    "tub": {
+      "mnemonic": "t+ub=桶"
+    },
+    "hack": {
+      "mnemonic": "h+ack=劈"
+    },
+    "lash": {
+      "mnemonic": "l+ash=鞭"
+    },
+    "agitation": {
+      "mnemonic": "agit+ation=鼓"
+    },
+    "excel": {
+      "mnemonic": "ex+cel=超"
+    },
+    "adolescent": {
+      "mnemonic": "adol+esc+ent=青春期"
+    },
+    "notoriously": {
+      "mnemonic": "notorious+ly"
+    },
+    "endow": {
+      "mnemonic": "en+dow捐=赋"
+    }
   }
 }

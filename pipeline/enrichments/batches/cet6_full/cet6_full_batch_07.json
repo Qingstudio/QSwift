@@ -4,105 +4,281 @@
   "deckId": "cet6_full",
   "batch": 7,
   "words": {
-    "acknowledge": {},
-    "minority": {},
-    "proceeding": {},
-    "novel": {},
-    "moreover": {},
-    "subsequent": {},
-    "currency": {},
-    "suit": {},
-    "enormous": {},
-    "alter": {},
-    "rarely": {},
-    "expand": {},
-    "possess": {},
-    "tower": {},
-    "bother": {},
-    "arrest": {},
-    "premise": {},
-    "involvement": {},
-    "analyse": {},
-    "spokesman": {},
-    "constitution": {},
-    "implement": {},
+    "acknowledge": {
+      "mnemonic": "ac+know认+ledge=承认"
+    },
+    "minority": {
+      "mnemonic": "minor少+ity"
+    },
+    "proceeding": {
+      "mnemonic": "proceed+ing"
+    },
+    "novel": {
+      "mnemonic": "nov新+el=新颖"
+    },
+    "moreover": {
+      "mnemonic": "more+over=再者"
+    },
+    "subsequent": {
+      "mnemonic": "sub+sequ随+ent"
+    },
+    "currency": {
+      "mnemonic": "curr流+ency=货币"
+    },
+    "suit": {
+      "mnemonic": "suit相配=一套"
+    },
+    "enormous": {
+      "mnemonic": "e+norm超常+ous=庞大"
+    },
+    "alter": {
+      "mnemonic": "alter变"
+    },
+    "rarely": {
+      "mnemonic": "rare罕+ly"
+    },
+    "expand": {
+      "mnemonic": "ex+pand展开=膨胀"
+    },
+    "possess": {
+      "mnemonic": "pos+sess坐拥=占用"
+    },
+    "tower": {
+      "mnemonic": "tower塔"
+    },
+    "bother": {
+      "mnemonic": "both+er两边烦=打扰"
+    },
+    "arrest": {
+      "mnemonic": "ar+rest扣住=逮捕"
+    },
+    "premise": {
+      "mnemonic": "pre+mis先送=前提"
+    },
+    "involvement": {
+      "mnemonic": "involve卷+ment=连累"
+    },
+    "analyse": {
+      "mnemonic": "ana+lys+e=析"
+    },
+    "spokesman": {
+      "mnemonic": "speak+s+man=代言"
+    },
+    "constitution": {
+      "mnemonic": "constitut+ion=章程"
+    },
+    "implement": {
+      "mnemonic": "imple装+ment=实施"
+    },
     "except": {},
     "suspect": {},
-    "tough": {},
-    "frame": {},
-    "ice": {},
+    "tough": {
+      "mnemonic": "tough韧=难"
+    },
+    "frame": {
+      "mnemonic": "frame框=框架"
+    },
+    "ice": {
+      "mnemonic": "ice=冰"
+    },
     "command": {},
-    "calculate": {},
-    "string": {},
+    "calculate": {
+      "mnemonic": "calcul算+ate"
+    },
+    "string": {
+      "mnemonic": "str线+ing=弦"
+    },
     "resolve": {},
-    "framework": {},
-    "obligation": {},
-    "extensive": {},
-    "net": {},
-    "decline": {},
-    "regime": {},
-    "glance": {},
-    "protein": {},
-    "efficient": {},
-    "maintenance": {},
+    "framework": {
+      "mnemonic": "frame框+work"
+    },
+    "obligation": {
+      "mnemonic": "oblig责+ation"
+    },
+    "extensive": {
+      "mnemonic": "extens广+ive"
+    },
+    "net": {
+      "mnemonic": "net=网"
+    },
+    "decline": {
+      "mnemonic": "de+cline斜下=下降"
+    },
+    "regime": {
+      "mnemonic": "reg治+ime=制度"
+    },
+    "glance": {
+      "mnemonic": "glance扫视"
+    },
+    "protein": {
+      "mnemonic": "prote+in=朊"
+    },
+    "efficient": {
+      "mnemonic": "ef+fic出效+ient"
+    },
+    "maintenance": {
+      "mnemonic": "mainten持+ance"
+    },
     "cycle": {},
-    "crew": {},
-    "reckon": {},
+    "crew": {
+      "mnemonic": "crew=船员一队"
+    },
+    "reckon": {
+      "mnemonic": "reck+on=估"
+    },
     "restrict": {},
-    "recommendation": {},
-    "profession": {},
-    "restore": {},
-    "bishop": {},
-    "approval": {},
-    "principal": {},
+    "recommendation": {
+      "mnemonic": "recommend+ation"
+    },
+    "profession": {
+      "mnemonic": "profess职+ion"
+    },
+    "restore": {
+      "mnemonic": "re+store存回=修复"
+    },
+    "bishop": {
+      "mnemonic": "bi+shop=主教"
+    },
+    "approval": {
+      "mnemonic": "approv准+al"
+    },
+    "principal": {
+      "mnemonic": "princip首+al"
+    },
     "protest": {},
-    "reputation": {},
-    "valuable": {},
-    "slight": {},
-    "dramatic": {},
+    "reputation": {
+      "mnemonic": "reput名+ation"
+    },
+    "valuable": {
+      "mnemonic": "valu值+able=贵重"
+    },
+    "slight": {
+      "mnemonic": "slight轻=轻视"
+    },
+    "dramatic": {
+      "mnemonic": "drama戏+atic=注目"
+    },
     "convert": {},
-    "guard": {},
-    "layer": {},
-    "conventional": {},
-    "relative": {},
-    "recovery": {},
-    "purchase": {},
+    "guard": {
+      "mnemonic": "guard守卫"
+    },
+    "layer": {
+      "mnemonic": "lay铺+er=层"
+    },
+    "conventional": {
+      "mnemonic": "convention+al=传统"
+    },
+    "relative": {
+      "mnemonic": "relat关+ive"
+    },
+    "recovery": {
+      "mnemonic": "recover愈+y"
+    },
+    "purchase": {
+      "mnemonic": "pur+chase追购=买"
+    },
     "submit": {},
-    "urge": {},
-    "voluntary": {},
-    "landscape": {},
-    "distinguish": {},
-    "inspector": {},
-    "constitute": {},
-    "critic": {},
-    "poll": {},
-    "recession": {},
-    "input": {},
-    "shareholder": {},
-    "keen": {},
-    "preserve": {},
+    "urge": {
+      "mnemonic": "urge催=推进"
+    },
+    "voluntary": {
+      "mnemonic": "volunt愿+ary"
+    },
+    "landscape": {
+      "mnemonic": "land地+scape景"
+    },
+    "distinguish": {
+      "mnemonic": "di+stinguish划=区分"
+    },
+    "inspector": {
+      "mnemonic": "inspect查+or"
+    },
+    "constitute": {
+      "mnemonic": "con+stitut立=组成"
+    },
+    "critic": {
+      "mnemonic": "crit断+ic=评论家"
+    },
+    "poll": {
+      "mnemonic": "poll头=民意"
+    },
+    "recession": {
+      "mnemonic": "recess退+ion"
+    },
+    "input": {
+      "mnemonic": "in+put=投入"
+    },
+    "shareholder": {
+      "mnemonic": "share+hold+er=股东"
+    },
+    "keen": {
+      "mnemonic": "ke+en=热"
+    },
+    "preserve": {
+      "mnemonic": "pre+serve预先存=保存"
+    },
     "predict": {},
-    "initially": {},
-    "electricity": {},
-    "penalty": {},
+    "initially": {
+      "mnemonic": "initi始+ally"
+    },
+    "electricity": {
+      "mnemonic": "electr电+icity"
+    },
+    "penalty": {
+      "mnemonic": "penal罚+ty"
+    },
     "perspective": {},
-    "efficiency": {},
-    "drama": {},
-    "wealth": {},
-    "peak": {},
-    "presentation": {},
-    "federal": {},
-    "shift": {},
-    "owe": {},
-    "personality": {},
-    "cast": {},
+    "efficiency": {
+      "mnemonic": "ef+fic效+iency"
+    },
+    "drama": {
+      "mnemonic": "drama剧"
+    },
+    "wealth": {
+      "mnemonic": "weal好+th=富"
+    },
+    "peak": {
+      "mnemonic": "peak峰"
+    },
+    "presentation": {
+      "mnemonic": "present示+ation"
+    },
+    "federal": {
+      "mnemonic": "feder盟+al=联邦"
+    },
+    "shift": {
+      "mnemonic": "shift挪=轮班转变"
+    },
+    "owe": {
+      "mnemonic": "owe欠"
+    },
+    "personality": {
+      "mnemonic": "person人+ality=个性"
+    },
+    "cast": {
+      "mnemonic": "cast投扔"
+    },
     "invest": {},
-    "promotion": {},
-    "producer": {},
-    "possession": {},
-    "symptom": {},
-    "custom": {},
-    "coach": {},
-    "philosophy": {}
+    "promotion": {
+      "mnemonic": "promot促+ion=促销"
+    },
+    "producer": {
+      "mnemonic": "produc产+er"
+    },
+    "possession": {
+      "mnemonic": "possess有+ion"
+    },
+    "symptom": {
+      "mnemonic": "sym+ptom落下=征候"
+    },
+    "custom": {
+      "mnemonic": "custom=习惯"
+    },
+    "coach": {
+      "mnemonic": "coach马车=教练"
+    },
+    "philosophy": {
+      "mnemonic": "philo爱+soph智=哲学"
+    }
   }
 }

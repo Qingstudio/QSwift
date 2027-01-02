@@ -4,105 +4,283 @@
   "deckId": "cet4_core",
   "batch": 4,
   "words": {
-    "among": {},
+    "among": {
+      "mnemonic": "among混在中间"
+    },
     "involve": {},
-    "building": {},
-    "sort": {},
-    "likely": {},
-    "staff": {},
-    "real": {},
-    "black": {},
-    "draw": {},
-    "experience": {},
-    "particular": {},
-    "international": {},
-    "language": {},
-    "either": {},
-    "difficult": {},
-    "certain": {},
-    "particularly": {},
-    "plan": {},
-    "die": {},
-    "hope": {},
-    "morning": {},
-    "management": {},
-    "department": {},
-    "across": {},
-    "create": {},
-    "committee": {},
+    "building": {
+      "mnemonic": "build+ing=大楼"
+    },
+    "sort": {
+      "mnemonic": "sort分类整理"
+    },
+    "likely": {
+      "mnemonic": "like相像+ly=可能"
+    },
+    "staff": {
+      "mnemonic": "staff=全体职员"
+    },
+    "real": {
+      "mnemonic": "real=真的"
+    },
+    "black": {
+      "mnemonic": "black烧黑的黑"
+    },
+    "draw": {
+      "mnemonic": "draw拉出图=吸引"
+    },
+    "experience": {
+      "mnemonic": "ex+peri闯过=经验"
+    },
+    "particular": {
+      "mnemonic": "parti+cular挑出=挑剔"
+    },
+    "international": {
+      "mnemonic": "inter国+national"
+    },
+    "language": {
+      "mnemonic": "lang话+uage=语言"
+    },
+    "either": {
+      "mnemonic": "ei+ther两个任一"
+    },
+    "difficult": {
+      "mnemonic": "dif+fic难+ult=难做"
+    },
+    "certain": {
+      "mnemonic": "cert确证+ain=确定"
+    },
+    "particularly": {
+      "mnemonic": "particular特殊+ly"
+    },
+    "plan": {
+      "mnemonic": "plan摊开图=计划"
+    },
+    "die": {
+      "mnemonic": "die死去"
+    },
+    "hope": {
+      "mnemonic": "hope心里盼"
+    },
+    "morning": {
+      "mnemonic": "morning破晓时分"
+    },
+    "management": {
+      "mnemonic": "manage管+ment"
+    },
+    "department": {
+      "mnemonic": "depart分+ment=部门"
+    },
+    "across": {
+      "mnemonic": "across跨过去"
+    },
+    "create": {
+      "mnemonic": "create无中生有"
+    },
+    "committee": {
+      "mnemonic": "commit委+tee=委员会"
+    },
     "product": {},
-    "practice": {},
-    "letter": {},
-    "ground": {},
-    "evidence": {},
-    "meeting": {},
-    "foot": {},
-    "rather": {},
-    "boy": {},
-    "game": {},
-    "food": {},
-    "union": {},
-    "half": {},
-    "else": {},
-    "land": {},
+    "practice": {
+      "mnemonic": "pract做+ice=反复练"
+    },
+    "letter": {
+      "mnemonic": "letter=字母信件"
+    },
+    "ground": {
+      "mnemonic": "ground脚下地基=依据"
+    },
+    "evidence": {
+      "mnemonic": "e+vid见+ence=凭据"
+    },
+    "meeting": {
+      "mnemonic": "meet聚+ing=会"
+    },
+    "foot": {
+      "mnemonic": "foot底下一只脚"
+    },
+    "rather": {
+      "mnemonic": "rather宁可"
+    },
+    "boy": {
+      "mnemonic": "boy=男孩"
+    },
+    "game": {
+      "mnemonic": "game赛一场"
+    },
+    "food": {
+      "mnemonic": "food=吃食"
+    },
+    "union": {
+      "mnemonic": "un一+ion=联合"
+    },
+    "half": {
+      "mnemonic": "half对半分"
+    },
+    "else": {
+      "mnemonic": "else另外的"
+    },
+    "land": {
+      "mnemonic": "land落地=登陆"
+    },
     "event": {},
-    "cause": {},
-    "art": {},
-    "thus": {},
-    "pass": {},
+    "cause": {
+      "mnemonic": "cause=缘由"
+    },
+    "art": {
+      "mnemonic": "art手艺=艺术"
+    },
+    "thus": {
+      "mnemonic": "thus=如此"
+    },
+    "pass": {
+      "mnemonic": "pass走过=通过"
+    },
     "support": {},
-    "stage": {},
-    "lie": {},
-    "range": {},
-    "trade": {},
+    "stage": {
+      "mnemonic": "stage台=阶段"
+    },
+    "lie": {
+      "mnemonic": "lie平躺"
+    },
+    "range": {
+      "mnemonic": "rang排=山脉系列"
+    },
+    "trade": {
+      "mnemonic": "trade=买卖"
+    },
     "accept": {},
-    "behind": {},
-    "arm": {},
-    "god": {},
-    "club": {},
+    "behind": {
+      "mnemonic": "hind在后=背后"
+    },
+    "arm": {
+      "mnemonic": "arm=手臂"
+    },
+    "god": {
+      "mnemonic": "god=神"
+    },
+    "club": {
+      "mnemonic": "club棍棒=俱乐部"
+    },
     "parent": {},
-    "field": {},
-    "history": {},
-    "free": {},
-    "account": {},
+    "field": {
+      "mnemonic": "field一片田野"
+    },
+    "history": {
+      "mnemonic": "history=有故事成史"
+    },
+    "free": {
+      "mnemonic": "free无束缚=自由免费"
+    },
+    "account": {
+      "mnemonic": "ac+count算账=记述"
+    },
     "material": {},
-    "easy": {},
-    "situation": {},
-    "ago": {},
-    "care": {},
-    "record": {},
-    "manager": {},
+    "easy": {
+      "mnemonic": "easy轻松"
+    },
+    "situation": {
+      "mnemonic": "situ位置+ation=处境"
+    },
+    "ago": {
+      "mnemonic": "ago已过去"
+    },
+    "care": {
+      "mnemonic": "care挂心=关心"
+    },
+    "record": {
+      "mnemonic": "re回+cord心记=记录"
+    },
+    "manager": {
+      "mnemonic": "manage管+er=经理"
+    },
     "project": {},
-    "raise": {},
-    "example": {},
-    "european": {},
-    "base": {},
-    "explain": {},
-    "break": {},
-    "learn": {},
-    "central": {},
+    "raise": {
+      "mnemonic": "raise抬手=筹集"
+    },
+    "example": {
+      "mnemonic": "ex拿出=实例"
+    },
+    "european": {
+      "mnemonic": "Europe欧+an"
+    },
+    "base": {
+      "mnemonic": "base=地基基础"
+    },
+    "explain": {
+      "mnemonic": "ex出+plain摊平=讲明"
+    },
+    "break": {
+      "mnemonic": "break一下打碎"
+    },
+    "learn": {
+      "mnemonic": "learn边学边练"
+    },
+    "central": {
+      "mnemonic": "centr中心+al"
+    },
     "apply": {},
-    "increase": {},
-    "grow": {},
-    "cover": {},
-    "air": {},
-    "difference": {},
-    "light": {},
-    "relationship": {},
-    "claim": {},
-    "indeed": {},
-    "quality": {},
-    "everything": {},
-    "certainly": {},
-    "cut": {},
+    "increase": {
+      "mnemonic": "in里+cre长=增加"
+    },
+    "grow": {
+      "mnemonic": "grow往上长"
+    },
+    "cover": {
+      "mnemonic": "cover盖住=涵盖"
+    },
+    "air": {
+      "mnemonic": "air=空气"
+    },
+    "difference": {
+      "mnemonic": "differ不同+ence=差"
+    },
+    "light": {
+      "mnemonic": "light点亮还轻"
+    },
+    "relationship": {
+      "mnemonic": "relation关系+ship"
+    },
+    "claim": {
+      "mnemonic": "claim喊出=声称索赔"
+    },
+    "indeed": {
+      "mnemonic": "in+deed在行动=确实"
+    },
+    "quality": {
+      "mnemonic": "qual质+ity=品质"
+    },
+    "everything": {
+      "mnemonic": "every+thing事事"
+    },
+    "certainly": {
+      "mnemonic": "certain定+ly=必定"
+    },
+    "cut": {
+      "mnemonic": "cut一刀两断"
+    },
     "similar": {},
-    "tax": {},
-    "pound": {},
-    "once": {},
-    "human": {},
-    "model": {},
-    "data": {},
+    "tax": {
+      "mnemonic": "tax=税"
+    },
+    "pound": {
+      "mnemonic": "pound磅=猛击"
+    },
+    "once": {
+      "mnemonic": "once仅一次"
+    },
+    "human": {
+      "mnemonic": "hum+an=人属"
+    },
+    "model": {
+      "mnemonic": "model做模子=模型"
+    },
+    "data": {
+      "mnemonic": "data=数据"
+    },
     "nature": {},
-    "common": {}
+    "common": {
+      "mnemonic": "common共用=普通"
+    }
   }
 }

@@ -4,105 +4,297 @@
   "deckId": "cet6_core",
   "batch": 5,
   "words": {
-    "inland": {},
-    "implicit": {},
-    "precedent": {},
-    "integral": {},
-    "embody": {},
+    "inland": {
+      "mnemonic": "in+land=内"
+    },
+    "implicit": {
+      "mnemonic": "im+plicit=含"
+    },
+    "precedent": {
+      "mnemonic": "prec+edent=先例"
+    },
+    "integral": {
+      "mnemonic": "integr+al=整"
+    },
+    "embody": {
+      "mnemonic": "em+body体=含"
+    },
     "inhibit": {},
-    "herb": {},
-    "adverse": {},
-    "valve": {},
-    "fury": {},
-    "differentiate": {},
-    "sofa": {},
-    "compatible": {},
-    "corpse": {},
-    "pact": {},
-    "toxic": {},
-    "predominantly": {},
-    "knight": {},
-    "booklet": {},
-    "abolition": {},
-    "aesthetic": {},
-    "fusion": {},
-    "narrative": {},
+    "herb": {
+      "mnemonic": "her+b=草"
+    },
+    "adverse": {
+      "mnemonic": "ad+verse逆=敌"
+    },
+    "valve": {
+      "mnemonic": "v+alve=阀"
+    },
+    "fury": {
+      "mnemonic": "f+ury=怒"
+    },
+    "differentiate": {
+      "mnemonic": "different+iate"
+    },
+    "sofa": {
+      "mnemonic": "so+fa=发"
+    },
+    "compatible": {
+      "mnemonic": "compat+ible=容"
+    },
+    "corpse": {
+      "mnemonic": "corp+se=尸"
+    },
+    "pact": {
+      "mnemonic": "p+act=约"
+    },
+    "toxic": {
+      "mnemonic": "tox毒+ic"
+    },
+    "predominantly": {
+      "mnemonic": "predomin+antly"
+    },
+    "knight": {
+      "mnemonic": "kn+ight=骑"
+    },
+    "booklet": {
+      "mnemonic": "book+let=册"
+    },
+    "abolition": {
+      "mnemonic": "abol+ition=废"
+    },
+    "aesthetic": {
+      "mnemonic": "aesthet感+ic=美"
+    },
+    "fusion": {
+      "mnemonic": "fus融+ion=合"
+    },
+    "narrative": {
+      "mnemonic": "narrat讲+ive=故事"
+    },
     "corps": {},
-    "fertility": {},
-    "solo": {},
-    "orientation": {},
-    "yell": {},
-    "tariff": {},
-    "subjective": {},
-    "census": {},
-    "stride": {},
-    "synthesis": {},
-    "presidency": {},
-    "mammal": {},
-    "spatial": {},
-    "cognitive": {},
-    "polymer": {},
-    "preach": {},
-    "incidentally": {},
-    "disastrous": {},
-    "courtesy": {},
-    "repay": {},
-    "sentiment": {},
+    "fertility": {
+      "mnemonic": "fert+ility=产"
+    },
+    "solo": {
+      "mnemonic": "so+lo单=独"
+    },
+    "orientation": {
+      "mnemonic": "orient向+ation=定位"
+    },
+    "yell": {
+      "mnemonic": "yel+l=喊"
+    },
+    "tariff": {
+      "mnemonic": "tar+iff=税"
+    },
+    "subjective": {
+      "mnemonic": "subject+ive=主"
+    },
+    "census": {
+      "mnemonic": "c+ensus=查"
+    },
+    "stride": {
+      "mnemonic": "str+ide=迈"
+    },
+    "synthesis": {
+      "mnemonic": "synth+esis=综"
+    },
+    "presidency": {
+      "mnemonic": "presid+ency=任期"
+    },
+    "mammal": {
+      "mnemonic": "mamma乳+l=哺"
+    },
+    "spatial": {
+      "mnemonic": "spat空间+ial"
+    },
+    "cognitive": {
+      "mnemonic": "cogn知+itive"
+    },
+    "polymer": {
+      "mnemonic": "poly多+mer=聚"
+    },
+    "preach": {
+      "mnemonic": "pr+each=说教"
+    },
+    "incidentally": {
+      "mnemonic": "incident+ally"
+    },
+    "disastrous": {
+      "mnemonic": "disaster+ous"
+    },
+    "courtesy": {
+      "mnemonic": "court礼+esy"
+    },
+    "repay": {
+      "mnemonic": "re+pay=偿"
+    },
+    "sentiment": {
+      "mnemonic": "senti感+ment"
+    },
     "coherent": {},
-    "terminate": {},
-    "majesty": {},
-    "salvation": {},
-    "inflict": {},
-    "exotic": {},
-    "bizarre": {},
-    "refuge": {},
-    "warrant": {},
-    "romance": {},
-    "chorus": {},
-    "pier": {},
-    "grim": {},
-    "amusement": {},
-    "formidable": {},
-    "clarity": {},
-    "recipient": {},
-    "impulse": {},
-    "haul": {},
-    "rebellion": {},
-    "supervisor": {},
-    "stumble": {},
-    "outfit": {},
-    "descent": {},
-    "deficiency": {},
-    "pudding": {},
-    "photography": {},
-    "designate": {},
-    "adjacent": {},
-    "analogy": {},
-    "weird": {},
-    "locality": {},
-    "burial": {},
-    "stab": {},
-    "prosecute": {},
-    "solidarity": {},
-    "hostage": {},
-    "wardrobe": {},
-    "hull": {},
-    "renaissance": {},
-    "scent": {},
-    "adaptation": {},
-    "patrol": {},
-    "subscription": {},
-    "staircase": {},
-    "immigration": {},
-    "superintendent": {},
-    "sniff": {},
-    "memorandum": {},
-    "formulation": {},
+    "terminate": {
+      "mnemonic": "termin端+ate=终"
+    },
+    "majesty": {
+      "mnemonic": "maj+esty=威"
+    },
+    "salvation": {
+      "mnemonic": "salv救+ation"
+    },
+    "inflict": {
+      "mnemonic": "in+flict击=加"
+    },
+    "exotic": {
+      "mnemonic": "ex+otic=外"
+    },
+    "bizarre": {
+      "mnemonic": "biz+arre=怪"
+    },
+    "refuge": {
+      "mnemonic": "ref+uge=避"
+    },
+    "warrant": {
+      "mnemonic": "warr+ant=状"
+    },
+    "romance": {
+      "mnemonic": "roman+ce=漫"
+    },
+    "chorus": {
+      "mnemonic": "chor队+us=合"
+    },
+    "pier": {
+      "mnemonic": "p+ier=墩"
+    },
+    "grim": {
+      "mnemonic": "gr+im=严"
+    },
+    "amusement": {
+      "mnemonic": "amus+ement=乐"
+    },
+    "formidable": {
+      "mnemonic": "form+idable=畏"
+    },
+    "clarity": {
+      "mnemonic": "clar清+ity"
+    },
+    "recipient": {
+      "mnemonic": "recip+ient=收"
+    },
+    "impulse": {
+      "mnemonic": "im+puls推+e"
+    },
+    "haul": {
+      "mnemonic": "h+aul=拖"
+    },
+    "rebellion": {
+      "mnemonic": "rebell+ion=叛"
+    },
+    "supervisor": {
+      "mnemonic": "super+vis+or=督导"
+    },
+    "stumble": {
+      "mnemonic": "stum+ble绊=倒"
+    },
+    "outfit": {
+      "mnemonic": "out+fit=全装"
+    },
+    "descent": {
+      "mnemonic": "de+scent下=血统"
+    },
+    "deficiency": {
+      "mnemonic": "defici+ency"
+    },
+    "pudding": {
+      "mnemonic": "pudd+ing=丁"
+    },
+    "photography": {
+      "mnemonic": "photo+graph+y"
+    },
+    "designate": {
+      "mnemonic": "design+ate=派"
+    },
+    "adjacent": {
+      "mnemonic": "ad+jac邻+ent"
+    },
+    "analogy": {
+      "mnemonic": "ana+logy=似"
+    },
+    "weird": {
+      "mnemonic": "we+ird=怪"
+    },
+    "locality": {
+      "mnemonic": "loc+ality=位"
+    },
+    "burial": {
+      "mnemonic": "buri+al=葬"
+    },
+    "stab": {
+      "mnemonic": "s+tab=刺"
+    },
+    "prosecute": {
+      "mnemonic": "prosecut+e=诉"
+    },
+    "solidarity": {
+      "mnemonic": "solid+arity=团"
+    },
+    "hostage": {
+      "mnemonic": "host+age=质"
+    },
+    "wardrobe": {
+      "mnemonic": "ward+robe=柜"
+    },
+    "hull": {
+      "mnemonic": "h+ull=壳"
+    },
+    "renaissance": {
+      "mnemonic": "re+nasc再生+ence"
+    },
+    "scent": {
+      "mnemonic": "sc+ent=香"
+    },
+    "adaptation": {
+      "mnemonic": "adapt+ion"
+    },
+    "patrol": {
+      "mnemonic": "patr巡+ol"
+    },
+    "subscription": {
+      "mnemonic": "subscript+ion=订"
+    },
+    "staircase": {
+      "mnemonic": "stair+case=梯"
+    },
+    "immigration": {
+      "mnemonic": "immigr移+ation"
+    },
+    "superintendent": {
+      "mnemonic": "super+intend+ent"
+    },
+    "sniff": {
+      "mnemonic": "sn+iff=嗅"
+    },
+    "memorandum": {
+      "mnemonic": "memor+andum"
+    },
+    "formulation": {
+      "mnemonic": "formula+tion"
+    },
     "donor": {},
-    "decree": {},
-    "autonomous": {},
-    "aggregate": {},
-    "coincidence": {},
-    "tread": {}
+    "decree": {
+      "mnemonic": "de+cre+e=令"
+    },
+    "autonomous": {
+      "mnemonic": "auto+nom+ous"
+    },
+    "aggregate": {
+      "mnemonic": "aggreg+ate=总"
+    },
+    "coincidence": {
+      "mnemonic": "coincid+ence=巧"
+    },
+    "tread": {
+      "mnemonic": "tr+ead=踏"
+    }
   }
 }

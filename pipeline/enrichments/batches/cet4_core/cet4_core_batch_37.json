@@ -4,105 +4,297 @@
   "deckId": "cet4_core",
   "batch": 37,
   "words": {
-    "carrot": {},
-    "procession": {},
-    "honourable": {},
-    "sticky": {},
-    "passionate": {},
-    "infinite": {},
-    "pigeon": {},
-    "whip": {},
-    "rocket": {},
-    "choke": {},
-    "goose": {},
-    "hen": {},
-    "counsel": {},
-    "lately": {},
-    "cushion": {},
-    "bacon": {},
-    "immigrant": {},
-    "cruise": {},
-    "virtual": {},
-    "stack": {},
-    "wagon": {},
-    "bake": {},
-    "fundamentally": {},
-    "utter": {},
-    "detection": {},
-    "unrest": {},
-    "physician": {},
-    "deer": {},
+    "carrot": {
+      "mnemonic": "carr+ot=卜"
+    },
+    "procession": {
+      "mnemonic": "process+ion=行"
+    },
+    "honourable": {
+      "mnemonic": "h+onour+able"
+    },
+    "sticky": {
+      "mnemonic": "stick+ y=粘"
+    },
+    "passionate": {
+      "mnemonic": "passion+ate"
+    },
+    "infinite": {
+      "mnemonic": "in+finite"
+    },
+    "pigeon": {
+      "mnemonic": "pig+eon=鸽"
+    },
+    "whip": {
+      "mnemonic": "wh+ip=鞭"
+    },
+    "rocket": {
+      "mnemonic": "rock+et=箭"
+    },
+    "choke": {
+      "mnemonic": "ch+oke=窒"
+    },
+    "goose": {
+      "mnemonic": "go+ose=鹅"
+    },
+    "hen": {
+      "mnemonic": "h+en=鸡"
+    },
+    "counsel": {
+      "mnemonic": "coun+sel=谏"
+    },
+    "lately": {
+      "mnemonic": "late+ly=近"
+    },
+    "cushion": {
+      "mnemonic": "cush+ion=垫"
+    },
+    "bacon": {
+      "mnemonic": "b+acon=咸肉"
+    },
+    "immigrant": {
+      "mnemonic": "immigr移+ant"
+    },
+    "cruise": {
+      "mnemonic": "cr+uise=航"
+    },
+    "virtual": {
+      "mnemonic": "virtu实+al"
+    },
+    "stack": {
+      "mnemonic": "st+ack=垛"
+    },
+    "wagon": {
+      "mnemonic": "w+agon=车"
+    },
+    "bake": {
+      "mnemonic": "b+ake=烤"
+    },
+    "fundamentally": {
+      "mnemonic": "fundamental+ly"
+    },
+    "utter": {
+      "mnemonic": "u+tt+er=彻"
+    },
+    "detection": {
+      "mnemonic": "detect+ion"
+    },
+    "unrest": {
+      "mnemonic": "un+rest=荡"
+    },
+    "physician": {
+      "mnemonic": "physic医+ian=内科"
+    },
+    "deer": {
+      "mnemonic": "de+er=鹿"
+    },
     "infect": {},
-    "chef": {},
+    "chef": {
+      "mnemonic": "chef=厨师"
+    },
     "optical": {},
-    "domination": {},
-    "indoor": {},
-    "extensively": {},
-    "glow": {},
-    "conductor": {},
-    "orbit": {},
-    "consultancy": {},
-    "rotation": {},
-    "undergraduate": {},
-    "groan": {},
-    "hi": {},
-    "lick": {},
-    "preceding": {},
-    "senator": {},
-    "proportional": {},
-    "odour": {},
-    "diploma": {},
-    "noun": {},
-    "nitrogen": {},
-    "forge": {},
-    "considering": {},
-    "oblige": {},
-    "noticeable": {},
-    "enlarge": {},
-    "amusing": {},
-    "heal": {},
+    "domination": {
+      "mnemonic": "domin+ation=主"
+    },
+    "indoor": {
+      "mnemonic": "in+door=内"
+    },
+    "extensively": {
+      "mnemonic": "extens+ively"
+    },
+    "glow": {
+      "mnemonic": "gl+ow=热"
+    },
+    "conductor": {
+      "mnemonic": "con+duct+or=指挥"
+    },
+    "orbit": {
+      "mnemonic": "orb圈+it"
+    },
+    "consultancy": {
+      "mnemonic": "consult+ancy"
+    },
+    "rotation": {
+      "mnemonic": "rot转+ation"
+    },
+    "undergraduate": {
+      "mnemonic": "under+graduate"
+    },
+    "groan": {
+      "mnemonic": "gr+oan=哼"
+    },
+    "hi": {
+      "mnemonic": "hi=嗨"
+    },
+    "lick": {
+      "mnemonic": "l+ick=舔"
+    },
+    "preceding": {
+      "mnemonic": "preced+ing=先"
+    },
+    "senator": {
+      "mnemonic": "senat议+or"
+    },
+    "proportional": {
+      "mnemonic": "proport+ional"
+    },
+    "odour": {
+      "mnemonic": "o+dour"
+    },
+    "diploma": {
+      "mnemonic": "diplo+ma=凭"
+    },
+    "noun": {
+      "mnemonic": "n+oun=名"
+    },
+    "nitrogen": {
+      "mnemonic": "nitro+gen=氮"
+    },
+    "forge": {
+      "mnemonic": "f+orge=锻"
+    },
+    "considering": {
+      "mnemonic": "consider+ing=鉴于"
+    },
+    "oblige": {
+      "mnemonic": "ob+lige=迫"
+    },
+    "noticeable": {
+      "mnemonic": "notice+able"
+    },
+    "enlarge": {
+      "mnemonic": "en+larg+e=扩"
+    },
+    "amusing": {
+      "mnemonic": "amus+ing=趣"
+    },
+    "heal": {
+      "mnemonic": "h+eal=愈"
+    },
     "vacant": {},
-    "spark": {},
-    "gratitude": {},
-    "humble": {},
-    "tidy": {},
-    "hardship": {},
-    "tolerance": {},
-    "purse": {},
-    "hopeless": {},
-    "aeroplane": {},
-    "lightning": {},
-    "veteran": {},
-    "speculate": {},
-    "overwhelm": {},
-    "thrive": {},
-    "surge": {},
-    "jewel": {},
-    "cultivate": {},
-    "undo": {},
-    "mat": {},
-    "feasible": {},
-    "technician": {},
-    "tag": {},
-    "fuss": {},
-    "fascinate": {},
-    "accustomed": {},
-    "rotten": {},
-    "cartoon": {},
-    "nephew": {},
-    "imprison": {},
-    "sew": {},
-    "gauge": {},
-    "lazy": {},
-    "harmful": {},
-    "breakthrough": {},
-    "playground": {},
-    "ditch": {},
-    "bleed": {},
-    "cue": {},
+    "spark": {
+      "mnemonic": "sp+ark=火"
+    },
+    "gratitude": {
+      "mnemonic": "grat+itude=感"
+    },
+    "humble": {
+      "mnemonic": "h+umble=谦"
+    },
+    "tidy": {
+      "mnemonic": "t+id+ y=整"
+    },
+    "hardship": {
+      "mnemonic": "hard+ship=苦"
+    },
+    "tolerance": {
+      "mnemonic": "toler+ance=容"
+    },
+    "purse": {
+      "mnemonic": "pur+se=包"
+    },
+    "hopeless": {
+      "mnemonic": "hope+less=绝"
+    },
+    "aeroplane": {
+      "mnemonic": "aero+plane"
+    },
+    "lightning": {
+      "mnemonic": "light+ning=闪"
+    },
+    "veteran": {
+      "mnemonic": "vet老+eran"
+    },
+    "speculate": {
+      "mnemonic": "specul看+ate=测"
+    },
+    "overwhelm": {
+      "mnemonic": "over+whel+m"
+    },
+    "thrive": {
+      "mnemonic": "thr+ive=旺"
+    },
+    "surge": {
+      "mnemonic": "s+urge涌"
+    },
+    "jewel": {
+      "mnemonic": "jew+el=宝"
+    },
+    "cultivate": {
+      "mnemonic": "cult耕+ivate"
+    },
+    "undo": {
+      "mnemonic": "un+do=解"
+    },
+    "mat": {
+      "mnemonic": "m+at=席"
+    },
+    "feasible": {
+      "mnemonic": "feas做+ible=行"
+    },
+    "technician": {
+      "mnemonic": "techn+ician"
+    },
+    "tag": {
+      "mnemonic": "t+ag=签"
+    },
+    "fuss": {
+      "mnemonic": "f+uss=怪"
+    },
+    "fascinate": {
+      "mnemonic": "fascin+ate=迷"
+    },
+    "accustomed": {
+      "mnemonic": "accustom+ed"
+    },
+    "rotten": {
+      "mnemonic": "rott+en=烂"
+    },
+    "cartoon": {
+      "mnemonic": "cart+oon"
+    },
+    "nephew": {
+      "mnemonic": "neph+ew=侄"
+    },
+    "imprison": {
+      "mnemonic": "im+prison=押"
+    },
+    "sew": {
+      "mnemonic": "s+ew=缝"
+    },
+    "gauge": {
+      "mnemonic": "g+auge=量"
+    },
+    "lazy": {
+      "mnemonic": "l+az+y=懒"
+    },
+    "harmful": {
+      "mnemonic": "harm+ful"
+    },
+    "breakthrough": {
+      "mnemonic": "break+through"
+    },
+    "playground": {
+      "mnemonic": "play+ground=场"
+    },
+    "ditch": {
+      "mnemonic": "d+itch=沟"
+    },
+    "bleed": {
+      "mnemonic": "bl+eed=血"
+    },
+    "cue": {
+      "mnemonic": "c+ue=提示"
+    },
     "porter": {},
-    "bud": {},
-    "superficial": {},
-    "radically": {}
+    "bud": {
+      "mnemonic": "b+ud=芽"
+    },
+    "superficial": {
+      "mnemonic": "super+fic+ial=肤"
+    },
+    "radically": {
+      "mnemonic": "radic+ally"
+    }
   }
 }

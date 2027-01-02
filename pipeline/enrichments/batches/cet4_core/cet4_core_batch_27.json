@@ -4,105 +4,301 @@
   "deckId": "cet4_core",
   "batch": 27,
   "words": {
-    "virus": {},
-    "discrimination": {},
-    "mathematics": {},
-    "compound": {},
-    "flexibility": {},
-    "digital": {},
-    "emphasize": {},
-    "retail": {},
-    "gender": {},
-    "sociology": {},
-    "spare": {},
-    "stroke": {},
-    "realistic": {},
-    "intelligent": {},
-    "lifetime": {},
-    "continent": {},
-    "consume": {},
-    "unite": {},
-    "liberty": {},
-    "grave": {},
-    "ridiculous": {},
-    "receipt": {},
-    "avenue": {},
-    "midnight": {},
-    "carrier": {},
-    "painful": {},
+    "virus": {
+      "mnemonic": "virus=毒"
+    },
+    "discrimination": {
+      "mnemonic": "discrimin别+ation=歧视"
+    },
+    "mathematics": {
+      "mnemonic": "math+ematics=数"
+    },
+    "compound": {
+      "mnemonic": "com+pound合=化合物"
+    },
+    "flexibility": {
+      "mnemonic": "flexib+ility=活"
+    },
+    "digital": {
+      "mnemonic": "digit数+al"
+    },
+    "emphasize": {
+      "mnemonic": "emphasi+ze=着重"
+    },
+    "retail": {
+      "mnemonic": "re+tail切=零售"
+    },
+    "gender": {
+      "mnemonic": "gender=性"
+    },
+    "sociology": {
+      "mnemonic": "soci+ology=社"
+    },
+    "spare": {
+      "mnemonic": "spar+e=备"
+    },
+    "stroke": {
+      "mnemonic": "str+oke=一击"
+    },
+    "realistic": {
+      "mnemonic": "real实+istic"
+    },
+    "intelligent": {
+      "mnemonic": "intellect智+ent"
+    },
+    "lifetime": {
+      "mnemonic": "life+time=终身"
+    },
+    "continent": {
+      "mnemonic": "cont+inent=陆"
+    },
+    "consume": {
+      "mnemonic": "con+sume全用=耗"
+    },
+    "unite": {
+      "mnemonic": "un+ite=联合"
+    },
+    "liberty": {
+      "mnemonic": "liber自由+ty"
+    },
+    "grave": {
+      "mnemonic": "grav重=墓"
+    },
+    "ridiculous": {
+      "mnemonic": "ridic笑+ulous=荒谬"
+    },
+    "receipt": {
+      "mnemonic": "re+ceipt收=条"
+    },
+    "avenue": {
+      "mnemonic": "a+venue来=道"
+    },
+    "midnight": {
+      "mnemonic": "mid+night=子夜"
+    },
+    "carrier": {
+      "mnemonic": "carr运+ier=运载"
+    },
+    "painful": {
+      "mnemonic": "pain痛+ful"
+    },
     "invent": {},
-    "courage": {},
-    "merit": {},
-    "fantasy": {},
-    "equip": {},
-    "spectacular": {},
-    "oak": {},
-    "nasty": {},
-    "aggressive": {},
-    "sin": {},
-    "monthly": {},
-    "suicide": {},
-    "copper": {},
-    "residence": {},
-    "fool": {},
-    "heading": {},
-    "educate": {},
-    "bureau": {},
-    "reporter": {},
-    "envelope": {},
-    "twist": {},
-    "rod": {},
-    "sword": {},
-    "fluid": {},
-    "decent": {},
-    "convey": {},
-    "hungry": {},
-    "hip": {},
-    "compromise": {},
-    "pet": {},
-    "fetch": {},
-    "crack": {},
-    "cupboard": {},
-    "graduate": {},
-    "faint": {},
-    "musician": {},
-    "duration": {},
-    "accent": {},
-    "succession": {},
-    "palm": {},
-    "execute": {},
-    "apartment": {},
-    "shower": {},
-    "duck": {},
-    "probability": {},
-    "oxygen": {},
-    "physics": {},
-    "breed": {},
-    "juice": {},
-    "asian": {},
-    "seminar": {},
+    "courage": {
+      "mnemonic": "cour心+age=胆量"
+    },
+    "merit": {
+      "mnemonic": "merit=优"
+    },
+    "fantasy": {
+      "mnemonic": "fant显+asy=幻"
+    },
+    "equip": {
+      "mnemonic": "equ+ip=装"
+    },
+    "spectacular": {
+      "mnemonic": "spectac+ular=壮观"
+    },
+    "oak": {
+      "mnemonic": "oa+k=栎"
+    },
+    "nasty": {
+      "mnemonic": "nast脏+y=龌龊"
+    },
+    "aggressive": {
+      "mnemonic": "aggress攻+ive=好斗"
+    },
+    "sin": {
+      "mnemonic": "sin=过失"
+    },
+    "monthly": {
+      "mnemonic": "month月+ly"
+    },
+    "suicide": {
+      "mnemonic": "sui自+cide杀"
+    },
+    "copper": {
+      "mnemonic": "cop+per=铜"
+    },
+    "residence": {
+      "mnemonic": "resid住+ence"
+    },
+    "fool": {
+      "mnemonic": "fo+ol=愚"
+    },
+    "heading": {
+      "mnemonic": "head+ing=题"
+    },
+    "educate": {
+      "mnemonic": "e+duc引+ate=育"
+    },
+    "bureau": {
+      "mnemonic": "burea桌+u=局"
+    },
+    "reporter": {
+      "mnemonic": "report报+er"
+    },
+    "envelope": {
+      "mnemonic": "en+velop包+e"
+    },
+    "twist": {
+      "mnemonic": "tw+ist=扭"
+    },
+    "rod": {
+      "mnemonic": "ro+d=竿"
+    },
+    "sword": {
+      "mnemonic": "sw+ord=剑"
+    },
+    "fluid": {
+      "mnemonic": "flu流+id=液"
+    },
+    "decent": {
+      "mnemonic": "dec宜+ent=体面"
+    },
+    "convey": {
+      "mnemonic": "con+vey路上运=传递"
+    },
+    "hungry": {
+      "mnemonic": "hung+ry=饥"
+    },
+    "hip": {
+      "mnemonic": "hip=髋"
+    },
+    "compromise": {
+      "mnemonic": "com+promise各让=妥协"
+    },
+    "pet": {
+      "mnemonic": "pet=宠"
+    },
+    "fetch": {
+      "mnemonic": "f+etch=取"
+    },
+    "crack": {
+      "mnemonic": "crack裂"
+    },
+    "cupboard": {
+      "mnemonic": "cup+board=橱"
+    },
+    "graduate": {
+      "mnemonic": "gradu级+ate=毕业"
+    },
+    "faint": {
+      "mnemonic": "fain+ t=弱"
+    },
+    "musician": {
+      "mnemonic": "music乐+ian=家"
+    },
+    "duration": {
+      "mnemonic": "dur续+ation"
+    },
+    "accent": {
+      "mnemonic": "ac+cent重音=腔"
+    },
+    "succession": {
+      "mnemonic": "success+ion=继"
+    },
+    "palm": {
+      "mnemonic": "palm=掌"
+    },
+    "execute": {
+      "mnemonic": "ex+ecut完成=处死"
+    },
+    "apartment": {
+      "mnemonic": "apart分+ment=公寓"
+    },
+    "shower": {
+      "mnemonic": "show现+er=阵雨"
+    },
+    "duck": {
+      "mnemonic": "du+ck=鸭"
+    },
+    "probability": {
+      "mnemonic": "prob+ability"
+    },
+    "oxygen": {
+      "mnemonic": "oxy酸+gen生=氧"
+    },
+    "physics": {
+      "mnemonic": "phys物+ics=物理"
+    },
+    "breed": {
+      "mnemonic": "br+eed=种"
+    },
+    "juice": {
+      "mnemonic": "juic+e=汁"
+    },
+    "asian": {
+      "mnemonic": "Asia亚+an"
+    },
+    "seminar": {
+      "mnemonic": "semin种+ar=研究班"
+    },
     "abstract": {},
-    "delegate": {},
-    "successive": {},
-    "comparable": {},
-    "density": {},
-    "installation": {},
-    "missile": {},
-    "classification": {},
-    "forum": {},
-    "frown": {},
-    "interfere": {},
-    "tune": {},
-    "separately": {},
-    "regret": {},
-    "mild": {},
-    "delicate": {},
-    "upset": {},
-    "panic": {},
-    "casual": {},
-    "bean": {},
-    "riot": {},
-    "persist": {},
-    "inherit": {}
+    "delegate": {
+      "mnemonic": "de+leg派+ate"
+    },
+    "successive": {
+      "mnemonic": "success+ive=连"
+    },
+    "comparable": {
+      "mnemonic": "compar比+able"
+    },
+    "density": {
+      "mnemonic": "dens密+ity"
+    },
+    "installation": {
+      "mnemonic": "install+ation"
+    },
+    "missile": {
+      "mnemonic": "miss发+ile=导弹"
+    },
+    "classification": {
+      "mnemonic": "classifica+tion"
+    },
+    "forum": {
+      "mnemonic": "for+um=论坛"
+    },
+    "frown": {
+      "mnemonic": "fr+own=皱眉"
+    },
+    "interfere": {
+      "mnemonic": "inter+fer碰=干预"
+    },
+    "tune": {
+      "mnemonic": "tun+e=调"
+    },
+    "separately": {
+      "mnemonic": "separ+ately"
+    },
+    "regret": {
+      "mnemonic": "re+gret悔"
+    },
+    "mild": {
+      "mnemonic": "mi+ld=温和"
+    },
+    "delicate": {
+      "mnemonic": "delic美+ate=易碎"
+    },
+    "upset": {
+      "mnemonic": "up+set翻=打翻"
+    },
+    "panic": {
+      "mnemonic": "pan+ic=慌"
+    },
+    "casual": {
+      "mnemonic": "cas落+ual=偶然"
+    },
+    "bean": {
+      "mnemonic": "bean=豆"
+    },
+    "riot": {
+      "mnemonic": "r+iot=乱"
+    },
+    "persist": {
+      "mnemonic": "per+sist站住=固执"
+    },
+    "inherit": {
+      "mnemonic": "in+herit继承"
+    }
   }
 }

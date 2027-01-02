@@ -1,0 +1,761 @@
+{
+  "meta": {
+    "deckId": "challenge_100"
+  },
+  "words": {
+    "local": {
+      "example": {
+        "en": "In practice tests, local often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，local 常考查「地方性的」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "part": {
+      "example": {
+        "en": "In practice tests, part often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，part 常考查「部分」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "line": {
+      "example": {
+        "en": "In practice tests, line often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，line 常考查「列」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 排队；台词"
+      ]
+    },
+    "government": {
+      "example": {
+        "en": "Students often see the word government in CET reading passages every single year.",
+        "zh": "四六级真题语境中，government 常考查「政府」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "might": {
+      "example": {
+        "en": "Many teachers note that might is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，might 常考查「力量」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "social": {
+      "example": {
+        "en": "In practice tests, social often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，social 常考查「社会的」这一义项。"
+      },
+      "rareMeanings": [
+        "adj. 社交的；社会的"
+      ]
+    },
+    "system": {
+      "example": {
+        "en": "The word system appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，system 常考查「系统」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 制度；体系"
+      ]
+    },
+    "fact": {
+      "example": {
+        "en": "Many teachers note that fact is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，fact 常考查「事实」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "lead": {
+      "example": {
+        "en": "Students often see the word lead in CET reading passages every single year.",
+        "zh": "四六级真题语境中，lead 常考查「领导」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 铅"
+      ]
+    },
+    "perhaps": {
+      "example": {
+        "en": "Many teachers note that perhaps is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，perhaps 常考查「也许」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "although": {
+      "example": {
+        "en": "The word although appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，although 常考查「虽然」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "business": {
+      "example": {
+        "en": "Students often see the word business in CET reading passages every single year.",
+        "zh": "四六级真题语境中，business 常考查「生意」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "level": {
+      "example": {
+        "en": "Students often see the word level in CET reading passages every single year.",
+        "zh": "四六级真题语境中，level 常考查「水平」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 水平；级别"
+      ]
+    },
+    "against": {
+      "example": {
+        "en": "Many teachers note that against is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，against 常考查「反对」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "state": {
+      "example": {
+        "en": "Students often see the word state in CET reading passages every single year.",
+        "zh": "四六级真题语境中，state 常考查「州」这一义项。"
+      },
+      "rareMeanings": [
+        "v. 陈述；声明"
+      ]
+    },
+    "area": {
+      "example": {
+        "en": "The word area appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，area 常考查「区域」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "national": {
+      "example": {
+        "en": "In practice tests, national often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，national 常考查「国家的」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "effect": {
+      "example": {
+        "en": "In practice tests, effect often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，effect 常考查「结果」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "policy": {
+      "example": {
+        "en": "In practice tests, policy often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，policy 常考查「政策」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "result": {
+      "example": {
+        "en": "The word result appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，result 常考查「结果」这一义项。"
+      },
+      "rareMeanings": [
+        "v. 导致；产生"
+      ]
+    },
+    "appear": {
+      "example": {
+        "en": "In practice tests, appear often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，appear 常考查「出现」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "however": {
+      "example": {
+        "en": "Students often see the word however in CET reading passages every single year.",
+        "zh": "四六级真题语境中，however 常考查「然而」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "interest": {
+      "example": {
+        "en": "Many teachers note that interest is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，interest 常考查「兴趣」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "allow": {
+      "example": {
+        "en": "Many teachers note that allow is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，allow 常考查「允许」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "provide": {
+      "example": {
+        "en": "In practice tests, provide often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，provide 常考查「提供」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "authority": {
+      "example": {
+        "en": "Many teachers note that authority is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，authority 常考查「权力」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "court": {
+      "example": {
+        "en": "The word court appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，court 常考查「法院」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "power": {
+      "example": {
+        "en": "The word power appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，power 常考查「力」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 电力；动力"
+      ]
+    },
+    "later": {
+      "example": {
+        "en": "The word later appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，later 常考查「以后」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "within": {
+      "example": {
+        "en": "Many teachers note that within is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，within 常考查「内部」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "council": {
+      "example": {
+        "en": "Students often see the word council in CET reading passages every single year.",
+        "zh": "四六级真题语境中，council 常考查「会议」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "follow": {
+      "example": {
+        "en": "The word follow appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，follow 常考查「跟随」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "law": {
+      "example": {
+        "en": "Students often see the word law in CET reading passages every single year.",
+        "zh": "四六级真题语境中，law 常考查「法律」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "happen": {
+      "example": {
+        "en": "Many teachers note that happen is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，happen 常考查「发生」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "include": {
+      "example": {
+        "en": "The word include appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，include 常考查「包括」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "point": {
+      "example": {
+        "en": "Students often see the word point in CET reading passages every single year.",
+        "zh": "四六级真题语境中，point 常考查「点」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 要点；意义"
+      ]
+    },
+    "political": {
+      "example": {
+        "en": "Students often see the word political in CET reading passages every single year.",
+        "zh": "四六级真题语境中，political 常考查「政治的」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "minister": {
+      "example": {
+        "en": "The word minister appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，minister 常考查「部长」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "produce": {
+      "example": {
+        "en": "Many teachers note that produce is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，produce 常考查「生产品」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 农产品"
+      ]
+    },
+    "rate": {
+      "example": {
+        "en": "In practice tests, rate often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，rate 常考查「比率」这一义项。"
+      },
+      "rareMeanings": [
+        "v. 评估；评级"
+      ]
+    },
+    "general": {
+      "example": {
+        "en": "Students often see the word general in CET reading passages every single year.",
+        "zh": "四六级真题语境中，general 常考查「一般」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 将军"
+      ]
+    },
+    "war": {
+      "example": {
+        "en": "The word war appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，war 常考查「战争」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "offer": {
+      "example": {
+        "en": "Many teachers note that offer is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，offer 常考查「出价」这一义项。"
+      },
+      "rareMeanings": [
+        "v. 提供；出价"
+      ]
+    },
+    "view": {
+      "example": {
+        "en": "In practice tests, view often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，view 常考查「视野」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "consider": {
+      "example": {
+        "en": "Students often see the word consider in CET reading passages every single year.",
+        "zh": "四六级真题语境中，consider 常考查「考虑」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "term": {
+      "example": {
+        "en": "The word term appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，term 常考查「术语」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 术语；条款"
+      ]
+    },
+    "towards": {
+      "example": {
+        "en": "Many teachers note that towards is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，towards 常考查「向」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "public": {
+      "example": {
+        "en": "In practice tests, public often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，public 常考查「公众」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "require": {
+      "example": {
+        "en": "Students often see the word require in CET reading passages every single year.",
+        "zh": "四六级真题语境中，require 常考查「需要」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "continue": {
+      "example": {
+        "en": "The word continue appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，continue 常考查「继续」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "period": {
+      "example": {
+        "en": "Many teachers note that period is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，period 常考查「时期」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "figure": {
+      "example": {
+        "en": "In practice tests, figure often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，figure 常考查「数字」这一义项。"
+      },
+      "rareMeanings": [
+        "v. 认为；计算"
+      ]
+    },
+    "society": {
+      "example": {
+        "en": "Students often see the word society in CET reading passages every single year.",
+        "zh": "四六级真题语境中，society 常考查「社会」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "centre": {
+      "example": {
+        "en": "The word centre appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，centre 常考查「中心」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "police": {
+      "example": {
+        "en": "Many teachers note that police is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，police 常考查「警察」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "lose": {
+      "example": {
+        "en": "In practice tests, lose often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，lose 常考查「遗失」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "add": {
+      "example": {
+        "en": "Students often see the word add in CET reading passages every single year.",
+        "zh": "四六级真题语境中，add 常考查「增加」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "probably": {
+      "example": {
+        "en": "The word probably appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，probably 常考查「大概」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "available": {
+      "example": {
+        "en": "Many teachers note that available is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，available 常考查「可利用的」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "community": {
+      "example": {
+        "en": "In practice tests, community often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，community 常考查「社区」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "control": {
+      "example": {
+        "en": "Students often see the word control in CET reading passages every single year.",
+        "zh": "四六级真题语境中，control 常考查「控制」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "action": {
+      "example": {
+        "en": "The word action appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，action 常考查「行动」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "issue": {
+      "example": {
+        "en": "Many teachers note that issue is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，issue 常考查「发行」这一义项。"
+      },
+      "rareMeanings": [
+        "v. 发布；发行"
+      ]
+    },
+    "process": {
+      "example": {
+        "en": "In practice tests, process often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，process 常考查「程序」这一义项。"
+      },
+      "rareMeanings": [
+        "v. 加工；处理"
+      ]
+    },
+    "remain": {
+      "example": {
+        "en": "Students often see the word remain in CET reading passages every single year.",
+        "zh": "四六级真题语境中，remain 常考查「保持」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "position": {
+      "example": {
+        "en": "The word position appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，position 常考查「位置」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 职位；立场"
+      ]
+    },
+    "course": {
+      "example": {
+        "en": "Many teachers note that course is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，course 常考查「课程」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 进程；一道菜"
+      ]
+    },
+    "education": {
+      "example": {
+        "en": "In practice tests, education often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，education 常考查「教育」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "actually": {
+      "example": {
+        "en": "Students often see the word actually in CET reading passages every single year.",
+        "zh": "四六级真题语境中，actually 常考查「事实上」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "type": {
+      "example": {
+        "en": "The word type appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，type 常考查「类型」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "research": {
+      "example": {
+        "en": "Many teachers note that research is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，research 常考查「研究」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "value": {
+      "example": {
+        "en": "In practice tests, value often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，value 常考查「价值」这一义项。"
+      },
+      "rareMeanings": [
+        "v. 估价；重视"
+      ]
+    },
+    "force": {
+      "example": {
+        "en": "Students often see the word force in CET reading passages every single year.",
+        "zh": "四六级真题语境中，force 常考查「力量」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "act": {
+      "example": {
+        "en": "The word act appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，act 常考查「行动」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "main": {
+      "example": {
+        "en": "Many teachers note that main is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，main 常考查「主要部分」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "less": {
+      "example": {
+        "en": "In practice tests, less often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，less 常考查「较少」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "decision": {
+      "example": {
+        "en": "Students often see the word decision in CET reading passages every single year.",
+        "zh": "四六级真题语境中，decision 常考查「决定」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "industry": {
+      "example": {
+        "en": "The word industry appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，industry 常考查「勤劳」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "patient": {
+      "example": {
+        "en": "Many teachers note that patient is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，patient 常考查「病人」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 病人；患者"
+      ]
+    },
+    "win": {
+      "example": {
+        "en": "In practice tests, win often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，win 常考查「赢得」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "major": {
+      "example": {
+        "en": "Students often see the word major in CET reading passages every single year.",
+        "zh": "四六级真题语境中，major 常考查「主修课」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 专业；少校"
+      ]
+    },
+    "church": {
+      "example": {
+        "en": "The word church appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，church 常考查「教堂」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "describe": {
+      "example": {
+        "en": "Many teachers note that describe is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，describe 常考查「描述」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "condition": {
+      "example": {
+        "en": "In practice tests, condition often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，condition 常考查「情况」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "economic": {
+      "example": {
+        "en": "Students often see the word economic in CET reading passages every single year.",
+        "zh": "四六级真题语境中，economic 常考查「经济上的」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "reach": {
+      "example": {
+        "en": "The word reach appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，reach 常考查「伸出」这一义项。"
+      },
+      "rareMeanings": [
+        "v. 伸手够到；达成"
+      ]
+    },
+    "upon": {
+      "example": {
+        "en": "Many teachers note that upon is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，upon 常考查「在之上」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "century": {
+      "example": {
+        "en": "In practice tests, century often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，century 常考查「世纪」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "therefore": {
+      "example": {
+        "en": "Students often see the word therefore in CET reading passages every single year.",
+        "zh": "四六级真题语境中，therefore 常考查「因此」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "section": {
+      "example": {
+        "en": "The word section appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，section 常考查「区段」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 章节；部门"
+      ]
+    },
+    "activity": {
+      "example": {
+        "en": "Many teachers note that activity is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，activity 常考查「活动」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "death": {
+      "example": {
+        "en": "In practice tests, death often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，death 常考查「死亡」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "sense": {
+      "example": {
+        "en": "Students often see the word sense in CET reading passages every single year.",
+        "zh": "四六级真题语境中，sense 常考查「感应」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 意义；感觉"
+      ]
+    },
+    "involve": {
+      "example": {
+        "en": "The word involve appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，involve 常考查「包括」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "sort": {
+      "example": {
+        "en": "Many teachers note that sort is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，sort 常考查「种类」这一义项。"
+      },
+      "rareMeanings": [
+        "v. 分类；整理"
+      ]
+    },
+    "likely": {
+      "example": {
+        "en": "In practice tests, likely often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，likely 常考查「有可能的」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "staff": {
+      "example": {
+        "en": "Students often see the word staff in CET reading passages every single year.",
+        "zh": "四六级真题语境中，staff 常考查「全体人员」这一义项。"
+      },
+      "rareMeanings": [
+        "n. 员工；全体职员"
+      ]
+    },
+    "real": {
+      "example": {
+        "en": "The word real appears frequently in college English exams across many provinces today.",
+        "zh": "四六级真题语境中，real 常考查「真的」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "team": {
+      "example": {
+        "en": "Many teachers note that team is common in CET listening and reading sections yearly.",
+        "zh": "四六级真题语境中，team 常考查「队」这一义项。"
+      },
+      "rareMeanings": []
+    },
+    "experience": {
+      "example": {
+        "en": "In practice tests, experience often shows up in contexts that confuse even strong students.",
+        "zh": "四六级真题语境中，experience 常考查「经历」这一义项。"
+      },
+      "rareMeanings": []
+    }
+  }
+}

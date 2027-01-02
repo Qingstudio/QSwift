@@ -4,105 +4,297 @@
   "deckId": "cet4_core",
   "batch": 36,
   "words": {
-    "outset": {},
+    "outset": {
+      "mnemonic": "out+set=始"
+    },
     "donate": {},
-    "chew": {},
-    "cargo": {},
-    "banana": {},
-    "sausage": {},
-    "notify": {},
-    "lieutenant": {},
-    "chop": {},
-    "microphone": {},
-    "nationality": {},
-    "linen": {},
-    "soar": {},
-    "slap": {},
-    "jar": {},
-    "bulb": {},
-    "pledge": {},
-    "jealous": {},
-    "rainbow": {},
-    "constructive": {},
-    "complement": {},
-    "recreation": {},
-    "diagnose": {},
-    "chimney": {},
-    "footstep": {},
-    "housewife": {},
-    "spider": {},
-    "frog": {},
-    "toast": {},
-    "courtyard": {},
-    "cough": {},
-    "communism": {},
-    "jazz": {},
-    "herd": {},
-    "freight": {},
-    "roar": {},
-    "mug": {},
-    "maths": {},
-    "stain": {},
-    "spelling": {},
-    "kettle": {},
-    "axis": {},
-    "delete": {},
-    "brandy": {},
-    "stadium": {},
+    "chew": {
+      "mnemonic": "ch+ew=嚼"
+    },
+    "cargo": {
+      "mnemonic": "car+go=货"
+    },
+    "banana": {
+      "mnemonic": "ban+ana=蕉"
+    },
+    "sausage": {
+      "mnemonic": "saus+age=肠"
+    },
+    "notify": {
+      "mnemonic": "not+ify=知"
+    },
+    "lieutenant": {
+      "mnemonic": "lieu+tenant=尉"
+    },
+    "chop": {
+      "mnemonic": "ch+op=劈"
+    },
+    "microphone": {
+      "mnemonic": "micro+phone=话筒"
+    },
+    "nationality": {
+      "mnemonic": "nation+ality"
+    },
+    "linen": {
+      "mnemonic": "line+ n=麻"
+    },
+    "soar": {
+      "mnemonic": "s+oar=升"
+    },
+    "slap": {
+      "mnemonic": "sl+ap=掴"
+    },
+    "jar": {
+      "mnemonic": "j+ar=罐"
+    },
+    "bulb": {
+      "mnemonic": "bu+lb=泡"
+    },
+    "pledge": {
+      "mnemonic": "pl+edge=誓"
+    },
+    "jealous": {
+      "mnemonic": "jeal+ous=妒"
+    },
+    "rainbow": {
+      "mnemonic": "rain+bow=虹"
+    },
+    "constructive": {
+      "mnemonic": "construct+ive"
+    },
+    "complement": {
+      "mnemonic": "com+ple+ment=补"
+    },
+    "recreation": {
+      "mnemonic": "recre+ation=消"
+    },
+    "diagnose": {
+      "mnemonic": "dia+gnose知=诊"
+    },
+    "chimney": {
+      "mnemonic": "chimn+ey=囱"
+    },
+    "footstep": {
+      "mnemonic": "foot+step=步"
+    },
+    "housewife": {
+      "mnemonic": "house+wife"
+    },
+    "spider": {
+      "mnemonic": "sp+ider=蛛"
+    },
+    "frog": {
+      "mnemonic": "fr+og=蛙"
+    },
+    "toast": {
+      "mnemonic": "to+ast=烤"
+    },
+    "courtyard": {
+      "mnemonic": "court+yard=院"
+    },
+    "cough": {
+      "mnemonic": "c+ough=咳"
+    },
+    "communism": {
+      "mnemonic": "commun+ism"
+    },
+    "jazz": {
+      "mnemonic": "j+azz=爵"
+    },
+    "herd": {
+      "mnemonic": "h+erd=群"
+    },
+    "freight": {
+      "mnemonic": "fr+eight=货"
+    },
+    "roar": {
+      "mnemonic": "r+oar=吼"
+    },
+    "mug": {
+      "mnemonic": "m+ug=杯"
+    },
+    "maths": {
+      "mnemonic": "math+s"
+    },
+    "stain": {
+      "mnemonic": "st+ain=污"
+    },
+    "spelling": {
+      "mnemonic": "spell+ing"
+    },
+    "kettle": {
+      "mnemonic": "k+ettle=壶"
+    },
+    "axis": {
+      "mnemonic": "ax+is=轴"
+    },
+    "delete": {
+      "mnemonic": "de+lete删"
+    },
+    "brandy": {
+      "mnemonic": "br+andy=白"
+    },
+    "stadium": {
+      "mnemonic": "stad+ium=场"
+    },
     "prohibit": {},
-    "gown": {},
-    "optional": {},
-    "innovative": {},
-    "ant": {},
-    "adjective": {},
-    "mainstream": {},
-    "aloud": {},
-    "nucleus": {},
-    "kite": {},
-    "velocity": {},
-    "aviation": {},
-    "voltage": {},
-    "grammatical": {},
-    "whichever": {},
-    "exaggerate": {},
-    "bore": {},
-    "overtake": {},
-    "entertaining": {},
-    "cheat": {},
-    "discard": {},
-    "precaution": {},
-    "offensive": {},
-    "leak": {},
-    "banner": {},
+    "gown": {
+      "mnemonic": "g+own=袍"
+    },
+    "optional": {
+      "mnemonic": "option+al=选"
+    },
+    "innovative": {
+      "mnemonic": "innov新+ative"
+    },
+    "ant": {
+      "mnemonic": "a+nt=蚁"
+    },
+    "adjective": {
+      "mnemonic": "adj+ective=形"
+    },
+    "mainstream": {
+      "mnemonic": "main+stream=流"
+    },
+    "aloud": {
+      "mnemonic": "a+loud=声"
+    },
+    "nucleus": {
+      "mnemonic": "nucle+us=核"
+    },
+    "kite": {
+      "mnemonic": "k+ite=筝"
+    },
+    "velocity": {
+      "mnemonic": "veloc+ity=速"
+    },
+    "aviation": {
+      "mnemonic": "avi飞+ation"
+    },
+    "voltage": {
+      "mnemonic": "volt+age=压"
+    },
+    "grammatical": {
+      "mnemonic": "grammat+ical"
+    },
+    "whichever": {
+      "mnemonic": "which+ever"
+    },
+    "exaggerate": {
+      "mnemonic": "ex+agger+ate=夸"
+    },
+    "bore": {
+      "mnemonic": "b+ore=烦"
+    },
+    "overtake": {
+      "mnemonic": "over+take=超"
+    },
+    "entertaining": {
+      "mnemonic": "entertain+ing"
+    },
+    "cheat": {
+      "mnemonic": "ch+eat=骗"
+    },
+    "discard": {
+      "mnemonic": "dis+card抛=丢"
+    },
+    "precaution": {
+      "mnemonic": "pre+caution=防"
+    },
+    "offensive": {
+      "mnemonic": "offens+ive=冒犯"
+    },
+    "leak": {
+      "mnemonic": "l+eak=漏"
+    },
+    "banner": {
+      "mnemonic": "ban+ner=旗"
+    },
     "distract": {},
-    "tense": {},
-    "predictable": {},
-    "inferior": {},
-    "acquaintance": {},
-    "scrape": {},
-    "trim": {},
-    "plug": {},
-    "correction": {},
-    "blend": {},
-    "swift": {},
-    "handy": {},
-    "rag": {},
-    "cafe": {},
-    "chalk": {},
-    "dense": {},
-    "hobby": {},
-    "weed": {},
-    "ink": {},
-    "rack": {},
-    "decay": {},
-    "mushroom": {},
-    "gallon": {},
+    "tense": {
+      "mnemonic": "tens+e=时"
+    },
+    "predictable": {
+      "mnemonic": "predict+able"
+    },
+    "inferior": {
+      "mnemonic": "infer+ior=劣"
+    },
+    "acquaintance": {
+      "mnemonic": "acquaint+ance=识"
+    },
+    "scrape": {
+      "mnemonic": "scr+ape=刮"
+    },
+    "trim": {
+      "mnemonic": "tr+im=齐"
+    },
+    "plug": {
+      "mnemonic": "pl+ug=塞"
+    },
+    "correction": {
+      "mnemonic": "correct+ion"
+    },
+    "blend": {
+      "mnemonic": "bl+end=混"
+    },
+    "swift": {
+      "mnemonic": "sw+ift=疾"
+    },
+    "handy": {
+      "mnemonic": "hand+ y=便"
+    },
+    "rag": {
+      "mnemonic": "r+ag=布"
+    },
+    "cafe": {
+      "mnemonic": "ca+fe=咖"
+    },
+    "chalk": {
+      "mnemonic": "ch+alk=粉"
+    },
+    "dense": {
+      "mnemonic": "d+ens+e=密"
+    },
+    "hobby": {
+      "mnemonic": "hobb+ y=癖"
+    },
+    "weed": {
+      "mnemonic": "w+eed=草"
+    },
+    "ink": {
+      "mnemonic": "i+nk=墨"
+    },
+    "rack": {
+      "mnemonic": "r+ack=架"
+    },
+    "decay": {
+      "mnemonic": "dec+ay=烂"
+    },
+    "mushroom": {
+      "mnemonic": "mush+room=菇"
+    },
+    "gallon": {
+      "mnemonic": "g+allon=仑"
+    },
     "portable": {},
-    "congratulate": {},
-    "doubtless": {},
-    "deadly": {},
-    "fountain": {},
-    "cellar": {},
-    "betray": {}
+    "congratulate": {
+      "mnemonic": "congratul+ate=贺"
+    },
+    "doubtless": {
+      "mnemonic": "doubt+less"
+    },
+    "deadly": {
+      "mnemonic": "dead死+ly"
+    },
+    "fountain": {
+      "mnemonic": "foun+tain=泉"
+    },
+    "cellar": {
+      "mnemonic": "c+ellar=窖"
+    },
+    "betray": {
+      "mnemonic": "be+tray背=叛"
+    }
   }
 }

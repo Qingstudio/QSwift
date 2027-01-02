@@ -4,105 +4,297 @@
   "deckId": "cet6_core",
   "batch": 16,
   "words": {
-    "reflective": {},
-    "pastime": {},
-    "wasteful": {},
-    "refute": {},
-    "sift": {},
-    "mop": {},
-    "gamble": {},
+    "reflective": {
+      "mnemonic": "reflect+ive"
+    },
+    "pastime": {
+      "mnemonic": "past+ime=消"
+    },
+    "wasteful": {
+      "mnemonic": "wast+e+ful"
+    },
+    "refute": {
+      "mnemonic": "re+fute=驳"
+    },
+    "sift": {
+      "mnemonic": "s+ift=筛"
+    },
+    "mop": {
+      "mnemonic": "m+op=拖"
+    },
+    "gamble": {
+      "mnemonic": "g+amble=赌"
+    },
     "repel": {},
-    "prematurely": {},
-    "mysteriously": {},
+    "prematurely": {
+      "mnemonic": "premature+ly"
+    },
+    "mysteriously": {
+      "mnemonic": "mysterious+ly"
+    },
     "magnify": {},
-    "ridicule": {},
+    "ridicule": {
+      "mnemonic": "rid+ic+ule=嘲"
+    },
     "expend": {},
-    "duplicate": {},
-    "rash": {},
+    "duplicate": {
+      "mnemonic": "dupl+icate=复"
+    },
+    "rash": {
+      "mnemonic": "r+ash=率"
+    },
     "eject": {},
-    "commute": {},
-    "wrestle": {},
-    "reserved": {},
-    "wrath": {},
-    "disconnect": {},
-    "relay": {},
-    "shorthand": {},
-    "intermittent": {},
-    "sincerity": {},
-    "permeate": {},
-    "degrade": {},
-    "degenerate": {},
-    "concise": {},
-    "harmonious": {},
-    "trample": {},
-    "malicious": {},
-    "adjoin": {},
-    "justified": {},
-    "inertia": {},
-    "intrigue": {},
-    "eloquent": {},
-    "immortal": {},
-    "electrician": {},
-    "ascend": {},
-    "salute": {},
-    "quicken": {},
-    "modesty": {},
-    "justifiable": {},
-    "opaque": {},
-    "waver": {},
-    "strife": {},
-    "outcry": {},
-    "disintegration": {},
-    "dweller": {},
-    "plunder": {},
-    "obscurity": {},
-    "timid": {},
-    "exemplary": {},
-    "dissipate": {},
-    "wade": {},
-    "unqualified": {},
-    "tangled": {},
-    "mall": {},
-    "cleanliness": {},
-    "maiden": {},
-    "malice": {},
-    "stainless": {},
-    "shady": {},
-    "tyranny": {},
-    "layman": {},
-    "tranquil": {},
-    "embroidery": {},
-    "subdue": {},
-    "apathy": {},
-    "courteous": {},
-    "watchful": {},
-    "uniformly": {},
-    "traverse": {},
-    "fluctuate": {},
-    "delusion": {},
-    "conqueror": {},
-    "stun": {},
-    "monstrous": {},
-    "lofty": {},
-    "likeness": {},
-    "homely": {},
-    "slack": {},
-    "scorn": {},
-    "superstition": {},
-    "irreversible": {},
-    "scaffolding": {},
-    "infinity": {},
-    "fluorescent": {},
-    "diffuse": {},
-    "milestone": {},
-    "wither": {},
-    "woe": {},
-    "marvel": {},
-    "inclusive": {},
-    "desolate": {},
-    "commonsense": {},
-    "windmill": {},
-    "magician": {},
-    "disarm": {}
+    "commute": {
+      "mnemonic": "com+mut+e=通"
+    },
+    "wrestle": {
+      "mnemonic": "w+rest+le"
+    },
+    "reserved": {
+      "mnemonic": "reserv+ed=矜"
+    },
+    "wrath": {
+      "mnemonic": "wr+ath=怒"
+    },
+    "disconnect": {
+      "mnemonic": "dis+connect"
+    },
+    "relay": {
+      "mnemonic": "re+lay=转"
+    },
+    "shorthand": {
+      "mnemonic": "short+hand=速"
+    },
+    "intermittent": {
+      "mnemonic": "inter+mitt+ent"
+    },
+    "sincerity": {
+      "mnemonic": "sincere+ity"
+    },
+    "permeate": {
+      "mnemonic": "per+me+ate=透"
+    },
+    "degrade": {
+      "mnemonic": "de+grade=低"
+    },
+    "degenerate": {
+      "mnemonic": "de+gener+ate=堕"
+    },
+    "concise": {
+      "mnemonic": "con+cise=简"
+    },
+    "harmonious": {
+      "mnemonic": "harm+on+ious"
+    },
+    "trample": {
+      "mnemonic": "tr+am+ple=踏"
+    },
+    "malicious": {
+      "mnemonic": "mal+ic+ious=毒"
+    },
+    "adjoin": {
+      "mnemonic": "ad+join=邻"
+    },
+    "justified": {
+      "mnemonic": "just+ified"
+    },
+    "inertia": {
+      "mnemonic": "in+ert+ia=惰"
+    },
+    "intrigue": {
+      "mnemonic": "in+trigue=诡"
+    },
+    "eloquent": {
+      "mnemonic": "eloqu+ent=辩"
+    },
+    "immortal": {
+      "mnemonic": "im+mortal"
+    },
+    "electrician": {
+      "mnemonic": "electr+ician"
+    },
+    "ascend": {
+      "mnemonic": "a+scend=升"
+    },
+    "salute": {
+      "mnemonic": "sal+ut+e=礼"
+    },
+    "quicken": {
+      "mnemonic": "quick+en"
+    },
+    "modesty": {
+      "mnemonic": "mod+est+ y"
+    },
+    "justifiable": {
+      "mnemonic": "just+ifiable"
+    },
+    "opaque": {
+      "mnemonic": "op+aque=浊"
+    },
+    "waver": {
+      "mnemonic": "w+aver=摆"
+    },
+    "strife": {
+      "mnemonic": "str+ife=争"
+    },
+    "outcry": {
+      "mnemonic": "out+cry=呼"
+    },
+    "disintegration": {
+      "mnemonic": "dis+integr+ation"
+    },
+    "dweller": {
+      "mnemonic": "dwell+er=居"
+    },
+    "plunder": {
+      "mnemonic": "pl+under=掠"
+    },
+    "obscurity": {
+      "mnemonic": "obscur+ity"
+    },
+    "timid": {
+      "mnemonic": "t+imid=怯"
+    },
+    "exemplary": {
+      "mnemonic": "exempl+ary"
+    },
+    "dissipate": {
+      "mnemonic": "dis+sip+ate=散"
+    },
+    "wade": {
+      "mnemonic": "w+ade=趟"
+    },
+    "unqualified": {
+      "mnemonic": "un+qualified"
+    },
+    "tangled": {
+      "mnemonic": "tangl+ed"
+    },
+    "mall": {
+      "mnemonic": "m+all=场"
+    },
+    "cleanliness": {
+      "mnemonic": "clean+li+ness"
+    },
+    "maiden": {
+      "mnemonic": "m+aid+en=女"
+    },
+    "malice": {
+      "mnemonic": "m+al+ice=恶"
+    },
+    "stainless": {
+      "mnemonic": "stain+less"
+    },
+    "shady": {
+      "mnemonic": "shad+e+ y=阴"
+    },
+    "tyranny": {
+      "mnemonic": "tyran+ny=暴"
+    },
+    "layman": {
+      "mnemonic": "lay+man=外"
+    },
+    "tranquil": {
+      "mnemonic": "tr+anquil=静"
+    },
+    "embroidery": {
+      "mnemonic": "embroid+ery"
+    },
+    "subdue": {
+      "mnemonic": "sub+due=服"
+    },
+    "apathy": {
+      "mnemonic": "a+path+ y=漠"
+    },
+    "courteous": {
+      "mnemonic": "court+e+ous"
+    },
+    "watchful": {
+      "mnemonic": "watch+ful"
+    },
+    "uniformly": {
+      "mnemonic": "uniform+ly"
+    },
+    "traverse": {
+      "mnemonic": "tra+verse=越"
+    },
+    "fluctuate": {
+      "mnemonic": "fluct+uate"
+    },
+    "delusion": {
+      "mnemonic": "de+lus+ion=骗"
+    },
+    "conqueror": {
+      "mnemonic": "c+onquer+or"
+    },
+    "stun": {
+      "mnemonic": "st+un=晕"
+    },
+    "monstrous": {
+      "mnemonic": "monstr+ous"
+    },
+    "lofty": {
+      "mnemonic": "loft+ y=高"
+    },
+    "likeness": {
+      "mnemonic": "like+ness=似"
+    },
+    "homely": {
+      "mnemonic": "home+ly=常"
+    },
+    "slack": {
+      "mnemonic": "sl+ack=松"
+    },
+    "scorn": {
+      "mnemonic": "sc+orn=蔑"
+    },
+    "superstition": {
+      "mnemonic": "super+st+ition"
+    },
+    "irreversible": {
+      "mnemonic": "ir+re+vers+ible"
+    },
+    "scaffolding": {
+      "mnemonic": "scaffold+ing"
+    },
+    "infinity": {
+      "mnemonic": "infinit+ y"
+    },
+    "fluorescent": {
+      "mnemonic": "fluor+es+cent"
+    },
+    "diffuse": {
+      "mnemonic": "dif+fuse=散"
+    },
+    "milestone": {
+      "mnemonic": "mile+stone"
+    },
+    "wither": {
+      "mnemonic": "w+ither=枯"
+    },
+    "woe": {
+      "mnemonic": "w+oe=悲"
+    },
+    "marvel": {
+      "mnemonic": "m+arvel=奇"
+    },
+    "inclusive": {
+      "mnemonic": "in+clus+ive"
+    },
+    "desolate": {
+      "mnemonic": "de+sol+ate=荒"
+    },
+    "commonsense": {
+      "mnemonic": "common+sense"
+    },
+    "windmill": {
+      "mnemonic": "wind+mill"
+    },
+    "magician": {
+      "mnemonic": "magic+ian=魔"
+    },
+    "disarm": {
+      "mnemonic": "dis+arm=解"
+    }
   }
 }

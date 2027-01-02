@@ -4,105 +4,299 @@
   "deckId": "cet6_core",
   "batch": 11,
   "words": {
-    "temperament": {},
-    "barley": {},
-    "reunion": {},
-    "glamorous": {},
-    "hop": {},
-    "patriotic": {},
-    "assassination": {},
-    "universally": {},
-    "overt": {},
-    "granite": {},
-    "simultaneous": {},
-    "extraction": {},
-    "extinction": {},
-    "squash": {},
-    "optimum": {},
-    "dine": {},
-    "chestnut": {},
-    "intuition": {},
-    "roundabout": {},
-    "serial": {},
-    "astonishment": {},
-    "gland": {},
-    "chronicle": {},
-    "cutter": {},
-    "commemorate": {},
-    "scrub": {},
-    "paperback": {},
-    "sprinkle": {},
+    "temperament": {
+      "mnemonic": "temper+a+ment"
+    },
+    "barley": {
+      "mnemonic": "b+arley=麦"
+    },
+    "reunion": {
+      "mnemonic": "re+union=聚"
+    },
+    "glamorous": {
+      "mnemonic": "glamor+ous"
+    },
+    "hop": {
+      "mnemonic": "h+op=跳"
+    },
+    "patriotic": {
+      "mnemonic": "patriot+ic"
+    },
+    "assassination": {
+      "mnemonic": "assassin+ation"
+    },
+    "universally": {
+      "mnemonic": "universal+ly"
+    },
+    "overt": {
+      "mnemonic": "o+vert=公"
+    },
+    "granite": {
+      "mnemonic": "gran+ite=岩"
+    },
+    "simultaneous": {
+      "mnemonic": "simult+aneous"
+    },
+    "extraction": {
+      "mnemonic": "extract+ion"
+    },
+    "extinction": {
+      "mnemonic": "extinct+ion"
+    },
+    "squash": {
+      "mnemonic": "squ+ash压"
+    },
+    "optimum": {
+      "mnemonic": "opt+imum=优"
+    },
+    "dine": {
+      "mnemonic": "d+ine=餐"
+    },
+    "chestnut": {
+      "mnemonic": "chest+nut=栗"
+    },
+    "intuition": {
+      "mnemonic": "intu+ition=直"
+    },
+    "roundabout": {
+      "mnemonic": "round+about=迂"
+    },
+    "serial": {
+      "mnemonic": "ser+ial=连"
+    },
+    "astonishment": {
+      "mnemonic": "astonish+ment"
+    },
+    "gland": {
+      "mnemonic": "gl+and=腺"
+    },
+    "chronicle": {
+      "mnemonic": "chron+icle=编"
+    },
+    "cutter": {
+      "mnemonic": "cut+ter=切"
+    },
+    "commemorate": {
+      "mnemonic": "com+memor+ate"
+    },
+    "scrub": {
+      "mnemonic": "scr+ub=擦"
+    },
+    "paperback": {
+      "mnemonic": "paper+back=本"
+    },
+    "sprinkle": {
+      "mnemonic": "spr+inkle=洒"
+    },
     "migrate": {},
     "deduct": {},
-    "clan": {},
-    "vault": {},
-    "porch": {},
-    "collaborate": {},
-    "ascribe": {},
-    "sponge": {},
-    "veil": {},
-    "shark": {},
-    "periodic": {},
-    "instinctively": {},
-    "gorgeous": {},
-    "artery": {},
-    "intrinsic": {},
-    "fracture": {},
-    "militant": {},
-    "jelly": {},
-    "rectangular": {},
-    "practicable": {},
-    "tanker": {},
-    "crab": {},
-    "stereo": {},
-    "mast": {},
-    "mock": {},
-    "visa": {},
-    "restructure": {},
-    "insulation": {},
-    "shipment": {},
-    "buzz": {},
-    "finite": {},
-    "transplant": {},
-    "hound": {},
-    "dynamics": {},
-    "composite": {},
-    "couch": {},
-    "parachute": {},
-    "ecology": {},
-    "beetle": {},
-    "endorsement": {},
-    "pastry": {},
-    "contamination": {},
-    "marshal": {},
-    "authorize": {},
-    "bait": {},
-    "pore": {},
-    "longing": {},
-    "blouse": {},
-    "compression": {},
-    "wasp": {},
-    "cork": {},
-    "physiological": {},
+    "clan": {
+      "mnemonic": "cl+an=族"
+    },
+    "vault": {
+      "mnemonic": "v+ault=拱"
+    },
+    "porch": {
+      "mnemonic": "p+orch=廊"
+    },
+    "collaborate": {
+      "mnemonic": "col+labor+ate=作"
+    },
+    "ascribe": {
+      "mnemonic": "a+scribe=归"
+    },
+    "sponge": {
+      "mnemonic": "sp+onge=绵"
+    },
+    "veil": {
+      "mnemonic": "v+eil=纱"
+    },
+    "shark": {
+      "mnemonic": "sh+ark=鲨"
+    },
+    "periodic": {
+      "mnemonic": "per+iod+ic"
+    },
+    "instinctively": {
+      "mnemonic": "instinct+ively"
+    },
+    "gorgeous": {
+      "mnemonic": "gorg+eous=美"
+    },
+    "artery": {
+      "mnemonic": "art+ery=脉"
+    },
+    "intrinsic": {
+      "mnemonic": "intr+insic=内"
+    },
+    "fracture": {
+      "mnemonic": "fract裂+ure"
+    },
+    "militant": {
+      "mnemonic": "milit+ant=斗"
+    },
+    "jelly": {
+      "mnemonic": "j+ell+ y"
+    },
+    "rectangular": {
+      "mnemonic": "rect+angular"
+    },
+    "practicable": {
+      "mnemonic": "pract+icable"
+    },
+    "tanker": {
+      "mnemonic": "t+anker=船"
+    },
+    "crab": {
+      "mnemonic": "cr+ab=蟹"
+    },
+    "stereo": {
+      "mnemonic": "ster+eo=立"
+    },
+    "mast": {
+      "mnemonic": "m+ast=桅"
+    },
+    "mock": {
+      "mnemonic": "m+ock=嘲"
+    },
+    "visa": {
+      "mnemonic": "v+isa=签"
+    },
+    "restructure": {
+      "mnemonic": "re+struct+ure"
+    },
+    "insulation": {
+      "mnemonic": "insul+ation=隔"
+    },
+    "shipment": {
+      "mnemonic": "ship+ment"
+    },
+    "buzz": {
+      "mnemonic": "bu+zz=嗡"
+    },
+    "finite": {
+      "mnemonic": "fin+ite=限"
+    },
+    "transplant": {
+      "mnemonic": "trans+plant=移"
+    },
+    "hound": {
+      "mnemonic": "h+ound=犬"
+    },
+    "dynamics": {
+      "mnemonic": "dynam+ics=力"
+    },
+    "composite": {
+      "mnemonic": "com+pos+ite=合"
+    },
+    "couch": {
+      "mnemonic": "c+ouch=榻"
+    },
+    "parachute": {
+      "mnemonic": "para+chute=伞"
+    },
+    "ecology": {
+      "mnemonic": "eco+logy=态"
+    },
+    "beetle": {
+      "mnemonic": "b+eetle=甲"
+    },
+    "endorsement": {
+      "mnemonic": "endorse+ment"
+    },
+    "pastry": {
+      "mnemonic": "past+ry=酥"
+    },
+    "contamination": {
+      "mnemonic": "contamin+ation"
+    },
+    "marshal": {
+      "mnemonic": "m+arshal=帅"
+    },
+    "authorize": {
+      "mnemonic": "author+ize=权"
+    },
+    "bait": {
+      "mnemonic": "b+ait=饵"
+    },
+    "pore": {
+      "mnemonic": "p+ore=孔"
+    },
+    "longing": {
+      "mnemonic": "long+ing=渴"
+    },
+    "blouse": {
+      "mnemonic": "bl+ouse=衫"
+    },
+    "compression": {
+      "mnemonic": "compress+ion"
+    },
+    "wasp": {
+      "mnemonic": "w+asp=蜂"
+    },
+    "cork": {
+      "mnemonic": "c+ork=塞"
+    },
+    "physiological": {
+      "mnemonic": "physiolog+ical"
+    },
     "retort": {},
-    "blush": {},
-    "rig": {},
-    "recurrence": {},
-    "qualitative": {},
-    "growl": {},
-    "bypass": {},
-    "adventurer": {},
-    "oxide": {},
-    "citation": {},
-    "silicon": {},
-    "notation": {},
-    "validation": {},
-    "glider": {},
-    "torque": {},
-    "revolve": {},
-    "shorten": {},
-    "blunt": {},
-    "catastrophe": {},
-    "accidentally": {}
+    "blush": {
+      "mnemonic": "bl+ush=红"
+    },
+    "rig": {
+      "mnemonic": "r+ig=操纵"
+    },
+    "recurrence": {
+      "mnemonic": "re+curr+ence"
+    },
+    "qualitative": {
+      "mnemonic": "qualit+ative"
+    },
+    "growl": {
+      "mnemonic": "gr+owl=吼"
+    },
+    "bypass": {
+      "mnemonic": "by+pass=旁"
+    },
+    "adventurer": {
+      "mnemonic": "adventur+er"
+    },
+    "oxide": {
+      "mnemonic": "ox+ide=氧"
+    },
+    "citation": {
+      "mnemonic": "cit+ation=引"
+    },
+    "silicon": {
+      "mnemonic": "sili+con=硅"
+    },
+    "notation": {
+      "mnemonic": "not+ation"
+    },
+    "validation": {
+      "mnemonic": "valid+ation"
+    },
+    "glider": {
+      "mnemonic": "gl+id+er=滑"
+    },
+    "torque": {
+      "mnemonic": "t+orque=矩"
+    },
+    "revolve": {
+      "mnemonic": "re+volve=转"
+    },
+    "shorten": {
+      "mnemonic": "short+en"
+    },
+    "blunt": {
+      "mnemonic": "bl+unt=钝"
+    },
+    "catastrophe": {
+      "mnemonic": "cata+strophe=灾"
+    },
+    "accidentally": {
+      "mnemonic": "accident+ally"
+    }
   }
 }

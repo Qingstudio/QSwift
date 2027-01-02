@@ -4,105 +4,301 @@
   "deckId": "cet4_core",
   "batch": 38,
   "words": {
-    "meadow": {},
-    "antique": {},
-    "scenery": {},
-    "mankind": {},
-    "collision": {},
-    "thickness": {},
-    "hillside": {},
-    "greeting": {},
+    "meadow": {
+      "mnemonic": "me+adow=草地"
+    },
+    "antique": {
+      "mnemonic": "anti+que=古"
+    },
+    "scenery": {
+      "mnemonic": "scen+ery=景"
+    },
+    "mankind": {
+      "mnemonic": "man+kind=人类"
+    },
+    "collision": {
+      "mnemonic": "colli+ion=撞"
+    },
+    "thickness": {
+      "mnemonic": "thick+ness"
+    },
+    "hillside": {
+      "mnemonic": "hill+side=坡"
+    },
+    "greeting": {
+      "mnemonic": "greet+ing"
+    },
     "voyage": {},
-    "stocking": {},
-    "pea": {},
-    "helpless": {},
-    "conquest": {},
-    "bump": {},
-    "sore": {},
-    "slender": {},
-    "picnic": {},
-    "interruption": {},
-    "cruelty": {},
-    "conspicuous": {},
-    "hay": {},
-    "dam": {},
-    "grape": {},
-    "strap": {},
-    "moan": {},
-    "thunder": {},
-    "trait": {},
-    "comrade": {},
-    "abnormal": {},
-    "paradox": {},
-    "revolt": {},
-    "excursion": {},
-    "cloak": {},
-    "damn": {},
-    "upright": {},
-    "submarine": {},
-    "sideways": {},
-    "athlete": {},
-    "peach": {},
-    "saddle": {},
-    "bark": {},
-    "synthetic": {},
-    "stove": {},
-    "coupon": {},
-    "chill": {},
-    "civilization": {},
-    "click": {},
-    "license": {},
-    "fireman": {},
-    "learned": {},
-    "robot": {},
-    "conversely": {},
-    "reliability": {},
-    "curse": {},
-    "sweater": {},
-    "madam": {},
-    "inference": {},
-    "sulphur": {},
-    "dumb": {},
-    "handkerchief": {},
-    "heave": {},
-    "cop": {},
-    "accountancy": {},
-    "creativity": {},
-    "radioactive": {},
-    "garlic": {},
-    "postgraduate": {},
-    "depressing": {},
-    "halfway": {},
-    "honesty": {},
-    "insult": {},
-    "imaginary": {},
-    "globe": {},
-    "hopeful": {},
-    "explosive": {},
-    "deepen": {},
-    "scarce": {},
-    "fearful": {},
-    "rotate": {},
-    "salesman": {},
-    "earthquake": {},
-    "scout": {},
-    "sow": {},
-    "cement": {},
-    "transparent": {},
-    "span": {},
-    "prosperous": {},
-    "preferable": {},
-    "noon": {},
-    "inhabit": {},
-    "plough": {},
-    "deceive": {},
-    "accidental": {},
-    "wreck": {},
-    "generator": {},
+    "stocking": {
+      "mnemonic": "stock+ing=袜"
+    },
+    "pea": {
+      "mnemonic": "p+ea=豆"
+    },
+    "helpless": {
+      "mnemonic": "help+less"
+    },
+    "conquest": {
+      "mnemonic": "con+quest=服"
+    },
+    "bump": {
+      "mnemonic": "b+ump=碰"
+    },
+    "sore": {
+      "mnemonic": "s+ore=痛"
+    },
+    "slender": {
+      "mnemonic": "sl+ender=细"
+    },
+    "picnic": {
+      "mnemonic": "p+icnic=野"
+    },
+    "interruption": {
+      "mnemonic": "interrupt+ion"
+    },
+    "cruelty": {
+      "mnemonic": "cruel+ ty"
+    },
+    "conspicuous": {
+      "mnemonic": "con+spic看+uous"
+    },
+    "hay": {
+      "mnemonic": "h+ay=草"
+    },
+    "dam": {
+      "mnemonic": "d+am=坝"
+    },
+    "grape": {
+      "mnemonic": "gr+ape=萄"
+    },
+    "strap": {
+      "mnemonic": "str+ap=带"
+    },
+    "moan": {
+      "mnemonic": "m+oan=吟"
+    },
+    "thunder": {
+      "mnemonic": "th+under=雷"
+    },
+    "trait": {
+      "mnemonic": "tr+ait=性"
+    },
+    "comrade": {
+      "mnemonic": "comr+ade=同"
+    },
+    "abnormal": {
+      "mnemonic": "ab+normal"
+    },
+    "paradox": {
+      "mnemonic": "para+dox=悖"
+    },
+    "revolt": {
+      "mnemonic": "re+volt=反"
+    },
+    "excursion": {
+      "mnemonic": "ex+cur+ion=游"
+    },
+    "cloak": {
+      "mnemonic": "cl+oak=篷"
+    },
+    "damn": {
+      "mnemonic": "d+amn=詈"
+    },
+    "upright": {
+      "mnemonic": "up+right=直"
+    },
+    "submarine": {
+      "mnemonic": "sub+marine=水"
+    },
+    "sideways": {
+      "mnemonic": "side+ways=斜"
+    },
+    "athlete": {
+      "mnemonic": "athl赛+ete=运动员"
+    },
+    "peach": {
+      "mnemonic": "p+each=桃"
+    },
+    "saddle": {
+      "mnemonic": "s+addle=鞍"
+    },
+    "bark": {
+      "mnemonic": "b+ark=吠"
+    },
+    "synthetic": {
+      "mnemonic": "synth+etic=合"
+    },
+    "stove": {
+      "mnemonic": "st+ove=炉"
+    },
+    "coupon": {
+      "mnemonic": "c+oupon=券"
+    },
+    "chill": {
+      "mnemonic": "ch+ill=冷"
+    },
+    "civilization": {
+      "mnemonic": "civiliz+ation"
+    },
+    "click": {
+      "mnemonic": "cl+ick=咔"
+    },
+    "license": {
+      "mnemonic": "licen+se=照"
+    },
+    "fireman": {
+      "mnemonic": "fire+man"
+    },
+    "learned": {
+      "mnemonic": "learn+ed=博"
+    },
+    "robot": {
+      "mnemonic": "r+obot=机"
+    },
+    "conversely": {
+      "mnemonic": "converse+ly"
+    },
+    "reliability": {
+      "mnemonic": "reli+ability"
+    },
+    "curse": {
+      "mnemonic": "curs+e=咒"
+    },
+    "sweater": {
+      "mnemonic": "sweat+er=衫"
+    },
+    "madam": {
+      "mnemonic": "m+adam=妇"
+    },
+    "inference": {
+      "mnemonic": "infer+ence=推"
+    },
+    "sulphur": {
+      "mnemonic": "s+ulph+ur=硫"
+    },
+    "dumb": {
+      "mnemonic": "d+umb=哑"
+    },
+    "handkerchief": {
+      "mnemonic": "hand+ker+chief"
+    },
+    "heave": {
+      "mnemonic": "h+eave=起"
+    },
+    "cop": {
+      "mnemonic": "co+p=警"
+    },
+    "accountancy": {
+      "mnemonic": "account+ancy"
+    },
+    "creativity": {
+      "mnemonic": "creativ+ity"
+    },
+    "radioactive": {
+      "mnemonic": "radio+act+ive"
+    },
+    "garlic": {
+      "mnemonic": "garl+ic=蒜"
+    },
+    "postgraduate": {
+      "mnemonic": "post+graduate"
+    },
+    "depressing": {
+      "mnemonic": "depress+ing"
+    },
+    "halfway": {
+      "mnemonic": "half+way=半"
+    },
+    "honesty": {
+      "mnemonic": "honest+ y"
+    },
+    "insult": {
+      "mnemonic": "in+sult=辱"
+    },
+    "imaginary": {
+      "mnemonic": "imagin+ary=虚"
+    },
+    "globe": {
+      "mnemonic": "glob+e=球"
+    },
+    "hopeful": {
+      "mnemonic": "hope+ful"
+    },
+    "explosive": {
+      "mnemonic": "explos+ive=炸"
+    },
+    "deepen": {
+      "mnemonic": "deep+en=深"
+    },
+    "scarce": {
+      "mnemonic": "sc+arc+e=缺"
+    },
+    "fearful": {
+      "mnemonic": "fear+ful"
+    },
+    "rotate": {
+      "mnemonic": "rot转+ate"
+    },
+    "salesman": {
+      "mnemonic": "sales+man=售"
+    },
+    "earthquake": {
+      "mnemonic": "earth+quake=震"
+    },
+    "scout": {
+      "mnemonic": "sc+out=侦"
+    },
+    "sow": {
+      "mnemonic": "s+ow=播"
+    },
+    "cement": {
+      "mnemonic": "c+ement=泥"
+    },
+    "transparent": {
+      "mnemonic": "trans+par通过+ent=透"
+    },
+    "span": {
+      "mnemonic": "sp+an=跨"
+    },
+    "prosperous": {
+      "mnemonic": "prosp+er+ous=昌"
+    },
+    "preferable": {
+      "mnemonic": "prefer+able"
+    },
+    "noon": {
+      "mnemonic": "n+oon=午"
+    },
+    "inhabit": {
+      "mnemonic": "in+habit=居"
+    },
+    "plough": {
+      "mnemonic": "pl+ough=犁"
+    },
+    "deceive": {
+      "mnemonic": "de+ceive=骗"
+    },
+    "accidental": {
+      "mnemonic": "accident+al"
+    },
+    "wreck": {
+      "mnemonic": "wr+eck=残"
+    },
+    "generator": {
+      "mnemonic": "gener+ator=发"
+    },
     "lever": {},
-    "famine": {},
-    "ignorant": {},
-    "midst": {},
-    "energetic": {}
+    "famine": {
+      "mnemonic": "fam+ine=饥"
+    },
+    "ignorant": {
+      "mnemonic": "ignor+ant=无"
+    },
+    "midst": {
+      "mnemonic": "m+id+st=中"
+    },
+    "energetic": {
+      "mnemonic": "energ+etic=力"
+    }
   }
 }

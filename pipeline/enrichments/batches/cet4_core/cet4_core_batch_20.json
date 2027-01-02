@@ -5,104 +5,294 @@
   "batch": 20,
   "words": {
     "consent": {},
-    "comprise": {},
-    "curve": {},
-    "organize": {},
+    "comprise": {
+      "mnemonic": "com+prise握=包含"
+    },
+    "curve": {
+      "mnemonic": "curv弯+e"
+    },
+    "organize": {
+      "mnemonic": "organ器+ize=编组"
+    },
     "visual": {},
     "literary": {},
-    "guitar": {},
-    "interaction": {},
-    "disk": {},
-    "presumably": {},
-    "pack": {},
-    "genuine": {},
-    "guarantee": {},
-    "greatly": {},
-    "favourite": {},
-    "extreme": {},
-    "delay": {},
-    "rush": {},
-    "priest": {},
-    "joke": {},
-    "sake": {},
-    "relax": {},
-    "edition": {},
-    "drag": {},
-    "circuit": {},
-    "exciting": {},
-    "airport": {},
-    "host": {},
-    "clock": {},
-    "perception": {},
-    "cream": {},
-    "chemical": {},
-    "resign": {},
-    "supreme": {},
-    "bath": {},
+    "guitar": {
+      "mnemonic": "guit+ar=吉他"
+    },
+    "interaction": {
+      "mnemonic": "inter+act+ion"
+    },
+    "disk": {
+      "mnemonic": "disk=圆盘"
+    },
+    "presumably": {
+      "mnemonic": "presum推+ably=大概"
+    },
+    "pack": {
+      "mnemonic": "pack捆扎"
+    },
+    "genuine": {
+      "mnemonic": "genu天生+ine=真"
+    },
+    "guarantee": {
+      "mnemonic": "guarant保+ee"
+    },
+    "greatly": {
+      "mnemonic": "great大+ly"
+    },
+    "favourite": {
+      "mnemonic": "favor+it+e"
+    },
+    "extreme": {
+      "mnemonic": "extrem极"
+    },
+    "delay": {
+      "mnemonic": "de+lay=推迟"
+    },
+    "rush": {
+      "mnemonic": "rush冲=匆忙"
+    },
+    "priest": {
+      "mnemonic": "priest=神父"
+    },
+    "joke": {
+      "mnemonic": "joke笑"
+    },
+    "sake": {
+      "mnemonic": "sake=缘故"
+    },
+    "relax": {
+      "mnemonic": "re+lax松=松弛"
+    },
+    "edition": {
+      "mnemonic": "edit版+ion"
+    },
+    "drag": {
+      "mnemonic": "drag拖"
+    },
+    "circuit": {
+      "mnemonic": "circu环+it=电路"
+    },
+    "exciting": {
+      "mnemonic": "excit+ing=刺激"
+    },
+    "airport": {
+      "mnemonic": "air空+port港=机场"
+    },
+    "host": {
+      "mnemonic": "host主=东道"
+    },
+    "clock": {
+      "mnemonic": "clock=钟"
+    },
+    "perception": {
+      "mnemonic": "percept觉+ion"
+    },
+    "cream": {
+      "mnemonic": "cream=乳脂"
+    },
+    "chemical": {
+      "mnemonic": "chem+ical=化学"
+    },
+    "resign": {
+      "mnemonic": "re+sign签回=辞"
+    },
+    "supreme": {
+      "mnemonic": "supre上+me=最高"
+    },
+    "bath": {
+      "mnemonic": "bath=浴"
+    },
     "differ": {},
-    "personnel": {},
-    "advanced": {},
-    "oppose": {},
-    "defeat": {},
-    "consumption": {},
-    "classical": {},
-    "peasant": {},
-    "province": {},
-    "pause": {},
-    "acquisition": {},
-    "socialist": {},
-    "aunt": {},
-    "split": {},
-    "opposite": {},
-    "altogether": {},
-    "truly": {},
-    "expose": {},
-    "everywhere": {},
-    "proud": {},
-    "confident": {},
-    "remark": {},
-    "helpful": {},
-    "compete": {},
-    "survival": {},
-    "negotiate": {},
-    "workshop": {},
-    "lecture": {},
-    "definitely": {},
-    "seed": {},
-    "occupation": {},
-    "mad": {},
-    "mount": {},
+    "personnel": {
+      "mnemonic": "person+nel=职员"
+    },
+    "advanced": {
+      "mnemonic": "advance进+ed"
+    },
+    "oppose": {
+      "mnemonic": "op+pose摆对面=反对"
+    },
+    "defeat": {
+      "mnemonic": "de+feat败其=击败"
+    },
+    "consumption": {
+      "mnemonic": "consum耗+ption"
+    },
+    "classical": {
+      "mnemonic": "class+ical=古典"
+    },
+    "peasant": {
+      "mnemonic": "peas乡+ant=农"
+    },
+    "province": {
+      "mnemonic": "prov省+ince"
+    },
+    "pause": {
+      "mnemonic": "pause=中止"
+    },
+    "acquisition": {
+      "mnemonic": "acquisit取+ion"
+    },
+    "socialist": {
+      "mnemonic": "social+ist"
+    },
+    "aunt": {
+      "mnemonic": "aunt=婶"
+    },
+    "split": {
+      "mnemonic": "split劈=分裂"
+    },
+    "opposite": {
+      "mnemonic": "oppos对+ite"
+    },
+    "altogether": {
+      "mnemonic": "al+together=总共"
+    },
+    "truly": {
+      "mnemonic": "true真+ly"
+    },
+    "expose": {
+      "mnemonic": "ex+pose摆外=暴露"
+    },
+    "everywhere": {
+      "mnemonic": "every+where=到处"
+    },
+    "proud": {
+      "mnemonic": "proud傲=自豪"
+    },
+    "confident": {
+      "mnemonic": "con+fid信+ent"
+    },
+    "remark": {
+      "mnemonic": "re+mark标=评论"
+    },
+    "helpful": {
+      "mnemonic": "help助+ful"
+    },
+    "compete": {
+      "mnemonic": "com+pete同场争=赛"
+    },
+    "survival": {
+      "mnemonic": "surviv存+al"
+    },
+    "negotiate": {
+      "mnemonic": "negoti+ate=协商"
+    },
+    "workshop": {
+      "mnemonic": "work+shop=车间"
+    },
+    "lecture": {
+      "mnemonic": "lect讲+ure"
+    },
+    "definitely": {
+      "mnemonic": "definit定+ely"
+    },
+    "seed": {
+      "mnemonic": "seed=籽"
+    },
+    "occupation": {
+      "mnemonic": "occup占+ation=职"
+    },
+    "mad": {
+      "mnemonic": "mad疯=恼火"
+    },
+    "mount": {
+      "mnemonic": "mount登=山"
+    },
     "numerous": {},
-    "luck": {},
-    "mission": {},
-    "formula": {},
-    "guidance": {},
-    "statistics": {},
-    "install": {},
-    "consultant": {},
-    "journalist": {},
-    "found": {},
-    "distinct": {},
-    "percentage": {},
-    "compensation": {},
-    "anxiety": {},
-    "poet": {},
-    "widespread": {},
-    "respectively": {},
-    "whisper": {},
-    "fortune": {},
-    "deserve": {},
-    "constantly": {},
-    "barrier": {},
-    "anxious": {},
-    "tip": {},
-    "nervous": {},
-    "conscious": {},
-    "tackle": {},
-    "symbol": {},
-    "sweep": {},
-    "stable": {},
-    "borrow": {},
-    "assure": {}
+    "luck": {
+      "mnemonic": "luck运"
+    },
+    "mission": {
+      "mnemonic": "miss派+ion=使命"
+    },
+    "formula": {
+      "mnemonic": "form+ula=式"
+    },
+    "guidance": {
+      "mnemonic": "guid引导+ance"
+    },
+    "statistics": {
+      "mnemonic": "stat+istics=统计"
+    },
+    "install": {
+      "mnemonic": "in+stall装进=设置"
+    },
+    "consultant": {
+      "mnemonic": "consult询+ant=顾问"
+    },
+    "journalist": {
+      "mnemonic": "journal刊+ist=记者"
+    },
+    "found": {
+      "mnemonic": "found=创立"
+    },
+    "distinct": {
+      "mnemonic": "di+stinct划=明显"
+    },
+    "percentage": {
+      "mnemonic": "percent百+age"
+    },
+    "compensation": {
+      "mnemonic": "compens补+ation"
+    },
+    "anxiety": {
+      "mnemonic": "anx揪+iety=忧虑"
+    },
+    "poet": {
+      "mnemonic": "po+et=诗人"
+    },
+    "widespread": {
+      "mnemonic": "wide+spread=广布"
+    },
+    "respectively": {
+      "mnemonic": "respect各+ively=分别"
+    },
+    "whisper": {
+      "mnemonic": "whis气+per=低语"
+    },
+    "fortune": {
+      "mnemonic": "fort机+une=运"
+    },
+    "deserve": {
+      "mnemonic": "de+serve该得"
+    },
+    "constantly": {
+      "mnemonic": "constant常+ly"
+    },
+    "barrier": {
+      "mnemonic": "bar栏+rier=屏障"
+    },
+    "anxious": {
+      "mnemonic": "anx揪+ious"
+    },
+    "tip": {
+      "mnemonic": "tip尖=小费轻击"
+    },
+    "nervous": {
+      "mnemonic": "nerv神+ous=易激动"
+    },
+    "conscious": {
+      "mnemonic": "con+sci知+ous"
+    },
+    "tackle": {
+      "mnemonic": "tackl抓+e=对付"
+    },
+    "symbol": {
+      "mnemonic": "sym+bol掷签=符号"
+    },
+    "sweep": {
+      "mnemonic": "sweep扫"
+    },
+    "stable": {
+      "mnemonic": "st站+able=稳"
+    },
+    "borrow": {
+      "mnemonic": "bor+row=借"
+    },
+    "assure": {
+      "mnemonic": "as+sure使确信"
+    }
   }
 }

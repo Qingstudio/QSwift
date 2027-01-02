@@ -4,95 +4,271 @@
   "deckId": "cet6_full",
   "batch": 40,
   "words": {
-    "fission": {},
-    "kilowatt": {},
-    "entrepreneurship": {},
+    "fission": {
+      "mnemonic": "f+ission=裂"
+    },
+    "kilowatt": {
+      "mnemonic": "k+ilo+watt"
+    },
+    "entrepreneurship": {
+      "mnemonic": "entre+preneur+ship"
+    },
     "subscript": {},
-    "bipartisan": {},
-    "recruiter": {},
-    "behavior": {},
-    "normalization": {},
-    "ohm": {},
-    "biodiversity": {},
-    "postdoctoral": {},
-    "fearlessly": {},
-    "seaport": {},
-    "entreat": {},
-    "agonize": {},
-    "accordance": {},
-    "seasick": {},
-    "prescient": {},
-    "wildfire": {},
-    "bewilder": {},
-    "ferrous": {},
-    "dropout": {},
-    "energize": {},
-    "dispensable": {},
-    "dorm": {},
-    "rooster": {},
-    "mitten": {},
-    "untiring": {},
-    "semester": {},
-    "undocumented": {},
-    "countermeasure": {},
-    "tropic": {},
-    "hurrah": {},
-    "oxidize": {},
-    "layoff": {},
-    "easter": {},
-    "anode": {},
-    "offense": {},
-    "predestine": {},
-    "cozy": {},
-    "rigor": {},
-    "underrepresented": {},
-    "interracial": {},
-    "guesstimate": {},
-    "aspirational": {},
-    "favor": {},
-    "cropland": {},
-    "neighborhood": {},
-    "authorities": {},
-    "bacteria": {},
-    "counselor": {},
-    "criteria": {},
-    "denationalize": {},
-    "enrollment": {},
-    "flavor": {},
-    "outsource": {},
-    "overexcited": {},
-    "paralyze": {},
-    "preindustrial": {},
-    "skeptical": {},
-    "skyrocket": {},
-    "immersive": {},
-    "tradeoff": {},
-    "shrank": {},
-    "extracurricular": {},
-    "proximately": {},
-    "misled": {},
-    "datum": {},
-    "inasmuch": {},
-    "situated": {},
-    "mechanics": {},
-    "photoelectric": {},
-    "workpiece": {},
-    "installment": {},
-    "enroll": {},
-    "tactics": {},
-    "irrespective": {},
-    "immigrate": {},
-    "endeavor": {},
-    "distill": {},
-    "willful": {},
-    "glamor": {},
+    "bipartisan": {
+      "mnemonic": "bi+part+isan"
+    },
+    "recruiter": {
+      "mnemonic": "recruit+er"
+    },
+    "behavior": {
+      "mnemonic": "behav+ior=行"
+    },
+    "normalization": {
+      "mnemonic": "normal+ization"
+    },
+    "ohm": {
+      "mnemonic": "o+hm"
+    },
+    "biodiversity": {
+      "mnemonic": "bio+divers+ity"
+    },
+    "postdoctoral": {
+      "mnemonic": "post+doctor+al"
+    },
+    "fearlessly": {
+      "mnemonic": "fear+less+ly"
+    },
+    "seaport": {
+      "mnemonic": "sea+port"
+    },
+    "entreat": {
+      "mnemonic": "en+treat=恳"
+    },
+    "agonize": {
+      "mnemonic": "ag+on+ize"
+    },
+    "accordance": {
+      "mnemonic": "accord+ance"
+    },
+    "seasick": {
+      "mnemonic": "sea+sick"
+    },
+    "prescient": {
+      "mnemonic": "pre+sci+ent"
+    },
+    "wildfire": {
+      "mnemonic": "w+ild+fire"
+    },
+    "bewilder": {
+      "mnemonic": "be+wilder=惑"
+    },
+    "ferrous": {
+      "mnemonic": "f+err+ous"
+    },
+    "dropout": {
+      "mnemonic": "drop+out=辍"
+    },
+    "energize": {
+      "mnemonic": "energ+ize"
+    },
+    "dispensable": {
+      "mnemonic": "dis+pens+able"
+    },
+    "dorm": {
+      "mnemonic": "d+orm=宿"
+    },
+    "rooster": {
+      "mnemonic": "r+oost+er"
+    },
+    "mitten": {
+      "mnemonic": "m+itt+en"
+    },
+    "untiring": {
+      "mnemonic": "un+tir+ing"
+    },
+    "semester": {
+      "mnemonic": "s+emest+er"
+    },
+    "undocumented": {
+      "mnemonic": "un+document+ed"
+    },
+    "countermeasure": {
+      "mnemonic": "counter+measure"
+    },
+    "tropic": {
+      "mnemonic": "tr+op+ic"
+    },
+    "hurrah": {
+      "mnemonic": "h+ur+rah"
+    },
+    "oxidize": {
+      "mnemonic": "oxid+ize"
+    },
+    "layoff": {
+      "mnemonic": "lay+off"
+    },
+    "easter": {
+      "mnemonic": "E+ast+er=复活"
+    },
+    "anode": {
+      "mnemonic": "an+ode=极"
+    },
+    "offense": {
+      "mnemonic": "off+ens+e"
+    },
+    "predestine": {
+      "mnemonic": "pre+destin+e"
+    },
+    "cozy": {
+      "mnemonic": "c+oz+ y"
+    },
+    "rigor": {
+      "mnemonic": "r+igor=严"
+    },
+    "underrepresented": {
+      "mnemonic": "under+represent+ed"
+    },
+    "interracial": {
+      "mnemonic": "inter+rac+ial"
+    },
+    "guesstimate": {
+      "mnemonic": "guess+timate"
+    },
+    "aspirational": {
+      "mnemonic": "aspira+tional"
+    },
+    "favor": {
+      "mnemonic": "f+av+or"
+    },
+    "cropland": {
+      "mnemonic": "crop+land"
+    },
+    "neighborhood": {
+      "mnemonic": "n+eighbor+hood"
+    },
+    "authorities": {
+      "mnemonic": "author+ities"
+    },
+    "bacteria": {
+      "mnemonic": "bact+eria"
+    },
+    "counselor": {
+      "mnemonic": "c+ounsel+or"
+    },
+    "criteria": {
+      "mnemonic": "criter+ia"
+    },
+    "denationalize": {
+      "mnemonic": "de+nation+al+ize"
+    },
+    "enrollment": {
+      "mnemonic": "en+roll+ment"
+    },
+    "flavor": {
+      "mnemonic": "f+lav+or"
+    },
+    "outsource": {
+      "mnemonic": "out+source"
+    },
+    "overexcited": {
+      "mnemonic": "over+excit+ed"
+    },
+    "paralyze": {
+      "mnemonic": "para+lyze"
+    },
+    "preindustrial": {
+      "mnemonic": "pre+industr+ial"
+    },
+    "skeptical": {
+      "mnemonic": "s+kep+tical"
+    },
+    "skyrocket": {
+      "mnemonic": "sky+rocket"
+    },
+    "immersive": {
+      "mnemonic": "imm+ers+ive"
+    },
+    "tradeoff": {
+      "mnemonic": "trade+off"
+    },
+    "shrank": {
+      "mnemonic": "sh+r+ank"
+    },
+    "extracurricular": {
+      "mnemonic": "extra+curr+icular"
+    },
+    "proximately": {
+      "mnemonic": "proxi+m+ately"
+    },
+    "misled": {
+      "mnemonic": "m+isl+ed"
+    },
+    "datum": {
+      "mnemonic": "d+at+um"
+    },
+    "inasmuch": {
+      "mnemonic": "in+as+much"
+    },
+    "situated": {
+      "mnemonic": "s+itua+ted"
+    },
+    "mechanics": {
+      "mnemonic": "mechan+ics"
+    },
+    "photoelectric": {
+      "mnemonic": "photo+electr+ic"
+    },
+    "workpiece": {
+      "mnemonic": "work+piece"
+    },
+    "installment": {
+      "mnemonic": "install+ment"
+    },
+    "enroll": {
+      "mnemonic": "en+roll"
+    },
+    "tactics": {
+      "mnemonic": "t+act+ics"
+    },
+    "irrespective": {
+      "mnemonic": "ir+respect+ive"
+    },
+    "immigrate": {
+      "mnemonic": "imm+igr+ate"
+    },
+    "endeavor": {
+      "mnemonic": "en+deav+or"
+    },
+    "distill": {
+      "mnemonic": "dis+till"
+    },
+    "willful": {
+      "mnemonic": "w+ill+ful"
+    },
+    "glamor": {
+      "mnemonic": "gl+am+or"
+    },
     "armor": {},
-    "telecommunications": {},
-    "sulfur": {},
-    "maneuver": {},
-    "overpass": {},
-    "odor": {},
-    "esthetic": {},
-    "destined": {}
+    "telecommunications": {
+      "mnemonic": "tele+communica+tions"
+    },
+    "sulfur": {
+      "mnemonic": "s+ulf+ur"
+    },
+    "maneuver": {
+      "mnemonic": "man+eu+ver"
+    },
+    "overpass": {
+      "mnemonic": "over+pass"
+    },
+    "odor": {
+      "mnemonic": "o+dor=味"
+    },
+    "esthetic": {
+      "mnemonic": "es+thet+ic"
+    },
+    "destined": {
+      "mnemonic": "destin+ed"
+    }
   }
 }

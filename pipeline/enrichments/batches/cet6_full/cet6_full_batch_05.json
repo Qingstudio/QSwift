@@ -4,105 +4,287 @@
   "deckId": "cet6_full",
   "batch": 5,
   "words": {
-    "combine": {},
-    "sufficient": {},
-    "absence": {},
-    "criticism": {},
+    "combine": {
+      "mnemonic": "com+bin+e=结合"
+    },
+    "sufficient": {
+      "mnemonic": "suf+fic足+ent"
+    },
+    "absence": {
+      "mnemonic": "absent缺+ence"
+    },
+    "criticism": {
+      "mnemonic": "critic评+ism"
+    },
     "transfer": {},
-    "acid": {},
-    "ear": {},
-    "settlement": {},
-    "educational": {},
-    "undertake": {},
-    "module": {},
-    "whilst": {},
-    "critical": {},
-    "absolutely": {},
-    "mental": {},
-    "solicitor": {},
-    "implication": {},
-    "recognition": {},
-    "desire": {},
-    "institute": {},
-    "component": {},
-    "recall": {},
-    "block": {},
-    "household": {},
-    "jack": {},
-    "expenditure": {},
-    "treaty": {},
+    "acid": {
+      "mnemonic": "ac酸+id"
+    },
+    "ear": {
+      "mnemonic": "ear=耳"
+    },
+    "settlement": {
+      "mnemonic": "settle定+ment=殖民"
+    },
+    "educational": {
+      "mnemonic": "education育+al"
+    },
+    "undertake": {
+      "mnemonic": "under+take接=承担"
+    },
+    "module": {
+      "mnemonic": "modu块+le"
+    },
+    "whilst": {
+      "mnemonic": "wh+ilst=当"
+    },
+    "critical": {
+      "mnemonic": "critic评+al=挑剔"
+    },
+    "absolutely": {
+      "mnemonic": "absolute绝+ly"
+    },
+    "mental": {
+      "mnemonic": "ment心+al=精神"
+    },
+    "solicitor": {
+      "mnemonic": "solicit+or=律"
+    },
+    "implication": {
+      "mnemonic": "impli含+ication=暗示"
+    },
+    "recognition": {
+      "mnemonic": "recogn认+ition"
+    },
+    "desire": {
+      "mnemonic": "de+sid星落=渴望"
+    },
+    "institute": {
+      "mnemonic": "in+stitut立=所"
+    },
+    "component": {
+      "mnemonic": "com+pon放+ent=成分"
+    },
+    "recall": {
+      "mnemonic": "re+call唤回=回忆"
+    },
+    "block": {
+      "mnemonic": "block块=街区阻碍"
+    },
+    "household": {
+      "mnemonic": "hous+hold=一家"
+    },
+    "jack": {
+      "mnemonic": "j+ack=起重"
+    },
+    "expenditure": {
+      "mnemonic": "expend费+iture"
+    },
+    "treaty": {
+      "mnemonic": "treat谈+treaty=条约"
+    },
     "program": {},
-    "disappear": {},
-    "dry": {},
-    "connection": {},
+    "disappear": {
+      "mnemonic": "dis+appear=消失"
+    },
+    "dry": {
+      "mnemonic": "dry干"
+    },
+    "connection": {
+      "mnemonic": "connect接+ion"
+    },
     "imply": {},
-    "illustrate": {},
-    "phase": {},
-    "display": {},
-    "perfect": {},
-    "crowd": {},
-    "conclude": {},
-    "initiative": {},
-    "sequence": {},
-    "widely": {},
-    "assumption": {},
-    "curriculum": {},
+    "illustrate": {
+      "mnemonic": "il+lustr照亮=阐明"
+    },
+    "phase": {
+      "mnemonic": "phas现+e=阶段"
+    },
+    "display": {
+      "mnemonic": "dis+play铺开=陈列"
+    },
+    "perfect": {
+      "mnemonic": "per+fect做全=完美"
+    },
+    "crowd": {
+      "mnemonic": "crowd挤=群"
+    },
+    "conclude": {
+      "mnemonic": "con+clude收拢=推断"
+    },
+    "initiative": {
+      "mnemonic": "initi始+ative=主动"
+    },
+    "sequence": {
+      "mnemonic": "sequ随+ence=连续"
+    },
+    "widely": {
+      "mnemonic": "wide宽+ly"
+    },
+    "assumption": {
+      "mnemonic": "assum假+ption"
+    },
+    "curriculum": {
+      "mnemonic": "curr跑+iculum=课程"
+    },
     "congress": {},
-    "theme": {},
-    "location": {},
-    "investigate": {},
-    "instrument": {},
-    "gallery": {},
-    "generate": {},
-    "jesus": {},
-    "emphasis": {},
-    "afford": {},
-    "spot": {},
+    "theme": {
+      "mnemonic": "them+e=主题"
+    },
+    "location": {
+      "mnemonic": "loc地+ation=场所"
+    },
+    "investigate": {
+      "mnemonic": "in+vestig追踪+ate"
+    },
+    "instrument": {
+      "mnemonic": "instru+ment=仪器"
+    },
+    "gallery": {
+      "mnemonic": "gall廊+ery=美术馆"
+    },
+    "generate": {
+      "mnemonic": "gener生+ate=发生"
+    },
+    "jesus": {
+      "mnemonic": "J+esus"
+    },
+    "emphasis": {
+      "mnemonic": "em+phasis放重=强调"
+    },
+    "afford": {
+      "mnemonic": "af+ford担得起"
+    },
+    "spot": {
+      "mnemonic": "spot点=发现现场"
+    },
     "prospect": {},
-    "narrow": {},
-    "priority": {},
-    "combination": {},
-    "rely": {},
-    "liberal": {},
-    "faith": {},
-    "troop": {},
-    "interpretation": {},
-    "urban": {},
-    "alternative": {},
-    "lane": {},
-    "approve": {},
-    "variation": {},
-    "literature": {},
-    "apparent": {},
-    "membership": {},
-    "revenue": {},
-    "gather": {},
-    "cope": {},
+    "narrow": {
+      "mnemonic": "narrow窄=缩小"
+    },
+    "priority": {
+      "mnemonic": "prior先+ity=优先"
+    },
+    "combination": {
+      "mnemonic": "combin+ation=结合"
+    },
+    "rely": {
+      "mnemonic": "re+ly靠"
+    },
+    "liberal": {
+      "mnemonic": "liber自由+al=宽"
+    },
+    "faith": {
+      "mnemonic": "faith=信心"
+    },
+    "troop": {
+      "mnemonic": "troop=军队一群"
+    },
+    "interpretation": {
+      "mnemonic": "interpret释+ation"
+    },
+    "urban": {
+      "mnemonic": "urb城+an=都市"
+    },
+    "alternative": {
+      "mnemonic": "alter二+ative=替换"
+    },
+    "lane": {
+      "mnemonic": "lane=小路"
+    },
+    "approve": {
+      "mnemonic": "ap+prove好=赞成"
+    },
+    "variation": {
+      "mnemonic": "vari变+ation"
+    },
+    "literature": {
+      "mnemonic": "liter文+ature=文学"
+    },
+    "apparent": {
+      "mnemonic": "ap+pear显=明显"
+    },
+    "membership": {
+      "mnemonic": "member+ship"
+    },
+    "revenue": {
+      "mnemonic": "re+ven回来+ue=收益"
+    },
+    "gather": {
+      "mnemonic": "gath聚+er"
+    },
+    "cope": {
+      "mnemonic": "cop+e应付"
+    },
     "attractive": {},
-    "incident": {},
+    "incident": {
+      "mnemonic": "in+cid落+ent=事件"
+    },
     "moral": {},
-    "border": {},
+    "border": {
+      "mnemonic": "bord边+er=国界"
+    },
     "conduct": {},
-    "index": {},
-    "derive": {},
-    "criterion": {},
+    "index": {
+      "mnemonic": "in+dex指点=索引"
+    },
+    "derive": {
+      "mnemonic": "de+rive取得=导出"
+    },
+    "criterion": {
+      "mnemonic": "crit+er+ion"
+    },
     "vital": {},
-    "recover": {},
-    "specialist": {},
-    "characteristic": {},
-    "tone": {},
-    "slip": {},
-    "score": {},
-    "religion": {},
-    "foundation": {},
-    "device": {},
-    "estimate": {},
-    "deputy": {},
-    "representation": {},
-    "count": {},
-    "rare": {},
-    "chain": {},
-    "shot": {},
-    "anybody": {}
+    "recover": {
+      "mnemonic": "re+cover收回=恢复"
+    },
+    "specialist": {
+      "mnemonic": "special专+ist=专家"
+    },
+    "characteristic": {
+      "mnemonic": "character性+istic=特点"
+    },
+    "tone": {
+      "mnemonic": "tone音调"
+    },
+    "slip": {
+      "mnemonic": "slip滑=纸条疏漏"
+    },
+    "score": {
+      "mnemonic": "score刻痕=得分"
+    },
+    "religion": {
+      "mnemonic": "relig+ion=信仰"
+    },
+    "foundation": {
+      "mnemonic": "found建+ation=地基"
+    },
+    "device": {
+      "mnemonic": "devis+e=装置"
+    },
+    "estimate": {
+      "mnemonic": "estim估+ate"
+    },
+    "deputy": {
+      "mnemonic": "de+put委派+y=副手"
+    },
+    "representation": {
+      "mnemonic": "represent+ation=陈述"
+    },
+    "count": {
+      "mnemonic": "count数=认为"
+    },
+    "rare": {
+      "mnemonic": "rare罕"
+    },
+    "chain": {
+      "mnemonic": "chain链"
+    },
+    "shot": {
+      "mnemonic": "shoot→shot=一击照片"
+    },
+    "anybody": {
+      "mnemonic": "any+body任何人"
+    }
   }
 }

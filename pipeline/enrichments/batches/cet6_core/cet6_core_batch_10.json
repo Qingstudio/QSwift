@@ -5,104 +5,294 @@
   "batch": 10,
   "words": {
     "scripture": {},
-    "invoice": {},
-    "variance": {},
-    "cardinal": {},
-    "islam": {},
-    "gradient": {},
+    "invoice": {
+      "mnemonic": "in+voic+e=票"
+    },
+    "variance": {
+      "mnemonic": "vari+ance=异"
+    },
+    "cardinal": {
+      "mnemonic": "c+ard+inal=首"
+    },
+    "islam": {
+      "mnemonic": "Islam=教"
+    },
+    "gradient": {
+      "mnemonic": "grad+ient=坡"
+    },
     "migrant": {},
-    "geology": {},
-    "vowel": {},
-    "cholesterol": {},
-    "clone": {},
-    "coefficient": {},
-    "disregard": {},
-    "remnant": {},
-    "detach": {},
-    "crumble": {},
-    "detached": {},
-    "aerial": {},
-    "tentative": {},
-    "novelty": {},
-    "loosely": {},
-    "seaside": {},
+    "geology": {
+      "mnemonic": "geo+logy=地"
+    },
+    "vowel": {
+      "mnemonic": "v+owel=元"
+    },
+    "cholesterol": {
+      "mnemonic": "chole胆+sterol"
+    },
+    "clone": {
+      "mnemonic": "cl+one=克"
+    },
+    "coefficient": {
+      "mnemonic": "co+effic+ient=系"
+    },
+    "disregard": {
+      "mnemonic": "dis+regard"
+    },
+    "remnant": {
+      "mnemonic": "remn+ant=残"
+    },
+    "detach": {
+      "mnemonic": "de+tach离=分"
+    },
+    "crumble": {
+      "mnemonic": "cr+umble碎=崩"
+    },
+    "detached": {
+      "mnemonic": "detach+ed"
+    },
+    "aerial": {
+      "mnemonic": "aer空+ial"
+    },
+    "tentative": {
+      "mnemonic": "tent试+ative"
+    },
+    "novelty": {
+      "mnemonic": "nov+el+ty=新"
+    },
+    "loosely": {
+      "mnemonic": "loose+ly"
+    },
+    "seaside": {
+      "mnemonic": "sea+side=滨"
+    },
     "corrupt": {},
-    "unfold": {},
-    "dwell": {},
-    "vicinity": {},
-    "menace": {},
-    "apt": {},
-    "applaud": {},
-    "ruthless": {},
-    "commend": {},
-    "vigour": {},
-    "intriguing": {},
-    "flatten": {},
-    "beware": {},
+    "unfold": {
+      "mnemonic": "un+fold=展"
+    },
+    "dwell": {
+      "mnemonic": "dw+ell=居"
+    },
+    "vicinity": {
+      "mnemonic": "vicin+ity=邻"
+    },
+    "menace": {
+      "mnemonic": "men+ace=胁"
+    },
+    "apt": {
+      "mnemonic": "a+pt=恰"
+    },
+    "applaud": {
+      "mnemonic": "ap+plaud拍=掌"
+    },
+    "ruthless": {
+      "mnemonic": "ruth+less"
+    },
+    "commend": {
+      "mnemonic": "com+mend=赞"
+    },
+    "vigour": {
+      "mnemonic": "v+ig+our"
+    },
+    "intriguing": {
+      "mnemonic": "intrigu+ing=趣"
+    },
+    "flatten": {
+      "mnemonic": "flat+ten=平"
+    },
+    "beware": {
+      "mnemonic": "be+ware=慎"
+    },
     "testify": {},
-    "savage": {},
-    "pluck": {},
-    "buck": {},
-    "attendant": {},
+    "savage": {
+      "mnemonic": "sav+age=野"
+    },
+    "pluck": {
+      "mnemonic": "p+luck=鼓"
+    },
+    "buck": {
+      "mnemonic": "bu+ck=弓背"
+    },
+    "attendant": {
+      "mnemonic": "attend+ant=侍"
+    },
     "mars": {},
-    "conserve": {},
-    "blur": {},
-    "ammunition": {},
-    "dilute": {},
-    "lining": {},
-    "eccentric": {},
-    "sober": {},
-    "discreet": {},
-    "frantic": {},
-    "bug": {},
-    "millionaire": {},
-    "vow": {},
-    "obedience": {},
-    "ashore": {},
-    "deduction": {},
-    "gutter": {},
-    "extraordinarily": {},
-    "alleviate": {},
-    "intensely": {},
-    "infinitely": {},
-    "drawback": {},
-    "unpaid": {},
-    "elicit": {},
-    "cane": {},
-    "dub": {},
-    "dismay": {},
-    "setback": {},
-    "avert": {},
-    "streak": {},
-    "spice": {},
-    "peninsula": {},
-    "arrogant": {},
-    "junk": {},
-    "dissatisfaction": {},
-    "pirate": {},
-    "collide": {},
-    "winding": {},
-    "expectancy": {},
-    "unrealistic": {},
-    "relish": {},
-    "thrill": {},
-    "handbook": {},
-    "frail": {},
-    "incompatible": {},
-    "impair": {},
-    "fortress": {},
-    "wretched": {},
-    "imbalance": {},
-    "repertoire": {},
-    "instability": {},
-    "dart": {},
-    "penetration": {},
-    "juvenile": {},
-    "coke": {},
-    "terrain": {},
-    "definitive": {},
-    "undesirable": {},
-    "refreshment": {},
-    "muscular": {}
+    "conserve": {
+      "mnemonic": "con+serve=存"
+    },
+    "blur": {
+      "mnemonic": "bl+ur=糊"
+    },
+    "ammunition": {
+      "mnemonic": "am+mun+ition"
+    },
+    "dilute": {
+      "mnemonic": "di+lute冲=稀"
+    },
+    "lining": {
+      "mnemonic": "lin+ing=衬"
+    },
+    "eccentric": {
+      "mnemonic": "ec+centr+ic=怪"
+    },
+    "sober": {
+      "mnemonic": "so+ber=醒"
+    },
+    "discreet": {
+      "mnemonic": "dis+creet=慎"
+    },
+    "frantic": {
+      "mnemonic": "fr+antic=慌"
+    },
+    "bug": {
+      "mnemonic": "b+ug=虫"
+    },
+    "millionaire": {
+      "mnemonic": "million+aire=富"
+    },
+    "vow": {
+      "mnemonic": "v+ow=誓"
+    },
+    "obedience": {
+      "mnemonic": "obed+ience=从"
+    },
+    "ashore": {
+      "mnemonic": "a+shore=岸"
+    },
+    "deduction": {
+      "mnemonic": "deduct+ion=扣"
+    },
+    "gutter": {
+      "mnemonic": "g+utt+er=沟"
+    },
+    "extraordinarily": {
+      "mnemonic": "extra+ordinar+ily"
+    },
+    "alleviate": {
+      "mnemonic": "al+lev轻+iate"
+    },
+    "intensely": {
+      "mnemonic": "intens+ely"
+    },
+    "infinitely": {
+      "mnemonic": "infinite+ly"
+    },
+    "drawback": {
+      "mnemonic": "draw+back=弊"
+    },
+    "unpaid": {
+      "mnemonic": "un+paid"
+    },
+    "elicit": {
+      "mnemonic": "e+licit引=诱"
+    },
+    "cane": {
+      "mnemonic": "c+ane=杖"
+    },
+    "dub": {
+      "mnemonic": "d+ub=称"
+    },
+    "dismay": {
+      "mnemonic": "dis+may=慌"
+    },
+    "setback": {
+      "mnemonic": "set+back=挫"
+    },
+    "avert": {
+      "mnemonic": "a+vert转=避"
+    },
+    "streak": {
+      "mnemonic": "str+eak=疾"
+    },
+    "spice": {
+      "mnemonic": "sp+ice=香"
+    },
+    "peninsula": {
+      "mnemonic": "pen+insula=岛"
+    },
+    "arrogant": {
+      "mnemonic": "arrog+ant=傲"
+    },
+    "junk": {
+      "mnemonic": "j+unk=废"
+    },
+    "dissatisfaction": {
+      "mnemonic": "dis+satisfac+tion"
+    },
+    "pirate": {
+      "mnemonic": "pir+ate=盗"
+    },
+    "collide": {
+      "mnemonic": "col+lide撞=碰"
+    },
+    "winding": {
+      "mnemonic": "wind+ing"
+    },
+    "expectancy": {
+      "mnemonic": "expect+ancy"
+    },
+    "unrealistic": {
+      "mnemonic": "un+realistic"
+    },
+    "relish": {
+      "mnemonic": "rel+ish=味"
+    },
+    "thrill": {
+      "mnemonic": "thr+ill=激"
+    },
+    "handbook": {
+      "mnemonic": "hand+book"
+    },
+    "frail": {
+      "mnemonic": "fr+ail=脆"
+    },
+    "incompatible": {
+      "mnemonic": "in+compatible"
+    },
+    "impair": {
+      "mnemonic": "im+pair=损"
+    },
+    "fortress": {
+      "mnemonic": "fort+ress=塞"
+    },
+    "wretched": {
+      "mnemonic": "wretch+ed"
+    },
+    "imbalance": {
+      "mnemonic": "im+balance"
+    },
+    "repertoire": {
+      "mnemonic": "reper+toire=目"
+    },
+    "instability": {
+      "mnemonic": "in+stability"
+    },
+    "dart": {
+      "mnemonic": "d+art=冲"
+    },
+    "penetration": {
+      "mnemonic": "penetr+ation"
+    },
+    "juvenile": {
+      "mnemonic": "juven少+ile=青"
+    },
+    "coke": {
+      "mnemonic": "c+oke=焦"
+    },
+    "terrain": {
+      "mnemonic": "terr地+ain"
+    },
+    "definitive": {
+      "mnemonic": "definit+ive=权"
+    },
+    "undesirable": {
+      "mnemonic": "un+desirable"
+    },
+    "refreshment": {
+      "mnemonic": "refresh+ment"
+    },
+    "muscular": {
+      "mnemonic": "musc+ular"
+    }
   }
 }

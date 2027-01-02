@@ -5,104 +5,260 @@
   "batch": 1,
   "words": {
     "can": {},
-    "what": {},
-    "should": {},
-    "way": {},
+    "what": {
+      "mnemonic": "what=什么"
+    },
+    "should": {
+      "mnemonic": "shall→should=应该"
+    },
+    "way": {
+      "mnemonic": "way=路方式"
+    },
     "between": {},
-    "through": {},
+    "through": {
+      "mnemonic": "through穿透=凭借"
+    },
     "over": {},
     "even": {},
     "feel": {},
     "number": {},
     "house": {},
-    "follow": {},
-    "end": {},
-    "start": {},
-    "head": {},
-    "set": {},
-    "move": {},
-    "question": {},
-    "second": {},
-    "council": {},
-    "market": {},
-    "court": {},
-    "body": {},
+    "follow": {
+      "mnemonic": "follow跟在后面"
+    },
+    "end": {
+      "mnemonic": "end收尾一端"
+    },
+    "start": {
+      "mnemonic": "start动身=开始"
+    },
+    "head": {
+      "mnemonic": "head最上那一头"
+    },
+    "set": {
+      "mnemonic": "set放=一套"
+    },
+    "move": {
+      "mnemonic": "mov动+e=推动"
+    },
+    "question": {
+      "mnemonic": "quest求证+ion=疑问"
+    },
+    "second": {
+      "mnemonic": "sec分秒+ond=第二"
+    },
+    "council": {
+      "mnemonic": "coun+cil议事=理事会"
+    },
+    "market": {
+      "mnemonic": "mark摊位=集市"
+    },
+    "court": {
+      "mnemonic": "court庭院=法院"
+    },
+    "body": {
+      "mnemonic": "body=身体"
+    },
     "report": {},
-    "line": {},
-    "carry": {},
-    "authority": {},
-    "rate": {},
-    "late": {},
+    "line": {
+      "mnemonic": "line排成线=台词"
+    },
+    "carry": {
+      "mnemonic": "carry肩扛手提"
+    },
+    "authority": {
+      "mnemonic": "author权威+ity=当局"
+    },
+    "rate": {
+      "mnemonic": "rate定级=评估"
+    },
+    "late": {
+      "mnemonic": "late晚到"
+    },
     "offer": {},
-    "reason": {},
-    "view": {},
+    "reason": {
+      "mnemonic": "reason讲理=理由"
+    },
+    "view": {
+      "mnemonic": "view看景=看待"
+    },
     "expect": {},
-    "towards": {},
-    "figure": {},
-    "fall": {},
-    "available": {},
-    "community": {},
-    "action": {},
-    "issue": {},
+    "towards": {
+      "mnemonic": "toward+s=朝"
+    },
+    "figure": {
+      "mnemonic": "figure划数字=计算"
+    },
+    "fall": {
+      "mnemonic": "fall往下掉=秋"
+    },
+    "available": {
+      "mnemonic": "avail有用+able=可得到"
+    },
+    "community": {
+      "mnemonic": "commun共+ity=社区"
+    },
+    "action": {
+      "mnemonic": "act做+ion=行动"
+    },
+    "issue": {
+      "mnemonic": "is+su+e发出去"
+    },
     "process": {},
-    "remain": {},
-    "position": {},
+    "remain": {
+      "mnemonic": "re+main剩下"
+    },
+    "position": {
+      "mnemonic": "posit站位+ion"
+    },
     "subject": {},
-    "value": {},
-    "force": {},
-    "matter": {},
-    "main": {},
-    "paper": {},
+    "value": {
+      "mnemonic": "val值钱=重视"
+    },
+    "force": {
+      "mnemonic": "forc力+e=强迫"
+    },
+    "matter": {
+      "mnemonic": "matter事大=要紧"
+    },
+    "main": {
+      "mnemonic": "main主线=主要"
+    },
+    "paper": {
+      "mnemonic": "paper莎草纸=论文"
+    },
     "describe": {},
-    "develop": {},
-    "economic": {},
-    "bank": {},
-    "therefore": {},
-    "section": {},
+    "develop": {
+      "mnemonic": "de+velop展开"
+    },
+    "economic": {
+      "mnemonic": "econom节俭+ic=经济"
+    },
+    "bank": {
+      "mnemonic": "bank=银行堤岸"
+    },
+    "therefore": {
+      "mnemonic": "there那+fore=所以"
+    },
+    "section": {
+      "mnemonic": "sect切+ion=章节"
+    },
     "involve": {},
-    "team": {},
-    "particular": {},
-    "difficult": {},
-    "management": {},
-    "committee": {},
-    "practice": {},
-    "evidence": {},
-    "white": {},
+    "team": {
+      "mnemonic": "team=队协作"
+    },
+    "particular": {
+      "mnemonic": "parti+cular挑出=挑剔"
+    },
+    "difficult": {
+      "mnemonic": "dif+fic难+ult=难做"
+    },
+    "management": {
+      "mnemonic": "manage管+ment"
+    },
+    "committee": {
+      "mnemonic": "commit委+tee=委员会"
+    },
+    "practice": {
+      "mnemonic": "pract做+ice=反复练"
+    },
+    "evidence": {
+      "mnemonic": "e+vid见+ence=凭据"
+    },
+    "white": {
+      "mnemonic": "white=白"
+    },
     "support": {},
-    "range": {},
-    "trade": {},
-    "arm": {},
-    "account": {},
+    "range": {
+      "mnemonic": "rang排=山脉系列"
+    },
+    "trade": {
+      "mnemonic": "trade=买卖"
+    },
+    "arm": {
+      "mnemonic": "arm=手臂"
+    },
+    "account": {
+      "mnemonic": "ac+count算账=记述"
+    },
     "material": {},
-    "situation": {},
+    "situation": {
+      "mnemonic": "situ位置+ation=处境"
+    },
     "project": {},
-    "raise": {},
+    "raise": {
+      "mnemonic": "raise抬手=筹集"
+    },
     "apply": {},
-    "cover": {},
-    "claim": {},
-    "rule": {},
+    "cover": {
+      "mnemonic": "cover盖住=涵盖"
+    },
+    "claim": {
+      "mnemonic": "claim喊出=声称索赔"
+    },
+    "rule": {
+      "mnemonic": "rule尺=统治裁定"
+    },
     "similar": {},
-    "bed": {},
-    "detail": {},
-    "hard": {},
-    "establish": {},
-    "private": {},
-    "approach": {},
-    "scheme": {},
-    "award": {},
-    "achieve": {},
-    "deal": {},
+    "bed": {
+      "mnemonic": "bed=床"
+    },
+    "detail": {
+      "mnemonic": "de+tail切细=细节"
+    },
+    "hard": {
+      "mnemonic": "hard硬=难"
+    },
+    "establish": {
+      "mnemonic": "e+stabl立+ish=创办"
+    },
+    "private": {
+      "mnemonic": "priv私+ate=列兵私密"
+    },
+    "approach": {
+      "mnemonic": "ap+proach贴近"
+    },
+    "scheme": {
+      "mnemonic": "schem+e=计划"
+    },
+    "award": {
+      "mnemonic": "a+ward赏=授予"
+    },
+    "achieve": {
+      "mnemonic": "a+chieve到手=实现"
+    },
+    "deal": {
+      "mnemonic": "deal分牌=处理"
+    },
     "theory": {},
-    "property": {},
-    "financial": {},
-    "application": {},
-    "board": {},
-    "operation": {},
-    "foreign": {},
-    "simple": {},
+    "property": {
+      "mnemonic": "proper固有+ty=特性"
+    },
+    "financial": {
+      "mnemonic": "financ钱+ial=财政"
+    },
+    "application": {
+      "mnemonic": "applic+ation=申请"
+    },
+    "board": {
+      "mnemonic": "board木板=牌"
+    },
+    "operation": {
+      "mnemonic": "operat操+ion=手术"
+    },
+    "foreign": {
+      "mnemonic": "for+eign外来的"
+    },
+    "simple": {
+      "mnemonic": "simpl单+e=朴素"
+    },
     "contract": {},
-    "security": {},
+    "security": {
+      "mnemonic": "secur安+ity=安全"
+    },
     "occur": {},
-    "election": {}
+    "election": {
+      "mnemonic": "elect选+ion"
+    }
   }
 }

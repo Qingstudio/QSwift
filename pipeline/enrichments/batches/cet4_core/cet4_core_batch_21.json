@@ -5,104 +5,290 @@
   "batch": 21,
   "words": {
     "preference": {},
-    "climate": {},
-    "prayer": {},
-    "observer": {},
-    "moon": {},
-    "basically": {},
-    "heaven": {},
-    "bury": {},
-    "pitch": {},
-    "given": {},
-    "alcohol": {},
-    "crop": {},
-    "indication": {},
-    "capture": {},
-    "concerning": {},
-    "awful": {},
-    "distribute": {},
-    "opponent": {},
-    "poverty": {},
-    "measurement": {},
-    "enhance": {},
-    "consistent": {},
-    "ownership": {},
-    "primarily": {},
-    "enthusiasm": {},
-    "cease": {},
-    "impressive": {},
-    "honest": {},
-    "smooth": {},
+    "climate": {
+      "mnemonic": "cli+mate=风土"
+    },
+    "prayer": {
+      "mnemonic": "pray祷+er"
+    },
+    "observer": {
+      "mnemonic": "observ察+er"
+    },
+    "moon": {
+      "mnemonic": "moon=月"
+    },
+    "basically": {
+      "mnemonic": "basic本+ally"
+    },
+    "heaven": {
+      "mnemonic": "heaven=天堂"
+    },
+    "bury": {
+      "mnemonic": "bury埋"
+    },
+    "pitch": {
+      "mnemonic": "pitch投=球场"
+    },
+    "given": {
+      "mnemonic": "give→given=特定"
+    },
+    "alcohol": {
+      "mnemonic": "alcohol=酒"
+    },
+    "crop": {
+      "mnemonic": "crop=庄稼"
+    },
+    "indication": {
+      "mnemonic": "indic示+ation"
+    },
+    "capture": {
+      "mnemonic": "capt抓+ure"
+    },
+    "concerning": {
+      "mnemonic": "concern+ing=关于"
+    },
+    "awful": {
+      "mnemonic": "awf+ul=骇人"
+    },
+    "distribute": {
+      "mnemonic": "dis+tribute分送"
+    },
+    "opponent": {
+      "mnemonic": "op+pon对+ent"
+    },
+    "poverty": {
+      "mnemonic": "pover贫+ty"
+    },
+    "measurement": {
+      "mnemonic": "measur+ement=衡量"
+    },
+    "enhance": {
+      "mnemonic": "en+hanc抬高=加强"
+    },
+    "consistent": {
+      "mnemonic": "consist一致+ent"
+    },
+    "ownership": {
+      "mnemonic": "owner主+ship=所有"
+    },
+    "primarily": {
+      "mnemonic": "primar首+ily"
+    },
+    "enthusiasm": {
+      "mnemonic": "enthusi热+asm"
+    },
+    "cease": {
+      "mnemonic": "ceas+e=停"
+    },
+    "impressive": {
+      "mnemonic": "impress印+ive"
+    },
+    "honest": {
+      "mnemonic": "hon+est=可敬"
+    },
+    "smooth": {
+      "mnemonic": "smooth平=顺利"
+    },
     "remote": {},
-    "qualify": {},
-    "shell": {},
-    "tube": {},
+    "qualify": {
+      "mnemonic": "quali合格+fy=资格"
+    },
+    "shell": {
+      "mnemonic": "shell=壳"
+    },
+    "tube": {
+      "mnemonic": "tube=管"
+    },
     "interval": {},
-    "eighteen": {},
-    "princess": {},
-    "confusion": {},
+    "eighteen": {
+      "mnemonic": "eight+een=十八"
+    },
+    "princess": {
+      "mnemonic": "princ+ess=公主"
+    },
+    "confusion": {
+      "mnemonic": "confus乱+ion"
+    },
     "transform": {},
-    "talent": {},
-    "provided": {},
-    "burden": {},
-    "pink": {},
-    "dimension": {},
-    "operator": {},
-    "holy": {},
-    "schedule": {},
-    "storage": {},
-    "slide": {},
-    "strengthen": {},
-    "bowl": {},
-    "summary": {},
-    "dish": {},
-    "catalogue": {},
-    "architecture": {},
-    "outstanding": {},
-    "minimum": {},
-    "cheese": {},
+    "talent": {
+      "mnemonic": "talent=才"
+    },
+    "provided": {
+      "mnemonic": "provid给+ed=假如"
+    },
+    "burden": {
+      "mnemonic": "burd担+en=包袱"
+    },
+    "pink": {
+      "mnemonic": "pink=粉红"
+    },
+    "dimension": {
+      "mnemonic": "di+mens量+ion=尺度"
+    },
+    "operator": {
+      "mnemonic": "operat操+or=接线"
+    },
+    "holy": {
+      "mnemonic": "holy=神圣"
+    },
+    "schedule": {
+      "mnemonic": "sched纸+ule=日程"
+    },
+    "storage": {
+      "mnemonic": "stor存+age"
+    },
+    "slide": {
+      "mnemonic": "slide滑"
+    },
+    "strengthen": {
+      "mnemonic": "strength+en=加固"
+    },
+    "bowl": {
+      "mnemonic": "bowl=碗"
+    },
+    "summary": {
+      "mnemonic": "sum总+mary"
+    },
+    "dish": {
+      "mnemonic": "dish=碟"
+    },
+    "catalogue": {
+      "mnemonic": "cata+log=目"
+    },
+    "architecture": {
+      "mnemonic": "architect建+ure=建筑"
+    },
+    "outstanding": {
+      "mnemonic": "out+stand+ing=突出"
+    },
+    "minimum": {
+      "mnemonic": "minim小+um"
+    },
+    "cheese": {
+      "mnemonic": "cheese酪"
+    },
     "exceed": {},
-    "dominant": {},
-    "asia": {},
-    "strategic": {},
-    "theoretical": {},
-    "evaluation": {},
-    "implementation": {},
-    "complicated": {},
-    "alongside": {},
-    "accurate": {},
-    "pose": {},
-    "lend": {},
-    "considerably": {},
-    "replacement": {},
-    "proof": {},
-    "practise": {},
-    "distant": {},
-    "childhood": {},
-    "broken": {},
-    "wire": {},
-    "strain": {},
-    "salary": {},
-    "leisure": {},
-    "cheque": {},
-    "canada": {},
-    "merchant": {},
-    "steam": {},
+    "dominant": {
+      "mnemonic": "domin主+ant=支配"
+    },
+    "asia": {
+      "mnemonic": "Asia=亚"
+    },
+    "strategic": {
+      "mnemonic": "strateg谋+ic=关键"
+    },
+    "theoretical": {
+      "mnemonic": "theoret论+ical"
+    },
+    "evaluation": {
+      "mnemonic": "evalu评+ation"
+    },
+    "implementation": {
+      "mnemonic": "implement+ation=履行"
+    },
+    "complicated": {
+      "mnemonic": "complic叠+ated"
+    },
+    "alongside": {
+      "mnemonic": "along+side=沿边"
+    },
+    "accurate": {
+      "mnemonic": "ac+cur管+ate=准"
+    },
+    "pose": {
+      "mnemonic": "pos+e摆=提出"
+    },
+    "lend": {
+      "mnemonic": "l+end借给"
+    },
+    "considerably": {
+      "mnemonic": "consider+ably=非常"
+    },
+    "replacement": {
+      "mnemonic": "replac替+ement"
+    },
+    "proof": {
+      "mnemonic": "proof=证明防"
+    },
+    "practise": {
+      "mnemonic": "pr+act+ise"
+    },
+    "distant": {
+      "mnemonic": "di+stant=遥远"
+    },
+    "childhood": {
+      "mnemonic": "child+hood=幼年"
+    },
+    "broken": {
+      "mnemonic": "break碎+en=骨折"
+    },
+    "wire": {
+      "mnemonic": "wire=金属线"
+    },
+    "strain": {
+      "mnemonic": "str拉紧+ain=扭伤"
+    },
+    "salary": {
+      "mnemonic": "sal盐俸+ary=薪"
+    },
+    "leisure": {
+      "mnemonic": "lei+sure=闲"
+    },
+    "cheque": {
+      "mnemonic": "ch+equ+e"
+    },
+    "canada": {
+      "mnemonic": "Canada=加"
+    },
+    "merchant": {
+      "mnemonic": "merc商+hant"
+    },
+    "steam": {
+      "mnemonic": "st+eam=蒸汽"
+    },
     "import": {},
-    "extraordinary": {},
+    "extraordinary": {
+      "mnemonic": "extra+ordin+ary"
+    },
     "visible": {},
-    "precise": {},
-    "plain": {},
-    "label": {},
-    "lover": {},
-    "admission": {},
-    "stake": {},
-    "tunnel": {},
-    "musical": {},
-    "poetry": {},
-    "fabric": {},
-    "sustain": {},
-    "perceive": {},
-    "grab": {}
+    "precise": {
+      "mnemonic": "pre+cise切准=精确"
+    },
+    "plain": {
+      "mnemonic": "plain平=朴素清楚"
+    },
+    "label": {
+      "mnemonic": "lab+el=标签"
+    },
+    "lover": {
+      "mnemonic": "love+er=情人"
+    },
+    "admission": {
+      "mnemonic": "admis进+ion=入场"
+    },
+    "stake": {
+      "mnemonic": "stake桩=股份赌注"
+    },
+    "tunnel": {
+      "mnemonic": "tunn管+el=隧"
+    },
+    "musical": {
+      "mnemonic": "music乐+al"
+    },
+    "poetry": {
+      "mnemonic": "poetr诗+y"
+    },
+    "fabric": {
+      "mnemonic": "fabri织+c=织物"
+    },
+    "sustain": {
+      "mnemonic": "sus+tain撑=维持"
+    },
+    "perceive": {
+      "mnemonic": "per+ceive收眼底=察觉"
+    },
+    "grab": {
+      "mnemonic": "grab抢"
+    }
   }
 }

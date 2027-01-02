@@ -4,105 +4,303 @@
   "deckId": "cet6_full",
   "batch": 39,
   "words": {
-    "eyewitness": {},
-    "ambient": {},
-    "readjust": {},
-    "quantifiable": {},
-    "electrify": {},
-    "unbiased": {},
-    "solidify": {},
-    "skyscraper": {},
-    "colonist": {},
-    "thoughtless": {},
-    "inexhaustible": {},
-    "elliptical": {},
-    "haughty": {},
-    "pulley": {},
-    "slander": {},
-    "corrode": {},
-    "deflection": {},
-    "saturn": {},
-    "disservice": {},
-    "unethical": {},
-    "groundless": {},
-    "standardize": {},
-    "dynamo": {},
+    "eyewitness": {
+      "mnemonic": "eye+witness"
+    },
+    "ambient": {
+      "mnemonic": "ambi+ent=周"
+    },
+    "readjust": {
+      "mnemonic": "re+adjust"
+    },
+    "quantifiable": {
+      "mnemonic": "quant+ifiable"
+    },
+    "electrify": {
+      "mnemonic": "electr+ify"
+    },
+    "unbiased": {
+      "mnemonic": "un+biased"
+    },
+    "solidify": {
+      "mnemonic": "solid+ify"
+    },
+    "skyscraper": {
+      "mnemonic": "sky+scraper"
+    },
+    "colonist": {
+      "mnemonic": "col+on+ist"
+    },
+    "thoughtless": {
+      "mnemonic": "thought+less"
+    },
+    "inexhaustible": {
+      "mnemonic": "in+exhaust+ible"
+    },
+    "elliptical": {
+      "mnemonic": "ellip+tical"
+    },
+    "haughty": {
+      "mnemonic": "h+augh+ty=傲"
+    },
+    "pulley": {
+      "mnemonic": "pul+ley=轮"
+    },
+    "slander": {
+      "mnemonic": "sl+ander=谤"
+    },
+    "corrode": {
+      "mnemonic": "c+orrode=蚀"
+    },
+    "deflection": {
+      "mnemonic": "deflect+ion"
+    },
+    "saturn": {
+      "mnemonic": "S+aturn"
+    },
+    "disservice": {
+      "mnemonic": "dis+service"
+    },
+    "unethical": {
+      "mnemonic": "un+ethical"
+    },
+    "groundless": {
+      "mnemonic": "ground+less"
+    },
+    "standardize": {
+      "mnemonic": "standard+ize"
+    },
+    "dynamo": {
+      "mnemonic": "d+ynamo=机"
+    },
     "invert": {},
-    "shipwreck": {},
-    "deafen": {},
-    "calculus": {},
-    "revolutionize": {},
-    "prairie": {},
-    "memorize": {},
-    "hoe": {},
-    "overhang": {},
-    "prism": {},
-    "interconnect": {},
-    "confrontational": {},
-    "propulsion": {},
-    "untrustworthy": {},
-    "snobbish": {},
-    "breezy": {},
-    "narration": {},
-    "locust": {},
-    "thrifty": {},
-    "carpentry": {},
-    "christian": {},
-    "invasive": {},
-    "fro": {},
-    "fulfill": {},
-    "retard": {},
-    "lobbyist": {},
-    "fastener": {},
-    "perpendicular": {},
-    "instructional": {},
-    "derail": {},
-    "grasshopper": {},
-    "underfunded": {},
-    "freshen": {},
-    "tabulate": {},
-    "sorrowful": {},
-    "quart": {},
-    "insulator": {},
-    "waggon": {},
-    "torpedo": {},
-    "dysfunction": {},
-    "paternity": {},
-    "pedlar": {},
-    "antenna": {},
-    "utilization": {},
-    "supersonic": {},
-    "thresh": {},
-    "bugle": {},
-    "bushel": {},
-    "urbanization": {},
-    "monopolize": {},
-    "automate": {},
-    "overcharge": {},
-    "vaccinate": {},
-    "inversely": {},
-    "outperform": {},
-    "shortcut": {},
-    "handgun": {},
-    "rascal": {},
-    "tensile": {},
-    "humanistic": {},
-    "deform": {},
-    "woodpecker": {},
-    "visceral": {},
-    "outermost": {},
-    "legalize": {},
-    "untie": {},
-    "prioritize": {},
-    "miser": {},
-    "soy": {},
-    "recyclable": {},
-    "ultrasonic": {},
-    "longitude": {},
-    "axial": {},
-    "disengagement": {},
-    "preset": {},
-    "metallurgy": {},
-    "regenerative": {}
+    "shipwreck": {
+      "mnemonic": "ship+wreck"
+    },
+    "deafen": {
+      "mnemonic": "d+eaf+en"
+    },
+    "calculus": {
+      "mnemonic": "c+alculus"
+    },
+    "revolutionize": {
+      "mnemonic": "revolution+ize"
+    },
+    "prairie": {
+      "mnemonic": "pr+air+ie=原"
+    },
+    "memorize": {
+      "mnemonic": "memor+ize"
+    },
+    "hoe": {
+      "mnemonic": "h+oe=锄"
+    },
+    "overhang": {
+      "mnemonic": "over+hang"
+    },
+    "prism": {
+      "mnemonic": "pr+ism=棱"
+    },
+    "interconnect": {
+      "mnemonic": "inter+connect"
+    },
+    "confrontational": {
+      "mnemonic": "confront+ational"
+    },
+    "propulsion": {
+      "mnemonic": "propuls+ion=推"
+    },
+    "untrustworthy": {
+      "mnemonic": "un+trust+worthy"
+    },
+    "snobbish": {
+      "mnemonic": "sn+obb+ish"
+    },
+    "breezy": {
+      "mnemonic": "br+eez+ y"
+    },
+    "narration": {
+      "mnemonic": "narr+ation"
+    },
+    "locust": {
+      "mnemonic": "l+ocust=蝗"
+    },
+    "thrifty": {
+      "mnemonic": "thr+ift+ y=俭"
+    },
+    "carpentry": {
+      "mnemonic": "carp+entry"
+    },
+    "christian": {
+      "mnemonic": "Christ+ian"
+    },
+    "invasive": {
+      "mnemonic": "in+vas+ive"
+    },
+    "fro": {
+      "mnemonic": "f+ro=往"
+    },
+    "fulfill": {
+      "mnemonic": "ful+fil=履"
+    },
+    "retard": {
+      "mnemonic": "re+tard=缓"
+    },
+    "lobbyist": {
+      "mnemonic": "lobby+ist"
+    },
+    "fastener": {
+      "mnemonic": "fast+en+er"
+    },
+    "perpendicular": {
+      "mnemonic": "per+pendicular"
+    },
+    "instructional": {
+      "mnemonic": "instruct+ional"
+    },
+    "derail": {
+      "mnemonic": "de+rail=轨"
+    },
+    "grasshopper": {
+      "mnemonic": "grass+hopper"
+    },
+    "underfunded": {
+      "mnemonic": "under+fund+ed"
+    },
+    "freshen": {
+      "mnemonic": "fresh+en"
+    },
+    "tabulate": {
+      "mnemonic": "t+abul+ate"
+    },
+    "sorrowful": {
+      "mnemonic": "sorrow+ful"
+    },
+    "quart": {
+      "mnemonic": "qu+art"
+    },
+    "insulator": {
+      "mnemonic": "insul+ator"
+    },
+    "waggon": {
+      "mnemonic": "w+agg+on"
+    },
+    "torpedo": {
+      "mnemonic": "tor+pedo=雷"
+    },
+    "dysfunction": {
+      "mnemonic": "dys+function"
+    },
+    "paternity": {
+      "mnemonic": "pater+n+ity"
+    },
+    "pedlar": {
+      "mnemonic": "p+edl+ar"
+    },
+    "antenna": {
+      "mnemonic": "ant+enna=天"
+    },
+    "utilization": {
+      "mnemonic": "utiliz+ation"
+    },
+    "supersonic": {
+      "mnemonic": "super+son+ic"
+    },
+    "thresh": {
+      "mnemonic": "thr+esh"
+    },
+    "bugle": {
+      "mnemonic": "b+ugle=号"
+    },
+    "bushel": {
+      "mnemonic": "b+ush+el"
+    },
+    "urbanization": {
+      "mnemonic": "urban+ization"
+    },
+    "monopolize": {
+      "mnemonic": "monop+ol+ize"
+    },
+    "automate": {
+      "mnemonic": "autom+ate"
+    },
+    "overcharge": {
+      "mnemonic": "over+charge"
+    },
+    "vaccinate": {
+      "mnemonic": "vacc+in+ate"
+    },
+    "inversely": {
+      "mnemonic": "in+verse+ly"
+    },
+    "outperform": {
+      "mnemonic": "out+perform"
+    },
+    "shortcut": {
+      "mnemonic": "short+cut"
+    },
+    "handgun": {
+      "mnemonic": "hand+gun"
+    },
+    "rascal": {
+      "mnemonic": "r+ascal=氓"
+    },
+    "tensile": {
+      "mnemonic": "tens+ile"
+    },
+    "humanistic": {
+      "mnemonic": "human+istic"
+    },
+    "deform": {
+      "mnemonic": "de+form"
+    },
+    "woodpecker": {
+      "mnemonic": "wood+pecker"
+    },
+    "visceral": {
+      "mnemonic": "visc+eral=脏"
+    },
+    "outermost": {
+      "mnemonic": "outer+m+ost"
+    },
+    "legalize": {
+      "mnemonic": "legal+ize"
+    },
+    "untie": {
+      "mnemonic": "un+tie=解"
+    },
+    "prioritize": {
+      "mnemonic": "prior+itize"
+    },
+    "miser": {
+      "mnemonic": "m+is+er=吝"
+    },
+    "soy": {
+      "mnemonic": "s+oy=豆"
+    },
+    "recyclable": {
+      "mnemonic": "re+cycl+able"
+    },
+    "ultrasonic": {
+      "mnemonic": "ultra+son+ic"
+    },
+    "longitude": {
+      "mnemonic": "long+itude=经"
+    },
+    "axial": {
+      "mnemonic": "ax+ial=轴"
+    },
+    "disengagement": {
+      "mnemonic": "dis+engage+ment"
+    },
+    "preset": {
+      "mnemonic": "pre+set"
+    },
+    "metallurgy": {
+      "mnemonic": "met+al+lurgy"
+    },
+    "regenerative": {
+      "mnemonic": "regener+ative"
+    }
   }
 }

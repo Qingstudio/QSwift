@@ -4,105 +4,301 @@
   "deckId": "cet6_full",
   "batch": 15,
   "words": {
-    "criticize": {},
-    "questionnaire": {},
-    "facilitate": {},
-    "systematic": {},
-    "constituent": {},
-    "interim": {},
-    "ideological": {},
-    "parameter": {},
-    "equilibrium": {},
-    "premier": {},
-    "tempt": {},
+    "criticize": {
+      "mnemonic": "critic评+ize"
+    },
+    "questionnaire": {
+      "mnemonic": "question+naire=调查"
+    },
+    "facilitate": {
+      "mnemonic": "facil便+itate=促进"
+    },
+    "systematic": {
+      "mnemonic": "system+atic=系统"
+    },
+    "constituent": {
+      "mnemonic": "constitu+ent=组成"
+    },
+    "interim": {
+      "mnemonic": "inter+im=暂"
+    },
+    "ideological": {
+      "mnemonic": "ideolog+ical"
+    },
+    "parameter": {
+      "mnemonic": "para+meter=参"
+    },
+    "equilibrium": {
+      "mnemonic": "equ+libr+ium=衡"
+    },
+    "premier": {
+      "mnemonic": "premi+er=首"
+    },
+    "tempt": {
+      "mnemonic": "te+mp+ t=诱"
+    },
     "impress": {},
-    "definite": {},
-    "shelter": {},
-    "pursuit": {},
-    "advertise": {},
-    "horn": {},
-    "chaos": {},
-    "sue": {},
-    "endless": {},
-    "breakdown": {},
-    "awkward": {},
-    "smart": {},
-    "invariably": {},
-    "dispose": {},
-    "confess": {},
-    "affection": {},
-    "evil": {},
-    "dissolve": {},
-    "precious": {},
-    "miracle": {},
-    "prejudice": {},
-    "shield": {},
-    "wealthy": {},
-    "stiff": {},
-    "scatter": {},
-    "forthcoming": {},
-    "neutral": {},
-    "mature": {},
-    "boring": {},
-    "script": {},
-    "virgin": {},
-    "coincide": {},
-    "reservation": {},
-    "hostile": {},
-    "formulate": {},
+    "definite": {
+      "mnemonic": "defin+ite=定"
+    },
+    "shelter": {
+      "mnemonic": "shelt掩+er=藏处"
+    },
+    "pursuit": {
+      "mnemonic": "pursu追+it"
+    },
+    "advertise": {
+      "mnemonic": "advert+ise=宣传"
+    },
+    "horn": {
+      "mnemonic": "hor+n=角号"
+    },
+    "chaos": {
+      "mnemonic": "cha+os=乱"
+    },
+    "sue": {
+      "mnemonic": "su+e=起诉"
+    },
+    "endless": {
+      "mnemonic": "end+less=无尽"
+    },
+    "breakdown": {
+      "mnemonic": "break+down=垮"
+    },
+    "awkward": {
+      "mnemonic": "awk+ward=拙"
+    },
+    "smart": {
+      "mnemonic": "smart俏=时髦"
+    },
+    "invariably": {
+      "mnemonic": "invari+ably"
+    },
+    "dispose": {
+      "mnemonic": "dis+pos+e=丢"
+    },
+    "confess": {
+      "mnemonic": "con+fess全说=供认"
+    },
+    "affection": {
+      "mnemonic": "affect感+ion=爱"
+    },
+    "evil": {
+      "mnemonic": "e+vil=恶"
+    },
+    "dissolve": {
+      "mnemonic": "dis+solve溶=解"
+    },
+    "precious": {
+      "mnemonic": "preci价+ous=宝贵"
+    },
+    "miracle": {
+      "mnemonic": "mirac奇+le"
+    },
+    "prejudice": {
+      "mnemonic": "pre+judic先断=偏"
+    },
+    "shield": {
+      "mnemonic": "sh+ield=盾"
+    },
+    "wealthy": {
+      "mnemonic": "wealth富+y"
+    },
+    "stiff": {
+      "mnemonic": "st+iff=僵"
+    },
+    "scatter": {
+      "mnemonic": "scat+ter撒"
+    },
+    "forthcoming": {
+      "mnemonic": "forth+coming=将"
+    },
+    "neutral": {
+      "mnemonic": "neutr两不+al"
+    },
+    "mature": {
+      "mnemonic": "mat熟+ure"
+    },
+    "boring": {
+      "mnemonic": "bor钻+ing=乏"
+    },
+    "script": {
+      "mnemonic": "scrip写+ t=稿"
+    },
+    "virgin": {
+      "mnemonic": "virg+in=处"
+    },
+    "coincide": {
+      "mnemonic": "co+incide同落=合"
+    },
+    "reservation": {
+      "mnemonic": "reserv订+ation"
+    },
+    "hostile": {
+      "mnemonic": "host敌+ile"
+    },
+    "formulate": {
+      "mnemonic": "formul+ate=制定"
+    },
     "sponsor": {},
-    "reproduce": {},
-    "correspondence": {},
-    "elbow": {},
-    "helicopter": {},
-    "verdict": {},
-    "deem": {},
-    "inhabitant": {},
-    "prediction": {},
-    "classify": {},
-    "comedy": {},
-    "prey": {},
-    "predecessor": {},
-    "commerce": {},
-    "hitherto": {},
-    "undertaking": {},
-    "coffin": {},
-    "notable": {},
-    "equality": {},
-    "transmission": {},
-    "marble": {},
-    "competence": {},
-    "fitness": {},
-    "utility": {},
-    "elite": {},
-    "dynamic": {},
-    "adoption": {},
-    "sanction": {},
-    "rally": {},
-    "dolphin": {},
-    "geographical": {},
-    "decrease": {},
-    "atom": {},
-    "stitch": {},
-    "owl": {},
-    "electron": {},
-    "relieve": {},
-    "worthwhile": {},
-    "vague": {},
-    "odds": {},
-    "portion": {},
-    "nut": {},
-    "sympathetic": {},
-    "dramatically": {},
-    "wisdom": {},
-    "spoil": {},
-    "regardless": {},
-    "certainty": {},
-    "circulation": {},
-    "suite": {},
-    "disturbance": {},
-    "tighten": {},
-    "ambitious": {},
-    "absent": {}
+    "reproduce": {
+      "mnemonic": "re+produce=再生"
+    },
+    "correspondence": {
+      "mnemonic": "correspond+ence=函"
+    },
+    "elbow": {
+      "mnemonic": "el+bow=肘"
+    },
+    "helicopter": {
+      "mnemonic": "helic螺+opter翼=直升"
+    },
+    "verdict": {
+      "mnemonic": "ver真+dict说=裁定"
+    },
+    "deem": {
+      "mnemonic": "de+em认为"
+    },
+    "inhabitant": {
+      "mnemonic": "inhabit+ant=户"
+    },
+    "prediction": {
+      "mnemonic": "pre+dict言+ion"
+    },
+    "classify": {
+      "mnemonic": "class+ify=分"
+    },
+    "comedy": {
+      "mnemonic": "comed欢+ y=喜"
+    },
+    "prey": {
+      "mnemonic": "pr+ey=猎"
+    },
+    "predecessor": {
+      "mnemonic": "pre+de+cess+or=前任"
+    },
+    "commerce": {
+      "mnemonic": "com+merce=商"
+    },
+    "hitherto": {
+      "mnemonic": "hith+er+to"
+    },
+    "undertaking": {
+      "mnemonic": "undertak+ing"
+    },
+    "coffin": {
+      "mnemonic": "cof+fin=棺"
+    },
+    "notable": {
+      "mnemonic": "not标+able=著"
+    },
+    "equality": {
+      "mnemonic": "equal等+ity"
+    },
+    "transmission": {
+      "mnemonic": "transmit传+ion"
+    },
+    "marble": {
+      "mnemonic": "marb+le=石"
+    },
+    "competence": {
+      "mnemonic": "compet+ence=胜任"
+    },
+    "fitness": {
+      "mnemonic": "fit适+ness=健康"
+    },
+    "utility": {
+      "mnemonic": "util用+ity"
+    },
+    "elite": {
+      "mnemonic": "eli+te=精英"
+    },
+    "dynamic": {
+      "mnemonic": "dynam力+ic=活力"
+    },
+    "adoption": {
+      "mnemonic": "adopt取+ion"
+    },
+    "sanction": {
+      "mnemonic": "sanc圣+tion=批准"
+    },
+    "rally": {
+      "mnemonic": "rall+ y=集"
+    },
+    "dolphin": {
+      "mnemonic": "dol+phin=豚"
+    },
+    "geographical": {
+      "mnemonic": "geograph+ical"
+    },
+    "decrease": {
+      "mnemonic": "de+creas减"
+    },
+    "atom": {
+      "mnemonic": "a+tom不可分=原子"
+    },
+    "stitch": {
+      "mnemonic": "s+itch=针"
+    },
+    "owl": {
+      "mnemonic": "o+wl=鸮"
+    },
+    "electron": {
+      "mnemonic": "electr+on=电"
+    },
+    "relieve": {
+      "mnemonic": "re+liev轻=解除"
+    },
+    "worthwhile": {
+      "mnemonic": "worth+while=值"
+    },
+    "vague": {
+      "mnemonic": "va+gue=糊"
+    },
+    "odds": {
+      "mnemonic": "odd奇差=几率"
+    },
+    "portion": {
+      "mnemonic": "port分+ion=一份"
+    },
+    "nut": {
+      "mnemonic": "nu+t=果"
+    },
+    "sympathetic": {
+      "mnemonic": "sympath+etic=同"
+    },
+    "dramatically": {
+      "mnemonic": "dramatic+ally=戏剧"
+    },
+    "wisdom": {
+      "mnemonic": "wis知+dom=智"
+    },
+    "spoil": {
+      "mnemonic": "sp+oil=坏"
+    },
+    "regardless": {
+      "mnemonic": "regard+less=不顾"
+    },
+    "certainty": {
+      "mnemonic": "certain+ity"
+    },
+    "circulation": {
+      "mnemonic": "circul+ation=循环"
+    },
+    "suite": {
+      "mnemonic": "suit套+e"
+    },
+    "disturbance": {
+      "mnemonic": "disturb+ance"
+    },
+    "tighten": {
+      "mnemonic": "tight紧+en"
+    },
+    "ambitious": {
+      "mnemonic": "ambitio+us=野心"
+    },
+    "absent": {
+      "mnemonic": "ab+sent=缺"
+    }
   }
 }

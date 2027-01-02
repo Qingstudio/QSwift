@@ -4,105 +4,297 @@
   "deckId": "cet6_core",
   "batch": 15,
   "words": {
-    "fright": {},
+    "fright": {
+      "mnemonic": "fr+ight=吓"
+    },
     "addict": {},
-    "randomly": {},
-    "capsule": {},
-    "unify": {},
-    "advantageous": {},
-    "stroll": {},
-    "huddle": {},
-    "stationery": {},
-    "flask": {},
-    "cosmic": {},
+    "randomly": {
+      "mnemonic": "random+ly"
+    },
+    "capsule": {
+      "mnemonic": "caps+ule=囊"
+    },
+    "unify": {
+      "mnemonic": "un+if+ y"
+    },
+    "advantageous": {
+      "mnemonic": "advant+age+ous"
+    },
+    "stroll": {
+      "mnemonic": "st+roll=步"
+    },
+    "huddle": {
+      "mnemonic": "h+uddle挤"
+    },
+    "stationery": {
+      "mnemonic": "st+ation+ery"
+    },
+    "flask": {
+      "mnemonic": "fl+ask=瓶"
+    },
+    "cosmic": {
+      "mnemonic": "cosm+ic=宇"
+    },
     "sensor": {},
-    "notification": {},
-    "luncheon": {},
-    "turbulence": {},
+    "notification": {
+      "mnemonic": "notifica+tion"
+    },
+    "luncheon": {
+      "mnemonic": "lunch+eon"
+    },
+    "turbulence": {
+      "mnemonic": "turb+ulence"
+    },
     "radiate": {},
-    "porcelain": {},
-    "hum": {},
-    "turtle": {},
-    "comet": {},
-    "ceramic": {},
-    "experimentation": {},
-    "stalk": {},
-    "brightness": {},
-    "vegetarian": {},
-    "flake": {},
-    "pious": {},
-    "payroll": {},
-    "adversely": {},
-    "stew": {},
-    "predominant": {},
-    "soothe": {},
-    "periodical": {},
-    "caption": {},
-    "propagate": {},
-    "rectangle": {},
-    "latitude": {},
-    "shabby": {},
-    "waitress": {},
-    "stockbroker": {},
-    "rhetorical": {},
-    "tempo": {},
-    "orient": {},
-    "peacock": {},
-    "footnote": {},
-    "transcend": {},
-    "howl": {},
+    "porcelain": {
+      "mnemonic": "porc+el+ain=瓷"
+    },
+    "hum": {
+      "mnemonic": "h+um=嗡"
+    },
+    "turtle": {
+      "mnemonic": "t+urtle=龟"
+    },
+    "comet": {
+      "mnemonic": "c+omet=彗"
+    },
+    "ceramic": {
+      "mnemonic": "cer+amic=陶"
+    },
+    "experimentation": {
+      "mnemonic": "experiment+ation"
+    },
+    "stalk": {
+      "mnemonic": "st+alk=茎"
+    },
+    "brightness": {
+      "mnemonic": "bright+ness"
+    },
+    "vegetarian": {
+      "mnemonic": "veget+arian=素"
+    },
+    "flake": {
+      "mnemonic": "fl+ake=片"
+    },
+    "pious": {
+      "mnemonic": "p+ious=虔"
+    },
+    "payroll": {
+      "mnemonic": "pay+roll=薪"
+    },
+    "adversely": {
+      "mnemonic": "adverse+ly"
+    },
+    "stew": {
+      "mnemonic": "st+ew=炖"
+    },
+    "predominant": {
+      "mnemonic": "pre+domin+ant"
+    },
+    "soothe": {
+      "mnemonic": "s+oothe=慰"
+    },
+    "periodical": {
+      "mnemonic": "period+ical"
+    },
+    "caption": {
+      "mnemonic": "cap+tion=字"
+    },
+    "propagate": {
+      "mnemonic": "propag+ate=传"
+    },
+    "rectangle": {
+      "mnemonic": "rect+angle=矩"
+    },
+    "latitude": {
+      "mnemonic": "lat+itude=纬"
+    },
+    "shabby": {
+      "mnemonic": "sh+abb+ y=破"
+    },
+    "waitress": {
+      "mnemonic": "wait+ress=侍"
+    },
+    "stockbroker": {
+      "mnemonic": "stock+broker"
+    },
+    "rhetorical": {
+      "mnemonic": "rhetor+ical"
+    },
+    "tempo": {
+      "mnemonic": "t+empo=速"
+    },
+    "orient": {
+      "mnemonic": "orient+al=向"
+    },
+    "peacock": {
+      "mnemonic": "pea+cock=雀"
+    },
+    "footnote": {
+      "mnemonic": "foot+note=注"
+    },
+    "transcend": {
+      "mnemonic": "trans+cend=越"
+    },
+    "howl": {
+      "mnemonic": "h+owl=嚎"
+    },
     "curly": {},
-    "dependant": {},
-    "exposition": {},
-    "briefcase": {},
-    "transient": {},
-    "adjustable": {},
-    "rinse": {},
-    "mosque": {},
-    "bandage": {},
-    "pant": {},
-    "zinc": {},
-    "segregation": {},
-    "penguin": {},
-    "maple": {},
-    "fragrance": {},
-    "rap": {},
-    "postulate": {},
-    "reptile": {},
-    "tuberculosis": {},
-    "wrench": {},
-    "yeast": {},
-    "veto": {},
-    "stillness": {},
-    "lipstick": {},
-    "shrimp": {},
-    "toad": {},
-    "wink": {},
-    "lattice": {},
-    "certification": {},
-    "intonation": {},
-    "whirl": {},
-    "drummer": {},
-    "astronomy": {},
-    "tuna": {},
-    "chatter": {},
-    "quiver": {},
-    "pollutant": {},
-    "radial": {},
-    "metabolic": {},
-    "amplitude": {},
-    "theorem": {},
-    "microprocessor": {},
-    "proton": {},
-    "conscientious": {},
-    "bribe": {},
-    "innumerable": {},
-    "inaccessible": {},
-    "profess": {},
-    "baffle": {},
-    "ignite": {},
-    "extinguish": {},
-    "afflict": {},
-    "impartial": {}
+    "dependant": {
+      "mnemonic": "depend+ant"
+    },
+    "exposition": {
+      "mnemonic": "ex+pos+ition"
+    },
+    "briefcase": {
+      "mnemonic": "brief+case=包"
+    },
+    "transient": {
+      "mnemonic": "trans+ient=暂"
+    },
+    "adjustable": {
+      "mnemonic": "adjust+able"
+    },
+    "rinse": {
+      "mnemonic": "r+inse=冲"
+    },
+    "mosque": {
+      "mnemonic": "mos+que=寺"
+    },
+    "bandage": {
+      "mnemonic": "band+age=绷"
+    },
+    "pant": {
+      "mnemonic": "p+ant=喘"
+    },
+    "zinc": {
+      "mnemonic": "z+inc=锌"
+    },
+    "segregation": {
+      "mnemonic": "segreg+ation"
+    },
+    "penguin": {
+      "mnemonic": "p+enguin=鹅"
+    },
+    "maple": {
+      "mnemonic": "m+aple=枫"
+    },
+    "fragrance": {
+      "mnemonic": "fragr+ance=香"
+    },
+    "rap": {
+      "mnemonic": "r+ap=敲"
+    },
+    "postulate": {
+      "mnemonic": "post+ulate=设"
+    },
+    "reptile": {
+      "mnemonic": "rept+ile=爬"
+    },
+    "tuberculosis": {
+      "mnemonic": "tuberc+ul+osis"
+    },
+    "wrench": {
+      "mnemonic": "wr+ench=拧"
+    },
+    "yeast": {
+      "mnemonic": "y+east=酵"
+    },
+    "veto": {
+      "mnemonic": "v+eto=否"
+    },
+    "stillness": {
+      "mnemonic": "still+ness"
+    },
+    "lipstick": {
+      "mnemonic": "lip+stick=膏"
+    },
+    "shrimp": {
+      "mnemonic": "shr+imp=虾"
+    },
+    "toad": {
+      "mnemonic": "t+oad=蟾"
+    },
+    "wink": {
+      "mnemonic": "w+ink=眨"
+    },
+    "lattice": {
+      "mnemonic": "l+attice=格"
+    },
+    "certification": {
+      "mnemonic": "certifica+tion"
+    },
+    "intonation": {
+      "mnemonic": "inton+ation"
+    },
+    "whirl": {
+      "mnemonic": "wh+irl=旋"
+    },
+    "drummer": {
+      "mnemonic": "drum+mer=鼓"
+    },
+    "astronomy": {
+      "mnemonic": "astro+nom+ y"
+    },
+    "tuna": {
+      "mnemonic": "t+una=枪鱼"
+    },
+    "chatter": {
+      "mnemonic": "ch+atter=喋"
+    },
+    "quiver": {
+      "mnemonic": "qu+iver=颤"
+    },
+    "pollutant": {
+      "mnemonic": "pollut+ant"
+    },
+    "radial": {
+      "mnemonic": "r+ad+ial"
+    },
+    "metabolic": {
+      "mnemonic": "metab+olic"
+    },
+    "amplitude": {
+      "mnemonic": "am+pl+itude"
+    },
+    "theorem": {
+      "mnemonic": "th+eor+em=理"
+    },
+    "microprocessor": {
+      "mnemonic": "micro+processor"
+    },
+    "proton": {
+      "mnemonic": "prot+on=质"
+    },
+    "conscientious": {
+      "mnemonic": "con+sci+entious"
+    },
+    "bribe": {
+      "mnemonic": "br+ibe=赂"
+    },
+    "innumerable": {
+      "mnemonic": "in+numer+able"
+    },
+    "inaccessible": {
+      "mnemonic": "in+access+ible"
+    },
+    "profess": {
+      "mnemonic": "pro+fess=称"
+    },
+    "baffle": {
+      "mnemonic": "b+affle=惑"
+    },
+    "ignite": {
+      "mnemonic": "ign+ite=燃"
+    },
+    "extinguish": {
+      "mnemonic": "ex+tinguish=熄"
+    },
+    "afflict": {
+      "mnemonic": "af+flict=苦"
+    },
+    "impartial": {
+      "mnemonic": "im+partial"
+    }
   }
 }

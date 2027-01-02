@@ -4,22 +4,54 @@
   "deckId": "cet6_core",
   "batch": 22,
   "words": {
-    "situated": {},
-    "photoelectric": {},
-    "workpiece": {},
-    "tactics": {},
-    "irrespective": {},
-    "immigrate": {},
-    "endeavor": {},
-    "distill": {},
-    "willful": {},
-    "glamor": {},
+    "situated": {
+      "mnemonic": "s+itua+ted"
+    },
+    "photoelectric": {
+      "mnemonic": "photo+electr+ic"
+    },
+    "workpiece": {
+      "mnemonic": "work+piece"
+    },
+    "tactics": {
+      "mnemonic": "t+act+ics"
+    },
+    "irrespective": {
+      "mnemonic": "ir+respect+ive"
+    },
+    "immigrate": {
+      "mnemonic": "imm+igr+ate"
+    },
+    "endeavor": {
+      "mnemonic": "en+deav+or"
+    },
+    "distill": {
+      "mnemonic": "dis+till"
+    },
+    "willful": {
+      "mnemonic": "w+ill+ful"
+    },
+    "glamor": {
+      "mnemonic": "gl+am+or"
+    },
     "armor": {},
-    "telecommunications": {},
-    "maneuver": {},
-    "overpass": {},
-    "odor": {},
-    "esthetic": {},
-    "destined": {}
+    "telecommunications": {
+      "mnemonic": "tele+communica+tions"
+    },
+    "maneuver": {
+      "mnemonic": "man+eu+ver"
+    },
+    "overpass": {
+      "mnemonic": "over+pass"
+    },
+    "odor": {
+      "mnemonic": "o+dor=味"
+    },
+    "esthetic": {
+      "mnemonic": "es+thet+ic"
+    },
+    "destined": {
+      "mnemonic": "destin+ed"
+    }
   }
 }

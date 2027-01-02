@@ -4,105 +4,293 @@
   "deckId": "cet6_full",
   "batch": 9,
   "words": {
-    "earnings": {},
-    "widespread": {},
-    "whisper": {},
-    "deserve": {},
-    "barrier": {},
-    "conscious": {},
-    "tackle": {},
-    "symbol": {},
-    "sweep": {},
-    "stable": {},
-    "assure": {},
+    "earnings": {
+      "mnemonic": "earn挣+ings"
+    },
+    "widespread": {
+      "mnemonic": "wide+spread=广布"
+    },
+    "whisper": {
+      "mnemonic": "whis气+per=低语"
+    },
+    "deserve": {
+      "mnemonic": "de+serve该得"
+    },
+    "barrier": {
+      "mnemonic": "bar栏+rier=屏障"
+    },
+    "conscious": {
+      "mnemonic": "con+sci知+ous"
+    },
+    "tackle": {
+      "mnemonic": "tackl抓+e=对付"
+    },
+    "symbol": {
+      "mnemonic": "sym+bol掷签=符号"
+    },
+    "sweep": {
+      "mnemonic": "sweep扫"
+    },
+    "stable": {
+      "mnemonic": "st站+able=稳"
+    },
+    "assure": {
+      "mnemonic": "as+sure使确信"
+    },
     "preference": {},
-    "climate": {},
-    "heaven": {},
-    "pitch": {},
-    "given": {},
-    "alcohol": {},
-    "indication": {},
-    "capture": {},
-    "awful": {},
-    "opponent": {},
-    "inevitably": {},
-    "poverty": {},
-    "measurement": {},
-    "enhance": {},
-    "consistent": {},
-    "primarily": {},
-    "enthusiasm": {},
-    "satisfaction": {},
+    "climate": {
+      "mnemonic": "cli+mate=风土"
+    },
+    "heaven": {
+      "mnemonic": "heaven=天堂"
+    },
+    "pitch": {
+      "mnemonic": "pitch投=球场"
+    },
+    "given": {
+      "mnemonic": "give→given=特定"
+    },
+    "alcohol": {
+      "mnemonic": "alcohol=酒"
+    },
+    "indication": {
+      "mnemonic": "indic示+ation"
+    },
+    "capture": {
+      "mnemonic": "capt抓+ure"
+    },
+    "awful": {
+      "mnemonic": "awf+ul=骇人"
+    },
+    "opponent": {
+      "mnemonic": "op+pon对+ent"
+    },
+    "inevitably": {
+      "mnemonic": "inevitabl+ly"
+    },
+    "poverty": {
+      "mnemonic": "pover贫+ty"
+    },
+    "measurement": {
+      "mnemonic": "measur+ement=衡量"
+    },
+    "enhance": {
+      "mnemonic": "en+hanc抬高=加强"
+    },
+    "consistent": {
+      "mnemonic": "consist一致+ent"
+    },
+    "primarily": {
+      "mnemonic": "primar首+ily"
+    },
+    "enthusiasm": {
+      "mnemonic": "enthusi热+asm"
+    },
+    "satisfaction": {
+      "mnemonic": "satis满+faction"
+    },
     "remote": {},
-    "qualify": {},
-    "shell": {},
-    "confusion": {},
+    "qualify": {
+      "mnemonic": "quali合格+fy=资格"
+    },
+    "shell": {
+      "mnemonic": "shell=壳"
+    },
+    "confusion": {
+      "mnemonic": "confus乱+ion"
+    },
     "transform": {},
-    "provided": {},
-    "burden": {},
-    "dimension": {},
-    "schedule": {},
-    "storage": {},
-    "slide": {},
-    "jean": {},
-    "summary": {},
-    "catalogue": {},
-    "minimum": {},
+    "provided": {
+      "mnemonic": "provid给+ed=假如"
+    },
+    "burden": {
+      "mnemonic": "burd担+en=包袱"
+    },
+    "dimension": {
+      "mnemonic": "di+mens量+ion=尺度"
+    },
+    "schedule": {
+      "mnemonic": "sched纸+ule=日程"
+    },
+    "storage": {
+      "mnemonic": "stor存+age"
+    },
+    "slide": {
+      "mnemonic": "slide滑"
+    },
+    "jean": {
+      "mnemonic": "j+ean=布"
+    },
+    "summary": {
+      "mnemonic": "sum总+mary"
+    },
+    "catalogue": {
+      "mnemonic": "cata+log=目"
+    },
+    "minimum": {
+      "mnemonic": "minim小+um"
+    },
     "exceed": {},
-    "dominant": {},
-    "historian": {},
-    "processing": {},
-    "evaluation": {},
-    "complicated": {},
-    "alongside": {},
-    "accurate": {},
-    "pose": {},
-    "replacement": {},
-    "proof": {},
-    "strain": {},
-    "leisure": {},
-    "extraordinary": {},
-    "precise": {},
-    "plain": {},
-    "label": {},
-    "tunnel": {},
-    "poetry": {},
-    "fabric": {},
-    "sustain": {},
-    "grab": {},
-    "vessel": {},
-    "participate": {},
-    "tissue": {},
-    "economics": {},
-    "residential": {},
-    "consultation": {},
-    "unity": {},
-    "turnover": {},
-    "squad": {},
-    "furthermore": {},
-    "deliberately": {},
-    "violent": {},
+    "dominant": {
+      "mnemonic": "domin主+ant=支配"
+    },
+    "historian": {
+      "mnemonic": "histori史+an"
+    },
+    "processing": {
+      "mnemonic": "process+ing=加工"
+    },
+    "evaluation": {
+      "mnemonic": "evalu评+ation"
+    },
+    "complicated": {
+      "mnemonic": "complic叠+ated"
+    },
+    "alongside": {
+      "mnemonic": "along+side=沿边"
+    },
+    "accurate": {
+      "mnemonic": "ac+cur管+ate=准"
+    },
+    "pose": {
+      "mnemonic": "pos+e摆=提出"
+    },
+    "replacement": {
+      "mnemonic": "replac替+ement"
+    },
+    "proof": {
+      "mnemonic": "proof=证明防"
+    },
+    "strain": {
+      "mnemonic": "str拉紧+ain=扭伤"
+    },
+    "leisure": {
+      "mnemonic": "lei+sure=闲"
+    },
+    "extraordinary": {
+      "mnemonic": "extra+ordin+ary"
+    },
+    "precise": {
+      "mnemonic": "pre+cise切准=精确"
+    },
+    "plain": {
+      "mnemonic": "plain平=朴素清楚"
+    },
+    "label": {
+      "mnemonic": "lab+el=标签"
+    },
+    "tunnel": {
+      "mnemonic": "tunn管+el=隧"
+    },
+    "poetry": {
+      "mnemonic": "poetr诗+y"
+    },
+    "fabric": {
+      "mnemonic": "fabri织+c=织物"
+    },
+    "sustain": {
+      "mnemonic": "sus+tain撑=维持"
+    },
+    "grab": {
+      "mnemonic": "grab抢"
+    },
+    "vessel": {
+      "mnemonic": "vess容+el=船"
+    },
+    "participate": {
+      "mnemonic": "parti部分+cipate=参与"
+    },
+    "tissue": {
+      "mnemonic": "tiss织=薄纸"
+    },
+    "economics": {
+      "mnemonic": "econom+ics=经济"
+    },
+    "residential": {
+      "mnemonic": "resid住+ential"
+    },
+    "consultation": {
+      "mnemonic": "consult+ation"
+    },
+    "unity": {
+      "mnemonic": "un一+ity=统一"
+    },
+    "turnover": {
+      "mnemonic": "turn+over=额"
+    },
+    "squad": {
+      "mnemonic": "squa+ d=班"
+    },
+    "furthermore": {
+      "mnemonic": "further+more=此外"
+    },
+    "deliberately": {
+      "mnemonic": "deliberat+ely=故意"
+    },
+    "violent": {
+      "mnemonic": "viol猛+ent"
+    },
     "sensible": {},
-    "adjust": {},
-    "mystery": {},
-    "automatically": {},
+    "adjust": {
+      "mnemonic": "ad+just调正"
+    },
+    "mystery": {
+      "mnemonic": "myst秘+ery=迷"
+    },
+    "automatically": {
+      "mnemonic": "automat自+ically"
+    },
     "adapt": {},
-    "headquarters": {},
-    "reward": {},
-    "junior": {},
-    "consult": {},
-    "surgery": {},
-    "draft": {},
-    "psychological": {},
-    "inevitable": {},
-    "outline": {},
-    "reinforce": {},
-    "conviction": {},
-    "addition": {},
-    "snap": {},
-    "magistrate": {},
-    "readily": {},
-    "approximately": {},
-    "refugee": {}
+    "headquarters": {
+      "mnemonic": "head+quarters=总部"
+    },
+    "reward": {
+      "mnemonic": "re+ward回赏=报答"
+    },
+    "junior": {
+      "mnemonic": "jun少+ior=资浅"
+    },
+    "consult": {
+      "mnemonic": "con+sult坐商=咨询"
+    },
+    "surgery": {
+      "mnemonic": "surg手+ery=外科"
+    },
+    "draft": {
+      "mnemonic": "draft草=稿汇票"
+    },
+    "psychological": {
+      "mnemonic": "psych心+ological"
+    },
+    "inevitable": {
+      "mnemonic": "in+evit可避+able"
+    },
+    "outline": {
+      "mnemonic": "out+line=提纲"
+    },
+    "reinforce": {
+      "mnemonic": "re+in+force再用力=强化"
+    },
+    "conviction": {
+      "mnemonic": "convict服+ion=确信"
+    },
+    "addition": {
+      "mnemonic": "add加+ition"
+    },
+    "snap": {
+      "mnemonic": "snap啪地断"
+    },
+    "magistrate": {
+      "mnemonic": "magistr+ate=官"
+    },
+    "readily": {
+      "mnemonic": "ready愿+ily"
+    },
+    "approximately": {
+      "mnemonic": "approxim近+ately"
+    },
+    "refugee": {
+      "mnemonic": "refug逃+ee=难民"
+    }
   }
 }

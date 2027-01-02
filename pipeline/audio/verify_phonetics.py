@@ -13,6 +13,7 @@ MANIFEST = ROOT / "src" / "data" / "phoneticsAudio.ts"
 BUILTIN = ROOT / "static" / "audio" / "builtin"
 PHONICS = ROOT / "src" / "data" / "phonicsData.ts"
 EXAMPLES = ROOT / "src" / "data" / "phonemeQuizExamples.ts"
+MINIMAL_PAIRS = ROOT / "src" / "data" / "phonemeMinimalPairs.ts"
 UI = ROOT / "src" / "utils" / "phoneticsUi.ts"
 NAME_RE = re.compile(r"^ph_[pw]_[a-z0-9_]+_[a-f0-9]{6}\.mp3$")
 
@@ -40,6 +41,20 @@ def expected_keys() -> set[str]:
         for rows in json.loads(m.group(1)).values():
             for row in rows:
                 keys.add(f"w:{str(row.get('word', '')).strip().lower()}")
+    if MINIMAL_PAIRS.is_file():
+        mp = MINIMAL_PAIRS.read_text(encoding="utf-8")
+        m2 = re.search(
+            r"PHONEME_MINIMAL_PAIRS: Record<string, PhonemeMinimalPair> =\s*(\{.*\});",
+            mp,
+            re.S,
+        )
+        if m2:
+            raw2 = re.sub(r",\s*\}", "\n}", m2.group(1))
+            for row in json.loads(raw2).values():
+                for field in ("word", "targetWord"):
+                    w = str(row.get(field, "")).strip().lower()
+                    if w:
+                        keys.add(f"w:{w}")
     return keys
 
 

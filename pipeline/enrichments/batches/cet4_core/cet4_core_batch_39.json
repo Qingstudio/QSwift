@@ -4,105 +4,297 @@
   "deckId": "cet4_core",
   "batch": 39,
   "words": {
-    "frost": {},
-    "devotion": {},
-    "grandson": {},
-    "saw": {},
-    "whistle": {},
-    "puzzle": {},
-    "farewell": {},
-    "gloomy": {},
-    "selfish": {},
-    "harden": {},
-    "roller": {},
-    "messenger": {},
-    "kindness": {},
-    "violate": {},
+    "frost": {
+      "mnemonic": "fr+ost=冻"
+    },
+    "devotion": {
+      "mnemonic": "devot+ion=献"
+    },
+    "grandson": {
+      "mnemonic": "grand+son=孙"
+    },
+    "saw": {
+      "mnemonic": "s+aw=锯"
+    },
+    "whistle": {
+      "mnemonic": "whist+le=哨"
+    },
+    "puzzle": {
+      "mnemonic": "p+uzzle=谜"
+    },
+    "farewell": {
+      "mnemonic": "fare+well=再会"
+    },
+    "gloomy": {
+      "mnemonic": "gloom+ y"
+    },
+    "selfish": {
+      "mnemonic": "self+ish=私"
+    },
+    "harden": {
+      "mnemonic": "hard+en=硬"
+    },
+    "roller": {
+      "mnemonic": "roll+er=滚"
+    },
+    "messenger": {
+      "mnemonic": "mess+enger=信"
+    },
+    "kindness": {
+      "mnemonic": "kind+ness"
+    },
+    "violate": {
+      "mnemonic": "viol+ate=违"
+    },
     "tractor": {},
-    "irregular": {},
-    "hollow": {},
-    "lavatory": {},
-    "coarse": {},
-    "hare": {},
-    "donkey": {},
-    "curb": {},
-    "meter": {},
-    "impatient": {},
-    "oriental": {},
-    "deception": {},
-    "workman": {},
-    "incorrect": {},
-    "stripe": {},
-    "moisture": {},
+    "irregular": {
+      "mnemonic": "ir+regular"
+    },
+    "hollow": {
+      "mnemonic": "hol+low=空"
+    },
+    "lavatory": {
+      "mnemonic": "lav+atory=洗"
+    },
+    "coarse": {
+      "mnemonic": "c+oarse=粗"
+    },
+    "hare": {
+      "mnemonic": "h+are=兔"
+    },
+    "donkey": {
+      "mnemonic": "donk+ey=驴"
+    },
+    "curb": {
+      "mnemonic": "c+urb=控"
+    },
+    "meter": {
+      "mnemonic": "met+er=计"
+    },
+    "impatient": {
+      "mnemonic": "im+patient"
+    },
+    "oriental": {
+      "mnemonic": "orient+al=东"
+    },
+    "deception": {
+      "mnemonic": "decept+ion"
+    },
+    "workman": {
+      "mnemonic": "work+man"
+    },
+    "incorrect": {
+      "mnemonic": "in+correct"
+    },
+    "stripe": {
+      "mnemonic": "str+ipe=条"
+    },
+    "moisture": {
+      "mnemonic": "moist+ure=湿"
+    },
     "compass": {},
-    "chess": {},
-    "beginner": {},
-    "canteen": {},
-    "acceleration": {},
-    "rigorous": {},
-    "simplify": {},
-    "restless": {},
-    "dim": {},
-    "cherry": {},
-    "radius": {},
-    "torture": {},
-    "epidemic": {},
-    "violin": {},
-    "editorial": {},
-    "radar": {},
-    "sorrow": {},
-    "lens": {},
-    "elementary": {},
-    "blaze": {},
-    "nylon": {},
-    "snack": {},
-    "eleventh": {},
-    "cannon": {},
-    "fascination": {},
-    "oneself": {},
-    "beloved": {},
-    "fasten": {},
-    "appliance": {},
-    "navigation": {},
-    "luggage": {},
-    "naughty": {},
-    "dialect": {},
-    "shave": {},
+    "chess": {
+      "mnemonic": "ch+ess=棋"
+    },
+    "beginner": {
+      "mnemonic": "beginn+er"
+    },
+    "canteen": {
+      "mnemonic": "c+anteen=堂"
+    },
+    "acceleration": {
+      "mnemonic": "accelerat+ion"
+    },
+    "rigorous": {
+      "mnemonic": "rigor+ous=严"
+    },
+    "simplify": {
+      "mnemonic": "simpl+ify"
+    },
+    "restless": {
+      "mnemonic": "rest+less=焦"
+    },
+    "dim": {
+      "mnemonic": "d+im=暗"
+    },
+    "cherry": {
+      "mnemonic": "ch+erry=樱"
+    },
+    "radius": {
+      "mnemonic": "r+adius=径"
+    },
+    "torture": {
+      "mnemonic": "tort扭+ure=拷"
+    },
+    "epidemic": {
+      "mnemonic": "epi+dem民+ic=流"
+    },
+    "violin": {
+      "mnemonic": "viol+in=琴"
+    },
+    "editorial": {
+      "mnemonic": "editor+ial"
+    },
+    "radar": {
+      "mnemonic": "r+adar=达"
+    },
+    "sorrow": {
+      "mnemonic": "sor+row=哀"
+    },
+    "lens": {
+      "mnemonic": "l+ens=镜"
+    },
+    "elementary": {
+      "mnemonic": "element+ary=初"
+    },
+    "blaze": {
+      "mnemonic": "bl+aze=焰"
+    },
+    "nylon": {
+      "mnemonic": "n+ylon=龙"
+    },
+    "snack": {
+      "mnemonic": "sn+ack=零"
+    },
+    "eleventh": {
+      "mnemonic": "eleven+th"
+    },
+    "cannon": {
+      "mnemonic": "c+annon=炮"
+    },
+    "fascination": {
+      "mnemonic": "fascin+ation"
+    },
+    "oneself": {
+      "mnemonic": "one+self"
+    },
+    "beloved": {
+      "mnemonic": "be+lov+ed=钟爱"
+    },
+    "fasten": {
+      "mnemonic": "fast紧+en"
+    },
+    "appliance": {
+      "mnemonic": "appli+ance=具"
+    },
+    "navigation": {
+      "mnemonic": "navig+ation"
+    },
+    "luggage": {
+      "mnemonic": "lug+gage=箱"
+    },
+    "naughty": {
+      "mnemonic": "naugh+ty=皮"
+    },
+    "dialect": {
+      "mnemonic": "dia+lect=语"
+    },
+    "shave": {
+      "mnemonic": "sh+ave=剃"
+    },
     "infer": {},
-    "drip": {},
-    "plantation": {},
-    "masculine": {},
-    "drought": {},
-    "interpreter": {},
-    "crust": {},
-    "vice": {},
-    "resistant": {},
-    "attorney": {},
-    "handbag": {},
-    "cigar": {},
+    "drip": {
+      "mnemonic": "dr+ip=滴"
+    },
+    "plantation": {
+      "mnemonic": "plant+ation=园"
+    },
+    "masculine": {
+      "mnemonic": "mascu男+line"
+    },
+    "drought": {
+      "mnemonic": "dr+ought=旱"
+    },
+    "interpreter": {
+      "mnemonic": "interpret+er=译"
+    },
+    "crust": {
+      "mnemonic": "cr+ust=皮"
+    },
+    "vice": {
+      "mnemonic": "v+ice=恶"
+    },
+    "resistant": {
+      "mnemonic": "resist+ant"
+    },
+    "attorney": {
+      "mnemonic": "attorn转+ey=代理"
+    },
+    "handbag": {
+      "mnemonic": "hand+bag"
+    },
+    "cigar": {
+      "mnemonic": "c+igar=烟"
+    },
     "microscope": {},
-    "mercury": {},
-    "recycle": {},
-    "sustainable": {},
-    "summarize": {},
-    "marxism": {},
-    "reproductive": {},
-    "clasp": {},
-    "microcomputer": {},
-    "overhead": {},
-    "tempting": {},
-    "needless": {},
-    "idle": {},
-    "hinder": {},
-    "ripe": {},
-    "indifferent": {},
-    "frustrate": {},
-    "starve": {},
-    "pointless": {},
-    "continual": {},
-    "mend": {},
-    "excite": {},
-    "digest": {},
-    "foremost": {}
+    "mercury": {
+      "mnemonic": "merc+ury=汞"
+    },
+    "recycle": {
+      "mnemonic": "re+cycle=环"
+    },
+    "sustainable": {
+      "mnemonic": "sustain+able"
+    },
+    "summarize": {
+      "mnemonic": "summar+ize"
+    },
+    "marxism": {
+      "mnemonic": "Marx+ism"
+    },
+    "reproductive": {
+      "mnemonic": "reproduct+ive"
+    },
+    "clasp": {
+      "mnemonic": "cl+asp=扣"
+    },
+    "microcomputer": {
+      "mnemonic": "micro+computer"
+    },
+    "overhead": {
+      "mnemonic": "over+head"
+    },
+    "tempting": {
+      "mnemonic": "tempt+ing"
+    },
+    "needless": {
+      "mnemonic": "need+less"
+    },
+    "idle": {
+      "mnemonic": "i+dle=闲"
+    },
+    "hinder": {
+      "mnemonic": "h+inder=碍"
+    },
+    "ripe": {
+      "mnemonic": "r+ipe=熟"
+    },
+    "indifferent": {
+      "mnemonic": "in+different"
+    },
+    "frustrate": {
+      "mnemonic": "frustr挫+ate"
+    },
+    "starve": {
+      "mnemonic": "st+arve=饿"
+    },
+    "pointless": {
+      "mnemonic": "point+less"
+    },
+    "continual": {
+      "mnemonic": "contin+ual"
+    },
+    "mend": {
+      "mnemonic": "m+end=补"
+    },
+    "excite": {
+      "mnemonic": "exc+ite=激"
+    },
+    "digest": {
+      "mnemonic": "di+gest=化"
+    },
+    "foremost": {
+      "mnemonic": "fore+most=首"
+    }
   }
 }

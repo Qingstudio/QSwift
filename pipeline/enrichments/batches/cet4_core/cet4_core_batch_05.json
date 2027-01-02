@@ -4,105 +4,287 @@
   "deckId": "cet4_core",
   "batch": 5,
   "words": {
-    "necessary": {},
-    "officer": {},
-    "structure": {},
-    "europe": {},
+    "necessary": {
+      "mnemonic": "ne+cess+ary少不得"
+    },
+    "officer": {
+      "mnemonic": "office职+er=官员"
+    },
+    "structure": {
+      "mnemonic": "struct搭+ure=结构"
+    },
+    "europe": {
+      "mnemonic": "Europe=欧"
+    },
     "contain": {},
-    "unit": {},
-    "method": {},
-    "hospital": {},
-    "bed": {},
-    "movement": {},
-    "detail": {},
+    "unit": {
+      "mnemonic": "unit=单位"
+    },
+    "method": {
+      "mnemonic": "meth+od成套路=方法"
+    },
+    "hospital": {
+      "mnemonic": "hospit接待+al=医院"
+    },
+    "bed": {
+      "mnemonic": "bed=床"
+    },
+    "movement": {
+      "mnemonic": "move动+ment=动作"
+    },
+    "detail": {
+      "mnemonic": "de+tail切细=细节"
+    },
     "reduce": {},
-    "simply": {},
-    "single": {},
-    "especially": {},
-    "date": {},
-    "hard": {},
-    "personal": {},
-    "establish": {},
-    "join": {},
-    "eight": {},
-    "computer": {},
-    "private": {},
-    "herself": {},
-    "approach": {},
-    "amount": {},
-    "bit": {},
-    "scheme": {},
+    "simply": {
+      "mnemonic": "simple简+ly=朴素"
+    },
+    "single": {
+      "mnemonic": "singl单个"
+    },
+    "especially": {
+      "mnemonic": "special特别+ly=尤其"
+    },
+    "date": {
+      "mnemonic": "date日期=约会"
+    },
+    "hard": {
+      "mnemonic": "hard硬=难"
+    },
+    "personal": {
+      "mnemonic": "person人+al=本人"
+    },
+    "establish": {
+      "mnemonic": "e+stabl立+ish=创办"
+    },
+    "join": {
+      "mnemonic": "join接上=加入"
+    },
+    "eight": {
+      "mnemonic": "eight=八"
+    },
+    "computer": {
+      "mnemonic": "comput算+er=电脑"
+    },
+    "private": {
+      "mnemonic": "priv私+ate=列兵私密"
+    },
+    "herself": {
+      "mnemonic": "her+self亲身"
+    },
+    "approach": {
+      "mnemonic": "ap+proach贴近"
+    },
+    "amount": {
+      "mnemonic": "a+mount凑成总数"
+    },
+    "bit": {
+      "mnemonic": "bit一小口"
+    },
+    "scheme": {
+      "mnemonic": "schem+e=计划"
+    },
     "former": {},
-    "president": {},
-    "award": {},
-    "seek": {},
-    "achieve": {},
-    "chapter": {},
-    "choose": {},
-    "deal": {},
+    "president": {
+      "mnemonic": "presid坐前排+ent"
+    },
+    "award": {
+      "mnemonic": "a+ward赏=授予"
+    },
+    "seek": {
+      "mnemonic": "seek寻求"
+    },
+    "achieve": {
+      "mnemonic": "a+chieve到手=实现"
+    },
+    "chapter": {
+      "mnemonic": "chapt头+er=章"
+    },
+    "choose": {
+      "mnemonic": "choose挑一个"
+    },
+    "deal": {
+      "mnemonic": "deal分牌=处理"
+    },
     "theory": {},
-    "property": {},
-    "poor": {},
-    "financial": {},
-    "director": {},
-    "leader": {},
-    "firm": {},
-    "application": {},
-    "production": {},
-    "board": {},
-    "king": {},
-    "secretary": {},
-    "fail": {},
-    "chance": {},
-    "opportunity": {},
-    "operation": {},
-    "foreign": {},
-    "lord": {},
-    "agreement": {},
-    "serve": {},
-    "picture": {},
+    "property": {
+      "mnemonic": "proper固有+ty=特性"
+    },
+    "poor": {
+      "mnemonic": "poor=穷"
+    },
+    "financial": {
+      "mnemonic": "financ钱+ial=财政"
+    },
+    "director": {
+      "mnemonic": "direct指+or=理事"
+    },
+    "leader": {
+      "mnemonic": "lead带+er=领袖"
+    },
+    "firm": {
+      "mnemonic": "firm坚实=公司"
+    },
+    "application": {
+      "mnemonic": "applic+ation=申请"
+    },
+    "production": {
+      "mnemonic": "product产品+ion"
+    },
+    "board": {
+      "mnemonic": "board木板=牌"
+    },
+    "king": {
+      "mnemonic": "king=王"
+    },
+    "secretary": {
+      "mnemonic": "secret秘+ary=书记"
+    },
+    "fail": {
+      "mnemonic": "fail没做成=失灵"
+    },
+    "chance": {
+      "mnemonic": "chance=机缘"
+    },
+    "opportunity": {
+      "mnemonic": "ob+port港=靠港良机"
+    },
+    "operation": {
+      "mnemonic": "operat操+ion=手术"
+    },
+    "foreign": {
+      "mnemonic": "for+eign外来的"
+    },
+    "lord": {
+      "mnemonic": "l+ord=主"
+    },
+    "agreement": {
+      "mnemonic": "agree同意+ment=协定"
+    },
+    "serve": {
+      "mnemonic": "serve上菜=服务发球"
+    },
+    "picture": {
+      "mnemonic": "picture画像=描绘"
+    },
     "contract": {},
-    "recent": {},
-    "security": {},
-    "source": {},
+    "recent": {
+      "mnemonic": "rec+ent新近"
+    },
+    "security": {
+      "mnemonic": "secur安+ity=安全"
+    },
+    "source": {
+      "mnemonic": "source=源头出处"
+    },
     "occur": {},
-    "kill": {},
-    "american": {},
-    "election": {},
-    "future": {},
-    "drive": {},
-    "various": {},
+    "kill": {
+      "mnemonic": "kill=杀"
+    },
+    "american": {
+      "mnemonic": "America美+an"
+    },
+    "election": {
+      "mnemonic": "elect选+ion"
+    },
+    "future": {
+      "mnemonic": "futur未到=将来"
+    },
+    "drive": {
+      "mnemonic": "drive驱动=推动"
+    },
+    "various": {
+      "mnemonic": "vari变+ous=各种"
+    },
     "represent": {},
-    "site": {},
-    "close": {},
-    "loss": {},
-    "clearly": {},
-    "evening": {},
-    "animal": {},
-    "heart": {},
-    "purpose": {},
+    "site": {
+      "mnemonic": "site地点=网站"
+    },
+    "close": {
+      "mnemonic": "close闭紧=亲密"
+    },
+    "loss": {
+      "mnemonic": "lose丢→loss损失"
+    },
+    "clearly": {
+      "mnemonic": "clear清+ly"
+    },
+    "evening": {
+      "mnemonic": "even日暮+ing=傍晚"
+    },
+    "animal": {
+      "mnemonic": "anim有气+al=兽"
+    },
+    "heart": {
+      "mnemonic": "heart=心核心"
+    },
+    "purpose": {
+      "mnemonic": "pur+pose=意图用途"
+    },
     "benefit": {},
-    "page": {},
-    "fine": {},
-    "discuss": {},
-    "anyone": {},
-    "pick": {},
-    "doctor": {},
-    "factor": {},
-    "music": {},
-    "hair": {},
-    "love": {},
-    "prove": {},
-    "wear": {},
-    "argue": {},
-    "charge": {},
-    "pattern": {},
-    "piece": {},
+    "page": {
+      "mnemonic": "page=一页"
+    },
+    "fine": {
+      "mnemonic": "fin+e罚金=好"
+    },
+    "discuss": {
+      "mnemonic": "dis四散+uss论=讨论"
+    },
+    "anyone": {
+      "mnemonic": "any+one任何人"
+    },
+    "pick": {
+      "mnemonic": "pick挑拣"
+    },
+    "doctor": {
+      "mnemonic": "doctor=博士医生"
+    },
+    "factor": {
+      "mnemonic": "fact做+or=因子"
+    },
+    "music": {
+      "mnemonic": "music=乐音"
+    },
+    "hair": {
+      "mnemonic": "hair=头发"
+    },
+    "love": {
+      "mnemonic": "love=爱"
+    },
+    "prove": {
+      "mnemonic": "prove验明=证明"
+    },
+    "wear": {
+      "mnemonic": "wear穿旧=磨损"
+    },
+    "argue": {
+      "mnemonic": "argu争+e=辩"
+    },
+    "charge": {
+      "mnemonic": "charge充电=收费指控"
+    },
+    "pattern": {
+      "mnemonic": "patt模子+ern=图案"
+    },
+    "piece": {
+      "mnemonic": "piece掰一块"
+    },
     "present": {},
-    "design": {},
-    "catch": {},
-    "royal": {},
-    "population": {},
-    "april": {}
+    "design": {
+      "mnemonic": "de+sign做记号=设计"
+    },
+    "catch": {
+      "mnemonic": "catch抓住赶上"
+    },
+    "royal": {
+      "mnemonic": "roy王+al"
+    },
+    "population": {
+      "mnemonic": "popul民+ation=人口"
+    },
+    "april": {
+      "mnemonic": "April=四"
+    }
   }
 }

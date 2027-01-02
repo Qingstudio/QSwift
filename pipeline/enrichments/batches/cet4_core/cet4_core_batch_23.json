@@ -4,105 +4,299 @@
   "deckId": "cet4_core",
   "batch": 23,
   "words": {
-    "continuous": {},
-    "horror": {},
-    "repair": {},
-    "concert": {},
-    "bench": {},
-    "cow": {},
-    "pole": {},
-    "infant": {},
-    "fellow": {},
-    "cap": {},
-    "tin": {},
-    "passion": {},
-    "folk": {},
-    "clerk": {},
-    "virtue": {},
-    "chart": {},
-    "margin": {},
-    "canal": {},
-    "coin": {},
-    "fulfil": {},
-    "classic": {},
-    "universal": {},
-    "timber": {},
-    "cattle": {},
-    "seize": {},
-    "evident": {},
-    "leather": {},
-    "button": {},
-    "grammar": {},
-    "commonly": {},
-    "opera": {},
-    "consciousness": {},
-    "overseas": {},
-    "album": {},
-    "cite": {},
-    "guideline": {},
-    "raw": {},
-    "ultimate": {},
-    "publicity": {},
-    "alarm": {},
-    "nerve": {},
-    "communicate": {},
-    "stir": {},
-    "funeral": {},
-    "cousin": {},
-    "burst": {},
-    "volunteer": {},
-    "potato": {},
-    "pig": {},
-    "ocean": {},
-    "privilege": {},
-    "reflection": {},
-    "sophisticated": {},
-    "pen": {},
-    "craft": {},
-    "consequently": {},
-    "companion": {},
-    "clever": {},
-    "agenda": {},
-    "wander": {},
-    "van": {},
-    "creative": {},
-    "chicken": {},
-    "injure": {},
-    "cable": {},
-    "exploit": {},
-    "allocate": {},
-    "flesh": {},
-    "rabbit": {},
-    "patch": {},
-    "intellectual": {},
-    "pray": {},
-    "asleep": {},
-    "lease": {},
-    "govern": {},
-    "equivalent": {},
-    "portrait": {},
+    "continuous": {
+      "mnemonic": "continu连+ous"
+    },
+    "horror": {
+      "mnemonic": "horr怕+or=战栗"
+    },
+    "repair": {
+      "mnemonic": "re+pair重配=修"
+    },
+    "concert": {
+      "mnemonic": "con+cert同奏"
+    },
+    "bench": {
+      "mnemonic": "bench=凳"
+    },
+    "cow": {
+      "mnemonic": "cow=牛"
+    },
+    "pole": {
+      "mnemonic": "pole=杆极"
+    },
+    "infant": {
+      "mnemonic": "in+fant=婴儿"
+    },
+    "fellow": {
+      "mnemonic": "fel+low同伴=家伙"
+    },
+    "cap": {
+      "mnemonic": "cap=便帽"
+    },
+    "tin": {
+      "mnemonic": "ti+n=锡"
+    },
+    "passion": {
+      "mnemonic": "pass受+ion=激情"
+    },
+    "folk": {
+      "mnemonic": "folk=人们"
+    },
+    "clerk": {
+      "mnemonic": "cler+k=店员"
+    },
+    "virtue": {
+      "mnemonic": "virtu德+e=善"
+    },
+    "chart": {
+      "mnemonic": "chart=图"
+    },
+    "margin": {
+      "mnemonic": "marg边+in"
+    },
+    "canal": {
+      "mnemonic": "can+al=渠"
+    },
+    "coin": {
+      "mnemonic": "co+in=硬币"
+    },
+    "fulfil": {
+      "mnemonic": "ful+fil=满"
+    },
+    "classic": {
+      "mnemonic": "class级+ic=典型"
+    },
+    "universal": {
+      "mnemonic": "univers宇+al=普遍"
+    },
+    "timber": {
+      "mnemonic": "timb+er=木"
+    },
+    "cattle": {
+      "mnemonic": "catt+le=牛"
+    },
+    "seize": {
+      "mnemonic": "seize抓=查获"
+    },
+    "evident": {
+      "mnemonic": "e+vid见+ent=明"
+    },
+    "leather": {
+      "mnemonic": "leath皮+er"
+    },
+    "button": {
+      "mnemonic": "butt+on=扣"
+    },
+    "grammar": {
+      "mnemonic": "gram+mar=法"
+    },
+    "commonly": {
+      "mnemonic": "common常+ly"
+    },
+    "opera": {
+      "mnemonic": "oper作+ a=歌剧"
+    },
+    "consciousness": {
+      "mnemonic": "conscious觉+ness"
+    },
+    "overseas": {
+      "mnemonic": "over+seas=海外"
+    },
+    "album": {
+      "mnemonic": "album=册"
+    },
+    "cite": {
+      "mnemonic": "cit引+e"
+    },
+    "guideline": {
+      "mnemonic": "guide+line=方针"
+    },
+    "raw": {
+      "mnemonic": "raw生=未加工"
+    },
+    "ultimate": {
+      "mnemonic": "ultim终+ate=最终"
+    },
+    "publicity": {
+      "mnemonic": "public众+ity"
+    },
+    "alarm": {
+      "mnemonic": "al+arm武装起=惊恐"
+    },
+    "nerve": {
+      "mnemonic": "nerv神+e=勇敢"
+    },
+    "communicate": {
+      "mnemonic": "communic通+ate"
+    },
+    "stir": {
+      "mnemonic": "stir搅"
+    },
+    "funeral": {
+      "mnemonic": "fune+ral=葬礼"
+    },
+    "cousin": {
+      "mnemonic": "cousin=堂表亲"
+    },
+    "burst": {
+      "mnemonic": "bur+st=爆裂"
+    },
+    "volunteer": {
+      "mnemonic": "volunt愿+eer"
+    },
+    "potato": {
+      "mnemonic": "potato=土豆"
+    },
+    "pig": {
+      "mnemonic": "pig=猪"
+    },
+    "ocean": {
+      "mnemonic": "oce+an=洋"
+    },
+    "privilege": {
+      "mnemonic": "privi私+lege法=特权"
+    },
+    "reflection": {
+      "mnemonic": "reflect+ion=映象"
+    },
+    "sophisticated": {
+      "mnemonic": "sophistic+ated=世故"
+    },
+    "pen": {
+      "mnemonic": "pen=笔"
+    },
+    "craft": {
+      "mnemonic": "craft=手艺"
+    },
+    "consequently": {
+      "mnemonic": "consequ+ently=因此"
+    },
+    "companion": {
+      "mnemonic": "com+pan面包+ion=同伴"
+    },
+    "clever": {
+      "mnemonic": "cle+ver=机敏"
+    },
+    "agenda": {
+      "mnemonic": "ag做+enda=议程"
+    },
+    "wander": {
+      "mnemonic": "wander漫游=迷路"
+    },
+    "van": {
+      "mnemonic": "van=篷车"
+    },
+    "creative": {
+      "mnemonic": "creat造+ive"
+    },
+    "chicken": {
+      "mnemonic": "chick鸡+en=小鸡"
+    },
+    "injure": {
+      "mnemonic": "in+jur伤=害"
+    },
+    "cable": {
+      "mnemonic": "cable缆"
+    },
+    "exploit": {
+      "mnemonic": "ex+ploit挖出=开采"
+    },
+    "allocate": {
+      "mnemonic": "al+loc拨+ate"
+    },
+    "flesh": {
+      "mnemonic": "flesh=肉"
+    },
+    "rabbit": {
+      "mnemonic": "rabb+it=兔"
+    },
+    "patch": {
+      "mnemonic": "patch=补片"
+    },
+    "intellectual": {
+      "mnemonic": "intellect智+ual"
+    },
+    "pray": {
+      "mnemonic": "pray祈"
+    },
+    "asleep": {
+      "mnemonic": "a+sleep=睡熟"
+    },
+    "lease": {
+      "mnemonic": "le+ase=租"
+    },
+    "govern": {
+      "mnemonic": "govern=管"
+    },
+    "equivalent": {
+      "mnemonic": "equi等+val+ent"
+    },
+    "portrait": {
+      "mnemonic": "por+trait=画像"
+    },
     "jury": {},
-    "rival": {},
-    "undergo": {},
-    "mate": {},
-    "disorder": {},
-    "carbon": {},
-    "charter": {},
-    "hurry": {},
+    "rival": {
+      "mnemonic": "riv河岸争水+al=对手"
+    },
+    "undergo": {
+      "mnemonic": "under+go在下走过=经历"
+    },
+    "mate": {
+      "mnemonic": "mat+e=伙伴"
+    },
+    "disorder": {
+      "mnemonic": "dis+order=杂乱"
+    },
+    "carbon": {
+      "mnemonic": "carb碳+on"
+    },
+    "charter": {
+      "mnemonic": "chart证+er=包租"
+    },
+    "hurry": {
+      "mnemonic": "hurr+ y=催"
+    },
     "evolution": {},
     "hers": {},
-    "specimen": {},
-    "conservation": {},
-    "format": {},
-    "sigh": {},
-    "wise": {},
-    "sympathy": {},
-    "strip": {},
-    "strict": {},
-    "friendship": {},
-    "ease": {},
-    "collapse": {},
-    "bitter": {},
-    "plot": {}
+    "specimen": {
+      "mnemonic": "speci种+men=样"
+    },
+    "conservation": {
+      "mnemonic": "conserv存+ation"
+    },
+    "format": {
+      "mnemonic": "form+at=设计"
+    },
+    "sigh": {
+      "mnemonic": "sigh叹"
+    },
+    "wise": {
+      "mnemonic": "wise=智"
+    },
+    "sympathy": {
+      "mnemonic": "sym+path同感+y"
+    },
+    "strip": {
+      "mnemonic": "strip剥=条"
+    },
+    "strict": {
+      "mnemonic": "str+ict=严"
+    },
+    "friendship": {
+      "mnemonic": "friend+ship"
+    },
+    "ease": {
+      "mnemonic": "eas+e=舒适"
+    },
+    "collapse": {
+      "mnemonic": "col+ lapse滑落=崩溃"
+    },
+    "bitter": {
+      "mnemonic": "bit咬+er=苦"
+    },
+    "plot": {
+      "mnemonic": "plot地=情节"
+    }
   }
 }

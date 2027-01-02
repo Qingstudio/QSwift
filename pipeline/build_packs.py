@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build the four CET-4/6 progressive packs (stage 2 pipeline).
+"""Build the four CET-4/6 progressive packs + kaoyan pack (stage 2 pipeline).
 
 Packs:
     pack_cet4_core.json  CET-4 核心高频     (~1,800 words, top slice by exam frequency)
     pack_cet4_full.json  CET-4 考纲全量     (~4,500 words)
     pack_cet6_inc.json   CET-6 进阶增量     (~1,800 words, strictly CET-6 minus CET-4)
     pack_cet6_full.json  CET-6 完整词库     (~6,000 words, CET-4 + CET-6)
+    pack_kaoyan_full.json 考研考纲全量      (~5,000 words, 2027 大纲口径)
 
 Sources: ECDICT (MIT), ipa-dict (MIT), Wiktionary / kaikki.org Wiktextract (CC BY-SA 4.0).
 See DATA_SOURCES.md and pipeline/raw/SOURCES.md for attribution.
@@ -25,8 +26,10 @@ from distractor_lib import generate_distractors
 from ipa_lib import IpaResolver, load_ecdict_phonetics
 from meaning_lib import (
     _parse_ecdict_translation,
+    apply_meaning_override,
     build_exam_meaning,
     load_kylebing_groups,
+    load_meaning_overrides,
     load_rare_senses,
     merge_full_meanings,
 )
@@ -47,6 +50,7 @@ ENRICH_DIR = Path(__file__).resolve().parent / "enrichments"
 
 KB_CET4 = RAW_DIR / "kylebing_cet4.jsonl"
 KB_CET6 = RAW_DIR / "kylebing_cet6.jsonl"
+KB_KAOYAN = RAW_DIR / "kylebing_kaoyan.jsonl"
 
 CORE_SIZE = 1800
 
@@ -79,19 +83,37 @@ PACK_SPECS = [
         "tier": "cet6_full",
         "description": "四级 + 六级完整考纲词库",
     },
+    {
+        "id": "kaoyan_full",
+        "name": "考研考纲全量",
+        "file": "pack_kaoyan_full.json",
+        "tier": "kaoyan_full",
+        "description": "考研英语考纲全部词汇",
+    },
 ]
 
 
-def compute_pack_word_sets(k4_words: list[str], k6_words: list[str]) -> dict[str, list[str]]:
-    """四六级分层词集（严格去重）：cet6_inc 与 cet4_full 零交集。"""
+def compute_pack_word_sets(
+    k4_words: list[str],
+    k6_words: list[str],
+    ky_words: list[str] | None = None,
+) -> dict[str, list[str]]:
+    """四六级分层词集（严格去重）：cet6_inc 与 cet4_full 零交集。
+
+    kaoyan_full 为考研词表独立全量（与四六级大规模重叠属预期，不去重——
+    考研用户需要完整大纲覆盖，见 pack_kaoyan_full）。
+    """
     k4_set, k6_set = set(k4_words), set(k6_words)
     cet6_inc = k6_set - k4_set
     cet6_full = k4_set | k6_set
-    return {
+    out = {
         "cet4_full": sorted(k4_set),
         "cet6_inc": sorted(cet6_inc),
         "cet6_full": sorted(cet6_full),
     }
+    if ky_words is not None:
+        out["kaoyan_full"] = sorted(set(ky_words))
+    return out
 
 
 def select_core_words(
@@ -160,15 +182,37 @@ def load_prev_syllables() -> dict[str, tuple[list[str], int]]:
 
 
 def make_mnemonic(word: str, hint: str, glosses: list[str]) -> str:
+    """由词根拆解 hint 压缩出助记；无 hint 时不生成兜底（宁缺毋滥）。
+
+    旧版兜底 `{word[:4]}记{gloss}`（如「issu记发布」）只是把单词和释义
+    原样复述一遍，没有任何记忆价值，已废弃。
+    """
     if hint:
         compact = re.sub(r"[（(]", "", hint)
         compact = re.sub(r"[）)]", "", compact)
         compact = compact.replace(" ", "").replace("→", "=")
         if len(compact) <= 25:
             return compact
-    gloss = (glosses[0] if glosses else "")[:6]
-    base = f"{word[:4]}记{gloss}"
-    return base[:25]
+    return ""
+
+
+def load_batch_mnemonics() -> dict[str, str]:
+    """加载 enrichments/batches/ 下精修批次里的助记（旧管线遗留模板）。
+
+    批次覆盖全部词条；仅 mnemonic 字段非空的条目视为有效精修。
+    """
+    out: dict[str, str] = {}
+    batches_dir = ENRICH_DIR / "batches"
+    for f in sorted(batches_dir.glob("*/*.json")):
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        for w, info in (data.get("words") or {}).items():
+            mn = str((info or {}).get("mnemonic") or "").strip()
+            if mn and w not in out:
+                out[w] = mn
+    return out
 
 
 def ensure_kaikki() -> dict[str, dict]:
@@ -193,11 +237,12 @@ def build_master_entries(words: list[str]) -> tuple[dict[str, dict], dict[str, d
         print(f"  [warn] {len(missing_ecdict)} words missing from ECDICT: {missing_ecdict[:10]}")
 
     print("[2/5] loading KyleBing structured translations ...")
-    kb_groups = load_kylebing_groups([KB_CET4, KB_CET6])
+    kb_groups = load_kylebing_groups([KB_CET4, KB_CET6, KB_KAOYAN])
 
     print("[3/5] resolving dual IPA (ipa-dict -> ECDICT -> espeak-ng) ...")
     ipa = IpaResolver(ecdict)
     rare_map = load_rare_senses(ENRICH_DIR / "rare_senses.json")
+    meaning_overrides = load_meaning_overrides(ENRICH_DIR / "meaning_overrides.json")
     prev_syllables = load_prev_syllables()
 
     master: dict[str, dict] = {}
@@ -205,9 +250,11 @@ def build_master_entries(words: list[str]) -> tuple[dict[str, dict], dict[str, d
         row = ecdict.get(w) or {}
         ecdict_groups = _parse_ecdict_translation(row.get("translation") or "")
         full = merge_full_meanings(ecdict_groups, kb_groups.get(w) or [])
+        full = apply_meaning_override(full, meaning_overrides.get(w))
         if not full:
-            # fallback: reuse ECDICT definition head words as a last resort gloss
-            full = [{"pos": "n.", "glosses": ["（释义待补）"]}]
+            raise SystemExit(
+                f"no usable meanings for {w!r}; add enrichments/meaning_overrides.json or fix ECDICT parse"
+            )
         rare = rare_map.get(w)
         exam = build_exam_meaning(full, rare)
         ipa_us, ipa_uk = ipa.resolve(w)
@@ -236,6 +283,8 @@ def build_master_entries(words: list[str]) -> tuple[dict[str, dict], dict[str, d
     kaikki = ensure_kaikki()
     overrides = load_morpheme_overrides(ENRICH_DIR / "morpheme_overrides.json")
     notes = load_etymology_notes(ENRICH_DIR / "etymology_notes.json")
+    batch_mnemonics = load_batch_mnemonics()
+    print(f"  batch mnemonics: {len(batch_mnemonics)}")
     gloss_map = {
         w: (master[w]["fullMeanings"][0]["glosses"] if master[w]["fullMeanings"] else master[w]["examMeaning"]["glosses"])
         for w in words
@@ -253,7 +302,10 @@ def build_master_entries(words: list[str]) -> tuple[dict[str, dict], dict[str, d
         master[w]["morphemeHint"] = hint
         master[w]["rootId"] = info.get("rootId") or ""
         master[w]["etymologyNote"] = info.get("etymologyNote") or ""
-        master[w]["mnemonic"] = make_mnemonic(w, hint, master[w]["examMeaning"]["glosses"])
+        # 助记优先级：batches 精修 > 词根 hint 压缩 > 空（不生成兜底垃圾）
+        master[w]["mnemonic"] = (
+            batch_mnemonics.get(w) or make_mnemonic(w, hint, master[w]["examMeaning"]["glosses"])
+        )
     print(f"  morpheme hints: {sum(1 for w in words if master[w]['morphemeHint'])} / {len(words)}")
     print(f"  root families (union): {len(roots_index)}")
     return master, roots_index
@@ -388,12 +440,14 @@ def main(argv: list[str] | None = None) -> int:
 
     k4_list = load_kb_words(KB_CET4)
     k6_list = load_kb_words(KB_CET6)
-    base_sets = compute_pack_word_sets(k4_list, k6_list)
-    union_words = base_sets["cet6_full"]
+    ky_list = load_kb_words(KB_KAOYAN)
+    base_sets = compute_pack_word_sets(k4_list, k6_list, ky_list)
+    union_words = sorted(set(base_sets["cet6_full"]) | set(base_sets["kaoyan_full"]))
 
     print(
         f"CET-4 full: {len(base_sets['cet4_full'])} | CET-6 inc (strict): "
-        f"{len(base_sets['cet6_inc'])} | CET-6 full (union): {len(base_sets['cet6_full'])}"
+        f"{len(base_sets['cet6_inc'])} | CET-6 full (union): {len(base_sets['cet6_full'])} | "
+        f"kaoyan full: {len(base_sets['kaoyan_full'])}"
     )
     assert not (set(base_sets["cet4_full"]) & set(base_sets["cet6_inc"])), (
         "cet6 incremental overlaps CET-4"
@@ -409,6 +463,7 @@ def main(argv: list[str] | None = None) -> int:
         "cet4_full": base_sets["cet4_full"],
         "cet6_inc": base_sets["cet6_inc"],
         "cet6_full": base_sets["cet6_full"],
+        "kaoyan_full": base_sets["kaoyan_full"],
     }
 
     selected = set(args.only or [s["id"] for s in PACK_SPECS])

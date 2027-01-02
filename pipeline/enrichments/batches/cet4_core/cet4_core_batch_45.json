@@ -4,105 +4,301 @@
   "deckId": "cet4_core",
   "batch": 45,
   "words": {
-    "invincible": {},
-    "astonish": {},
-    "hospitable": {},
-    "lumber": {},
-    "riotous": {},
-    "classmate": {},
+    "invincible": {
+      "mnemonic": "in+vinc+ible"
+    },
+    "astonish": {
+      "mnemonic": "a+ston+ish"
+    },
+    "hospitable": {
+      "mnemonic": "hospit+able"
+    },
+    "lumber": {
+      "mnemonic": "l+umb+er=木"
+    },
+    "riotous": {
+      "mnemonic": "r+iot+ous"
+    },
+    "classmate": {
+      "mnemonic": "class+mate"
+    },
     "manly": {},
-    "tasteless": {},
-    "hardworking": {},
-    "cafeteria": {},
-    "retrain": {},
-    "socialize": {},
-    "cordial": {},
-    "incomparable": {},
-    "unintended": {},
-    "miscalculation": {},
-    "remonstrate": {},
-    "malfunction": {},
-    "hateful": {},
-    "announcer": {},
-    "railroad": {},
+    "tasteless": {
+      "mnemonic": "tast+e+less"
+    },
+    "hardworking": {
+      "mnemonic": "hard+working"
+    },
+    "cafeteria": {
+      "mnemonic": "cafet+eria=餐"
+    },
+    "retrain": {
+      "mnemonic": "re+train"
+    },
+    "socialize": {
+      "mnemonic": "social+ize"
+    },
+    "cordial": {
+      "mnemonic": "c+ordial=诚"
+    },
+    "incomparable": {
+      "mnemonic": "in+comparable"
+    },
+    "unintended": {
+      "mnemonic": "un+intend+ed"
+    },
+    "miscalculation": {
+      "mnemonic": "mis+calcul+ation"
+    },
+    "remonstrate": {
+      "mnemonic": "re+mon+str+ate"
+    },
+    "malfunction": {
+      "mnemonic": "mal+function"
+    },
+    "hateful": {
+      "mnemonic": "h+at+eful"
+    },
+    "announcer": {
+      "mnemonic": "announc+er"
+    },
+    "railroad": {
+      "mnemonic": "rail+road=铁"
+    },
     "punctual": {},
-    "disservice": {},
-    "standardize": {},
-    "kindergarten": {},
-    "dictation": {},
-    "innovate": {},
-    "memorize": {},
-    "adoptive": {},
-    "prohibitively": {},
-    "interconnect": {},
-    "toothache": {},
-    "preventable": {},
-    "displease": {},
-    "aural": {},
-    "airplane": {},
-    "fourfold": {},
-    "connexion": {},
-    "christian": {},
-    "dishonour": {},
-    "fulfill": {},
-    "racially": {},
-    "waggon": {},
-    "congratulation": {},
-    "popularize": {},
-    "gasoline": {},
-    "gaseous": {},
-    "horsepower": {},
-    "overcharge": {},
-    "marginalize": {},
-    "doctoral": {},
-    "british": {},
-    "shortcut": {},
-    "gramme": {},
-    "color": {},
-    "fantasize": {},
-    "victimize": {},
-    "preferentially": {},
-    "preposition": {},
-    "centigrade": {},
-    "expressiveness": {},
-    "download": {},
-    "honor": {},
-    "mold": {},
-    "fahrenheit": {},
-    "ax": {},
-    "behavior": {},
-    "connectivity": {},
-    "dialog": {},
-    "downsize": {},
-    "immeasurable": {},
-    "irrationally": {},
-    "accordance": {},
-    "afterward": {},
-    "owing": {},
-    "restock": {},
-    "dropout": {},
-    "showmanship": {},
-    "distracted": {},
-    "according": {},
-    "dorm": {},
-    "easygoing": {},
-    "picky": {},
-    "greek": {},
-    "industrialize": {},
-    "hospitalize": {},
-    "semester": {},
-    "civilize": {},
-    "takeoff": {},
-    "newsstand": {},
-    "headquarter": {},
-    "homemaker": {},
-    "groundsheet": {},
-    "impermanent": {},
-    "oceania": {},
-    "offense": {},
-    "backslide": {},
-    "unaffordable": {},
-    "skillful": {},
-    "cozy": {}
+    "disservice": {
+      "mnemonic": "dis+service"
+    },
+    "standardize": {
+      "mnemonic": "standard+ize"
+    },
+    "kindergarten": {
+      "mnemonic": "kind+ergarten=幼"
+    },
+    "dictation": {
+      "mnemonic": "dict+ation"
+    },
+    "innovate": {
+      "mnemonic": "innov+ate"
+    },
+    "memorize": {
+      "mnemonic": "memor+ize"
+    },
+    "adoptive": {
+      "mnemonic": "adopt+ive"
+    },
+    "prohibitively": {
+      "mnemonic": "prohibit+ively"
+    },
+    "interconnect": {
+      "mnemonic": "inter+connect"
+    },
+    "toothache": {
+      "mnemonic": "tooth+ache"
+    },
+    "preventable": {
+      "mnemonic": "prevent+able"
+    },
+    "displease": {
+      "mnemonic": "dis+please"
+    },
+    "aural": {
+      "mnemonic": "aur+al=耳"
+    },
+    "airplane": {
+      "mnemonic": "air+plane"
+    },
+    "fourfold": {
+      "mnemonic": "four+fold"
+    },
+    "connexion": {
+      "mnemonic": "conn+ex+ion"
+    },
+    "christian": {
+      "mnemonic": "Christ+ian"
+    },
+    "dishonour": {
+      "mnemonic": "dis+honour"
+    },
+    "fulfill": {
+      "mnemonic": "ful+fil=履"
+    },
+    "racially": {
+      "mnemonic": "raci+ally"
+    },
+    "waggon": {
+      "mnemonic": "w+agg+on"
+    },
+    "congratulation": {
+      "mnemonic": "congratula+tion"
+    },
+    "popularize": {
+      "mnemonic": "popular+ize"
+    },
+    "gasoline": {
+      "mnemonic": "gas+ol+ine"
+    },
+    "gaseous": {
+      "mnemonic": "gas+eous"
+    },
+    "horsepower": {
+      "mnemonic": "horse+power"
+    },
+    "overcharge": {
+      "mnemonic": "over+charge"
+    },
+    "marginalize": {
+      "mnemonic": "marginal+ize"
+    },
+    "doctoral": {
+      "mnemonic": "doctor+al"
+    },
+    "british": {
+      "mnemonic": "Brit+ish"
+    },
+    "shortcut": {
+      "mnemonic": "short+cut"
+    },
+    "gramme": {
+      "mnemonic": "gr+am+me"
+    },
+    "color": {
+      "mnemonic": "col+or=色"
+    },
+    "fantasize": {
+      "mnemonic": "fantas+ize"
+    },
+    "victimize": {
+      "mnemonic": "victim+ize"
+    },
+    "preferentially": {
+      "mnemonic": "preferent+ially"
+    },
+    "preposition": {
+      "mnemonic": "pre+position"
+    },
+    "centigrade": {
+      "mnemonic": "c+ent+igr+ade"
+    },
+    "expressiveness": {
+      "mnemonic": "express+iveness"
+    },
+    "download": {
+      "mnemonic": "down+load=载"
+    },
+    "honor": {
+      "mnemonic": "h+onor=敬"
+    },
+    "mold": {
+      "mnemonic": "m+old=霉"
+    },
+    "fahrenheit": {
+      "mnemonic": "F+ahrenh+eit"
+    },
+    "ax": {
+      "mnemonic": "a+x=斧"
+    },
+    "behavior": {
+      "mnemonic": "behav+ior=行"
+    },
+    "connectivity": {
+      "mnemonic": "connect+ivity"
+    },
+    "dialog": {
+      "mnemonic": "di+alog"
+    },
+    "downsize": {
+      "mnemonic": "down+size"
+    },
+    "immeasurable": {
+      "mnemonic": "im+measur+able"
+    },
+    "irrationally": {
+      "mnemonic": "ir+ration+ally"
+    },
+    "accordance": {
+      "mnemonic": "accord+ance"
+    },
+    "afterward": {
+      "mnemonic": "after+ward"
+    },
+    "owing": {
+      "mnemonic": "ow+ing=欠"
+    },
+    "restock": {
+      "mnemonic": "re+stock"
+    },
+    "dropout": {
+      "mnemonic": "drop+out=辍"
+    },
+    "showmanship": {
+      "mnemonic": "show+man+ship"
+    },
+    "distracted": {
+      "mnemonic": "distract+ed"
+    },
+    "according": {
+      "mnemonic": "accord+ing"
+    },
+    "dorm": {
+      "mnemonic": "d+orm=宿"
+    },
+    "easygoing": {
+      "mnemonic": "easy+going"
+    },
+    "picky": {
+      "mnemonic": "p+ick+ y"
+    },
+    "greek": {
+      "mnemonic": "Greek=希"
+    },
+    "industrialize": {
+      "mnemonic": "industrial+ize"
+    },
+    "hospitalize": {
+      "mnemonic": "hospital+ize"
+    },
+    "semester": {
+      "mnemonic": "s+emest+er"
+    },
+    "civilize": {
+      "mnemonic": "civil+ize"
+    },
+    "takeoff": {
+      "mnemonic": "t+ake+off"
+    },
+    "newsstand": {
+      "mnemonic": "news+stand"
+    },
+    "headquarter": {
+      "mnemonic": "head+quart+er"
+    },
+    "homemaker": {
+      "mnemonic": "home+maker"
+    },
+    "groundsheet": {
+      "mnemonic": "ground+sheet"
+    },
+    "impermanent": {
+      "mnemonic": "im+per+manent"
+    },
+    "oceania": {
+      "mnemonic": "Ocean+ia"
+    },
+    "offense": {
+      "mnemonic": "off+ens+e"
+    },
+    "backslide": {
+      "mnemonic": "back+slide"
+    },
+    "unaffordable": {
+      "mnemonic": "un+afford+able"
+    },
+    "skillful": {
+      "mnemonic": "sk+ill+ful"
+    },
+    "cozy": {
+      "mnemonic": "c+oz+ y"
+    }
   }
 }

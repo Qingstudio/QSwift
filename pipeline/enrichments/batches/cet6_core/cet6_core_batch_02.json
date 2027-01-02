@@ -4,105 +4,299 @@
   "deckId": "cet6_core",
   "batch": 2,
   "words": {
-    "registration": {},
-    "terrace": {},
-    "resignation": {},
-    "notably": {},
-    "grin": {},
-    "chapel": {},
-    "ethnic": {},
-    "conception": {},
-    "stimulus": {},
-    "mortality": {},
-    "federation": {},
-    "hypothesis": {},
-    "interface": {},
-    "isle": {},
-    "kit": {},
-    "underlying": {},
-    "complexity": {},
-    "coverage": {},
-    "domain": {},
-    "ruling": {},
-    "marginal": {},
-    "murmur": {},
+    "registration": {
+      "mnemonic": "registr+ation"
+    },
+    "terrace": {
+      "mnemonic": "terr地+ace=台"
+    },
+    "resignation": {
+      "mnemonic": "resign+ation=屈从"
+    },
+    "notably": {
+      "mnemonic": "notab+le+ly=尤其"
+    },
+    "grin": {
+      "mnemonic": "grin咧嘴"
+    },
+    "chapel": {
+      "mnemonic": "chap+el=小堂"
+    },
+    "ethnic": {
+      "mnemonic": "ethn族+ic"
+    },
+    "conception": {
+      "mnemonic": "concept念+ion"
+    },
+    "stimulus": {
+      "mnemonic": "stimul刺+us"
+    },
+    "mortality": {
+      "mnemonic": "mortal死+ity"
+    },
+    "federation": {
+      "mnemonic": "federa+tion=联"
+    },
+    "hypothesis": {
+      "mnemonic": "hypo下+thesis论=假设"
+    },
+    "interface": {
+      "mnemonic": "inter+face=面"
+    },
+    "isle": {
+      "mnemonic": "i+sle=岛"
+    },
+    "kit": {
+      "mnemonic": "kit=成套用具"
+    },
+    "underlying": {
+      "mnemonic": "under+lying=潜在"
+    },
+    "complexity": {
+      "mnemonic": "complex复+ity"
+    },
+    "coverage": {
+      "mnemonic": "cover盖+age=报道"
+    },
+    "domain": {
+      "mnemonic": "dom主+ain=领域"
+    },
+    "ruling": {
+      "mnemonic": "rul裁+ing"
+    },
+    "marginal": {
+      "mnemonic": "margin+al=边"
+    },
+    "murmur": {
+      "mnemonic": "mur+mur=喃"
+    },
     "server": {},
-    "assert": {},
-    "monopoly": {},
-    "specification": {},
-    "villa": {},
-    "physically": {},
-    "straightforward": {},
-    "rape": {},
-    "literally": {},
-    "essence": {},
-    "verse": {},
-    "proposition": {},
-    "theft": {},
-    "champagne": {},
-    "whereby": {},
-    "successor": {},
-    "leaflet": {},
-    "heritage": {},
-    "spectrum": {},
-    "formerly": {},
-    "hierarchy": {},
-    "pope": {},
-    "wildlife": {},
-    "productivity": {},
-    "doctrine": {},
-    "correctly": {},
-    "fraud": {},
-    "recipe": {},
-    "isolation": {},
-    "shame": {},
-    "sandwich": {},
-    "directory": {},
-    "justification": {},
-    "dean": {},
-    "norm": {},
-    "explicit": {},
-    "sculpture": {},
-    "abolish": {},
-    "sensation": {},
-    "allege": {},
-    "premium": {},
-    "availability": {},
-    "appendix": {},
-    "modification": {},
-    "plead": {},
-    "bonus": {},
+    "assert": {
+      "mnemonic": "as+sert主张=断言"
+    },
+    "monopoly": {
+      "mnemonic": "mono独+poly卖=垄断"
+    },
+    "specification": {
+      "mnemonic": "specifica+tion"
+    },
+    "villa": {
+      "mnemonic": "vil+la=墅"
+    },
+    "physically": {
+      "mnemonic": "physic身+ally"
+    },
+    "straightforward": {
+      "mnemonic": "straight+forward=直接"
+    },
+    "rape": {
+      "mnemonic": "rap+e=抢夺"
+    },
+    "literally": {
+      "mnemonic": "liter字+ally"
+    },
+    "essence": {
+      "mnemonic": "essence=本"
+    },
+    "verse": {
+      "mnemonic": "vers转+e=诗"
+    },
+    "proposition": {
+      "mnemonic": "proposit+ion=题"
+    },
+    "theft": {
+      "mnemonic": "th+eft=偷"
+    },
+    "champagne": {
+      "mnemonic": "champagn+e=香槟"
+    },
+    "whereby": {
+      "mnemonic": "where+by=靠"
+    },
+    "successor": {
+      "mnemonic": "suc+cess+or=继任"
+    },
+    "leaflet": {
+      "mnemonic": "leaf+let=单"
+    },
+    "heritage": {
+      "mnemonic": "herit继+age=遗产"
+    },
+    "spectrum": {
+      "mnemonic": "spect看+rum=范围"
+    },
+    "formerly": {
+      "mnemonic": "former先+ly"
+    },
+    "hierarchy": {
+      "mnemonic": "hier圣+archy=等级"
+    },
+    "pope": {
+      "mnemonic": "po+pe=皇"
+    },
+    "wildlife": {
+      "mnemonic": "wild+life=野生"
+    },
+    "productivity": {
+      "mnemonic": "product+ivity=率"
+    },
+    "doctrine": {
+      "mnemonic": "doctr教+ine=主义"
+    },
+    "correctly": {
+      "mnemonic": "correct+ly"
+    },
+    "fraud": {
+      "mnemonic": "fraud骗"
+    },
+    "recipe": {
+      "mnemonic": "recip取+e=秘方"
+    },
+    "isolation": {
+      "mnemonic": "isolat+ion=隔"
+    },
+    "shame": {
+      "mnemonic": "sham+e=辱"
+    },
+    "sandwich": {
+      "mnemonic": "sand+wich=夹"
+    },
+    "directory": {
+      "mnemonic": "direct+ory=录"
+    },
+    "justification": {
+      "mnemonic": "justific+ation=理由"
+    },
+    "dean": {
+      "mnemonic": "de+an=院长"
+    },
+    "norm": {
+      "mnemonic": "norm=标准"
+    },
+    "explicit": {
+      "mnemonic": "ex+plic折开=明晰"
+    },
+    "sculpture": {
+      "mnemonic": "sculpt雕+ure"
+    },
+    "abolish": {
+      "mnemonic": "a+bolish废=除"
+    },
+    "sensation": {
+      "mnemonic": "sens觉+ation"
+    },
+    "allege": {
+      "mnemonic": "al+lege声称=断言"
+    },
+    "premium": {
+      "mnemonic": "prem先+ium=奖"
+    },
+    "availability": {
+      "mnemonic": "availabl+ity"
+    },
+    "appendix": {
+      "mnemonic": "append+ix=附"
+    },
+    "modification": {
+      "mnemonic": "modifica+tion=修"
+    },
+    "plead": {
+      "mnemonic": "ple+ad=抗辩"
+    },
+    "bonus": {
+      "mnemonic": "bon好+us=奖金"
+    },
     "extract": {},
-    "simultaneously": {},
-    "subtle": {},
-    "conceive": {},
-    "random": {},
-    "pregnancy": {},
-    "trader": {},
-    "envisage": {},
+    "simultaneously": {
+      "mnemonic": "simult同+aneously"
+    },
+    "subtle": {
+      "mnemonic": "sub+t+le=微"
+    },
+    "conceive": {
+      "mnemonic": "con+ceive怀有=设"
+    },
+    "random": {
+      "mnemonic": "ran+dom冲=随意"
+    },
+    "pregnancy": {
+      "mnemonic": "pregnan+cy"
+    },
+    "trader": {
+      "mnemonic": "trad+er=商"
+    },
+    "envisage": {
+      "mnemonic": "en+visage=想"
+    },
     "capability": {},
-    "reign": {},
-    "entity": {},
-    "thesis": {},
-    "commonwealth": {},
-    "genetic": {},
-    "subsidiary": {},
-    "subsidy": {},
-    "autonomy": {},
-    "correlation": {},
-    "frustration": {},
-    "tribute": {},
-    "surgeon": {},
-    "edit": {},
-    "casualty": {},
-    "tightly": {},
-    "contemplate": {},
-    "remainder": {},
-    "metropolitan": {},
-    "sensitivity": {},
-    "exceptional": {},
-    "cling": {},
-    "monster": {},
-    "execution": {}
+    "reign": {
+      "mnemonic": "r+eign=治"
+    },
+    "entity": {
+      "mnemonic": "ent存在+ity"
+    },
+    "thesis": {
+      "mnemonic": "th+esis=论"
+    },
+    "commonwealth": {
+      "mnemonic": "common+wealth"
+    },
+    "genetic": {
+      "mnemonic": "gene基因+tic"
+    },
+    "subsidiary": {
+      "mnemonic": "subsidi+ary=辅"
+    },
+    "subsidy": {
+      "mnemonic": "sub+sid坐+ y=津贴"
+    },
+    "autonomy": {
+      "mnemonic": "auto自+nom律=自治"
+    },
+    "correlation": {
+      "mnemonic": "cor+relat+ion=关联"
+    },
+    "frustration": {
+      "mnemonic": "frustr挫+ation"
+    },
+    "tribute": {
+      "mnemonic": "tribut给+e=贡"
+    },
+    "surgeon": {
+      "mnemonic": "surg手+eon=医生"
+    },
+    "edit": {
+      "mnemonic": "e+dit=编辑"
+    },
+    "casualty": {
+      "mnemonic": "casual落+ty=伤亡"
+    },
+    "tightly": {
+      "mnemonic": "tight紧+ly"
+    },
+    "contemplate": {
+      "mnemonic": "con+templ庙思+ate"
+    },
+    "remainder": {
+      "mnemonic": "remain+der=余"
+    },
+    "metropolitan": {
+      "mnemonic": "metro母城+politan"
+    },
+    "sensitivity": {
+      "mnemonic": "sensitiv+ity"
+    },
+    "exceptional": {
+      "mnemonic": "exception+al"
+    },
+    "cling": {
+      "mnemonic": "cl+ing=粘"
+    },
+    "monster": {
+      "mnemonic": "mon+ster=怪"
+    },
+    "execution": {
+      "mnemonic": "execut+ion=执行"
+    }
   }
 }

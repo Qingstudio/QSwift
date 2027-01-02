@@ -4,105 +4,299 @@
   "deckId": "cet6_full",
   "batch": 30,
   "words": {
-    "uphold": {},
-    "triple": {},
-    "mingle": {},
-    "butt": {},
-    "sneak": {},
-    "precipitate": {},
-    "adore": {},
-    "medication": {},
+    "uphold": {
+      "mnemonic": "up+hold=护"
+    },
+    "triple": {
+      "mnemonic": "tr+i+ple=三"
+    },
+    "mingle": {
+      "mnemonic": "m+ingle=混"
+    },
+    "butt": {
+      "mnemonic": "bu+tt=桶"
+    },
+    "sneak": {
+      "mnemonic": "sn+eak=溜"
+    },
+    "precipitate": {
+      "mnemonic": "pre+cip+itate"
+    },
+    "adore": {
+      "mnemonic": "a+dore=慕"
+    },
+    "medication": {
+      "mnemonic": "medic+ation"
+    },
     "literal": {},
-    "turbulent": {},
-    "statesman": {},
-    "unanimous": {},
-    "flap": {},
-    "dread": {},
-    "intellect": {},
-    "grumble": {},
-    "pierce": {},
-    "outward": {},
-    "batter": {},
-    "pilgrim": {},
-    "intuitive": {},
-    "inquire": {},
-    "plateau": {},
-    "snail": {},
-    "facet": {},
-    "thrash": {},
-    "versatile": {},
-    "specialize": {},
+    "turbulent": {
+      "mnemonic": "turb+ulent"
+    },
+    "statesman": {
+      "mnemonic": "states+man"
+    },
+    "unanimous": {
+      "mnemonic": "un+anim+ous"
+    },
+    "flap": {
+      "mnemonic": "fl+ap=拍"
+    },
+    "dread": {
+      "mnemonic": "dr+ead=惧"
+    },
+    "intellect": {
+      "mnemonic": "intel+lect=智"
+    },
+    "grumble": {
+      "mnemonic": "gr+umble"
+    },
+    "pierce": {
+      "mnemonic": "p+ierce=穿"
+    },
+    "outward": {
+      "mnemonic": "out+ward=外"
+    },
+    "batter": {
+      "mnemonic": "b+atter=击"
+    },
+    "pilgrim": {
+      "mnemonic": "pilg+rim=香"
+    },
+    "intuitive": {
+      "mnemonic": "intu+itive"
+    },
+    "inquire": {
+      "mnemonic": "in+quire=询"
+    },
+    "plateau": {
+      "mnemonic": "pl+ateau=原"
+    },
+    "snail": {
+      "mnemonic": "sn+ail=蜗"
+    },
+    "facet": {
+      "mnemonic": "fac面+et"
+    },
+    "thrash": {
+      "mnemonic": "thr+ash=打"
+    },
+    "versatile": {
+      "mnemonic": "versat转+ile"
+    },
+    "specialize": {
+      "mnemonic": "special+ize"
+    },
     "discern": {},
-    "slaughter": {},
-    "athletic": {},
-    "charcoal": {},
-    "overthrow": {},
-    "clown": {},
-    "fell": {},
-    "underwear": {},
-    "scoop": {},
-    "sting": {},
-    "stump": {},
-    "dole": {},
-    "tuition": {},
-    "imperative": {},
-    "jog": {},
-    "prevalent": {},
-    "glide": {},
-    "dodge": {},
-    "shutter": {},
-    "trot": {},
-    "strait": {},
-    "reciprocal": {},
-    "elevation": {},
-    "enlightenment": {},
-    "mint": {},
-    "cavity": {},
-    "catalyst": {},
-    "firework": {},
-    "displacement": {},
-    "racket": {},
-    "assimilate": {},
-    "tan": {},
-    "moss": {},
-    "accrue": {},
-    "exempt": {},
-    "convene": {},
-    "enrich": {},
-    "sparkle": {},
-    "kidnap": {},
-    "memo": {},
-    "tramp": {},
-    "foil": {},
-    "receptionist": {},
-    "willow": {},
-    "quantify": {},
-    "slavery": {},
-    "shuttle": {},
-    "exquisite": {},
-    "squat": {},
-    "workload": {},
-    "hearth": {},
-    "brace": {},
-    "nutrition": {},
-    "barge": {},
-    "alignment": {},
-    "thereof": {},
-    "indicative": {},
-    "mustard": {},
-    "minimize": {},
-    "walnut": {},
-    "feasibility": {},
-    "conformity": {},
-    "cartridge": {},
-    "venus": {},
-    "blond": {},
+    "slaughter": {
+      "mnemonic": "slaugh+ter=屠"
+    },
+    "athletic": {
+      "mnemonic": "athlet+ic=运"
+    },
+    "charcoal": {
+      "mnemonic": "char+coal=炭"
+    },
+    "overthrow": {
+      "mnemonic": "over+throw"
+    },
+    "clown": {
+      "mnemonic": "cl+own=丑"
+    },
+    "fell": {
+      "mnemonic": "f+ell=伐"
+    },
+    "underwear": {
+      "mnemonic": "under+wear"
+    },
+    "scoop": {
+      "mnemonic": "sc+oop=舀"
+    },
+    "sting": {
+      "mnemonic": "st+ing=刺"
+    },
+    "stump": {
+      "mnemonic": "st+ump=桩"
+    },
+    "dole": {
+      "mnemonic": "d+ole=济"
+    },
+    "tuition": {
+      "mnemonic": "tuit教+ion=费"
+    },
+    "imperative": {
+      "mnemonic": "imper+ative"
+    },
+    "jog": {
+      "mnemonic": "j+og=跑"
+    },
+    "prevalent": {
+      "mnemonic": "prev+alent=盛"
+    },
+    "glide": {
+      "mnemonic": "gl+ide=滑"
+    },
+    "dodge": {
+      "mnemonic": "d+odge=躲"
+    },
+    "shutter": {
+      "mnemonic": "shu+tt+er=窗"
+    },
+    "trot": {
+      "mnemonic": "tr+ot=小跑"
+    },
+    "strait": {
+      "mnemonic": "str+ait=峡"
+    },
+    "reciprocal": {
+      "mnemonic": "reci+pro+cal"
+    },
+    "elevation": {
+      "mnemonic": "elevat+ion=高"
+    },
+    "enlightenment": {
+      "mnemonic": "enlighten+ment"
+    },
+    "mint": {
+      "mnemonic": "m+int=币"
+    },
+    "cavity": {
+      "mnemonic": "cav洞+ity"
+    },
+    "catalyst": {
+      "mnemonic": "cata+lyst=催"
+    },
+    "firework": {
+      "mnemonic": "f+ire+work"
+    },
+    "displacement": {
+      "mnemonic": "displac+ement"
+    },
+    "racket": {
+      "mnemonic": "r+acket=闹"
+    },
+    "assimilate": {
+      "mnemonic": "as+simil+ate=同"
+    },
+    "tan": {
+      "mnemonic": "t+an=晒"
+    },
+    "moss": {
+      "mnemonic": "m+oss=苔"
+    },
+    "accrue": {
+      "mnemonic": "ac+cru+e=积"
+    },
+    "exempt": {
+      "mnemonic": "ex+empt=免"
+    },
+    "convene": {
+      "mnemonic": "con+ven+e=集"
+    },
+    "enrich": {
+      "mnemonic": "en+rich=富"
+    },
+    "sparkle": {
+      "mnemonic": "spark+le=闪"
+    },
+    "kidnap": {
+      "mnemonic": "kid+nap=绑"
+    },
+    "memo": {
+      "mnemonic": "mem+o=备"
+    },
+    "tramp": {
+      "mnemonic": "tr+amp=踏"
+    },
+    "foil": {
+      "mnemonic": "f+oil=箔"
+    },
+    "receptionist": {
+      "mnemonic": "reception+ist"
+    },
+    "willow": {
+      "mnemonic": "w+illow=柳"
+    },
+    "quantify": {
+      "mnemonic": "quant+ify"
+    },
+    "slavery": {
+      "mnemonic": "slav+ery=奴"
+    },
+    "shuttle": {
+      "mnemonic": "sh+uttle=梭"
+    },
+    "exquisite": {
+      "mnemonic": "ex+quis+ite=精"
+    },
+    "squat": {
+      "mnemonic": "squ+at=蹲"
+    },
+    "workload": {
+      "mnemonic": "work+load"
+    },
+    "hearth": {
+      "mnemonic": "h+earth=炉"
+    },
+    "brace": {
+      "mnemonic": "br+ace=撑"
+    },
+    "nutrition": {
+      "mnemonic": "nutri+tion=养"
+    },
+    "barge": {
+      "mnemonic": "b+arge=驳"
+    },
+    "alignment": {
+      "mnemonic": "align+ment=线"
+    },
+    "thereof": {
+      "mnemonic": "there+of"
+    },
+    "indicative": {
+      "mnemonic": "indic+ative"
+    },
+    "mustard": {
+      "mnemonic": "must+ard=芥"
+    },
+    "minimize": {
+      "mnemonic": "minim+ize"
+    },
+    "walnut": {
+      "mnemonic": "wal+nut=核"
+    },
+    "feasibility": {
+      "mnemonic": "feas+ibility"
+    },
+    "conformity": {
+      "mnemonic": "conform+ity"
+    },
+    "cartridge": {
+      "mnemonic": "c+artridge"
+    },
+    "venus": {
+      "mnemonic": "V+enus"
+    },
+    "blond": {
+      "mnemonic": "bl+ond=金发"
+    },
     "pedal": {},
-    "humanitarian": {},
-    "flux": {},
-    "notwithstanding": {},
-    "flutter": {},
-    "degradation": {},
-    "neutrality": {}
+    "humanitarian": {
+      "mnemonic": "human+itarian"
+    },
+    "flux": {
+      "mnemonic": "fl+ux=流"
+    },
+    "notwithstanding": {
+      "mnemonic": "not+with+standing"
+    },
+    "flutter": {
+      "mnemonic": "fl+utter=振"
+    },
+    "degradation": {
+      "mnemonic": "degrad+ation"
+    },
+    "neutrality": {
+      "mnemonic": "neutral+ity"
+    }
   }
 }

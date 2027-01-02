@@ -4,105 +4,289 @@
   "deckId": "cet4_core",
   "batch": 12,
   "words": {
-    "limit": {},
-    "improvement": {},
-    "description": {},
-    "construction": {},
-    "session": {},
-    "religious": {},
-    "northern": {},
-    "housing": {},
-    "flat": {},
-    "discipline": {},
-    "contrast": {},
-    "lip": {},
-    "increasingly": {},
-    "existence": {},
-    "gentleman": {},
-    "distribution": {},
-    "proper": {},
-    "deliver": {},
+    "limit": {
+      "mnemonic": "limit=限度"
+    },
+    "improvement": {
+      "mnemonic": "improve进+ment"
+    },
+    "description": {
+      "mnemonic": "describ写+ion"
+    },
+    "construction": {
+      "mnemonic": "construct建+ion"
+    },
+    "session": {
+      "mnemonic": "sess坐+ion=会期"
+    },
+    "religious": {
+      "mnemonic": "relig+ious=虔诚"
+    },
+    "northern": {
+      "mnemonic": "north北+ern"
+    },
+    "housing": {
+      "mnemonic": "hous住+ing"
+    },
+    "flat": {
+      "mnemonic": "flat平=公寓一套"
+    },
+    "discipline": {
+      "mnemonic": "discip门徒+ine=训练"
+    },
+    "contrast": {
+      "mnemonic": "contra对+st=反差"
+    },
+    "lip": {
+      "mnemonic": "lip=唇"
+    },
+    "increasingly": {
+      "mnemonic": "increas增+ingly=日益"
+    },
+    "existence": {
+      "mnemonic": "exist存+ence"
+    },
+    "gentleman": {
+      "mnemonic": "gentle雅+man=绅士"
+    },
+    "distribution": {
+      "mnemonic": "distribut分+ion"
+    },
+    "proper": {
+      "mnemonic": "prop+er=固有恰当"
+    },
+    "deliver": {
+      "mnemonic": "de+liver交出=投递"
+    },
     "retain": {},
-    "famous": {},
-    "broad": {},
+    "famous": {
+      "mnemonic": "fame名+ous=出名"
+    },
+    "broad": {
+      "mnemonic": "broad=宽"
+    },
     "audience": {},
-    "conversation": {},
-    "prince": {},
-    "crisis": {},
-    "loan": {},
-    "code": {},
-    "representative": {},
-    "japan": {},
-    "belong": {},
+    "conversation": {
+      "mnemonic": "convers转+ation=会话"
+    },
+    "prince": {
+      "mnemonic": "princ首+e=王子"
+    },
+    "crisis": {
+      "mnemonic": "cri断+sis=存亡关头"
+    },
+    "loan": {
+      "mnemonic": "loan=贷款"
+    },
+    "code": {
+      "mnemonic": "code=代码"
+    },
+    "representative": {
+      "mnemonic": "represent代+ative"
+    },
+    "japan": {
+      "mnemonic": "Japan=日"
+    },
+    "belong": {
+      "mnemonic": "be+long=属于"
+    },
     "respect": {},
     "attract": {},
-    "promise": {},
-    "magazine": {},
-    "freedom": {},
-    "limited": {},
+    "promise": {
+      "mnemonic": "pro+miss先许=前途"
+    },
+    "magazine": {
+      "mnemonic": "magazine=杂志仓"
+    },
+    "freedom": {
+      "mnemonic": "free+dom=自主"
+    },
+    "limited": {
+      "mnemonic": "limit限+ed"
+    },
     "formal": {},
-    "contribute": {},
-    "writing": {},
+    "contribute": {
+      "mnemonic": "con+tribute献=贡献"
+    },
+    "writing": {
+      "mnemonic": "writ写+ing"
+    },
     "reject": {},
-    "hide": {},
-    "flight": {},
-    "assess": {},
-    "joint": {},
-    "pension": {},
-    "rain": {},
-    "explanation": {},
-    "consist": {},
-    "plate": {},
-    "lovely": {},
-    "conservative": {},
-    "asset": {},
-    "invite": {},
-    "spring": {},
-    "ahead": {},
-    "factory": {},
-    "challenge": {},
-    "capacity": {},
-    "youth": {},
-    "vary": {},
-    "selection": {},
-    "dream": {},
-    "finance": {},
-    "impose": {},
-    "cry": {},
-    "rural": {},
-    "destroy": {},
+    "hide": {
+      "mnemonic": "hide藏"
+    },
+    "flight": {
+      "mnemonic": "fly→flight=航班"
+    },
+    "assess": {
+      "mnemonic": "as+sess坐评=估价"
+    },
+    "joint": {
+      "mnemonic": "join接→joint=联合"
+    },
+    "pension": {
+      "mnemonic": "pens付+ion"
+    },
+    "rain": {
+      "mnemonic": "rain=雨"
+    },
+    "explanation": {
+      "mnemonic": "explain+ation=说明"
+    },
+    "consist": {
+      "mnemonic": "con+sist站一起=组成"
+    },
+    "plate": {
+      "mnemonic": "plate板=盘片"
+    },
+    "lovely": {
+      "mnemonic": "love爱+ly"
+    },
+    "conservative": {
+      "mnemonic": "conserv存+ative=保守"
+    },
+    "asset": {
+      "mnemonic": "as+set够用=资产"
+    },
+    "invite": {
+      "mnemonic": "in+vit请+e"
+    },
+    "spring": {
+      "mnemonic": "spring弹跳=春泉"
+    },
+    "ahead": {
+      "mnemonic": "a+head头前=向前"
+    },
+    "factory": {
+      "mnemonic": "fact做+ory=制造厂"
+    },
+    "challenge": {
+      "mnemonic": "challeng+e=质疑"
+    },
+    "capacity": {
+      "mnemonic": "cap装+acity=容量"
+    },
+    "youth": {
+      "mnemonic": "young→youth=青春"
+    },
+    "vary": {
+      "mnemonic": "vary变"
+    },
+    "selection": {
+      "mnemonic": "select选+ion"
+    },
+    "dream": {
+      "mnemonic": "dream=梦"
+    },
+    "finance": {
+      "mnemonic": "fin钱+ance=财政"
+    },
+    "impose": {
+      "mnemonic": "im+pon压上=强加"
+    },
+    "cry": {
+      "mnemonic": "cry=哭喊"
+    },
+    "rural": {
+      "mnemonic": "rur田+al=农村"
+    },
+    "destroy": {
+      "mnemonic": "de+stroy拆=消灭"
+    },
     "address": {},
-    "intention": {},
-    "whereas": {},
-    "initial": {},
-    "bright": {},
-    "average": {},
-    "nobody": {},
-    "examination": {},
-    "egg": {},
-    "definition": {},
-    "declare": {},
-    "onto": {},
-    "substantial": {},
-    "aircraft": {},
-    "decade": {},
-    "output": {},
-    "immediate": {},
-    "fourth": {},
-    "divide": {},
-    "ought": {},
+    "intention": {
+      "mnemonic": "intent意+ion=打算"
+    },
+    "whereas": {
+      "mnemonic": "where+as=然而"
+    },
+    "initial": {
+      "mnemonic": "init始+ial=词首"
+    },
+    "bright": {
+      "mnemonic": "bright亮=聪明"
+    },
+    "average": {
+      "mnemonic": "aver+age平摊=平均"
+    },
+    "nobody": {
+      "mnemonic": "no+body=无人"
+    },
+    "examination": {
+      "mnemonic": "examin查+ation=考试"
+    },
+    "egg": {
+      "mnemonic": "egg=蛋"
+    },
+    "definition": {
+      "mnemonic": "defin定+ition=释义"
+    },
+    "declare": {
+      "mnemonic": "de+clare清说=断言"
+    },
+    "onto": {
+      "mnemonic": "on+to=到上面"
+    },
+    "substantial": {
+      "mnemonic": "substan物+ial=大量"
+    },
+    "aircraft": {
+      "mnemonic": "air+craft=飞行器"
+    },
+    "decade": {
+      "mnemonic": "dec十+ade=十年"
+    },
+    "output": {
+      "mnemonic": "out+put=产量"
+    },
+    "immediate": {
+      "mnemonic": "im+medi中间无隔=立即"
+    },
+    "fourth": {
+      "mnemonic": "four+th=第四"
+    },
+    "divide": {
+      "mnemonic": "di+vide=分开"
+    },
+    "ought": {
+      "mnemonic": "ought应该"
+    },
     "equal": {},
-    "reasonable": {},
-    "leading": {},
-    "everybody": {},
-    "reduction": {},
-    "bottom": {},
-    "detailed": {},
-    "appointment": {},
-    "weapon": {},
-    "murder": {},
-    "afraid": {},
-    "female": {},
-    "concentration": {}
+    "reasonable": {
+      "mnemonic": "reason理+able"
+    },
+    "leading": {
+      "mnemonic": "lead领+ing"
+    },
+    "everybody": {
+      "mnemonic": "every+body人人"
+    },
+    "reduction": {
+      "mnemonic": "reduct缩+ion"
+    },
+    "bottom": {
+      "mnemonic": "bottom=底"
+    },
+    "detailed": {
+      "mnemonic": "detail细+ed"
+    },
+    "appointment": {
+      "mnemonic": "appoint任+ment"
+    },
+    "weapon": {
+      "mnemonic": "weapon=武器"
+    },
+    "murder": {
+      "mnemonic": "mord咬杀→murder"
+    },
+    "afraid": {
+      "mnemonic": "af+frid惊=害怕"
+    },
+    "female": {
+      "mnemonic": "femin女+ine=雌"
+    },
+    "concentration": {
+      "mnemonic": "concentr聚+ion=专注"
+    }
   }
 }

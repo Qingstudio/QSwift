@@ -5,104 +5,292 @@
   "batch": 9,
   "words": {
     "influence": {},
-    "budget": {},
-    "software": {},
-    "bear": {},
-    "fear": {},
-    "opinion": {},
-    "medical": {},
-    "hang": {},
-    "district": {},
-    "bird": {},
-    "damage": {},
-    "requirement": {},
-    "organization": {},
-    "extra": {},
-    "edge": {},
-    "stock": {},
-    "blue": {},
-    "exchange": {},
-    "quarter": {},
-    "option": {},
-    "eventually": {},
-    "occasion": {},
-    "highly": {},
-    "arrangement": {},
-    "radio": {},
-    "executive": {},
-    "target": {},
-    "aid": {},
-    "match": {},
-    "railway": {},
+    "budget": {
+      "mnemonic": "budg+et=预算"
+    },
+    "software": {
+      "mnemonic": "soft软+ware"
+    },
+    "bear": {
+      "mnemonic": "bear承载=忍受生"
+    },
+    "fear": {
+      "mnemonic": "fear怕"
+    },
+    "opinion": {
+      "mnemonic": "opin+ion=看法"
+    },
+    "medical": {
+      "mnemonic": "medic医+al=内科"
+    },
+    "hang": {
+      "mnemonic": "hang挂悬"
+    },
+    "district": {
+      "mnemonic": "dis+strict=划区"
+    },
+    "bird": {
+      "mnemonic": "bird=鸟"
+    },
+    "damage": {
+      "mnemonic": "dam毁+age"
+    },
+    "requirement": {
+      "mnemonic": "require求+ment"
+    },
+    "organization": {
+      "mnemonic": "organ+ization=团体"
+    },
+    "extra": {
+      "mnemonic": "extra=额外"
+    },
+    "edge": {
+      "mnemonic": "edge边缘"
+    },
+    "stock": {
+      "mnemonic": "stock存货=股票"
+    },
+    "blue": {
+      "mnemonic": "blue=蓝"
+    },
+    "exchange": {
+      "mnemonic": "ex+change=互换"
+    },
+    "quarter": {
+      "mnemonic": "quart四分+er=季度"
+    },
+    "option": {
+      "mnemonic": "opt选+ion=选择权"
+    },
+    "eventually": {
+      "mnemonic": "event局+ually=终于"
+    },
+    "occasion": {
+      "mnemonic": "oc+cas落+ion=场合"
+    },
+    "highly": {
+      "mnemonic": "high高+ly"
+    },
+    "arrangement": {
+      "mnemonic": "arrange排+ment"
+    },
+    "radio": {
+      "mnemonic": "radi射+o=无线电"
+    },
+    "executive": {
+      "mnemonic": "execut执行+ive=行政"
+    },
+    "target": {
+      "mnemonic": "target靶=目标"
+    },
+    "aid": {
+      "mnemonic": "aid=帮助"
+    },
+    "match": {
+      "mnemonic": "match配=火柴赛"
+    },
+    "railway": {
+      "mnemonic": "rail+way=铁"
+    },
     "attend": {},
     "concept": {},
-    "network": {},
-    "lack": {},
-    "corner": {},
-    "fly": {},
-    "race": {},
-    "forest": {},
-    "finger": {},
-    "slightly": {},
-    "gain": {},
-    "scale": {},
-    "past": {},
-    "equipment": {},
-    "afternoon": {},
-    "message": {},
-    "ball": {},
-    "peace": {},
-    "kitchen": {},
-    "crime": {},
-    "male": {},
-    "strategy": {},
-    "review": {},
-    "employee": {},
-    "otherwise": {},
-    "hill": {},
-    "hardly": {},
-    "below": {},
-    "status": {},
+    "network": {
+      "mnemonic": "net网+work=网络"
+    },
+    "lack": {
+      "mnemonic": "lack缺"
+    },
+    "corner": {
+      "mnemonic": "corn角+er=犄角"
+    },
+    "fly": {
+      "mnemonic": "fly飞=蝇"
+    },
+    "race": {
+      "mnemonic": "race跑=赛跑种族"
+    },
+    "forest": {
+      "mnemonic": "for外+rest地=森林"
+    },
+    "finger": {
+      "mnemonic": "fin五指+ger=手指"
+    },
+    "slightly": {
+      "mnemonic": "slight微+ly"
+    },
+    "gain": {
+      "mnemonic": "gain获得增"
+    },
+    "scale": {
+      "mnemonic": "scale刻度=规模鳞"
+    },
+    "past": {
+      "mnemonic": "past走过=过去"
+    },
+    "equipment": {
+      "mnemonic": "equip装+ment"
+    },
+    "afternoon": {
+      "mnemonic": "after午+noon=下午"
+    },
+    "message": {
+      "mnemonic": "mess送+age=信息"
+    },
+    "ball": {
+      "mnemonic": "ball=球"
+    },
+    "peace": {
+      "mnemonic": "peace=和平"
+    },
+    "kitchen": {
+      "mnemonic": "cook烹→kitchen灶间"
+    },
+    "crime": {
+      "mnemonic": "crimin罪→crime"
+    },
+    "male": {
+      "mnemonic": "male=男"
+    },
+    "strategy": {
+      "mnemonic": "strat+egy=战略"
+    },
+    "review": {
+      "mnemonic": "re+view再看=复习"
+    },
+    "employee": {
+      "mnemonic": "employ雇+ee"
+    },
+    "otherwise": {
+      "mnemonic": "other+wise=要不然"
+    },
+    "hill": {
+      "mnemonic": "hill=小山"
+    },
+    "hardly": {
+      "mnemonic": "hard难+ly=几乎不"
+    },
+    "below": {
+      "mnemonic": "be+low=在下"
+    },
+    "status": {
+      "mnemonic": "stat站+us=地位"
+    },
     "perform": {},
-    "expression": {},
-    "christmas": {},
-    "partner": {},
-    "band": {},
-    "directly": {},
-    "failure": {},
-    "reader": {},
-    "fair": {},
-    "protect": {},
-    "truth": {},
-    "owner": {},
-    "marriage": {},
-    "essential": {},
+    "expression": {
+      "mnemonic": "express达+ion=词句"
+    },
+    "christmas": {
+      "mnemonic": "Christ+mas=圣诞"
+    },
+    "partner": {
+      "mnemonic": "part伙伴+ner"
+    },
+    "band": {
+      "mnemonic": "band带=乐队"
+    },
+    "directly": {
+      "mnemonic": "direct直+ly=立即"
+    },
+    "failure": {
+      "mnemonic": "fail败+ure"
+    },
+    "reader": {
+      "mnemonic": "read读+er=读物"
+    },
+    "fair": {
+      "mnemonic": "fair公平=集市"
+    },
+    "protect": {
+      "mnemonic": "pro前+tect护=保卫"
+    },
+    "truth": {
+      "mnemonic": "true真+th=真理"
+    },
+    "owner": {
+      "mnemonic": "own有+er=物主"
+    },
+    "marriage": {
+      "mnemonic": "marry婚+age"
+    },
+    "essential": {
+      "mnemonic": "essen质+ial=必须"
+    },
     "confirm": {},
     "adopt": {},
-    "civil": {},
-    "trust": {},
-    "beautiful": {},
-    "completely": {},
-    "newspaper": {},
-    "trial": {},
-    "farm": {},
-    "sentence": {},
-    "file": {},
-    "primary": {},
-    "obvious": {},
-    "length": {},
-    "copy": {},
-    "balance": {},
-    "nation": {},
-    "branch": {},
-    "wind": {},
-    "league": {},
-    "none": {},
-    "doubt": {},
-    "pain": {},
-    "front": {},
-    "accident": {},
-    "february": {},
-    "studio": {}
+    "civil": {
+      "mnemonic": "civ市民+il"
+    },
+    "trust": {
+      "mnemonic": "trust=信"
+    },
+    "beautiful": {
+      "mnemonic": "beauty美+ful"
+    },
+    "completely": {
+      "mnemonic": "complet全+ely"
+    },
+    "newspaper": {
+      "mnemonic": "news消息+paper纸=报"
+    },
+    "trial": {
+      "mnemonic": "try→trial=试验"
+    },
+    "farm": {
+      "mnemonic": "farm=农场"
+    },
+    "sentence": {
+      "mnemonic": "sent句+ence=判决"
+    },
+    "file": {
+      "mnemonic": "file归档=档案"
+    },
+    "primary": {
+      "mnemonic": "prim首+ary"
+    },
+    "obvious": {
+      "mnemonic": "ob+vi路上+ous=明摆"
+    },
+    "length": {
+      "mnemonic": "long→length=长度"
+    },
+    "copy": {
+      "mnemonic": "copy=副本"
+    },
+    "balance": {
+      "mnemonic": "ba+lan两秤盘=平衡"
+    },
+    "nation": {
+      "mnemonic": "nat出生+ion=国家"
+    },
+    "branch": {
+      "mnemonic": "branch枝=分部"
+    },
+    "wind": {
+      "mnemonic": "wind绕卷=风"
+    },
+    "league": {
+      "mnemonic": "leag绑+ue=同盟"
+    },
+    "none": {
+      "mnemonic": "no+ne=无一"
+    },
+    "doubt": {
+      "mnemonic": "doubt疑"
+    },
+    "pain": {
+      "mnemonic": "pain=痛"
+    },
+    "front": {
+      "mnemonic": "front=前方"
+    },
+    "accident": {
+      "mnemonic": "ac+cid落+ent=意外"
+    },
+    "february": {
+      "mnemonic": "Febru+ary"
+    },
+    "studio": {
+      "mnemonic": "stud+io=画室"
+    }
   }
 }

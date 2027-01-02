@@ -4,105 +4,303 @@
   "deckId": "cet4_core",
   "batch": 35,
   "words": {
-    "flock": {},
-    "fever": {},
-    "efficiently": {},
-    "ruin": {},
-    "retreat": {},
-    "glimpse": {},
-    "prosperity": {},
-    "listener": {},
-    "hatred": {},
-    "arbitrary": {},
-    "flour": {},
-    "scholarship": {},
-    "keyboard": {},
-    "insure": {},
-    "mainland": {},
-    "amid": {},
-    "preservation": {},
-    "outdoor": {},
-    "biology": {},
-    "screw": {},
-    "spit": {},
-    "balcony": {},
-    "monkey": {},
-    "notebook": {},
-    "fog": {},
-    "flush": {},
-    "reservoir": {},
-    "annually": {},
-    "delicious": {},
-    "atomic": {},
-    "pepper": {},
-    "rifle": {},
-    "pillow": {},
-    "kneel": {},
-    "greenhouse": {},
-    "fridge": {},
-    "gray": {},
-    "programming": {},
-    "evolutionary": {},
-    "copyright": {},
-    "exclaim": {},
-    "glare": {},
-    "mainframe": {},
-    "vacuum": {},
-    "shrink": {},
-    "eve": {},
-    "swell": {},
-    "grind": {},
-    "offend": {},
-    "faithful": {},
-    "disguise": {},
-    "accomplish": {},
-    "flourish": {},
-    "umbrella": {},
-    "underneath": {},
-    "invade": {},
-    "convenience": {},
+    "flock": {
+      "mnemonic": "fl+ock=群"
+    },
+    "fever": {
+      "mnemonic": "fe+ver=热"
+    },
+    "efficiently": {
+      "mnemonic": "efficient+ly"
+    },
+    "ruin": {
+      "mnemonic": "ru+in=毁"
+    },
+    "retreat": {
+      "mnemonic": "re+treat退"
+    },
+    "glimpse": {
+      "mnemonic": "gl+impse=瞥"
+    },
+    "prosperity": {
+      "mnemonic": "prosper+ity"
+    },
+    "listener": {
+      "mnemonic": "listen+er"
+    },
+    "hatred": {
+      "mnemonic": "hat+red=恨"
+    },
+    "arbitrary": {
+      "mnemonic": "arbit+rary=专"
+    },
+    "flour": {
+      "mnemonic": "flow→flour=粉"
+    },
+    "scholarship": {
+      "mnemonic": "scholar+ship=学"
+    },
+    "keyboard": {
+      "mnemonic": "key+board=盘"
+    },
+    "insure": {
+      "mnemonic": "in+sure=保"
+    },
+    "mainland": {
+      "mnemonic": "main+land=陆"
+    },
+    "amid": {
+      "mnemonic": "a+mid=中"
+    },
+    "preservation": {
+      "mnemonic": "preserv+ation"
+    },
+    "outdoor": {
+      "mnemonic": "out+door=外"
+    },
+    "biology": {
+      "mnemonic": "bio+logy=生"
+    },
+    "screw": {
+      "mnemonic": "scr+ew=螺"
+    },
+    "spit": {
+      "mnemonic": "sp+it=吐"
+    },
+    "balcony": {
+      "mnemonic": "balc+ony=台"
+    },
+    "monkey": {
+      "mnemonic": "monk+ey=猴"
+    },
+    "notebook": {
+      "mnemonic": "note+book=本"
+    },
+    "fog": {
+      "mnemonic": "f+og=雾"
+    },
+    "flush": {
+      "mnemonic": "fl+ush=冲"
+    },
+    "reservoir": {
+      "mnemonic": "re+serv+oir=库"
+    },
+    "annually": {
+      "mnemonic": "annu年+ally"
+    },
+    "delicious": {
+      "mnemonic": "delici+ous=美"
+    },
+    "atomic": {
+      "mnemonic": "atom+ic=子"
+    },
+    "pepper": {
+      "mnemonic": "pepp+er=椒"
+    },
+    "rifle": {
+      "mnemonic": "rif+le=枪"
+    },
+    "pillow": {
+      "mnemonic": "pill+ow=枕"
+    },
+    "kneel": {
+      "mnemonic": "kn+eel=跪"
+    },
+    "greenhouse": {
+      "mnemonic": "green+house=棚"
+    },
+    "fridge": {
+      "mnemonic": "fr+idge=冰"
+    },
+    "gray": {
+      "mnemonic": "gray=灰"
+    },
+    "programming": {
+      "mnemonic": "program+ming"
+    },
+    "evolutionary": {
+      "mnemonic": "evolution+ary"
+    },
+    "copyright": {
+      "mnemonic": "copy+right=版"
+    },
+    "exclaim": {
+      "mnemonic": "ex+claim=呼"
+    },
+    "glare": {
+      "mnemonic": "gl+are=瞪"
+    },
+    "mainframe": {
+      "mnemonic": "main+frame=机"
+    },
+    "vacuum": {
+      "mnemonic": "vac空+um"
+    },
+    "shrink": {
+      "mnemonic": "shr+ink=缩"
+    },
+    "eve": {
+      "mnemonic": "e+ve=夕"
+    },
+    "swell": {
+      "mnemonic": "sw+ell=胀"
+    },
+    "grind": {
+      "mnemonic": "gr+ind=磨"
+    },
+    "offend": {
+      "mnemonic": "off+end撞=冒犯"
+    },
+    "faithful": {
+      "mnemonic": "faith+ful"
+    },
+    "disguise": {
+      "mnemonic": "dis+guis+e=装"
+    },
+    "accomplish": {
+      "mnemonic": "ac+compl做全=完成"
+    },
+    "flourish": {
+      "mnemonic": "flour+ish=茂"
+    },
+    "umbrella": {
+      "mnemonic": "umbr影+ella=伞"
+    },
+    "underneath": {
+      "mnemonic": "under+neath"
+    },
+    "invade": {
+      "mnemonic": "in+vad闯+e"
+    },
+    "convenience": {
+      "mnemonic": "conven+ience"
+    },
     "vivid": {},
-    "vigorous": {},
-    "pillar": {},
-    "restrain": {},
-    "bubble": {},
-    "jam": {},
-    "blast": {},
-    "agony": {},
-    "bracket": {},
-    "aluminium": {},
-    "unwilling": {},
-    "uncover": {},
-    "uneasy": {},
-    "fork": {},
-    "accord": {},
-    "prescription": {},
-    "heap": {},
-    "dirt": {},
-    "bundle": {},
-    "spontaneous": {},
-    "poison": {},
-    "elder": {},
-    "beard": {},
-    "presently": {},
-    "admiration": {},
-    "simplicity": {},
-    "disappointing": {},
-    "ribbon": {},
-    "wheat": {},
-    "combat": {},
-    "balloon": {},
-    "feast": {},
-    "mould": {},
-    "dairy": {},
-    "soak": {},
-    "dash": {},
-    "rude": {},
-    "ninth": {},
-    "spray": {},
-    "helmet": {},
-    "pioneer": {},
-    "fairy": {},
-    "cord": {}
+    "vigorous": {
+      "mnemonic": "vigor+ous=蓬勃"
+    },
+    "pillar": {
+      "mnemonic": "pil+lar=柱"
+    },
+    "restrain": {
+      "mnemonic": "re+strain=抑"
+    },
+    "bubble": {
+      "mnemonic": "bub+ble=泡"
+    },
+    "jam": {
+      "mnemonic": "j+am=酱"
+    },
+    "blast": {
+      "mnemonic": "bl+ast=爆"
+    },
+    "agony": {
+      "mnemonic": "ag+ony=痛"
+    },
+    "bracket": {
+      "mnemonic": "brack+et=括"
+    },
+    "aluminium": {
+      "mnemonic": "al+umin+ium=铝"
+    },
+    "unwilling": {
+      "mnemonic": "un+willing"
+    },
+    "uncover": {
+      "mnemonic": "un+cover=揭"
+    },
+    "uneasy": {
+      "mnemonic": "un+easy=忧"
+    },
+    "fork": {
+      "mnemonic": "f+ork=叉"
+    },
+    "accord": {
+      "mnemonic": "ac+cord=一"
+    },
+    "prescription": {
+      "mnemonic": "prescript+ion=方"
+    },
+    "heap": {
+      "mnemonic": "h+eap=堆"
+    },
+    "dirt": {
+      "mnemonic": "dir+t=土"
+    },
+    "bundle": {
+      "mnemonic": "bund+le=捆"
+    },
+    "spontaneous": {
+      "mnemonic": "spont+aneous=自发"
+    },
+    "poison": {
+      "mnemonic": "po+ison=毒"
+    },
+    "elder": {
+      "mnemonic": "eld+er=长"
+    },
+    "beard": {
+      "mnemonic": "b+eard=须"
+    },
+    "presently": {
+      "mnemonic": "present+ly"
+    },
+    "admiration": {
+      "mnemonic": "admir+ation"
+    },
+    "simplicity": {
+      "mnemonic": "simpl+icity"
+    },
+    "disappointing": {
+      "mnemonic": "disappoint+ing"
+    },
+    "ribbon": {
+      "mnemonic": "rib+bon=带"
+    },
+    "wheat": {
+      "mnemonic": "wh+eat=麦"
+    },
+    "combat": {
+      "mnemonic": "com+bat共打=斗"
+    },
+    "balloon": {
+      "mnemonic": "ball+oon=球"
+    },
+    "feast": {
+      "mnemonic": "f+east=宴"
+    },
+    "mould": {
+      "mnemonic": "m+ould=模"
+    },
+    "dairy": {
+      "mnemonic": "dai+ry=奶"
+    },
+    "soak": {
+      "mnemonic": "s+oak=泡"
+    },
+    "dash": {
+      "mnemonic": "d+ash=撞"
+    },
+    "rude": {
+      "mnemonic": "r+ude=粗"
+    },
+    "ninth": {
+      "mnemonic": "nin+th=9th"
+    },
+    "spray": {
+      "mnemonic": "spr+ay=喷"
+    },
+    "helmet": {
+      "mnemonic": "helm+et=盔"
+    },
+    "pioneer": {
+      "mnemonic": "pion+eer=拓"
+    },
+    "fairy": {
+      "mnemonic": "fair+ y=仙"
+    },
+    "cord": {
+      "mnemonic": "c+ord=绳"
+    }
   }
 }

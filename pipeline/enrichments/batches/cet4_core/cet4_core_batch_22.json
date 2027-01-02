@@ -4,105 +4,299 @@
   "deckId": "cet4_core",
   "batch": 22,
   "words": {
-    "gentle": {},
-    "scream": {},
-    "vessel": {},
-    "favour": {},
-    "pot": {},
-    "participate": {},
-    "tissue": {},
-    "ultimately": {},
-    "determination": {},
-    "silly": {},
-    "breast": {},
-    "unity": {},
-    "furthermore": {},
-    "bush": {},
-    "percent": {},
-    "violent": {},
+    "gentle": {
+      "mnemonic": "gent文雅+le=轻柔"
+    },
+    "scream": {
+      "mnemonic": "scream尖叫"
+    },
+    "vessel": {
+      "mnemonic": "vess容+el=船"
+    },
+    "favour": {
+      "mnemonic": "f+av+our"
+    },
+    "pot": {
+      "mnemonic": "pot锅"
+    },
+    "participate": {
+      "mnemonic": "parti部分+cipate=参与"
+    },
+    "tissue": {
+      "mnemonic": "tiss织=薄纸"
+    },
+    "ultimately": {
+      "mnemonic": "ultimat终+ely"
+    },
+    "determination": {
+      "mnemonic": "determin+ation=决心"
+    },
+    "silly": {
+      "mnemonic": "sill+y=傻"
+    },
+    "breast": {
+      "mnemonic": "brea+st=胸"
+    },
+    "unity": {
+      "mnemonic": "un一+ity=统一"
+    },
+    "furthermore": {
+      "mnemonic": "further+more=此外"
+    },
+    "bush": {
+      "mnemonic": "b+ush=灌"
+    },
+    "percent": {
+      "mnemonic": "per+cent"
+    },
+    "violent": {
+      "mnemonic": "viol猛+ent"
+    },
     "sensible": {},
-    "dig": {},
-    "adjust": {},
-    "profile": {},
-    "mystery": {},
-    "brick": {},
+    "dig": {
+      "mnemonic": "dig挖"
+    },
+    "adjust": {
+      "mnemonic": "ad+just调正"
+    },
+    "profile": {
+      "mnemonic": "pro+file轮廓=简介"
+    },
+    "mystery": {
+      "mnemonic": "myst秘+ery=迷"
+    },
+    "brick": {
+      "mnemonic": "brick=砖"
+    },
     "adapt": {},
-    "headquarters": {},
-    "reward": {},
-    "junior": {},
-    "bathroom": {},
-    "grade": {},
-    "corridor": {},
-    "ban": {},
-    "consult": {},
-    "comfort": {},
-    "imagination": {},
-    "bell": {},
-    "surgery": {},
-    "draft": {},
-    "psychological": {},
-    "inevitable": {},
-    "outline": {},
-    "reinforce": {},
-    "conviction": {},
-    "addition": {},
-    "classroom": {},
-    "snap": {},
-    "mouse": {},
-    "readily": {},
-    "approximately": {},
-    "refugee": {},
-    "highlight": {},
-    "movie": {},
-    "shrug": {},
-    "weakness": {},
-    "trace": {},
-    "newly": {},
-    "belt": {},
-    "rid": {},
-    "dirty": {},
-    "ceiling": {},
-    "assistant": {},
-    "sail": {},
-    "fourteen": {},
-    "pride": {},
-    "absorb": {},
-    "pleasant": {},
-    "joy": {},
-    "pit": {},
-    "gesture": {},
-    "twin": {},
+    "headquarters": {
+      "mnemonic": "head+quarters=总部"
+    },
+    "reward": {
+      "mnemonic": "re+ward回赏=报答"
+    },
+    "junior": {
+      "mnemonic": "jun少+ior=资浅"
+    },
+    "bathroom": {
+      "mnemonic": "bath浴+room"
+    },
+    "grade": {
+      "mnemonic": "grad级+e=分等"
+    },
+    "corridor": {
+      "mnemonic": "cor+ridor跑=走廊"
+    },
+    "ban": {
+      "mnemonic": "ban禁"
+    },
+    "consult": {
+      "mnemonic": "con+sult坐商=咨询"
+    },
+    "comfort": {
+      "mnemonic": "com+fort=安慰"
+    },
+    "imagination": {
+      "mnemonic": "imagin+ation"
+    },
+    "bell": {
+      "mnemonic": "bell=铃"
+    },
+    "surgery": {
+      "mnemonic": "surg手+ery=外科"
+    },
+    "draft": {
+      "mnemonic": "draft草=稿汇票"
+    },
+    "psychological": {
+      "mnemonic": "psych心+ological"
+    },
+    "inevitable": {
+      "mnemonic": "in+evit可避+able"
+    },
+    "outline": {
+      "mnemonic": "out+line=提纲"
+    },
+    "reinforce": {
+      "mnemonic": "re+in+force再用力=强化"
+    },
+    "conviction": {
+      "mnemonic": "convict服+ion=确信"
+    },
+    "addition": {
+      "mnemonic": "add加+ition"
+    },
+    "classroom": {
+      "mnemonic": "class课+room=教室"
+    },
+    "snap": {
+      "mnemonic": "snap啪地断"
+    },
+    "mouse": {
+      "mnemonic": "mous+e=鼠"
+    },
+    "readily": {
+      "mnemonic": "ready愿+ily"
+    },
+    "approximately": {
+      "mnemonic": "approxim近+ately"
+    },
+    "refugee": {
+      "mnemonic": "refug逃+ee=难民"
+    },
+    "highlight": {
+      "mnemonic": "high+light点亮=突出"
+    },
+    "movie": {
+      "mnemonic": "mov动+ie=电影"
+    },
+    "shrug": {
+      "mnemonic": "shrug耸肩"
+    },
+    "weakness": {
+      "mnemonic": "weak弱+ness"
+    },
+    "trace": {
+      "mnemonic": "trac描+e=痕迹"
+    },
+    "newly": {
+      "mnemonic": "new新+ly"
+    },
+    "belt": {
+      "mnemonic": "belt=带"
+    },
+    "rid": {
+      "mnemonic": "rid摆脱"
+    },
+    "dirty": {
+      "mnemonic": "dirt脏+y"
+    },
+    "ceiling": {
+      "mnemonic": "ceil顶+ing"
+    },
+    "assistant": {
+      "mnemonic": "assist助+ant"
+    },
+    "sail": {
+      "mnemonic": "sail帆=航"
+    },
+    "fourteen": {
+      "mnemonic": "four+teen=十四"
+    },
+    "pride": {
+      "mnemonic": "pride=自豪"
+    },
+    "absorb": {
+      "mnemonic": "ab+sorb吸进"
+    },
+    "pleasant": {
+      "mnemonic": "pleas悦+ant"
+    },
+    "joy": {
+      "mnemonic": "joy=喜悦"
+    },
+    "pit": {
+      "mnemonic": "pit=坑"
+    },
+    "gesture": {
+      "mnemonic": "gest姿+ure"
+    },
+    "twin": {
+      "mnemonic": "twin二=孪生"
+    },
     "pretend": {},
-    "entitle": {},
-    "grateful": {},
-    "venture": {},
-    "architect": {},
-    "encounter": {},
-    "excitement": {},
-    "cathedral": {},
-    "deaf": {},
-    "confine": {},
-    "acceptance": {},
-    "limitation": {},
-    "departure": {},
-    "universe": {},
-    "detective": {},
-    "summit": {},
-    "thereby": {},
-    "composition": {},
-    "pacific": {},
-    "structural": {},
-    "steady": {},
-    "react": {},
-    "occasional": {},
-    "loose": {},
-    "blind": {},
-    "reception": {},
-    "shelf": {},
-    "objection": {},
-    "lower": {},
-    "dust": {},
-    "diary": {},
-    "desperate": {}
+    "entitle": {
+      "mnemonic": "en+title给名=赋权"
+    },
+    "grateful": {
+      "mnemonic": "grat喜+eful=谢"
+    },
+    "venture": {
+      "mnemonic": "vent来冒险+ure"
+    },
+    "architect": {
+      "mnemonic": "archi首+tect造=建筑师"
+    },
+    "encounter": {
+      "mnemonic": "en+counter相撞=遇"
+    },
+    "excitement": {
+      "mnemonic": "excite激+ment"
+    },
+    "cathedral": {
+      "mnemonic": "cathed+ral=大堂"
+    },
+    "deaf": {
+      "mnemonic": "d+eaf=聋"
+    },
+    "confine": {
+      "mnemonic": "con+fine限=禁"
+    },
+    "acceptance": {
+      "mnemonic": "accept+ance=验收"
+    },
+    "limitation": {
+      "mnemonic": "limit限+ation"
+    },
+    "departure": {
+      "mnemonic": "depart离+ure=出发"
+    },
+    "universe": {
+      "mnemonic": "uni一+verse转=宇宙"
+    },
+    "detective": {
+      "mnemonic": "detect查+ive=侦探"
+    },
+    "summit": {
+      "mnemonic": "summ顶+it=峰"
+    },
+    "thereby": {
+      "mnemonic": "there+by=从而"
+    },
+    "composition": {
+      "mnemonic": "compos+ition=作品"
+    },
+    "pacific": {
+      "mnemonic": "pac+ific=平"
+    },
+    "structural": {
+      "mnemonic": "struct构+ural"
+    },
+    "steady": {
+      "mnemonic": "stead立+y=稳步"
+    },
+    "react": {
+      "mnemonic": "re+act=起反应"
+    },
+    "occasional": {
+      "mnemonic": "occasion偶+al"
+    },
+    "loose": {
+      "mnemonic": "loose=松"
+    },
+    "blind": {
+      "mnemonic": "blind盲=瞎"
+    },
+    "reception": {
+      "mnemonic": "receiv接+ion=招待"
+    },
+    "shelf": {
+      "mnemonic": "shel+f=搁板"
+    },
+    "objection": {
+      "mnemonic": "object+ion=反对"
+    },
+    "lower": {
+      "mnemonic": "low低+er"
+    },
+    "dust": {
+      "mnemonic": "dust=尘"
+    },
+    "diary": {
+      "mnemonic": "di日+ary=记"
+    },
+    "desperate": {
+      "mnemonic": "de+sper绝望+ate"
+    }
   }
 }

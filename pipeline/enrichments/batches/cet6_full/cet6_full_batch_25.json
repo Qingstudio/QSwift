@@ -4,105 +4,305 @@
   "deckId": "cet6_full",
   "batch": 25,
   "words": {
-    "susceptible": {},
-    "displace": {},
-    "devotion": {},
-    "outrage": {},
-    "ponder": {},
-    "diversion": {},
-    "disappearance": {},
-    "clip": {},
-    "rim": {},
-    "puzzle": {},
-    "bitterness": {},
-    "suburban": {},
-    "contention": {},
-    "unstable": {},
-    "rein": {},
-    "psychiatrist": {},
-    "chunk": {},
-    "suffice": {},
-    "impetus": {},
-    "gloomy": {},
-    "climax": {},
-    "systematically": {},
-    "imitation": {},
-    "harden": {},
-    "roller": {},
-    "messenger": {},
-    "hurl": {},
-    "discrepancy": {},
-    "uneven": {},
-    "preclude": {},
-    "hazardous": {},
-    "vocal": {},
-    "violate": {},
-    "stagger": {},
-    "expire": {},
-    "portray": {},
-    "landmark": {},
-    "scar": {},
-    "hollow": {},
-    "halve": {},
-    "alas": {},
-    "weary": {},
-    "posture": {},
-    "coarse": {},
-    "perfume": {},
-    "linger": {},
-    "curb": {},
-    "abundance": {},
-    "withhold": {},
-    "unlock": {},
-    "sermon": {},
-    "impatient": {},
-    "finely": {},
-    "oriental": {},
-    "accessory": {},
-    "herald": {},
-    "terrific": {},
-    "embed": {},
-    "incomplete": {},
-    "oath": {},
-    "graze": {},
-    "overturn": {},
-    "bald": {},
-    "spacious": {},
-    "severity": {},
-    "rigorous": {},
-    "rivalry": {},
-    "ineffective": {},
-    "postal": {},
-    "dim": {},
-    "radius": {},
-    "peg": {},
-    "hymn": {},
-    "epidemic": {},
-    "necessitate": {},
-    "editorial": {},
-    "residual": {},
-    "deterioration": {},
-    "slash": {},
-    "lens": {},
-    "flank": {},
-    "elementary": {},
-    "blaze": {},
-    "wallet": {},
-    "snack": {},
-    "sovereign": {},
-    "massacre": {},
-    "groove": {},
-    "cannon": {},
-    "purity": {},
-    "unlimited": {},
-    "perch": {},
-    "ongoing": {},
-    "markedly": {},
-    "consecutive": {},
-    "appliance": {},
-    "navigation": {},
-    "foam": {},
-    "scarlet": {},
-    "luggage": {}
+    "susceptible": {
+      "mnemonic": "sus+cept+ible=敏"
+    },
+    "displace": {
+      "mnemonic": "dis+place=移"
+    },
+    "devotion": {
+      "mnemonic": "devot+ion=献"
+    },
+    "outrage": {
+      "mnemonic": "out+rage=愤"
+    },
+    "ponder": {
+      "mnemonic": "p+onder=思"
+    },
+    "diversion": {
+      "mnemonic": "divers+ion=转"
+    },
+    "disappearance": {
+      "mnemonic": "disappear+ance"
+    },
+    "clip": {
+      "mnemonic": "cl+ip=剪"
+    },
+    "rim": {
+      "mnemonic": "r+im=缘"
+    },
+    "puzzle": {
+      "mnemonic": "p+uzzle=谜"
+    },
+    "bitterness": {
+      "mnemonic": "bitter+ness"
+    },
+    "suburban": {
+      "mnemonic": "suburb+an=郊"
+    },
+    "contention": {
+      "mnemonic": "conten+ion=争"
+    },
+    "unstable": {
+      "mnemonic": "un+stable"
+    },
+    "rein": {
+      "mnemonic": "r+ein=缰"
+    },
+    "psychiatrist": {
+      "mnemonic": "psych+iatrist"
+    },
+    "chunk": {
+      "mnemonic": "ch+unk=块"
+    },
+    "suffice": {
+      "mnemonic": "suf+fic+e=足"
+    },
+    "impetus": {
+      "mnemonic": "im+pet动+us"
+    },
+    "gloomy": {
+      "mnemonic": "gloom+ y"
+    },
+    "climax": {
+      "mnemonic": "cl+imax=顶"
+    },
+    "systematically": {
+      "mnemonic": "systematic+ally"
+    },
+    "imitation": {
+      "mnemonic": "imit+ation=仿"
+    },
+    "harden": {
+      "mnemonic": "hard+en=硬"
+    },
+    "roller": {
+      "mnemonic": "roll+er=滚"
+    },
+    "messenger": {
+      "mnemonic": "mess+enger=信"
+    },
+    "hurl": {
+      "mnemonic": "h+url=投"
+    },
+    "discrepancy": {
+      "mnemonic": "dis+crep+ancy"
+    },
+    "uneven": {
+      "mnemonic": "un+even=不"
+    },
+    "preclude": {
+      "mnemonic": "pre+clude堵=阻"
+    },
+    "hazardous": {
+      "mnemonic": "hazard+ous"
+    },
+    "vocal": {
+      "mnemonic": "voc声+al=言"
+    },
+    "violate": {
+      "mnemonic": "viol+ate=违"
+    },
+    "stagger": {
+      "mnemonic": "st+agger=跚"
+    },
+    "expire": {
+      "mnemonic": "ex+pire=满"
+    },
+    "portray": {
+      "mnemonic": "por+tray描=画"
+    },
+    "landmark": {
+      "mnemonic": "land+mark=标"
+    },
+    "scar": {
+      "mnemonic": "sc+ar=疤"
+    },
+    "hollow": {
+      "mnemonic": "hol+low=空"
+    },
+    "halve": {
+      "mnemonic": "hal+ve=半"
+    },
+    "alas": {
+      "mnemonic": "a+las=唉"
+    },
+    "weary": {
+      "mnemonic": "w+eary=倦"
+    },
+    "posture": {
+      "mnemonic": "post+ure=姿"
+    },
+    "coarse": {
+      "mnemonic": "c+oarse=粗"
+    },
+    "perfume": {
+      "mnemonic": "per+fume=香"
+    },
+    "linger": {
+      "mnemonic": "l+inger=留"
+    },
+    "curb": {
+      "mnemonic": "c+urb=控"
+    },
+    "abundance": {
+      "mnemonic": "abund+ance=丰"
+    },
+    "withhold": {
+      "mnemonic": "with+hold=拒"
+    },
+    "unlock": {
+      "mnemonic": "un+lock=开"
+    },
+    "sermon": {
+      "mnemonic": "serm+on=道"
+    },
+    "impatient": {
+      "mnemonic": "im+patient"
+    },
+    "finely": {
+      "mnemonic": "fine+ly=精"
+    },
+    "oriental": {
+      "mnemonic": "orient+al=东"
+    },
+    "accessory": {
+      "mnemonic": "ac+cess+ory=凶"
+    },
+    "herald": {
+      "mnemonic": "h+erald=令"
+    },
+    "terrific": {
+      "mnemonic": "terr+ific=妙"
+    },
+    "embed": {
+      "mnemonic": "em+bed嵌"
+    },
+    "incomplete": {
+      "mnemonic": "in+complete"
+    },
+    "oath": {
+      "mnemonic": "o+ath=誓"
+    },
+    "graze": {
+      "mnemonic": "gr+aze=牧"
+    },
+    "overturn": {
+      "mnemonic": "over+turn=翻"
+    },
+    "bald": {
+      "mnemonic": "b+ald=秃"
+    },
+    "spacious": {
+      "mnemonic": "spac+ious=宽"
+    },
+    "severity": {
+      "mnemonic": "sever+ity=严"
+    },
+    "rigorous": {
+      "mnemonic": "rigor+ous=严"
+    },
+    "rivalry": {
+      "mnemonic": "rival+ry=竞"
+    },
+    "ineffective": {
+      "mnemonic": "in+effective"
+    },
+    "postal": {
+      "mnemonic": "post+al=邮"
+    },
+    "dim": {
+      "mnemonic": "d+im=暗"
+    },
+    "radius": {
+      "mnemonic": "r+adius=径"
+    },
+    "peg": {
+      "mnemonic": "p+eg=钉"
+    },
+    "hymn": {
+      "mnemonic": "h+ymn=诗"
+    },
+    "epidemic": {
+      "mnemonic": "epi+dem民+ic=流"
+    },
+    "necessitate": {
+      "mnemonic": "necess+itate"
+    },
+    "editorial": {
+      "mnemonic": "editor+ial"
+    },
+    "residual": {
+      "mnemonic": "resid+ual=余"
+    },
+    "deterioration": {
+      "mnemonic": "deterior+ation"
+    },
+    "slash": {
+      "mnemonic": "sl+ash=砍"
+    },
+    "lens": {
+      "mnemonic": "l+ens=镜"
+    },
+    "flank": {
+      "mnemonic": "fl+ank=肋"
+    },
+    "elementary": {
+      "mnemonic": "element+ary=初"
+    },
+    "blaze": {
+      "mnemonic": "bl+aze=焰"
+    },
+    "wallet": {
+      "mnemonic": "w+allet=夹"
+    },
+    "snack": {
+      "mnemonic": "sn+ack=零"
+    },
+    "sovereign": {
+      "mnemonic": "sover+eign=君"
+    },
+    "massacre": {
+      "mnemonic": "mass+acre=屠"
+    },
+    "groove": {
+      "mnemonic": "gr+oove=槽"
+    },
+    "cannon": {
+      "mnemonic": "c+annon=炮"
+    },
+    "purity": {
+      "mnemonic": "pur+ity=纯"
+    },
+    "unlimited": {
+      "mnemonic": "un+limit+ed"
+    },
+    "perch": {
+      "mnemonic": "p+erch=栖"
+    },
+    "ongoing": {
+      "mnemonic": "on+going=持续"
+    },
+    "markedly": {
+      "mnemonic": "marked+ly"
+    },
+    "consecutive": {
+      "mnemonic": "consecut+ive"
+    },
+    "appliance": {
+      "mnemonic": "appli+ance=具"
+    },
+    "navigation": {
+      "mnemonic": "navig+ation"
+    },
+    "foam": {
+      "mnemonic": "f+oam=泡"
+    },
+    "scarlet": {
+      "mnemonic": "scarl+et=红"
+    },
+    "luggage": {
+      "mnemonic": "lug+gage=箱"
+    }
   }
 }

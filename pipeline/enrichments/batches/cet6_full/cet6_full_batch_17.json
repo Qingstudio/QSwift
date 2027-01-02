@@ -4,105 +4,289 @@
   "deckId": "cet6_full",
   "batch": 17,
   "words": {
-    "revive": {},
-    "reassure": {},
-    "melt": {},
+    "revive": {
+      "mnemonic": "re+vive活=醒"
+    },
+    "reassure": {
+      "mnemonic": "re+assure=安"
+    },
+    "melt": {
+      "mnemonic": "me+lt=融"
+    },
     "transmit": {},
-    "stall": {},
-    "plunge": {},
+    "stall": {
+      "mnemonic": "st+all=摊"
+    },
+    "plunge": {
+      "mnemonic": "plun+ge=投"
+    },
     "excess": {},
-    "canvas": {},
-    "activate": {},
+    "canvas": {
+      "mnemonic": "canv+as=帆布"
+    },
+    "activate": {
+      "mnemonic": "activ+ate=激活"
+    },
     "suppress": {},
-    "immense": {},
-    "arouse": {},
+    "immense": {
+      "mnemonic": "im+mens+e=巨"
+    },
+    "arouse": {
+      "mnemonic": "a+rouse=唤"
+    },
     "minimal": {},
-    "substitute": {},
-    "revelation": {},
-    "neighbouring": {},
-    "dilemma": {},
+    "substitute": {
+      "mnemonic": "sub+stitu放下面=替"
+    },
+    "revelation": {
+      "mnemonic": "revel揭+ation"
+    },
+    "neighbouring": {
+      "mnemonic": "neighbour+ing"
+    },
+    "dilemma": {
+      "mnemonic": "di+lemma两难=窘"
+    },
     "clarify": {},
-    "frontier": {},
-    "productive": {},
-    "entail": {},
-    "motorway": {},
-    "strand": {},
-    "occurrence": {},
-    "layout": {},
-    "compile": {},
-    "thereafter": {},
-    "dreadful": {},
-    "bang": {},
-    "fling": {},
-    "worship": {},
-    "beneficial": {},
-    "coastal": {},
-    "amend": {},
-    "popularity": {},
-    "lawn": {},
-    "ferry": {},
-    "racial": {},
-    "manuscript": {},
-    "continuity": {},
-    "tribe": {},
-    "quota": {},
-    "allied": {},
-    "heir": {},
-    "bias": {},
-    "ambassador": {},
-    "collaboration": {},
-    "yacht": {},
-    "faction": {},
-    "diesel": {},
-    "validity": {},
-    "applicable": {},
-    "corresponding": {},
-    "commentator": {},
-    "referee": {},
-    "fossil": {},
-    "migration": {},
-    "diversity": {},
-    "retailer": {},
-    "bacterium": {},
-    "dioxide": {},
-    "lily": {},
-    "worthy": {},
+    "frontier": {
+      "mnemonic": "front+ier=边"
+    },
+    "productive": {
+      "mnemonic": "product+ive"
+    },
+    "entail": {
+      "mnemonic": "en+tail牵尾=需"
+    },
+    "motorway": {
+      "mnemonic": "motor+way"
+    },
+    "strand": {
+      "mnemonic": "str+and=缕"
+    },
+    "occurrence": {
+      "mnemonic": "occur+rence=现"
+    },
+    "layout": {
+      "mnemonic": "lay+out=局"
+    },
+    "compile": {
+      "mnemonic": "com+pil+e=编"
+    },
+    "thereafter": {
+      "mnemonic": "there+after=后"
+    },
+    "dreadful": {
+      "mnemonic": "dread+ful"
+    },
+    "bang": {
+      "mnemonic": "b+ang=砰"
+    },
+    "fling": {
+      "mnemonic": "fl+ing=抛"
+    },
+    "worship": {
+      "mnemonic": "wor+ship=拜"
+    },
+    "beneficial": {
+      "mnemonic": "benefit益+ial"
+    },
+    "coastal": {
+      "mnemonic": "coast岸+al"
+    },
+    "amend": {
+      "mnemonic": "a+mend=修"
+    },
+    "popularity": {
+      "mnemonic": "popular+ity=流行"
+    },
+    "lawn": {
+      "mnemonic": "law+n=草坪"
+    },
+    "ferry": {
+      "mnemonic": "f+erry=渡"
+    },
+    "racial": {
+      "mnemonic": "raci族+al"
+    },
+    "manuscript": {
+      "mnemonic": "manu手+script=稿"
+    },
+    "continuity": {
+      "mnemonic": "continu+ity"
+    },
+    "tribe": {
+      "mnemonic": "tri+be=族"
+    },
+    "quota": {
+      "mnemonic": "quot份+a=配"
+    },
+    "allied": {
+      "mnemonic": "alli+ed=联"
+    },
+    "heir": {
+      "mnemonic": "h+eir=嗣"
+    },
+    "bias": {
+      "mnemonic": "bi+as=偏"
+    },
+    "ambassador": {
+      "mnemonic": "amb+ass+ador=使"
+    },
+    "collaboration": {
+      "mnemonic": "collabor+ation=协作"
+    },
+    "yacht": {
+      "mnemonic": "y+acht=艇"
+    },
+    "faction": {
+      "mnemonic": "fact+ion=派"
+    },
+    "diesel": {
+      "mnemonic": "die+sel=柴"
+    },
+    "validity": {
+      "mnemonic": "valid+ity=效"
+    },
+    "applicable": {
+      "mnemonic": "applic+able"
+    },
+    "corresponding": {
+      "mnemonic": "correspond+ing"
+    },
+    "commentator": {
+      "mnemonic": "commentat+or=评"
+    },
+    "referee": {
+      "mnemonic": "refer+ee=裁"
+    },
+    "fossil": {
+      "mnemonic": "f+ossil=石"
+    },
+    "migration": {
+      "mnemonic": "migr移+ation"
+    },
+    "diversity": {
+      "mnemonic": "divers异+ity"
+    },
+    "retailer": {
+      "mnemonic": "retail+er=零"
+    },
+    "bacterium": {
+      "mnemonic": "bact+er+ium"
+    },
+    "dioxide": {
+      "mnemonic": "di+oxide=二氧"
+    },
+    "lily": {
+      "mnemonic": "l+il+y=莉"
+    },
+    "worthy": {
+      "mnemonic": "worth+ y=值得"
+    },
     "dictate": {},
-    "promising": {},
-    "dedicate": {},
-    "supervise": {},
-    "misery": {},
-    "illusion": {},
-    "fringe": {},
-    "temptation": {},
-    "underline": {},
-    "merge": {},
-    "manipulate": {},
-    "throne": {},
+    "promising": {
+      "mnemonic": "promis+ing=有希望"
+    },
+    "dedicate": {
+      "mnemonic": "dedic献+ate"
+    },
+    "supervise": {
+      "mnemonic": "super+vis+e=督"
+    },
+    "misery": {
+      "mnemonic": "miser+ y=悲"
+    },
+    "illusion": {
+      "mnemonic": "il+lus玩+ion=幻"
+    },
+    "fringe": {
+      "mnemonic": "fring+e=边"
+    },
+    "temptation": {
+      "mnemonic": "tempt+ation"
+    },
+    "underline": {
+      "mnemonic": "under+line=划"
+    },
+    "merge": {
+      "mnemonic": "mer+ge=并"
+    },
+    "manipulate": {
+      "mnemonic": "man手+ipulate=操纵"
+    },
+    "throne": {
+      "mnemonic": "thr+one=位"
+    },
     "sacred": {},
-    "harmony": {},
-    "positively": {},
-    "deliberate": {},
-    "appreciation": {},
-    "intent": {},
-    "persistent": {},
-    "elaborate": {},
-    "utterly": {},
-    "slim": {},
-    "circular": {},
-    "fitting": {},
-    "defensive": {},
-    "caution": {},
-    "proclaim": {},
-    "shaft": {},
-    "furious": {},
+    "harmony": {
+      "mnemonic": "harm+ ony=谐"
+    },
+    "positively": {
+      "mnemonic": "positiv+ely"
+    },
+    "deliberate": {
+      "mnemonic": "de+liber权衡+ate"
+    },
+    "appreciation": {
+      "mnemonic": "appreci+ation=评"
+    },
+    "intent": {
+      "mnemonic": "int+ent=热切"
+    },
+    "persistent": {
+      "mnemonic": "persist+ent=坚持"
+    },
+    "elaborate": {
+      "mnemonic": "e+labor做+ate=精"
+    },
+    "utterly": {
+      "mnemonic": "utter+ly=彻底"
+    },
+    "slim": {
+      "mnemonic": "sl+im=苗条"
+    },
+    "circular": {
+      "mnemonic": "circul+ar=环"
+    },
+    "fitting": {
+      "mnemonic": "fitt+ing=适"
+    },
+    "defensive": {
+      "mnemonic": "defens防+ive"
+    },
+    "caution": {
+      "mnemonic": "caut当心+ion"
+    },
+    "proclaim": {
+      "mnemonic": "pro+claim喊=宣"
+    },
+    "shaft": {
+      "mnemonic": "sh+aft=柄"
+    },
+    "furious": {
+      "mnemonic": "furi怒+ous"
+    },
     "prescribe": {},
-    "divine": {},
-    "morality": {},
-    "syndrome": {},
-    "invisible": {},
-    "dignity": {},
-    "donation": {},
-    "salmon": {}
+    "divine": {
+      "mnemonic": "divin神+e"
+    },
+    "morality": {
+      "mnemonic": "moral德+ity"
+    },
+    "syndrome": {
+      "mnemonic": "syn+ drome跑=征"
+    },
+    "invisible": {
+      "mnemonic": "in+vis+ible=无形"
+    },
+    "dignity": {
+      "mnemonic": "dign尊+ity"
+    },
+    "donation": {
+      "mnemonic": "don给+ation=捐"
+    },
+    "salmon": {
+      "mnemonic": "sal+mon=鲑"
+    }
   }
 }

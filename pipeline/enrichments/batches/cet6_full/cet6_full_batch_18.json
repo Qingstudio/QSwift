@@ -4,105 +4,291 @@
   "deckId": "cet6_full",
   "batch": 18,
   "words": {
-    "contempt": {},
-    "brochure": {},
-    "contrary": {},
-    "jewellery": {},
-    "aspiration": {},
-    "prospective": {},
-    "inheritance": {},
-    "array": {},
-    "usage": {},
-    "temper": {},
+    "contempt": {
+      "mnemonic": "con+tempt轻=蔑"
+    },
+    "brochure": {
+      "mnemonic": "broch+ure=册"
+    },
+    "contrary": {
+      "mnemonic": "contra+ry=反"
+    },
+    "jewellery": {
+      "mnemonic": "jewell+ery"
+    },
+    "aspiration": {
+      "mnemonic": "aspir+ation=志"
+    },
+    "prospective": {
+      "mnemonic": "pro+spect+ive=预期"
+    },
+    "inheritance": {
+      "mnemonic": "inherit+ance"
+    },
+    "array": {
+      "mnemonic": "ar+ray排=布"
+    },
+    "usage": {
+      "mnemonic": "us+age=用"
+    },
+    "temper": {
+      "mnemonic": "temp+er=脾"
+    },
     "confer": {},
-    "arch": {},
+    "arch": {
+      "mnemonic": "ar+ch=拱"
+    },
     "solar": {},
-    "regain": {},
-    "bounce": {},
-    "realm": {},
-    "mist": {},
-    "awake": {},
-    "insufficient": {},
+    "regain": {
+      "mnemonic": "re+gain=复得"
+    },
+    "bounce": {
+      "mnemonic": "boun+ce=弹"
+    },
+    "realm": {
+      "mnemonic": "real王+ m=国"
+    },
+    "mist": {
+      "mnemonic": "m+ist=雾"
+    },
+    "awake": {
+      "mnemonic": "a+wake=醒"
+    },
+    "insufficient": {
+      "mnemonic": "in+sufficient"
+    },
     "conform": {},
-    "ancestor": {},
-    "eligible": {},
-    "philosopher": {},
-    "toss": {},
-    "mistress": {},
+    "ancestor": {
+      "mnemonic": "an+cest先+or=祖"
+    },
+    "eligible": {
+      "mnemonic": "e+lig选+ible"
+    },
+    "philosopher": {
+      "mnemonic": "philosoph+er"
+    },
+    "toss": {
+      "mnemonic": "toss掷=翻"
+    },
+    "mistress": {
+      "mnemonic": "mistr+ess=妇"
+    },
     "vocabulary": {},
-    "reproduction": {},
-    "gravel": {},
-    "whale": {},
-    "diverse": {},
-    "surplus": {},
-    "monk": {},
-    "cylinder": {},
-    "garment": {},
-    "nonetheless": {},
-    "cabin": {},
-    "patent": {},
-    "convict": {},
-    "lace": {},
-    "inherent": {},
-    "clutch": {},
-    "configuration": {},
-    "intermediate": {},
-    "vitamin": {},
-    "linear": {},
-    "erosion": {},
-    "fiscal": {},
-    "characterize": {},
-    "probe": {},
-    "ozone": {},
-    "molecular": {},
-    "calcium": {},
-    "reactor": {},
-    "presume": {},
-    "divert": {},
-    "convincing": {},
-    "bargain": {},
-    "ideally": {},
-    "carve": {},
-    "gathering": {},
-    "instant": {},
-    "incredible": {},
-    "exhaust": {},
-    "fantastic": {},
-    "respectable": {},
-    "relieved": {},
-    "apology": {},
-    "intact": {},
-    "anonymous": {},
-    "trigger": {},
-    "optimistic": {},
-    "crush": {},
+    "reproduction": {
+      "mnemonic": "reproduc+ion"
+    },
+    "gravel": {
+      "mnemonic": "grav+el=砾"
+    },
+    "whale": {
+      "mnemonic": "wh+ale=鲸"
+    },
+    "diverse": {
+      "mnemonic": "di+vers转=各"
+    },
+    "surplus": {
+      "mnemonic": "sur+plus=余"
+    },
+    "monk": {
+      "mnemonic": "mo+nk=僧"
+    },
+    "cylinder": {
+      "mnemonic": "cylind+er=筒"
+    },
+    "garment": {
+      "mnemonic": "garm+ent=衣"
+    },
+    "nonetheless": {
+      "mnemonic": "none+the+less=依然"
+    },
+    "cabin": {
+      "mnemonic": "cabin=舱"
+    },
+    "patent": {
+      "mnemonic": "pat开放+ent=专利"
+    },
+    "convict": {
+      "mnemonic": "con+vict证罪=宣判"
+    },
+    "lace": {
+      "mnemonic": "l+ace=带"
+    },
+    "inherent": {
+      "mnemonic": "in+her内+ent=固有"
+    },
+    "clutch": {
+      "mnemonic": "cl+utch抓"
+    },
+    "configuration": {
+      "mnemonic": "configur+ation"
+    },
+    "intermediate": {
+      "mnemonic": "inter+mediate=中"
+    },
+    "vitamin": {
+      "mnemonic": "vita命+min=维"
+    },
+    "linear": {
+      "mnemonic": "line+ar=线"
+    },
+    "erosion": {
+      "mnemonic": "e+ros咬+ion=蚀"
+    },
+    "fiscal": {
+      "mnemonic": "fisc库+al"
+    },
+    "characterize": {
+      "mnemonic": "character+ize=特征"
+    },
+    "probe": {
+      "mnemonic": "pro+be=探"
+    },
+    "ozone": {
+      "mnemonic": "oz+one=氧"
+    },
+    "molecular": {
+      "mnemonic": "molecul+ar"
+    },
+    "calcium": {
+      "mnemonic": "calc+ium=钙"
+    },
+    "reactor": {
+      "mnemonic": "re+act+or=堆"
+    },
+    "presume": {
+      "mnemonic": "pre+sume提前想=假设"
+    },
+    "divert": {
+      "mnemonic": "di+vert转=移"
+    },
+    "convincing": {
+      "mnemonic": "convin+cing"
+    },
+    "bargain": {
+      "mnemonic": "bar+gain=价"
+    },
+    "ideally": {
+      "mnemonic": "ideal+ly"
+    },
+    "carve": {
+      "mnemonic": "car+ve=刻"
+    },
+    "gathering": {
+      "mnemonic": "gather聚+ing"
+    },
+    "instant": {
+      "mnemonic": "inst+ant=即"
+    },
+    "incredible": {
+      "mnemonic": "in+cred信+ible"
+    },
+    "exhaust": {
+      "mnemonic": "ex+haust抽干=竭"
+    },
+    "fantastic": {
+      "mnemonic": "fantas+tic=极好"
+    },
+    "respectable": {
+      "mnemonic": "respect+able"
+    },
+    "relieved": {
+      "mnemonic": "reliev+ed=缓"
+    },
+    "apology": {
+      "mnemonic": "apo+logy=歉"
+    },
+    "intact": {
+      "mnemonic": "in+tact未触=完整"
+    },
+    "anonymous": {
+      "mnemonic": "an+onym名+ous=匿名"
+    },
+    "trigger": {
+      "mnemonic": "trig扣+ger=引发"
+    },
+    "optimistic": {
+      "mnemonic": "optim+istic=乐观"
+    },
+    "crush": {
+      "mnemonic": "cr+ush=碾"
+    },
     "compel": {},
-    "alert": {},
-    "tragic": {},
-    "redundant": {},
-    "decisive": {},
-    "confirmation": {},
-    "parade": {},
-    "intake": {},
-    "complication": {},
-    "seemingly": {},
-    "threshold": {},
-    "likelihood": {},
-    "competent": {},
-    "boast": {},
-    "accumulate": {},
-    "rip": {},
-    "humanity": {},
-    "genius": {},
-    "scan": {},
-    "crawl": {},
-    "bull": {},
+    "alert": {
+      "mnemonic": "al+ert=警觉"
+    },
+    "tragic": {
+      "mnemonic": "trag悲+ic"
+    },
+    "redundant": {
+      "mnemonic": "red+und+ant"
+    },
+    "decisive": {
+      "mnemonic": "de+cis切+ive"
+    },
+    "confirmation": {
+      "mnemonic": "confirm+ation"
+    },
+    "parade": {
+      "mnemonic": "para+de=行"
+    },
+    "intake": {
+      "mnemonic": "in+take=摄"
+    },
+    "complication": {
+      "mnemonic": "complica+tion"
+    },
+    "seemingly": {
+      "mnemonic": "seem+ingly=表面"
+    },
+    "threshold": {
+      "mnemonic": "thresh+old=槛"
+    },
+    "likelihood": {
+      "mnemonic": "likel+ ihood=可能"
+    },
+    "competent": {
+      "mnemonic": "compet+ent=能"
+    },
+    "boast": {
+      "mnemonic": "bo+ast=夸"
+    },
+    "accumulate": {
+      "mnemonic": "ac+cumul堆+ate"
+    },
+    "rip": {
+      "mnemonic": "r+ip=撕"
+    },
+    "humanity": {
+      "mnemonic": "human+ity=人类"
+    },
+    "genius": {
+      "mnemonic": "gen生+ius=才"
+    },
+    "scan": {
+      "mnemonic": "sc+an=扫"
+    },
+    "crawl": {
+      "mnemonic": "cr+awl=爬"
+    },
+    "bull": {
+      "mnemonic": "bu+ll=公牛"
+    },
     "prevail": {},
-    "follower": {},
-    "spectacle": {},
-    "respective": {},
-    "dual": {},
-    "scratch": {},
+    "follower": {
+      "mnemonic": "follow+er=徒"
+    },
+    "spectacle": {
+      "mnemonic": "spect+acle=景"
+    },
+    "respective": {
+      "mnemonic": "respect+ive=各"
+    },
+    "dual": {
+      "mnemonic": "du+al=双"
+    },
+    "scratch": {
+      "mnemonic": "scrat+ch=抓"
+    },
     "multiply": {}
   }
 }

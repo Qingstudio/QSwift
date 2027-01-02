@@ -4,105 +4,297 @@
   "deckId": "cet4_core",
   "batch": 41,
   "words": {
-    "pronunciation": {},
-    "ore": {},
+    "pronunciation": {
+      "mnemonic": "pronunci+ation"
+    },
+    "ore": {
+      "mnemonic": "o+re=矿"
+    },
     "telescope": {},
-    "programmer": {},
-    "physicist": {},
-    "developmental": {},
-    "ache": {},
-    "mister": {},
-    "faulty": {},
-    "misunderstand": {},
-    "lessen": {},
-    "appealing": {},
-    "sincere": {},
-    "tedious": {},
-    "evaporate": {},
-    "orderly": {},
-    "liner": {},
-    "prolong": {},
-    "persuasive": {},
-    "flaw": {},
-    "mislead": {},
-    "envy": {},
-    "harness": {},
-    "economical": {},
-    "backward": {},
-    "friction": {},
-    "endanger": {},
-    "downward": {},
-    "magnet": {},
-    "hasten": {},
-    "crane": {},
-    "contaminate": {},
+    "programmer": {
+      "mnemonic": "program+mer"
+    },
+    "physicist": {
+      "mnemonic": "physic+ist"
+    },
+    "developmental": {
+      "mnemonic": "development+al"
+    },
+    "ache": {
+      "mnemonic": "a+che=痛"
+    },
+    "mister": {
+      "mnemonic": "m+ist+er=先"
+    },
+    "faulty": {
+      "mnemonic": "fault+ y=错"
+    },
+    "misunderstand": {
+      "mnemonic": "mis+understand"
+    },
+    "lessen": {
+      "mnemonic": "less+en=减"
+    },
+    "appealing": {
+      "mnemonic": "appeal+ing"
+    },
+    "sincere": {
+      "mnemonic": "sinc+ere=真"
+    },
+    "tedious": {
+      "mnemonic": "ted+ious=乏"
+    },
+    "evaporate": {
+      "mnemonic": "e+vapor+ate=蒸"
+    },
+    "orderly": {
+      "mnemonic": "order+ly=序"
+    },
+    "liner": {
+      "mnemonic": "line+er=班"
+    },
+    "prolong": {
+      "mnemonic": "pro+long=延"
+    },
+    "persuasive": {
+      "mnemonic": "persuas+ive"
+    },
+    "flaw": {
+      "mnemonic": "fl+aw=瑕"
+    },
+    "mislead": {
+      "mnemonic": "mis+lead"
+    },
+    "envy": {
+      "mnemonic": "en+v y=羡"
+    },
+    "harness": {
+      "mnemonic": "h+arness=挽"
+    },
+    "economical": {
+      "mnemonic": "econom+ical"
+    },
+    "backward": {
+      "mnemonic": "back+ward=后"
+    },
+    "friction": {
+      "mnemonic": "frict+ion=擦"
+    },
+    "endanger": {
+      "mnemonic": "en+danger=危"
+    },
+    "downward": {
+      "mnemonic": "down+ward"
+    },
+    "magnet": {
+      "mnemonic": "m+agnet=磁"
+    },
+    "hasten": {
+      "mnemonic": "h+ast+en"
+    },
+    "crane": {
+      "mnemonic": "cr+ane=吊"
+    },
+    "contaminate": {
+      "mnemonic": "contam+in+ate"
+    },
     "liberate": {},
-    "indispensable": {},
-    "shortcoming": {},
-    "outwards": {},
-    "butcher": {},
+    "indispensable": {
+      "mnemonic": "in+dispens+able"
+    },
+    "shortcoming": {
+      "mnemonic": "short+coming"
+    },
+    "outwards": {
+      "mnemonic": "out+wards"
+    },
+    "butcher": {
+      "mnemonic": "b+utcher=屠"
+    },
     "visibility": {},
-    "upbringing": {},
-    "patiently": {},
-    "greedy": {},
-    "solemn": {},
+    "upbringing": {
+      "mnemonic": "up+bring+ing"
+    },
+    "patiently": {
+      "mnemonic": "patient+ly"
+    },
+    "greedy": {
+      "mnemonic": "gre+ed+ y=贪"
+    },
+    "solemn": {
+      "mnemonic": "so+lemn=严"
+    },
     "prosper": {},
-    "dial": {},
-    "brisk": {},
-    "advisable": {},
-    "slippery": {},
-    "distraction": {},
-    "persistence": {},
-    "clumsy": {},
-    "cabbage": {},
-    "ounce": {},
-    "jolly": {},
-    "spade": {},
-    "scissors": {},
-    "medication": {},
-    "cooperate": {},
-    "exterior": {},
-    "advancement": {},
-    "dread": {},
-    "childish": {},
-    "amuse": {},
-    "brittle": {},
-    "pierce": {},
-    "outward": {},
-    "draught": {},
-    "inquire": {},
-    "pollute": {},
-    "specialize": {},
-    "bathe": {},
-    "arithmetic": {},
-    "baggage": {},
-    "sting": {},
-    "liar": {},
-    "tuition": {},
-    "tailor": {},
-    "glide": {},
-    "recreational": {},
-    "heroine": {},
-    "calculator": {},
-    "trumpet": {},
-    "promotional": {},
-    "enrich": {},
-    "centimetre": {},
-    "fry": {},
-    "paste": {},
-    "liquor": {},
-    "pear": {},
-    "minimize": {},
-    "stoop": {},
-    "geometry": {},
-    "sportsman": {},
-    "mouthful": {},
-    "anyhow": {},
-    "gram": {},
-    "preface": {},
-    "coordination": {},
-    "quiz": {},
-    "saucer": {},
-    "canoe": {}
+    "dial": {
+      "mnemonic": "d+ial=拨"
+    },
+    "brisk": {
+      "mnemonic": "br+isk=活"
+    },
+    "advisable": {
+      "mnemonic": "advis+able"
+    },
+    "slippery": {
+      "mnemonic": "slipp+ery"
+    },
+    "distraction": {
+      "mnemonic": "distract+ion"
+    },
+    "persistence": {
+      "mnemonic": "persist+ence"
+    },
+    "clumsy": {
+      "mnemonic": "cl+umsy=拙"
+    },
+    "cabbage": {
+      "mnemonic": "c+abbage=菜"
+    },
+    "ounce": {
+      "mnemonic": "o+unce=司"
+    },
+    "jolly": {
+      "mnemonic": "j+oll+ y"
+    },
+    "spade": {
+      "mnemonic": "sp+ade=锹"
+    },
+    "scissors": {
+      "mnemonic": "sciss+ors=剪"
+    },
+    "medication": {
+      "mnemonic": "medic+ation"
+    },
+    "cooperate": {
+      "mnemonic": "co+operate=作"
+    },
+    "exterior": {
+      "mnemonic": "extern外+ior"
+    },
+    "advancement": {
+      "mnemonic": "advance+ment"
+    },
+    "dread": {
+      "mnemonic": "dr+ead=惧"
+    },
+    "childish": {
+      "mnemonic": "child+ish"
+    },
+    "amuse": {
+      "mnemonic": "a+muse=逗"
+    },
+    "brittle": {
+      "mnemonic": "br+ittle=脆"
+    },
+    "pierce": {
+      "mnemonic": "p+ierce=穿"
+    },
+    "outward": {
+      "mnemonic": "out+ward=外"
+    },
+    "draught": {
+      "mnemonic": "dr+ought=风"
+    },
+    "inquire": {
+      "mnemonic": "in+quire=询"
+    },
+    "pollute": {
+      "mnemonic": "pollut+e=污"
+    },
+    "specialize": {
+      "mnemonic": "special+ize"
+    },
+    "bathe": {
+      "mnemonic": "b+ath+e=浴"
+    },
+    "arithmetic": {
+      "mnemonic": "arith+metic"
+    },
+    "baggage": {
+      "mnemonic": "b+aggage=李"
+    },
+    "sting": {
+      "mnemonic": "st+ing=刺"
+    },
+    "liar": {
+      "mnemonic": "li+ar=谎"
+    },
+    "tuition": {
+      "mnemonic": "tuit教+ion=费"
+    },
+    "tailor": {
+      "mnemonic": "tail+or=裁"
+    },
+    "glide": {
+      "mnemonic": "gl+ide=滑"
+    },
+    "recreational": {
+      "mnemonic": "recreation+al"
+    },
+    "heroine": {
+      "mnemonic": "hero+ine=女英"
+    },
+    "calculator": {
+      "mnemonic": "calculat+or"
+    },
+    "trumpet": {
+      "mnemonic": "trump+et=号"
+    },
+    "promotional": {
+      "mnemonic": "promot+ional"
+    },
+    "enrich": {
+      "mnemonic": "en+rich=富"
+    },
+    "centimetre": {
+      "mnemonic": "c+enti+metre"
+    },
+    "fry": {
+      "mnemonic": "f+ry=煎"
+    },
+    "paste": {
+      "mnemonic": "p+ast+e=糊"
+    },
+    "liquor": {
+      "mnemonic": "liqu+or=酒"
+    },
+    "pear": {
+      "mnemonic": "p+ear=梨"
+    },
+    "minimize": {
+      "mnemonic": "minim+ize"
+    },
+    "stoop": {
+      "mnemonic": "st+oop=俯"
+    },
+    "geometry": {
+      "mnemonic": "geo+metry=几"
+    },
+    "sportsman": {
+      "mnemonic": "sports+man"
+    },
+    "mouthful": {
+      "mnemonic": "mouth+ful"
+    },
+    "anyhow": {
+      "mnemonic": "any+how"
+    },
+    "gram": {
+      "mnemonic": "gr+am=克"
+    },
+    "preface": {
+      "mnemonic": "pre+face=序"
+    },
+    "coordination": {
+      "mnemonic": "coordin+ation"
+    },
+    "quiz": {
+      "mnemonic": "qu+iz=测"
+    },
+    "saucer": {
+      "mnemonic": "sauc+er=托"
+    },
+    "canoe": {
+      "mnemonic": "c+anoe=舟"
+    }
   }
 }

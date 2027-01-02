@@ -4,105 +4,299 @@
   "deckId": "cet4_core",
   "batch": 34,
   "words": {
-    "fame": {},
-    "cheerful": {},
+    "fame": {
+      "mnemonic": "f+ame=名"
+    },
+    "cheerful": {
+      "mnemonic": "cheer+ful"
+    },
     "attain": {},
-    "prior": {},
-    "frighten": {},
-    "precision": {},
-    "bolt": {},
-    "sailor": {},
-    "civilian": {},
-    "exert": {},
-    "curiosity": {},
-    "knot": {},
-    "wolf": {},
-    "spur": {},
-    "worm": {},
-    "motivate": {},
-    "cheer": {},
-    "rib": {},
-    "cart": {},
-    "jail": {},
-    "pine": {},
-    "exile": {},
-    "weep": {},
-    "horizontal": {},
-    "viewpoint": {},
-    "bride": {},
-    "onion": {},
-    "broadcast": {},
-    "murderer": {},
-    "goat": {},
-    "worldwide": {},
-    "curl": {},
-    "abruptly": {},
-    "torch": {},
-    "maid": {},
-    "emergence": {},
-    "brow": {},
-    "gasp": {},
-    "hydrogen": {},
-    "marxist": {},
-    "rob": {},
-    "locomotive": {},
-    "shiver": {},
-    "luxury": {},
-    "cautious": {},
-    "cure": {},
-    "privacy": {},
-    "noisy": {},
-    "ending": {},
-    "harvest": {},
-    "cassette": {},
-    "furnish": {},
-    "confidential": {},
-    "bearing": {},
-    "thorough": {},
-    "survivor": {},
-    "ignorance": {},
-    "discourage": {},
-    "intimate": {},
-    "hunger": {},
-    "dying": {},
-    "lodge": {},
-    "daylight": {},
-    "weave": {},
-    "endure": {},
-    "glorious": {},
-    "bless": {},
-    "underground": {},
-    "sacrifice": {},
-    "passport": {},
-    "pad": {},
-    "fisherman": {},
-    "dive": {},
-    "brake": {},
-    "ashamed": {},
-    "repetition": {},
-    "deadline": {},
-    "triangle": {},
-    "quit": {},
-    "drill": {},
-    "nuisance": {},
-    "lobby": {},
+    "prior": {
+      "mnemonic": "pri先+or"
+    },
+    "frighten": {
+      "mnemonic": "fright吓+en"
+    },
+    "precision": {
+      "mnemonic": "precis+ion"
+    },
+    "bolt": {
+      "mnemonic": "b+olt=栓"
+    },
+    "sailor": {
+      "mnemonic": "sail+or=手"
+    },
+    "civilian": {
+      "mnemonic": "civil民+ian=百姓"
+    },
+    "exert": {
+      "mnemonic": "ex+ert=尽"
+    },
+    "curiosity": {
+      "mnemonic": "curios+ity=奇"
+    },
+    "knot": {
+      "mnemonic": "kn+ot=结"
+    },
+    "wolf": {
+      "mnemonic": "wo+lf=狼"
+    },
+    "spur": {
+      "mnemonic": "sp+ur=刺"
+    },
+    "worm": {
+      "mnemonic": "w+orm=虫"
+    },
+    "motivate": {
+      "mnemonic": "motiv动+ate"
+    },
+    "cheer": {
+      "mnemonic": "ch+eer=欢"
+    },
+    "rib": {
+      "mnemonic": "r+ib=肋"
+    },
+    "cart": {
+      "mnemonic": "c+art=车"
+    },
+    "jail": {
+      "mnemonic": "jai+l=狱"
+    },
+    "pine": {
+      "mnemonic": "pin+e=松"
+    },
+    "exile": {
+      "mnemonic": "ex+ile逐=放"
+    },
+    "weep": {
+      "mnemonic": "w+eep=泣"
+    },
+    "horizontal": {
+      "mnemonic": "horizon+tal=水"
+    },
+    "viewpoint": {
+      "mnemonic": "view+point"
+    },
+    "bride": {
+      "mnemonic": "br+ide=娘"
+    },
+    "onion": {
+      "mnemonic": "on+ion=葱"
+    },
+    "broadcast": {
+      "mnemonic": "broad+cast=播"
+    },
+    "murderer": {
+      "mnemonic": "murder+er"
+    },
+    "goat": {
+      "mnemonic": "g+oat=羊"
+    },
+    "worldwide": {
+      "mnemonic": "world+wide"
+    },
+    "curl": {
+      "mnemonic": "c+url=卷"
+    },
+    "abruptly": {
+      "mnemonic": "abrupt+ly"
+    },
+    "torch": {
+      "mnemonic": "t+orch=炬"
+    },
+    "maid": {
+      "mnemonic": "m+aid=佣"
+    },
+    "emergence": {
+      "mnemonic": "emerge+nce"
+    },
+    "brow": {
+      "mnemonic": "br+ow=眉"
+    },
+    "gasp": {
+      "mnemonic": "g+asp=喘"
+    },
+    "hydrogen": {
+      "mnemonic": "hydro水+gen=氢"
+    },
+    "marxist": {
+      "mnemonic": "Marx+ist"
+    },
+    "rob": {
+      "mnemonic": "r+ob=抢"
+    },
+    "locomotive": {
+      "mnemonic": "loco+mot+ive=机"
+    },
+    "shiver": {
+      "mnemonic": "sh+iver=抖"
+    },
+    "luxury": {
+      "mnemonic": "lux+ury=奢"
+    },
+    "cautious": {
+      "mnemonic": "caut+ious=慎"
+    },
+    "cure": {
+      "mnemonic": "c+ure=治"
+    },
+    "privacy": {
+      "mnemonic": "priv私+acy"
+    },
+    "noisy": {
+      "mnemonic": "nois+ y=闹"
+    },
+    "ending": {
+      "mnemonic": "end+ing=尾"
+    },
+    "harvest": {
+      "mnemonic": "harv+est=收"
+    },
+    "cassette": {
+      "mnemonic": "cass+ette=盒"
+    },
+    "furnish": {
+      "mnemonic": "furn+ish=供"
+    },
+    "confidential": {
+      "mnemonic": "confident+ial=密"
+    },
+    "bearing": {
+      "mnemonic": "bear+ing=度"
+    },
+    "thorough": {
+      "mnemonic": "th+or+ough=彻"
+    },
+    "survivor": {
+      "mnemonic": "surviv存+or"
+    },
+    "ignorance": {
+      "mnemonic": "ignor+ance=愚"
+    },
+    "discourage": {
+      "mnemonic": "dis+courage夺气=馁"
+    },
+    "intimate": {
+      "mnemonic": "int+imate=亲"
+    },
+    "hunger": {
+      "mnemonic": "hung+er=饿"
+    },
+    "dying": {
+      "mnemonic": "dy+ing=垂"
+    },
+    "lodge": {
+      "mnemonic": "l+odge=住"
+    },
+    "daylight": {
+      "mnemonic": "day+light=昼"
+    },
+    "weave": {
+      "mnemonic": "w+eave=织"
+    },
+    "endure": {
+      "mnemonic": "en+dur耐=忍"
+    },
+    "glorious": {
+      "mnemonic": "glori+ous=荣"
+    },
+    "bless": {
+      "mnemonic": "ble+ss=福"
+    },
+    "underground": {
+      "mnemonic": "under+ground"
+    },
+    "sacrifice": {
+      "mnemonic": "sacr圣+ifice=祭"
+    },
+    "passport": {
+      "mnemonic": "pass+port=照"
+    },
+    "pad": {
+      "mnemonic": "p+ad=垫"
+    },
+    "fisherman": {
+      "mnemonic": "fisher+man"
+    },
+    "dive": {
+      "mnemonic": "d+ive=潜"
+    },
+    "brake": {
+      "mnemonic": "br+ake=闸"
+    },
+    "ashamed": {
+      "mnemonic": "asham+e+ d=惭"
+    },
+    "repetition": {
+      "mnemonic": "repet+ition"
+    },
+    "deadline": {
+      "mnemonic": "dead+line=限"
+    },
+    "triangle": {
+      "mnemonic": "tri+angle=三"
+    },
+    "quit": {
+      "mnemonic": "qu+it=离"
+    },
+    "drill": {
+      "mnemonic": "dr+ill=钻"
+    },
+    "nuisance": {
+      "mnemonic": "nuis+ance=烦"
+    },
+    "lobby": {
+      "mnemonic": "lobb+ y=堂"
+    },
     "suburb": {},
-    "revenge": {},
-    "delightful": {},
-    "bicycle": {},
-    "englishman": {},
-    "butterfly": {},
-    "jungle": {},
-    "apparatus": {},
-    "wicked": {},
-    "postpone": {},
-    "punch": {},
-    "appetite": {},
-    "purple": {},
+    "revenge": {
+      "mnemonic": "re+venge报=仇"
+    },
+    "delightful": {
+      "mnemonic": "delight+ful"
+    },
+    "bicycle": {
+      "mnemonic": "bi+cycle=车"
+    },
+    "englishman": {
+      "mnemonic": "English+man"
+    },
+    "butterfly": {
+      "mnemonic": "butter+fly=蝶"
+    },
+    "jungle": {
+      "mnemonic": "j+ungle=林"
+    },
+    "apparatus": {
+      "mnemonic": "appar+atus=器"
+    },
+    "wicked": {
+      "mnemonic": "w+icked=坏"
+    },
+    "postpone": {
+      "mnemonic": "post+pone=推"
+    },
+    "punch": {
+      "mnemonic": "p+unch=击"
+    },
+    "appetite": {
+      "mnemonic": "ap+pet欲+ite"
+    },
+    "purple": {
+      "mnemonic": "pur+ple=紫"
+    },
     "gradual": {},
-    "accelerate": {},
-    "quotation": {},
-    "honey": {},
-    "bitterly": {}
+    "accelerate": {
+      "mnemonic": "ac+celer快+ate"
+    },
+    "quotation": {
+      "mnemonic": "quotat+ion=引"
+    },
+    "honey": {
+      "mnemonic": "hon+ey=蜜"
+    },
+    "bitterly": {
+      "mnemonic": "bitter+ly"
+    }
   }
 }

@@ -18,9 +18,10 @@ GENERIC_FALLBACK: dict[str, list[str]] = {
     "conj.": ["conj. 因为", "conj. 除非", "conj. 既然", "conj. 无论"],
     "adv.": ["adv. 几乎", "adv. 仍然", "adv. 已经", "adv. 尤其"],
     "aux.": ["aux. 必须", "aux. 应当", "aux. 可能", "aux. 愿意"],
-    "art.": ["art. 一个", "art. 这个", "art. 那个", "art. 某些"],
+    "art.": ["art. 这个", "art. 那个", "art. 某些", "art. 该"],
     "pron.": ["pron. 他", "pron. 她", "pron. 它", "pron. 他们"],
     "int.": ["int. 哎呀", "int. 噢", "int. 嗯", "int. 嗨"],
+    "abbr.": ["abbr. 例如", "abbr. 等等", "abbr. 即", "abbr. 其它", "abbr. 尤其", "abbr. 注意"],
     "num.": ["num. 一", "num. 二", "num. 三", "num. 四"],
     "n.": ["n. 概念", "n. 现象", "n. 过程", "n. 结果"],
     "v.": ["v. 增加", "v. 减少", "v. 改变", "v. 保持"],
@@ -179,15 +180,27 @@ def generate_distractors(entries: list[dict]) -> dict[str, list[str]]:
             text = f"{c['pos']} {first_gloss(c)}"
             if text not in result:
                 result.append(text)
+        def fb_glosses(text: str) -> list[str]:
+            m = re.match(r"^[a-z]+\.\s*(.+)$", text, re.I)
+            return [m.group(1)] if m else [text]
+
         for fb in fallback:
             if len(result) >= 3:
                 break
-            if fb not in result and fb != e["meaning"]:
-                result.append(fb)
+            if fb in result or fb == e["meaning"]:
+                continue
+            if gloss_conflicts(glosses, fb_glosses(fb)):
+                continue
+            result.append(fb)
         for fb in GENERIC_FALLBACK["n."]:
             if len(result) >= 3:
                 break
-            if fb not in result:
-                result.append(fb)
+            if not fb.startswith(pos + " "):
+                continue
+            if fb in result:
+                continue
+            if gloss_conflicts(glosses, fb_glosses(fb)):
+                continue
+            result.append(fb)
         out[word] = result[:3]
     return out

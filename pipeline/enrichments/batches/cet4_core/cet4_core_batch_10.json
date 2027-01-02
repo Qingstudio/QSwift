@@ -4,105 +4,283 @@
   "deckId": "cet4_core",
   "batch": 10,
   "words": {
-    "stare": {},
-    "normally": {},
+    "stare": {
+      "mnemonic": "stare钉住=凝视"
+    },
+    "normally": {
+      "mnemonic": "normal常+ly"
+    },
     "contact": {},
-    "imagine": {},
+    "imagine": {
+      "mnemonic": "imagin想+e=设想"
+    },
     "positive": {},
-    "official": {},
-    "contribution": {},
+    "official": {
+      "mnemonic": "offic职+ial=官方"
+    },
+    "contribution": {
+      "mnemonic": "contribut+ion=捐献"
+    },
     "transport": {},
-    "senior": {},
-    "cash": {},
-    "gas": {},
-    "born": {},
-    "beat": {},
-    "museum": {},
-    "debate": {},
+    "senior": {
+      "mnemonic": "sen老+ior=年长"
+    },
+    "cash": {
+      "mnemonic": "cash=现款"
+    },
+    "gas": {
+      "mnemonic": "gas=气体煤气"
+    },
+    "born": {
+      "mnemonic": "bear生→born=天生"
+    },
+    "beat": {
+      "mnemonic": "beat敲打=跳动"
+    },
+    "museum": {
+      "mnemonic": "muse缪斯+um=展览馆"
+    },
+    "debate": {
+      "mnemonic": "de+bate对打嘴仗=辩论"
+    },
     "reform": {},
-    "best": {},
-    "pair": {},
-    "agent": {},
+    "best": {
+      "mnemonic": "best=最好"
+    },
+    "pair": {
+      "mnemonic": "pair=一对"
+    },
+    "agent": {
+      "mnemonic": "ag做+ent=代理人"
+    },
     "annual": {},
-    "associate": {},
-    "marry": {},
-    "artist": {},
+    "associate": {
+      "mnemonic": "as+soci伴+ate=联系"
+    },
+    "marry": {
+      "mnemonic": "marry=娶嫁"
+    },
+    "artist": {
+      "mnemonic": "art艺+ist=美术家"
+    },
     "presence": {},
-    "protection": {},
-    "nuclear": {},
+    "protection": {
+      "mnemonic": "protect护+ion"
+    },
+    "nuclear": {
+      "mnemonic": "nucle核+ar=原子核"
+    },
     "collect": {},
-    "queen": {},
-    "master": {},
-    "driver": {},
-    "meaning": {},
-    "candidate": {},
-    "vote": {},
-    "huge": {},
-    "employ": {},
-    "release": {},
-    "exercise": {},
-    "consequence": {},
-    "commercial": {},
-    "adult": {},
-    "august": {},
-    "relevant": {},
-    "beginning": {},
-    "route": {},
-    "proportion": {},
-    "consideration": {},
-    "africa": {},
-    "latter": {},
-    "emerge": {},
-    "mark": {},
-    "separate": {},
-    "shoot": {},
-    "deny": {},
-    "practical": {},
-    "understanding": {},
-    "aim": {},
-    "credit": {},
-    "impact": {},
-    "danger": {},
+    "queen": {
+      "mnemonic": "qu+een=后"
+    },
+    "master": {
+      "mnemonic": "master主人=精通"
+    },
+    "driver": {
+      "mnemonic": "driv驾+er=司机"
+    },
+    "meaning": {
+      "mnemonic": "mean意+ing"
+    },
+    "candidate": {
+      "mnemonic": "candid白袍求官=候选人"
+    },
+    "vote": {
+      "mnemonic": "vote投票意愿"
+    },
+    "huge": {
+      "mnemonic": "huge=巨大"
+    },
+    "employ": {
+      "mnemonic": "em+ploy卷=采用"
+    },
+    "release": {
+      "mnemonic": "re+lease松手=释放"
+    },
+    "exercise": {
+      "mnemonic": "ex+erc使力=锻炼"
+    },
+    "consequence": {
+      "mnemonic": "con+sequ随+ence=后果"
+    },
+    "commercial": {
+      "mnemonic": "commerc商+ial=商品化"
+    },
+    "adult": {
+      "mnemonic": "ad+ult长大=成人"
+    },
+    "august": {
+      "mnemonic": "August=八"
+    },
+    "relevant": {
+      "mnemonic": "relev相关+ant"
+    },
+    "beginning": {
+      "mnemonic": "begin始+ning"
+    },
+    "route": {
+      "mnemonic": "rout+e=路线"
+    },
+    "proportion": {
+      "mnemonic": "pro+portion份额=比例"
+    },
+    "consideration": {
+      "mnemonic": "consider+ation=思考"
+    },
+    "africa": {
+      "mnemonic": "Africa=非"
+    },
+    "latter": {
+      "mnemonic": "late后+er=后者"
+    },
+    "emerge": {
+      "mnemonic": "e+merg冒出=涌现"
+    },
+    "mark": {
+      "mnemonic": "mark标记=分数污点"
+    },
+    "separate": {
+      "mnemonic": "se+par分+ate"
+    },
+    "shoot": {
+      "mnemonic": "shoot射=拍摄"
+    },
+    "deny": {
+      "mnemonic": "de+ny说不=否定"
+    },
+    "practical": {
+      "mnemonic": "pract做+ical=实用"
+    },
+    "understanding": {
+      "mnemonic": "understand懂+ing=体谅"
+    },
+    "aim": {
+      "mnemonic": "aim瞄准"
+    },
+    "credit": {
+      "mnemonic": "cred信+it=信用"
+    },
+    "impact": {
+      "mnemonic": "im+pact撞上=影响"
+    },
+    "danger": {
+      "mnemonic": "danger=危险"
+    },
     "progress": {},
-    "path": {},
-    "key": {},
-    "track": {},
-    "reaction": {},
-    "flower": {},
-    "video": {},
-    "appoint": {},
-    "merely": {},
-    "instead": {},
-    "distance": {},
-    "regular": {},
-    "link": {},
-    "gold": {},
-    "comment": {},
-    "due": {},
+    "path": {
+      "mnemonic": "path=小道"
+    },
+    "key": {
+      "mnemonic": "key=钥匙关键"
+    },
+    "track": {
+      "mnemonic": "track踪迹=跟踪"
+    },
+    "reaction": {
+      "mnemonic": "react+ion=反作用"
+    },
+    "flower": {
+      "mnemonic": "flour花→flower"
+    },
+    "video": {
+      "mnemonic": "vid看+eo=录像"
+    },
+    "appoint": {
+      "mnemonic": "ap+point指派=任命"
+    },
+    "merely": {
+      "mnemonic": "mere只+ly=仅仅"
+    },
+    "instead": {
+      "mnemonic": "in+stead=顶替"
+    },
+    "distance": {
+      "mnemonic": "di+stance相隔=间距"
+    },
+    "regular": {
+      "mnemonic": "regular规则=常客"
+    },
+    "link": {
+      "mnemonic": "link环=连接"
+    },
+    "gold": {
+      "mnemonic": "gold=金"
+    },
+    "comment": {
+      "mnemonic": "com+ment心里话=评论"
+    },
+    "due": {
+      "mnemonic": "due=到期"
+    },
     "content": {},
-    "conclusion": {},
-    "chief": {},
-    "drink": {},
-    "politics": {},
+    "conclusion": {
+      "mnemonic": "conclud断+ion=推论"
+    },
+    "chief": {
+      "mnemonic": "chief=首席主要"
+    },
+    "drink": {
+      "mnemonic": "drink=饮"
+    },
+    "politics": {
+      "mnemonic": "politic政+ics=政治学"
+    },
     "reply": {},
-    "justice": {},
-    "observe": {},
-    "belief": {},
-    "bag": {},
-    "settle": {},
-    "ignore": {},
-    "alone": {},
-    "reality": {},
-    "inside": {},
-    "estate": {},
-    "boat": {},
-    "ring": {},
-    "prison": {},
-    "propose": {},
-    "additional": {},
-    "possibly": {},
+    "justice": {
+      "mnemonic": "just正+ice=公正"
+    },
+    "observe": {
+      "mnemonic": "ob+serve守=看到遵守"
+    },
+    "belief": {
+      "mnemonic": "believe→belief=信"
+    },
+    "bag": {
+      "mnemonic": "bag=袋包"
+    },
+    "settle": {
+      "mnemonic": "settle安坐=定居"
+    },
+    "ignore": {
+      "mnemonic": "i+gnor不看=忽视"
+    },
+    "alone": {
+      "mnemonic": "all+one=独自"
+    },
+    "reality": {
+      "mnemonic": "real真+ity=现实"
+    },
+    "inside": {
+      "mnemonic": "in+side=里面"
+    },
+    "estate": {
+      "mnemonic": "estat产+e=住宅区"
+    },
+    "boat": {
+      "mnemonic": "boat=小船"
+    },
+    "ring": {
+      "mnemonic": "ring环=铃响电话"
+    },
+    "prison": {
+      "mnemonic": "pris关+on=监牢"
+    },
+    "propose": {
+      "mnemonic": "pro+pose摆前=提议"
+    },
+    "additional": {
+      "mnemonic": "add加+itional"
+    },
+    "possibly": {
+      "mnemonic": "possibl+ly=也许"
+    },
     "respond": {},
-    "writer": {},
-    "clothes": {}
+    "writer": {
+      "mnemonic": "writ写+er=作者"
+    },
+    "clothes": {
+      "mnemonic": "cloth布+es=服"
+    }
   }
 }

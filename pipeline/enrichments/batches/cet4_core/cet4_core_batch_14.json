@@ -4,105 +4,291 @@
   "deckId": "cet4_core",
   "batch": 14,
   "words": {
-    "heat": {},
-    "remind": {},
-    "reading": {},
-    "daily": {},
-    "theme": {},
-    "location": {},
-    "gun": {},
-    "gate": {},
-    "investigate": {},
-    "instrument": {},
-    "professor": {},
-    "cat": {},
-    "gallery": {},
-    "closely": {},
-    "generate": {},
-    "ministry": {},
-    "emphasis": {},
-    "neither": {},
-    "afford": {},
-    "spot": {},
+    "heat": {
+      "mnemonic": "heat=热"
+    },
+    "remind": {
+      "mnemonic": "re+mind回心=提醒"
+    },
+    "reading": {
+      "mnemonic": "read读+ing"
+    },
+    "daily": {
+      "mnemonic": "day日→daily"
+    },
+    "theme": {
+      "mnemonic": "them+e=主题"
+    },
+    "location": {
+      "mnemonic": "loc地+ation=场所"
+    },
+    "gun": {
+      "mnemonic": "gun=枪"
+    },
+    "gate": {
+      "mnemonic": "gate=大门"
+    },
+    "investigate": {
+      "mnemonic": "in+vestig追踪+ate"
+    },
+    "instrument": {
+      "mnemonic": "instru+ment=仪器"
+    },
+    "professor": {
+      "mnemonic": "profess讲+or=教授"
+    },
+    "cat": {
+      "mnemonic": "cat=猫"
+    },
+    "gallery": {
+      "mnemonic": "gall廊+ery=美术馆"
+    },
+    "closely": {
+      "mnemonic": "close近+ly"
+    },
+    "generate": {
+      "mnemonic": "gener生+ate=发生"
+    },
+    "ministry": {
+      "mnemonic": "minist仆+ry=部"
+    },
+    "emphasis": {
+      "mnemonic": "em+phasis放重=强调"
+    },
+    "neither": {
+      "mnemonic": "nei+ther都不"
+    },
+    "afford": {
+      "mnemonic": "af+ford担得起"
+    },
+    "spot": {
+      "mnemonic": "spot点=发现现场"
+    },
     "prospect": {},
-    "narrow": {},
+    "narrow": {
+      "mnemonic": "narrow窄=缩小"
+    },
     "inform": {},
-    "earn": {},
-    "advise": {},
-    "priority": {},
-    "opening": {},
-    "combination": {},
-    "rely": {},
-    "empty": {},
-    "fifteen": {},
-    "liberal": {},
-    "faith": {},
-    "troop": {},
-    "married": {},
-    "upper": {},
-    "interpretation": {},
-    "learning": {},
-    "north": {},
-    "hell": {},
-    "urban": {},
-    "mistake": {},
-    "alternative": {},
-    "busy": {},
-    "burn": {},
-    "wing": {},
-    "lane": {},
-    "flow": {},
-    "crown": {},
-    "coal": {},
-    "approve": {},
-    "bloody": {},
-    "variation": {},
-    "castle": {},
-    "literature": {},
-    "motion": {},
-    "breath": {},
-    "apparent": {},
-    "membership": {},
-    "revenue": {},
-    "suggestion": {},
-    "persuade": {},
-    "careful": {},
-    "gather": {},
-    "cope": {},
-    "clean": {},
+    "earn": {
+      "mnemonic": "earn挣得"
+    },
+    "advise": {
+      "mnemonic": "ad+vis看+e=劝告"
+    },
+    "priority": {
+      "mnemonic": "prior先+ity=优先"
+    },
+    "opening": {
+      "mnemonic": "open开+ing"
+    },
+    "combination": {
+      "mnemonic": "combin+ation=结合"
+    },
+    "rely": {
+      "mnemonic": "re+ly靠"
+    },
+    "empty": {
+      "mnemonic": "empty=空"
+    },
+    "fifteen": {
+      "mnemonic": "fif+teen=十五"
+    },
+    "liberal": {
+      "mnemonic": "liber自由+al=宽"
+    },
+    "faith": {
+      "mnemonic": "faith=信心"
+    },
+    "troop": {
+      "mnemonic": "troop=军队一群"
+    },
+    "married": {
+      "mnemonic": "marry婚+ied"
+    },
+    "upper": {
+      "mnemonic": "up上+per"
+    },
+    "interpretation": {
+      "mnemonic": "interpret释+ation"
+    },
+    "learning": {
+      "mnemonic": "learn学+ing=学问"
+    },
+    "north": {
+      "mnemonic": "north=北"
+    },
+    "hell": {
+      "mnemonic": "hell=地狱"
+    },
+    "urban": {
+      "mnemonic": "urb城+an=都市"
+    },
+    "mistake": {
+      "mnemonic": "mis+take拿错"
+    },
+    "alternative": {
+      "mnemonic": "alter二+ative=替换"
+    },
+    "busy": {
+      "mnemonic": "busi忙"
+    },
+    "burn": {
+      "mnemonic": "burn烧"
+    },
+    "wing": {
+      "mnemonic": "wing=翼"
+    },
+    "lane": {
+      "mnemonic": "lane=小路"
+    },
+    "flow": {
+      "mnemonic": "flow流"
+    },
+    "crown": {
+      "mnemonic": "cro+wn=冠"
+    },
+    "coal": {
+      "mnemonic": "coal=煤"
+    },
+    "approve": {
+      "mnemonic": "ap+prove好=赞成"
+    },
+    "bloody": {
+      "mnemonic": "blood血+dy=很"
+    },
+    "variation": {
+      "mnemonic": "vari变+ation"
+    },
+    "castle": {
+      "mnemonic": "cast+le=堡"
+    },
+    "literature": {
+      "mnemonic": "liter文+ature=文学"
+    },
+    "motion": {
+      "mnemonic": "mot动+ion=手势"
+    },
+    "breath": {
+      "mnemonic": "breathe气→breath"
+    },
+    "apparent": {
+      "mnemonic": "ap+pear显=明显"
+    },
+    "membership": {
+      "mnemonic": "member+ship"
+    },
+    "revenue": {
+      "mnemonic": "re+ven回来+ue=收益"
+    },
+    "suggestion": {
+      "mnemonic": "suggest建+ion"
+    },
+    "persuade": {
+      "mnemonic": "per+suade劝=说服"
+    },
+    "careful": {
+      "mnemonic": "care心+ful"
+    },
+    "gather": {
+      "mnemonic": "gath聚+er"
+    },
+    "cope": {
+      "mnemonic": "cop+e应付"
+    },
+    "clean": {
+      "mnemonic": "clean=洁"
+    },
     "attractive": {},
-    "pretty": {},
-    "passage": {},
-    "jump": {},
-    "incident": {},
-    "pocket": {},
+    "pretty": {
+      "mnemonic": "prett漂亮=相当"
+    },
+    "passage": {
+      "mnemonic": "pass过+age=段落通道"
+    },
+    "jump": {
+      "mnemonic": "jump跳=暴涨"
+    },
+    "incident": {
+      "mnemonic": "in+cid落+ent=事件"
+    },
+    "pocket": {
+      "mnemonic": "pock袋+et=小口袋"
+    },
     "moral": {},
-    "border": {},
+    "border": {
+      "mnemonic": "bord边+er=国界"
+    },
     "conduct": {},
-    "index": {},
+    "index": {
+      "mnemonic": "in+dex指点=索引"
+    },
     "elect": {},
-    "derive": {},
-    "square": {},
+    "derive": {
+      "mnemonic": "de+rive取得=导出"
+    },
+    "square": {
+      "mnemonic": "squa方+re=广场"
+    },
     "vital": {},
-    "recover": {},
-    "thick": {},
-    "specialist": {},
-    "fruit": {},
-    "characteristic": {},
-    "lake": {},
-    "tone": {},
-    "slip": {},
-    "engineering": {},
-    "score": {},
-    "religion": {},
-    "japanese": {},
-    "request": {},
-    "blow": {},
-    "leaf": {},
-    "foundation": {},
-    "device": {},
-    "estimate": {},
-    "deputy": {},
-    "billion": {}
+    "recover": {
+      "mnemonic": "re+cover收回=恢复"
+    },
+    "thick": {
+      "mnemonic": "thick厚"
+    },
+    "specialist": {
+      "mnemonic": "special专+ist=专家"
+    },
+    "fruit": {
+      "mnemonic": "fruit=果实"
+    },
+    "characteristic": {
+      "mnemonic": "character性+istic=特点"
+    },
+    "lake": {
+      "mnemonic": "lake=湖"
+    },
+    "tone": {
+      "mnemonic": "tone音调"
+    },
+    "slip": {
+      "mnemonic": "slip滑=纸条疏漏"
+    },
+    "engineering": {
+      "mnemonic": "engine+ering=工程"
+    },
+    "score": {
+      "mnemonic": "score刻痕=得分"
+    },
+    "religion": {
+      "mnemonic": "relig+ion=信仰"
+    },
+    "japanese": {
+      "mnemonic": "Japan日+ese=日语"
+    },
+    "request": {
+      "mnemonic": "re+quest请求"
+    },
+    "blow": {
+      "mnemonic": "blow吹"
+    },
+    "leaf": {
+      "mnemonic": "leaf=叶"
+    },
+    "foundation": {
+      "mnemonic": "found建+ation=地基"
+    },
+    "device": {
+      "mnemonic": "devis+e=装置"
+    },
+    "estimate": {
+      "mnemonic": "estim估+ate"
+    },
+    "deputy": {
+      "mnemonic": "de+put委派+y=副手"
+    },
+    "billion": {
+      "mnemonic": "bill+ion=十亿"
+    }
   }
 }

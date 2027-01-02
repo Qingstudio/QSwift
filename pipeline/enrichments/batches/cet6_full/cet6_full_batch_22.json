@@ -4,105 +4,297 @@
   "deckId": "cet6_full",
   "batch": 22,
   "words": {
-    "acquaintance": {},
-    "scrape": {},
-    "trim": {},
-    "defy": {},
-    "tick": {},
-    "shatter": {},
-    "handy": {},
-    "disperse": {},
-    "basement": {},
-    "ascertain": {},
+    "acquaintance": {
+      "mnemonic": "acquaint+ance=识"
+    },
+    "scrape": {
+      "mnemonic": "scr+ape=刮"
+    },
+    "trim": {
+      "mnemonic": "tr+im=齐"
+    },
+    "defy": {
+      "mnemonic": "de+fy抗=违"
+    },
+    "tick": {
+      "mnemonic": "t+ick=嗒"
+    },
+    "shatter": {
+      "mnemonic": "sh+atter碎"
+    },
+    "handy": {
+      "mnemonic": "hand+ y=便"
+    },
+    "disperse": {
+      "mnemonic": "dis+perse散=分"
+    },
+    "basement": {
+      "mnemonic": "base+ment=窖"
+    },
+    "ascertain": {
+      "mnemonic": "as+certain=查"
+    },
     "expel": {},
-    "pedestrian": {},
-    "alien": {},
-    "comic": {},
-    "signify": {},
-    "decay": {},
-    "kidney": {},
-    "cereal": {},
+    "pedestrian": {
+      "mnemonic": "ped+estrian=行"
+    },
+    "alien": {
+      "mnemonic": "al+ien=外"
+    },
+    "comic": {
+      "mnemonic": "c+omic=喜"
+    },
+    "signify": {
+      "mnemonic": "sign+ify=示"
+    },
+    "decay": {
+      "mnemonic": "dec+ay=烂"
+    },
+    "kidney": {
+      "mnemonic": "kid+ney=肾"
+    },
+    "cereal": {
+      "mnemonic": "cer+eal=谷"
+    },
     "portable": {},
-    "missionary": {},
-    "notorious": {},
-    "doubtless": {},
-    "tumble": {},
-    "eternal": {},
-    "deadly": {},
-    "cellar": {},
-    "betray": {},
-    "royalty": {},
-    "sticky": {},
-    "loom": {},
-    "toll": {},
-    "infinite": {},
-    "denial": {},
-    "unprecedented": {},
-    "plaster": {},
-    "gossip": {},
-    "hospitality": {},
-    "dentist": {},
-    "instructor": {},
-    "deprivation": {},
-    "detain": {},
-    "solitary": {},
-    "memorable": {},
-    "haunt": {},
-    "trolley": {},
-    "spy": {},
-    "robbery": {},
-    "nominal": {},
-    "tract": {},
-    "tease": {},
-    "contend": {},
-    "counsel": {},
-    "disposition": {},
-    "soften": {},
-    "siege": {},
-    "bacon": {},
-    "immigrant": {},
-    "cruise": {},
-    "spouse": {},
-    "virtual": {},
-    "denounce": {},
-    "violation": {},
-    "dome": {},
-    "transit": {},
-    "stack": {},
-    "hover": {},
-    "decorative": {},
-    "compartment": {},
-    "boiler": {},
-    "prose": {},
-    "detection": {},
-    "prevailing": {},
-    "consolidate": {},
-    "shrub": {},
+    "missionary": {
+      "mnemonic": "mission+ary=传"
+    },
+    "notorious": {
+      "mnemonic": "notor+ious=臭"
+    },
+    "doubtless": {
+      "mnemonic": "doubt+less"
+    },
+    "tumble": {
+      "mnemonic": "tum+ble摔"
+    },
+    "eternal": {
+      "mnemonic": "eter+nal=永"
+    },
+    "deadly": {
+      "mnemonic": "dead死+ly"
+    },
+    "cellar": {
+      "mnemonic": "c+ellar=窖"
+    },
+    "betray": {
+      "mnemonic": "be+tray背=叛"
+    },
+    "royalty": {
+      "mnemonic": "royal+ty=王"
+    },
+    "sticky": {
+      "mnemonic": "stick+ y=粘"
+    },
+    "loom": {
+      "mnemonic": "l+oom=隐现"
+    },
+    "toll": {
+      "mnemonic": "t+oll=征"
+    },
+    "infinite": {
+      "mnemonic": "in+finite"
+    },
+    "denial": {
+      "mnemonic": "deni+al=拒"
+    },
+    "unprecedented": {
+      "mnemonic": "un+precedent+ed"
+    },
+    "plaster": {
+      "mnemonic": "pl+aster=灰"
+    },
+    "gossip": {
+      "mnemonic": "goss+ip=闲"
+    },
+    "hospitality": {
+      "mnemonic": "hospit+ality=客"
+    },
+    "dentist": {
+      "mnemonic": "dent牙+ist"
+    },
+    "instructor": {
+      "mnemonic": "instruct+or=教"
+    },
+    "deprivation": {
+      "mnemonic": "depriv+ation"
+    },
+    "detain": {
+      "mnemonic": "de+tain扣=拘"
+    },
+    "solitary": {
+      "mnemonic": "solit独+ary"
+    },
+    "memorable": {
+      "mnemonic": "memor+able"
+    },
+    "haunt": {
+      "mnemonic": "h+unt=常出没"
+    },
+    "trolley": {
+      "mnemonic": "tr+ol+ley=车"
+    },
+    "spy": {
+      "mnemonic": "sp+y=谍"
+    },
+    "robbery": {
+      "mnemonic": "robb+ery"
+    },
+    "nominal": {
+      "mnemonic": "nomin+al=名"
+    },
+    "tract": {
+      "mnemonic": "tr+act=册"
+    },
+    "tease": {
+      "mnemonic": "t+eas+e=逗"
+    },
+    "contend": {
+      "mnemonic": "con+tend争"
+    },
+    "counsel": {
+      "mnemonic": "coun+sel=谏"
+    },
+    "disposition": {
+      "mnemonic": "dispos+ition=性"
+    },
+    "soften": {
+      "mnemonic": "soft+en=软"
+    },
+    "siege": {
+      "mnemonic": "si+ege=围"
+    },
+    "bacon": {
+      "mnemonic": "b+acon=咸肉"
+    },
+    "immigrant": {
+      "mnemonic": "immigr移+ant"
+    },
+    "cruise": {
+      "mnemonic": "cr+uise=航"
+    },
+    "spouse": {
+      "mnemonic": "spous+e=偶"
+    },
+    "virtual": {
+      "mnemonic": "virtu实+al"
+    },
+    "denounce": {
+      "mnemonic": "de+nounce=讨"
+    },
+    "violation": {
+      "mnemonic": "violat+ion=违"
+    },
+    "dome": {
+      "mnemonic": "d+ome=顶"
+    },
+    "transit": {
+      "mnemonic": "trans+it=运"
+    },
+    "stack": {
+      "mnemonic": "st+ack=垛"
+    },
+    "hover": {
+      "mnemonic": "h+over=悬"
+    },
+    "decorative": {
+      "mnemonic": "decor+ative"
+    },
+    "compartment": {
+      "mnemonic": "compart+ment=厢"
+    },
+    "boiler": {
+      "mnemonic": "b+oiler=锅"
+    },
+    "prose": {
+      "mnemonic": "pr+ose=文"
+    },
+    "detection": {
+      "mnemonic": "detect+ion"
+    },
+    "prevailing": {
+      "mnemonic": "prevail+ing"
+    },
+    "consolidate": {
+      "mnemonic": "con+solid+ate=并"
+    },
+    "shrub": {
+      "mnemonic": "sh+rub=灌"
+    },
     "infect": {},
-    "ham": {},
-    "denote": {},
+    "ham": {
+      "mnemonic": "h+am=腿"
+    },
+    "denote": {
+      "mnemonic": "de+note=指"
+    },
     "optical": {},
-    "fellowship": {},
-    "diplomat": {},
-    "velvet": {},
-    "slump": {},
-    "instrumental": {},
-    "indoor": {},
-    "municipal": {},
-    "distortion": {},
-    "reliance": {},
-    "glow": {},
-    "orbit": {},
-    "scramble": {},
-    "upgrade": {},
-    "fixture": {},
-    "subordinate": {},
-    "peripheral": {},
-    "consultancy": {},
-    "groan": {},
-    "dwarf": {},
-    "interact": {},
-    "limestone": {},
-    "fluctuation": {}
+    "fellowship": {
+      "mnemonic": "fellow+ship"
+    },
+    "diplomat": {
+      "mnemonic": "dipl+omat=使"
+    },
+    "velvet": {
+      "mnemonic": "velv+et=绒"
+    },
+    "slump": {
+      "mnemonic": "sl+ump=跌"
+    },
+    "instrumental": {
+      "mnemonic": "instrument+al"
+    },
+    "indoor": {
+      "mnemonic": "in+door=内"
+    },
+    "municipal": {
+      "mnemonic": "municip+al=市"
+    },
+    "distortion": {
+      "mnemonic": "dist+ortion"
+    },
+    "reliance": {
+      "mnemonic": "reli+ance=依"
+    },
+    "glow": {
+      "mnemonic": "gl+ow=热"
+    },
+    "orbit": {
+      "mnemonic": "orb圈+it"
+    },
+    "scramble": {
+      "mnemonic": "scram+ble爬"
+    },
+    "upgrade": {
+      "mnemonic": "up+grade=级"
+    },
+    "fixture": {
+      "mnemonic": "fix+ture=装"
+    },
+    "subordinate": {
+      "mnemonic": "sub+ordin+ate"
+    },
+    "peripheral": {
+      "mnemonic": "peri+pher=周"
+    },
+    "consultancy": {
+      "mnemonic": "consult+ancy"
+    },
+    "groan": {
+      "mnemonic": "gr+oan=哼"
+    },
+    "dwarf": {
+      "mnemonic": "dw+arf=矮"
+    },
+    "interact": {
+      "mnemonic": "inter+act=互"
+    },
+    "limestone": {
+      "mnemonic": "lime+stone=石"
+    },
+    "fluctuation": {
+      "mnemonic": "fluctu+ation=动"
+    }
   }
 }

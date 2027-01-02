@@ -2,9 +2,10 @@
 """Stage 3 · 全量双轨音频打包与离线清单生成（GitHub Releases / Cloudflare R2）。
 
 产物全部写入 `dist/releases/`（已 gitignore，Git 仓库本体不存全量音频）：
-  dist/releases/kokoro/{packId}/{accent}/{wordId}_{hash6}.mp3   全量 Kokoro 合成音频
-  dist/releases/human/{accent}/{wordId}_{hash6}.mp3             通过质检的真人录音
-  dist/releases/audio_{packId}_{accent}_{track}.zip             按 词包 × 口音 × 轨道 打包的离线包
+  dist/releases/kokoro/{packId}/{accent}/{wordId}_{hash6}.mp3        全量 Kokoro 常速音频
+  dist/releases/kokoro_slow/{packId}/{accent}/{wordId}_{hash6}.mp3   全量 Kokoro 原生慢速复听轨
+  dist/releases/human/{accent}/{wordId}_{hash6}.mp3                  通过质检的真人录音
+  dist/releases/audio_{packId}_{accent}_{track}.zip                  按 词包 × 口音 × 轨道 打包的离线包
   dist/releases/audio_manifest.json                             版本化清单（体积 / sha256 / 署名索引）
 
 用法：
@@ -50,17 +51,20 @@ def discover_pack_ids() -> list[str]:
     )
 
 
-# 发布口径：CET-4 考纲全量 + CET-6 进阶增量 = 四六级去重全量（约 6,000 词）
-DEFAULT_PACKS = ["cet4_full", "cet6_inc"]
+# 发布口径：CET-4 考纲全量 + CET-6 进阶增量 = 四六级去重全量（约 6,000 词）+ 考研考纲全量
+DEFAULT_PACKS = ["cet4_full", "cet6_inc", "kaoyan_full"]
 ALL_PACKS = discover_pack_ids()
 ALL_ACCENTS = ["us", "uk"]
-ALL_TRACKS = ["kokoro", "human"]
+ALL_TRACKS = ["kokoro", "kokoro_slow", "human"]
+# 需要调用 Kokoro 合成的轨道 → synth 脚本 variant 参数
+KOKORO_TRACK_VARIANT = {"kokoro": "normal", "kokoro_slow": "slow"}
 
 FILENAME_RE = re.compile(r"^(.+)_([a-f0-9]{6})\.mp3$", re.IGNORECASE)
 ZIP_FIXED_DATE = (2026, 1, 1, 0, 0, 0)
 
 TRACK_LICENSE = {
     "kokoro": "Apache-2.0 (Kokoro-82M generated audio)",
+    "kokoro_slow": "Apache-2.0 (Kokoro-82M generated audio · native slow 0.85x)",
     "human": "CC BY-SA 4.0 / CC BY / CC0 per recording (see humanAttribution)",
 }
 
@@ -102,8 +106,9 @@ def load_pack_words(pack_id: str, limit: int | None = None) -> list[dict[str, An
 # 1. 全量 Kokoro 合成（复用现有断点续传脚本）
 # ---------------------------------------------------------------------------
 
-def kokoro_out_dir(out_root: Path, pack_id: str, accent: str) -> Path:
-    return out_root / "kokoro" / pack_id / accent
+def kokoro_out_dir(out_root: Path, pack_id: str, accent: str, track: str = "kokoro") -> Path:
+    sub = track if track in KOKORO_TRACK_VARIANT else "kokoro"
+    return out_root / sub / pack_id / accent
 
 
 def synth_kokoro_for_pack(
@@ -112,6 +117,7 @@ def synth_kokoro_for_pack(
     out_root: Path,
     limit: int | None,
     force: bool = False,
+    tracks: list[str] | None = None,
 ) -> None:
     pack_path = STATIC_DATA / f"pack_{pack_id}.json"
     if not pack_path.is_file():
@@ -119,30 +125,122 @@ def synth_kokoro_for_pack(
         return
     words = load_pack_words(pack_id, limit)
     only_ids = [w["id"] for w in words] if limit is not None else None
-    for accent in accents:
-        target_dir = kokoro_out_dir(out_root, pack_id, accent)
-        target_dir.mkdir(parents=True, exist_ok=True)
-        cmd = [
-            kokoro_python(),
-            str(KOKORO_SCRIPT),
-            "--pack",
-            str(pack_path),
-            "--out",
-            str(target_dir),
-            "--accent",
-            accent,
-            "--no-pack-write",
-        ]
-        if only_ids:
-            cmd += ["--only", *only_ids]
-        if force:
-            cmd += ["--force"]
-        log(f"kokoro synth {pack_id}/{accent} ({len(words)} words) → {target_dir}")
-        started = time.time()
-        rc = subprocess.run(cmd, check=False).returncode
-        log(f"kokoro synth {pack_id}/{accent} rc={rc} elapsed={time.time() - started:.1f}s")
-        if rc != 0:
-            raise SystemExit(f"kokoro synth failed for {pack_id}/{accent} (rc={rc})")
+    synth_tracks = tracks if tracks else ["kokoro"]
+    for track in synth_tracks:
+        variant = KOKORO_TRACK_VARIANT.get(track, "normal")
+        for accent in accents:
+            target_dir = kokoro_out_dir(out_root, pack_id, accent, track)
+            target_dir.mkdir(parents=True, exist_ok=True)
+            cmd = [
+                kokoro_python(),
+                str(KOKORO_SCRIPT),
+                "--pack",
+                str(pack_path),
+                "--out",
+                str(target_dir),
+                "--accent",
+                accent,
+                "--variant",
+                variant,
+                "--no-pack-write",
+            ]
+            if only_ids:
+                cmd += ["--only", *only_ids]
+            if force:
+                cmd += ["--force"]
+            log(
+                f"kokoro synth {pack_id}/{accent}/{track} ({len(words)} words) → {target_dir}"
+            )
+            started = time.time()
+            rc = subprocess.run(cmd, check=False).returncode
+            log(
+                f"kokoro synth {pack_id}/{accent}/{track} rc={rc} "
+                f"elapsed={time.time() - started:.1f}s"
+            )
+            if rc != 0:
+                raise SystemExit(
+                    f"kokoro synth failed for {pack_id}/{accent}/{track} (rc={rc})"
+                )
+
+
+def _synth_module():
+    """延迟导入 synth_challenge_100（复用其断点状态路径 / 音色锁定义）。"""
+    if str(WORK_DIR) not in sys.path:
+        sys.path.insert(0, str(WORK_DIR))
+    import synth_challenge_100
+
+    return synth_challenge_100
+
+
+def seed_kokoro_from_siblings(
+    pack_id: str,
+    words: list[dict[str, Any]],
+    accents: list[str],
+    out_root: Path,
+    tracks: list[str],
+) -> int:
+    """同词跨词包复用 Kokoro 音频（考研包与四六级词包重合约 90%，只做增量合成）。
+
+    从 out_root/{track}/{其他词包}/{accent}/ 按 wordId 复制已有 mp3 到目标词包目录，
+    并把条目写入 synth 脚本的断点状态 `.build_state_*.json`，
+    让随后的 Kokoro 合成自动 SKIP 这些词，只合成真正新增的词。
+    返回复制的文件数。
+    """
+    synth = _synth_module()
+    pack_path = STATIC_DATA / f"pack_{pack_id}.json"
+    seeded_total = 0
+    for track in tracks:
+        if track not in KOKORO_TRACK_VARIANT:
+            continue
+        variant = KOKORO_TRACK_VARIANT[track]
+        for accent in accents:
+            target_dir = kokoro_out_dir(out_root, pack_id, accent, track)
+            target_idx = indexed_mp3s(target_dir)
+            # 同轨道同口音下其他词包的已有录音（词包名排序，先到先得，结果确定）
+            siblings: dict[str, Path] = {}
+            track_root = out_root / track
+            if track_root.is_dir():
+                for pack_dir in sorted(track_root.iterdir(), key=lambda p: p.name):
+                    if not pack_dir.is_dir() or pack_dir.name == pack_id:
+                        continue
+                    for wid, p in indexed_mp3s(pack_dir / accent).items():
+                        siblings.setdefault(wid, p)
+            if not siblings:
+                continue
+            state_path = synth.state_path_for(pack_path, target_dir, accent, variant)
+            state = synth.load_state(state_path)
+            state["spec"] = synth.SPEC_TAG
+            completed = state.setdefault("completed", {})
+            cfg = synth.ACCENT_CONFIG[accent]
+            voice = cfg["default_voice"]
+            lang = cfg["lang"]
+            speed = synth.SLOW_SPEED if variant == "slow" else 1.0
+            seeded = 0
+            target_dir.mkdir(parents=True, exist_ok=True)
+            for w in words:
+                wid = w["id"]
+                if wid in target_idx:
+                    continue
+                src = siblings.get(wid)
+                if src is None:
+                    continue
+                dest = target_dir / src.name
+                if not dest.exists():
+                    shutil.copy2(src, dest)
+                completed[wid] = {
+                    "file": src.name,
+                    "voice": voice,
+                    "lang": lang,
+                    "speed": speed,
+                }
+                seeded += 1
+            if seeded:
+                synth.save_state(state_path, state)
+                log(
+                    f"seed {pack_id}/{accent}/{track}: reused {seeded} kokoro files from sibling packs"
+                )
+            seeded_total += seeded
+    return seeded_total
 
 
 # ---------------------------------------------------------------------------
@@ -347,7 +445,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--packs", default=",".join(DEFAULT_PACKS), help="逗号分隔词包 id")
     parser.add_argument("--accents", default=",".join(ALL_ACCENTS), help="us,uk")
-    parser.add_argument("--tracks", default=",".join(ALL_TRACKS), help="kokoro,human")
+    parser.add_argument("--tracks", default=",".join(ALL_TRACKS), help="kokoro,kokoro_slow,human")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="构建产物根目录")
     parser.add_argument("--human-dir", type=Path, default=None, help="真人录音目录（默认 {out}/human）")
     parser.add_argument("--limit-words", type=int, default=None, help="每个词包仅取前 N 词（联调/抽检用）")
@@ -373,10 +471,21 @@ def main(argv: list[str] | None = None) -> int:
         (pid, accent): len(words_by_pack[pid]) for pid in packs for accent in accents
     }
 
-    # 1) Kokoro 全量合成
-    if "kokoro" in tracks and not args.no_kokoro and not args.skip_kokoro_synth:
+    # 1) Kokoro 全量合成（常速轨 + 原生慢速复听轨）：先跨词包复用同词录音，再只合成增量
+    synth_tracks = [t for t in tracks if t in KOKORO_TRACK_VARIANT]
+    if synth_tracks and not args.no_kokoro:
         for pid in packs:
-            synth_kokoro_for_pack(pid, accents, out_root, args.limit_words, force=args.force_audio)
+            seed_kokoro_from_siblings(pid, words_by_pack[pid], accents, out_root, tracks)
+    if synth_tracks and not args.no_kokoro and not args.skip_kokoro_synth:
+        for pid in packs:
+            synth_kokoro_for_pack(
+                pid,
+                accents,
+                out_root,
+                args.limit_words,
+                force=args.force_audio,
+                tracks=synth_tracks,
+            )
 
     # 2) 真人录音别名同步（同词不同 wordId 复用）
     human_attr = load_human_attribution(human_root)
@@ -387,13 +496,13 @@ def main(argv: list[str] | None = None) -> int:
     for pid in packs:
         for accent in accents:
             for track in tracks:
-                if track == "kokoro" and args.no_kokoro:
+                if track in KOKORO_TRACK_VARIANT and args.no_kokoro:
                     continue
                 if track == "human" and args.skip_human:
                     continue
-                if track == "kokoro":
+                if track in KOKORO_TRACK_VARIANT:
                     files, missing = collect_kokoro_files(
-                        words_by_pack[pid], kokoro_out_dir(out_root, pid, accent)
+                        words_by_pack[pid], kokoro_out_dir(out_root, pid, accent, track)
                     )
                 else:
                     files = collect_human_files(

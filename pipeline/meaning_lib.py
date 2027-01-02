@@ -54,7 +54,8 @@ POS_LABEL = {
 EXAM_POS_PRIORITY = ["v", "n", "adj", "adv", "prep", "conj", "pron", "num", "art", "int", "aux"]
 
 DOMAIN_PREFIX_RE = re.compile(r"^\[[^\]]{1,8}\]\s*")
-POS_LINE_RE = re.compile(r"^([a-zA-Z]{1,5}\.?(?:\s*[&/]\s*[a-zA-Z]{1,5}\.?)*)\s+(.+)$")
+POS_LINE_RE = re.compile(r"^([a-zA-Z]{1,8}\.?(?:\s*[&/]\s*[a-zA-Z]{1,8}\.?)*)\s+(.+)$")
+_MIXED_LATIN_CJK = re.compile(r"[一-龥].*[a-zA-Z]{2}|[a-zA-Z]{2}.*[一-龥]")
 
 
 def _pos_label(pos: str) -> str:
@@ -71,11 +72,27 @@ def clean_gloss(text: str) -> str:
     return t
 
 
+def gloss_is_usable(g: str) -> bool:
+    """Drop KB/ECDICT junk and placeholder tokens."""
+    if not g or "释义待补" in g:
+        return False
+    if _MIXED_LATIN_CJK.search(g):
+        return False
+    if re.search(r"^[a-z&/]{2,}$", g, re.I):
+        return False
+    return True
+
+
 def split_glosses(raw: str, *, max_len: int = 12, limit: int = 10) -> list[str]:
     out: list[str] = []
     for part in re.split(r"[,，;；、/]", raw):
         g = clean_gloss(part)
-        if not g or len(g) < 2:
+        if not g or not gloss_is_usable(g):
+            continue
+        # 不配对括号 = 补注（如 "(to，after)"）被逗号切散的残渣，直接丢弃
+        if g.count("(") != g.count(")") or g.count("（") != g.count("）"):
+            continue
+        if len(g) < 2 and not re.search(r"[一-龥]", g):
             continue
         if len(g) > max_len:
             # keep short core when the explanation is long, drop pure sentences
@@ -187,12 +204,34 @@ def merge_full_meanings(ecdict_groups: list[dict], kylebing_groups: list[dict]) 
                 merged.append(item)
             target = by_pos[pos]["glosses"]
             for g in grp["glosses"]:
+                if not gloss_is_usable(g):
+                    continue
                 if g not in target and len(target) < cap:
                     target.append(g)
 
     add(kylebing_groups, 6)
     add(ecdict_groups, 8)
     return [g for g in merged if g["glosses"]]
+
+
+def load_meaning_overrides(path: Path) -> dict[str, dict]:
+    """Curated fullMeanings / examMeaning for lemmas ECDICT+KB parse poorly."""
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    out: dict[str, dict] = {}
+    for key, val in data.items():
+        if isinstance(val, dict):
+            out[str(key).strip().lower()] = val
+    return out
+
+
+def apply_meaning_override(full: list[dict], override: dict | None) -> list[dict]:
+    if not override:
+        return full
+    if override.get("fullMeanings"):
+        return list(override["fullMeanings"])
+    return full
 
 
 def load_rare_senses(path: Path) -> dict[str, dict]:
@@ -230,12 +269,16 @@ def build_exam_meaning(full: list[dict], rare: dict | None) -> dict:
     glosses = primary["glosses"]
     picks: list[str] = []
     for g in glosses:
-        if 2 <= len(g) <= 10 and g not in picks:
+        if not gloss_is_usable(g):
+            continue
+        if len(g) > 10:
+            continue
+        if g not in picks:
             picks.append(g)
         if len(picks) == 2:
             break
     if not picks:
-        picks = [g for g in glosses if len(g) >= 2][:2] or glosses[:1]
+        picks = [g for g in glosses if gloss_is_usable(g)][:2] or glosses[:1]
     return {
         "pos": chosen_pos,
         "glosses": picks,

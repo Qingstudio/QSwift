@@ -4,105 +4,299 @@
   "deckId": "cet6_full",
   "batch": 38,
   "words": {
-    "backup": {},
-    "sneeze": {},
-    "sardine": {},
-    "hoarse": {},
-    "filament": {},
-    "buffalo": {},
-    "clockwise": {},
-    "geometrical": {},
-    "yolk": {},
-    "glossary": {},
-    "authorization": {},
-    "buddhism": {},
-    "lathe": {},
-    "nickel": {},
-    "biochemistry": {},
-    "motel": {},
-    "spherical": {},
-    "makeup": {},
-    "algebra": {},
-    "graphite": {},
-    "inorganic": {},
-    "obesity": {},
+    "backup": {
+      "mnemonic": "back+up=援"
+    },
+    "sneeze": {
+      "mnemonic": "sn+eeze=嚏"
+    },
+    "sardine": {
+      "mnemonic": "s+ardine=丁"
+    },
+    "hoarse": {
+      "mnemonic": "h+oars+e"
+    },
+    "filament": {
+      "mnemonic": "fila+ment=丝"
+    },
+    "buffalo": {
+      "mnemonic": "buff+alo=牛"
+    },
+    "clockwise": {
+      "mnemonic": "clock+wise"
+    },
+    "geometrical": {
+      "mnemonic": "geometr+ical"
+    },
+    "yolk": {
+      "mnemonic": "y+olk=黄"
+    },
+    "glossary": {
+      "mnemonic": "gloss+ary=汇"
+    },
+    "authorization": {
+      "mnemonic": "authoriza+tion"
+    },
+    "buddhism": {
+      "mnemonic": "Buddh+ism=佛"
+    },
+    "lathe": {
+      "mnemonic": "l+ath+e=床"
+    },
+    "nickel": {
+      "mnemonic": "n+ick+el=镍"
+    },
+    "biochemistry": {
+      "mnemonic": "bio+chemistry"
+    },
+    "motel": {
+      "mnemonic": "mot+el=汽"
+    },
+    "spherical": {
+      "mnemonic": "spher+ic+al"
+    },
+    "makeup": {
+      "mnemonic": "make+up=妆"
+    },
+    "algebra": {
+      "mnemonic": "al+geb+ra=代"
+    },
+    "graphite": {
+      "mnemonic": "graph+ite=墨"
+    },
+    "inorganic": {
+      "mnemonic": "in+organic"
+    },
+    "obesity": {
+      "mnemonic": "ob+es+ity=胖"
+    },
     "polarity": {},
-    "reimbursement": {},
-    "bridegroom": {},
-    "raisin": {},
-    "nutritious": {},
-    "stammer": {},
-    "transverse": {},
-    "ultraviolet": {},
-    "calibration": {},
-    "kinetic": {},
-    "viscous": {},
-    "xerox": {},
-    "deforestation": {},
-    "specialty": {},
-    "pumpkin": {},
-    "subculture": {},
-    "deformation": {},
-    "capacitance": {},
-    "watertight": {},
-    "diligent": {},
+    "reimbursement": {
+      "mnemonic": "re+imburse+ment"
+    },
+    "bridegroom": {
+      "mnemonic": "bride+groom"
+    },
+    "raisin": {
+      "mnemonic": "r+aisin=干"
+    },
+    "nutritious": {
+      "mnemonic": "nutr+itious"
+    },
+    "stammer": {
+      "mnemonic": "st+ammer"
+    },
+    "transverse": {
+      "mnemonic": "trans+verse"
+    },
+    "ultraviolet": {
+      "mnemonic": "ultra+violent=紫"
+    },
+    "calibration": {
+      "mnemonic": "calibra+tion"
+    },
+    "kinetic": {
+      "mnemonic": "kin+etic=动"
+    },
+    "viscous": {
+      "mnemonic": "visc+ous=粘"
+    },
+    "xerox": {
+      "mnemonic": "x+erox=印"
+    },
+    "deforestation": {
+      "mnemonic": "de+forest+ation"
+    },
+    "specialty": {
+      "mnemonic": "special+ty"
+    },
+    "pumpkin": {
+      "mnemonic": "p+ump+kin=瓜"
+    },
+    "subculture": {
+      "mnemonic": "sub+culture"
+    },
+    "deformation": {
+      "mnemonic": "def+orm+ation"
+    },
+    "capacitance": {
+      "mnemonic": "cap+ac+itance"
+    },
+    "watertight": {
+      "mnemonic": "water+tight"
+    },
+    "diligent": {
+      "mnemonic": "dilig+ent=勤"
+    },
     "rupture": {},
-    "forsake": {},
-    "indiscriminately": {},
-    "industrious": {},
-    "noted": {},
-    "outlive": {},
-    "intertwine": {},
-    "rapidity": {},
-    "censor": {},
-    "utensil": {},
-    "proficient": {},
+    "forsake": {
+      "mnemonic": "for+sake=弃"
+    },
+    "indiscriminately": {
+      "mnemonic": "in+discriminate+ly"
+    },
+    "industrious": {
+      "mnemonic": "ind+ustr+ious"
+    },
+    "noted": {
+      "mnemonic": "n+ot+ed=名"
+    },
+    "outlive": {
+      "mnemonic": "out+live"
+    },
+    "intertwine": {
+      "mnemonic": "inter+twine"
+    },
+    "rapidity": {
+      "mnemonic": "r+apid+ity"
+    },
+    "censor": {
+      "mnemonic": "c+ensor=审"
+    },
+    "utensil": {
+      "mnemonic": "u+tens+il"
+    },
+    "proficient": {
+      "mnemonic": "pro+fic+ient"
+    },
     "perplex": {},
-    "fluently": {},
-    "yoke": {},
-    "bemoan": {},
-    "obstinate": {},
-    "crank": {},
-    "glorify": {},
-    "eloquence": {},
-    "uninformed": {},
-    "unintentionally": {},
-    "inaction": {},
-    "tasteless": {},
-    "falsehood": {},
-    "sweeten": {},
-    "intolerant": {},
-    "deferential": {},
-    "slumber": {},
-    "cafeteria": {},
-    "ramble": {},
-    "ventilate": {},
-    "incalculable": {},
-    "cordial": {},
-    "kindle": {},
-    "decompose": {},
-    "whitewash": {},
-    "conceit": {},
-    "quench": {},
-    "lodging": {},
-    "jingle": {},
-    "enchant": {},
-    "dutiful": {},
-    "snob": {},
-    "telex": {},
-    "merciful": {},
-    "earthenware": {},
-    "underscore": {},
-    "rapture": {},
-    "implore": {},
-    "degeneration": {},
-    "eastward": {},
-    "saleable": {},
-    "lubricate": {},
-    "headlong": {},
-    "faultless": {},
-    "pneumatic": {},
-    "pessimist": {},
-    "mournful": {}
+    "fluently": {
+      "mnemonic": "fluent+ly"
+    },
+    "yoke": {
+      "mnemonic": "y+oke=轭"
+    },
+    "bemoan": {
+      "mnemonic": "be+moan=惜"
+    },
+    "obstinate": {
+      "mnemonic": "ob+stin+ate"
+    },
+    "crank": {
+      "mnemonic": "cr+ank=曲"
+    },
+    "glorify": {
+      "mnemonic": "glor+ify"
+    },
+    "eloquence": {
+      "mnemonic": "eloqu+ence"
+    },
+    "uninformed": {
+      "mnemonic": "un+inform+ed"
+    },
+    "unintentionally": {
+      "mnemonic": "un+intention+ally"
+    },
+    "inaction": {
+      "mnemonic": "in+action"
+    },
+    "tasteless": {
+      "mnemonic": "tast+e+less"
+    },
+    "falsehood": {
+      "mnemonic": "false+hood"
+    },
+    "sweeten": {
+      "mnemonic": "sweet+en"
+    },
+    "intolerant": {
+      "mnemonic": "in+tolerant"
+    },
+    "deferential": {
+      "mnemonic": "defer+ential"
+    },
+    "slumber": {
+      "mnemonic": "sl+umber=眠"
+    },
+    "cafeteria": {
+      "mnemonic": "cafet+eria=餐"
+    },
+    "ramble": {
+      "mnemonic": "r+amble=逛"
+    },
+    "ventilate": {
+      "mnemonic": "vent+il+ate"
+    },
+    "incalculable": {
+      "mnemonic": "in+calcul+able"
+    },
+    "cordial": {
+      "mnemonic": "c+ordial=诚"
+    },
+    "kindle": {
+      "mnemonic": "k+indle=燃"
+    },
+    "decompose": {
+      "mnemonic": "de+compose"
+    },
+    "whitewash": {
+      "mnemonic": "white+wash"
+    },
+    "conceit": {
+      "mnemonic": "con+ceit=傲"
+    },
+    "quench": {
+      "mnemonic": "qu+ench=灭"
+    },
+    "lodging": {
+      "mnemonic": "lodg+ing=宿"
+    },
+    "jingle": {
+      "mnemonic": "j+ingle=叮"
+    },
+    "enchant": {
+      "mnemonic": "en+chant=迷"
+    },
+    "dutiful": {
+      "mnemonic": "dut+iful"
+    },
+    "snob": {
+      "mnemonic": "sn+ob=势"
+    },
+    "telex": {
+      "mnemonic": "t+el+ex"
+    },
+    "merciful": {
+      "mnemonic": "merc+iful"
+    },
+    "earthenware": {
+      "mnemonic": "earthen+ware"
+    },
+    "underscore": {
+      "mnemonic": "under+score"
+    },
+    "rapture": {
+      "mnemonic": "r+apt+ure"
+    },
+    "implore": {
+      "mnemonic": "im+plore=恳"
+    },
+    "degeneration": {
+      "mnemonic": "degener+ation"
+    },
+    "eastward": {
+      "mnemonic": "east+ward"
+    },
+    "saleable": {
+      "mnemonic": "s+al+eable"
+    },
+    "lubricate": {
+      "mnemonic": "lubr+icate=滑"
+    },
+    "headlong": {
+      "mnemonic": "head+long"
+    },
+    "faultless": {
+      "mnemonic": "fault+less"
+    },
+    "pneumatic": {
+      "mnemonic": "pneu+mat+ic"
+    },
+    "pessimist": {
+      "mnemonic": "pessim+ist"
+    },
+    "mournful": {
+      "mnemonic": "mourn+ful"
+    }
   }
 }

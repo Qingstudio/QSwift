@@ -4,105 +4,287 @@
   "deckId": "cet4_core",
   "batch": 7,
   "words": {
-    "normal": {},
-    "indicate": {},
-    "forget": {},
-    "investment": {},
-    "economy": {},
-    "army": {},
-    "dog": {},
+    "normal": {
+      "mnemonic": "norm标准+al=普通"
+    },
+    "indicate": {
+      "mnemonic": "in+dicate指点=标示"
+    },
+    "forget": {
+      "mnemonic": "for+get=忘掉"
+    },
+    "investment": {
+      "mnemonic": "invest投+ment"
+    },
+    "economy": {
+      "mnemonic": "econom节+y=经济"
+    },
+    "army": {
+      "mnemonic": "arm武装+y=陆军"
+    },
+    "dog": {
+      "mnemonic": "dog=狗"
+    },
     "suffer": {},
-    "recently": {},
-    "along": {},
-    "previous": {},
-    "maintain": {},
-    "husband": {},
-    "brother": {},
-    "publish": {},
-    "france": {},
-    "responsibility": {},
-    "total": {},
-    "argument": {},
-    "anyway": {},
-    "avoid": {},
-    "concern": {},
-    "bill": {},
-    "prime": {},
+    "recently": {
+      "mnemonic": "recent近+ly"
+    },
+    "along": {
+      "mnemonic": "along沿线路"
+    },
+    "previous": {
+      "mnemonic": "pre先+vious=之前的"
+    },
+    "maintain": {
+      "mnemonic": "main手+tain握=维持"
+    },
+    "husband": {
+      "mnemonic": "hus+band屋主=夫"
+    },
+    "brother": {
+      "mnemonic": "broth+er兄弟"
+    },
+    "publish": {
+      "mnemonic": "publ公开+ish=发表"
+    },
+    "france": {
+      "mnemonic": "France=法"
+    },
+    "responsibility": {
+      "mnemonic": "respons应+ibility=责任"
+    },
+    "total": {
+      "mnemonic": "total=总共"
+    },
+    "argument": {
+      "mnemonic": "argu辩+ment"
+    },
+    "anyway": {
+      "mnemonic": "any+way=无论如何"
+    },
+    "avoid": {
+      "mnemonic": "a+void弄空=避开"
+    },
+    "concern": {
+      "mnemonic": "con+cern共操心=涉及"
+    },
+    "bill": {
+      "mnemonic": "bi+ll=单"
+    },
+    "prime": {
+      "mnemonic": "prim首+e=首要全盛"
+    },
     "express": {},
-    "suppose": {},
-    "significant": {},
-    "finish": {},
-    "element": {},
-    "glass": {},
-    "determine": {},
-    "duty": {},
-    "july": {},
-    "save": {},
-    "tend": {},
-    "listen": {},
-    "leg": {},
-    "fund": {},
-    "park": {},
-    "title": {},
-    "treat": {},
-    "outside": {},
-    "throughout": {},
-    "discussion": {},
-    "generally": {},
+    "suppose": {
+      "mnemonic": "sup+pose放下面=猜想"
+    },
+    "significant": {
+      "mnemonic": "sign标+ific+ant=重要"
+    },
+    "finish": {
+      "mnemonic": "fin终点+ish=完成"
+    },
+    "element": {
+      "mnemonic": "elemen+t=元素"
+    },
+    "glass": {
+      "mnemonic": "glass=玻璃"
+    },
+    "determine": {
+      "mnemonic": "de+termin界限=下决心"
+    },
+    "duty": {
+      "mnemonic": "duty=职责"
+    },
+    "july": {
+      "mnemonic": "July=七"
+    },
+    "save": {
+      "mnemonic": "save省下救下"
+    },
+    "tend": {
+      "mnemonic": "tend照看=倾向"
+    },
+    "listen": {
+      "mnemonic": "listen用心听"
+    },
+    "leg": {
+      "mnemonic": "leg=腿"
+    },
+    "fund": {
+      "mnemonic": "fund=基金"
+    },
+    "park": {
+      "mnemonic": "park园=停车"
+    },
+    "title": {
+      "mnemonic": "title=标题"
+    },
+    "treat": {
+      "mnemonic": "treat对待=款待"
+    },
+    "outside": {
+      "mnemonic": "out+side=外部"
+    },
+    "throughout": {
+      "mnemonic": "through透+out=遍及"
+    },
+    "discussion": {
+      "mnemonic": "discuss论+ion"
+    },
+    "generally": {
+      "mnemonic": "general般+ly=通常"
+    },
     "aspect": {},
-    "industrial": {},
-    "chairman": {},
-    "nearly": {},
+    "industrial": {
+      "mnemonic": "industri工业+al"
+    },
+    "chairman": {
+      "mnemonic": "chair+man=主席"
+    },
+    "nearly": {
+      "mnemonic": "near近+ly=差不多"
+    },
     "remove": {},
-    "baby": {},
-    "daughter": {},
-    "box": {},
-    "exist": {},
-    "dead": {},
-    "customer": {},
-    "institution": {},
-    "encourage": {},
-    "specific": {},
-    "appropriate": {},
-    "profit": {},
+    "baby": {
+      "mnemonic": "bab咿呀+y=婴儿"
+    },
+    "daughter": {
+      "mnemonic": "daugh+ter=女儿"
+    },
+    "box": {
+      "mnemonic": "box=箱盒"
+    },
+    "exist": {
+      "mnemonic": "ex+sist站出=存在"
+    },
+    "dead": {
+      "mnemonic": "dead=死的"
+    },
+    "customer": {
+      "mnemonic": "custom光顾+er=主顾"
+    },
+    "institution": {
+      "mnemonic": "institut立+ion=制度"
+    },
+    "encourage": {
+      "mnemonic": "en+cour心+age=鼓劲"
+    },
+    "specific": {
+      "mnemonic": "speci种+fic=特定"
+    },
+    "appropriate": {
+      "mnemonic": "ap+propri适合+ate"
+    },
+    "profit": {
+      "mnemonic": "pro+fit往前赚=利"
+    },
     "reflect": {},
-    "assume": {},
+    "assume": {
+      "mnemonic": "as+sume拿来=假定"
+    },
     "admit": {},
-    "measure": {},
+    "measure": {
+      "mnemonic": "meas量+ure=措施"
+    },
     "conference": {},
-    "division": {},
-    "prepare": {},
-    "replace": {},
-    "post": {},
-    "procedure": {},
-    "commission": {},
-    "proposal": {},
-    "fill": {},
-    "unless": {},
-    "mention": {},
-    "improve": {},
-    "image": {},
-    "circumstance": {},
-    "oil": {},
-    "client": {},
-    "obviously": {},
+    "division": {
+      "mnemonic": "divid分+ion=除法"
+    },
+    "prepare": {
+      "mnemonic": "pre预先+pare=备好"
+    },
+    "replace": {
+      "mnemonic": "re+place放回=取代"
+    },
+    "post": {
+      "mnemonic": "post柱=邮职位"
+    },
+    "procedure": {
+      "mnemonic": "proced走+ure=流程"
+    },
+    "commission": {
+      "mnemonic": "com+miss委=委员会"
+    },
+    "proposal": {
+      "mnemonic": "propos提+al=建议"
+    },
+    "fill": {
+      "mnemonic": "fill填满"
+    },
+    "unless": {
+      "mnemonic": "un+less=除非"
+    },
+    "mention": {
+      "mnemonic": "ment心念+ion=提及"
+    },
+    "improve": {
+      "mnemonic": "im+prove向好=改善"
+    },
+    "image": {
+      "mnemonic": "imag像+e=形象"
+    },
+    "circumstance": {
+      "mnemonic": "circum周+stance站=境遇"
+    },
+    "oil": {
+      "mnemonic": "oil=油"
+    },
+    "client": {
+      "mnemonic": "cli+ent仰赖=客户"
+    },
+    "obviously": {
+      "mnemonic": "obvious显+ly"
+    },
     "sector": {},
-    "direction": {},
-    "basic": {},
-    "attack": {},
+    "direction": {
+      "mnemonic": "direct指+ion=方向"
+    },
+    "basic": {
+      "mnemonic": "bas基+ic"
+    },
+    "attack": {
+      "mnemonic": "at+tack去戳=攻击"
+    },
     "intend": {},
-    "fight": {},
-    "original": {},
-    "miss": {},
-    "attitude": {},
-    "aware": {},
-    "military": {},
-    "discover": {},
-    "exactly": {},
-    "drop": {},
-    "push": {},
-    "hit": {},
-    "germany": {},
-    "goal": {}
+    "fight": {
+      "mnemonic": "fight挥拳=斗争"
+    },
+    "original": {
+      "mnemonic": "origin起+al=最初"
+    },
+    "miss": {
+      "mnemonic": "miss漏掉=思念"
+    },
+    "attitude": {
+      "mnemonic": "aptitude变体=态度"
+    },
+    "aware": {
+      "mnemonic": "awak醒→aware=意识到"
+    },
+    "military": {
+      "mnemonic": "milit兵+ary=军事"
+    },
+    "discover": {
+      "mnemonic": "dis+cover揭开=发现"
+    },
+    "exactly": {
+      "mnemonic": "exact精确+ly"
+    },
+    "drop": {
+      "mnemonic": "drop滴落=下降"
+    },
+    "push": {
+      "mnemonic": "push推"
+    },
+    "hit": {
+      "mnemonic": "hit一击=风行"
+    },
+    "germany": {
+      "mnemonic": "German+ y"
+    },
+    "goal": {
+      "mnemonic": "goal球门=目标"
+    }
   }
 }

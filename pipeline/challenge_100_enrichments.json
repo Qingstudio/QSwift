@@ -66,7 +66,8 @@
     "mnemonic": "in纳入+clude关=包括"
   },
   "perhaps": {
-    "mnemonic": "per每个+haps或许"
+    "mnemonic": "per每个+haps或许",
+    "meaning": "adv. 也许；可能"
   },
   "policy": {
     "mnemonic": "pol政+icy文件=政策方针"
@@ -84,13 +85,17 @@
     "mnemonic": "ef出+fect做=效果影响"
   },
   "lead": {
-    "mnemonic": "lead引领，铅线领导"
+    "mnemonic": "lead引领，领头带路",
+    "meaning": "v. 领导；引领",
+    "ipaUs": "/liːd/",
+    "ipaUk": "/liːd/"
   },
   "result": {
     "mnemonic": "re回+sult跳=结果"
   },
   "happen": {
-    "mnemonic": "happ偶然+en成=发生"
+    "mnemonic": "happ偶然+en成=发生",
+    "meaning": "v. 发生；碰巧"
   },
   "line": {
     "mnemonic": "line线，排队成行"
@@ -126,7 +131,8 @@
     "mnemonic": "war战争，武力对抗"
   },
   "offer": {
-    "mnemonic": "of向+fer带=提供报价"
+    "mnemonic": "of向+fer带=提供报价",
+    "meaning": "n. 出价；提议"
   },
   "view": {
     "mnemonic": "view视野，观点看法"
@@ -153,7 +159,8 @@
     "mnemonic": "peri周围+od=时期"
   },
   "figure": {
-    "mnemonic": "fig塑形+ure=数字人物"
+    "mnemonic": "fig塑形+ure=数字人物",
+    "meaning": "n. 数字；人物"
   },
   "society": {
     "mnemonic": "soc社会+ety=社会群体"
@@ -171,7 +178,8 @@
     "mnemonic": "add添加，做加法"
   },
   "probably": {
-    "mnemonic": "prob可+ably=大概"
+    "mnemonic": "prob可+ably=大概",
+    "meaning": "adv. 大概；很可能"
   },
   "available": {
     "mnemonic": "avail有用+able=可获得"
@@ -270,7 +278,8 @@
     "mnemonic": "sect切+ion=部分区段"
   },
   "activity": {
-    "mnemonic": "act动+ivity=活动"
+    "mnemonic": "act动+ivity=活动",
+    "meaning": "n. 活动；活跃"
   },
   "death": {
     "mnemonic": "death死亡，终结"

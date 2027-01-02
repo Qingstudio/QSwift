@@ -4,105 +4,303 @@
   "deckId": "cet6_core",
   "batch": 21,
   "words": {
-    "derail": {},
-    "grasshopper": {},
-    "underfunded": {},
-    "freshen": {},
-    "tabulate": {},
-    "sorrowful": {},
-    "quart": {},
-    "insulator": {},
-    "torpedo": {},
-    "dysfunction": {},
-    "paternity": {},
-    "pedlar": {},
-    "antenna": {},
-    "utilization": {},
-    "supersonic": {},
-    "thresh": {},
-    "bugle": {},
-    "bushel": {},
-    "urbanization": {},
-    "monopolize": {},
-    "automate": {},
-    "vaccinate": {},
-    "inversely": {},
-    "outperform": {},
-    "handgun": {},
-    "rascal": {},
-    "tensile": {},
-    "humanistic": {},
-    "deform": {},
-    "woodpecker": {},
-    "visceral": {},
-    "outermost": {},
-    "legalize": {},
-    "untie": {},
-    "prioritize": {},
-    "miser": {},
-    "soy": {},
-    "recyclable": {},
-    "ultrasonic": {},
-    "longitude": {},
-    "axial": {},
-    "disengagement": {},
-    "preset": {},
-    "metallurgy": {},
-    "regenerative": {},
-    "fission": {},
-    "kilowatt": {},
-    "entrepreneurship": {},
+    "derail": {
+      "mnemonic": "de+rail=轨"
+    },
+    "grasshopper": {
+      "mnemonic": "grass+hopper"
+    },
+    "underfunded": {
+      "mnemonic": "under+fund+ed"
+    },
+    "freshen": {
+      "mnemonic": "fresh+en"
+    },
+    "tabulate": {
+      "mnemonic": "t+abul+ate"
+    },
+    "sorrowful": {
+      "mnemonic": "sorrow+ful"
+    },
+    "quart": {
+      "mnemonic": "qu+art"
+    },
+    "insulator": {
+      "mnemonic": "insul+ator"
+    },
+    "torpedo": {
+      "mnemonic": "tor+pedo=雷"
+    },
+    "dysfunction": {
+      "mnemonic": "dys+function"
+    },
+    "paternity": {
+      "mnemonic": "pater+n+ity"
+    },
+    "pedlar": {
+      "mnemonic": "p+edl+ar"
+    },
+    "antenna": {
+      "mnemonic": "ant+enna=天"
+    },
+    "utilization": {
+      "mnemonic": "utiliz+ation"
+    },
+    "supersonic": {
+      "mnemonic": "super+son+ic"
+    },
+    "thresh": {
+      "mnemonic": "thr+esh"
+    },
+    "bugle": {
+      "mnemonic": "b+ugle=号"
+    },
+    "bushel": {
+      "mnemonic": "b+ush+el"
+    },
+    "urbanization": {
+      "mnemonic": "urban+ization"
+    },
+    "monopolize": {
+      "mnemonic": "monop+ol+ize"
+    },
+    "automate": {
+      "mnemonic": "autom+ate"
+    },
+    "vaccinate": {
+      "mnemonic": "vacc+in+ate"
+    },
+    "inversely": {
+      "mnemonic": "in+verse+ly"
+    },
+    "outperform": {
+      "mnemonic": "out+perform"
+    },
+    "handgun": {
+      "mnemonic": "hand+gun"
+    },
+    "rascal": {
+      "mnemonic": "r+ascal=氓"
+    },
+    "tensile": {
+      "mnemonic": "tens+ile"
+    },
+    "humanistic": {
+      "mnemonic": "human+istic"
+    },
+    "deform": {
+      "mnemonic": "de+form"
+    },
+    "woodpecker": {
+      "mnemonic": "wood+pecker"
+    },
+    "visceral": {
+      "mnemonic": "visc+eral=脏"
+    },
+    "outermost": {
+      "mnemonic": "outer+m+ost"
+    },
+    "legalize": {
+      "mnemonic": "legal+ize"
+    },
+    "untie": {
+      "mnemonic": "un+tie=解"
+    },
+    "prioritize": {
+      "mnemonic": "prior+itize"
+    },
+    "miser": {
+      "mnemonic": "m+is+er=吝"
+    },
+    "soy": {
+      "mnemonic": "s+oy=豆"
+    },
+    "recyclable": {
+      "mnemonic": "re+cycl+able"
+    },
+    "ultrasonic": {
+      "mnemonic": "ultra+son+ic"
+    },
+    "longitude": {
+      "mnemonic": "long+itude=经"
+    },
+    "axial": {
+      "mnemonic": "ax+ial=轴"
+    },
+    "disengagement": {
+      "mnemonic": "dis+engage+ment"
+    },
+    "preset": {
+      "mnemonic": "pre+set"
+    },
+    "metallurgy": {
+      "mnemonic": "met+al+lurgy"
+    },
+    "regenerative": {
+      "mnemonic": "regener+ative"
+    },
+    "fission": {
+      "mnemonic": "f+ission=裂"
+    },
+    "kilowatt": {
+      "mnemonic": "k+ilo+watt"
+    },
+    "entrepreneurship": {
+      "mnemonic": "entre+preneur+ship"
+    },
     "subscript": {},
-    "bipartisan": {},
-    "recruiter": {},
-    "normalization": {},
-    "ohm": {},
-    "biodiversity": {},
-    "postdoctoral": {},
-    "fearlessly": {},
-    "seaport": {},
-    "entreat": {},
-    "agonize": {},
-    "seasick": {},
-    "prescient": {},
-    "wildfire": {},
-    "bewilder": {},
-    "ferrous": {},
-    "energize": {},
-    "dispensable": {},
-    "rooster": {},
-    "mitten": {},
-    "untiring": {},
-    "undocumented": {},
-    "countermeasure": {},
-    "tropic": {},
-    "hurrah": {},
-    "oxidize": {},
-    "layoff": {},
-    "easter": {},
-    "anode": {},
-    "predestine": {},
-    "rigor": {},
-    "underrepresented": {},
-    "guesstimate": {},
-    "aspirational": {},
-    "cropland": {},
-    "authorities": {},
-    "counselor": {},
-    "criteria": {},
-    "denationalize": {},
-    "flavor": {},
-    "outsource": {},
-    "overexcited": {},
-    "paralyze": {},
-    "preindustrial": {},
-    "skeptical": {},
-    "immersive": {},
-    "tradeoff": {},
-    "shrank": {},
-    "proximately": {},
-    "misled": {},
-    "datum": {},
-    "inasmuch": {}
+    "bipartisan": {
+      "mnemonic": "bi+part+isan"
+    },
+    "recruiter": {
+      "mnemonic": "recruit+er"
+    },
+    "normalization": {
+      "mnemonic": "normal+ization"
+    },
+    "ohm": {
+      "mnemonic": "o+hm"
+    },
+    "biodiversity": {
+      "mnemonic": "bio+divers+ity"
+    },
+    "postdoctoral": {
+      "mnemonic": "post+doctor+al"
+    },
+    "fearlessly": {
+      "mnemonic": "fear+less+ly"
+    },
+    "seaport": {
+      "mnemonic": "sea+port"
+    },
+    "entreat": {
+      "mnemonic": "en+treat=恳"
+    },
+    "agonize": {
+      "mnemonic": "ag+on+ize"
+    },
+    "seasick": {
+      "mnemonic": "sea+sick"
+    },
+    "prescient": {
+      "mnemonic": "pre+sci+ent"
+    },
+    "wildfire": {
+      "mnemonic": "w+ild+fire"
+    },
+    "bewilder": {
+      "mnemonic": "be+wilder=惑"
+    },
+    "ferrous": {
+      "mnemonic": "f+err+ous"
+    },
+    "energize": {
+      "mnemonic": "energ+ize"
+    },
+    "dispensable": {
+      "mnemonic": "dis+pens+able"
+    },
+    "rooster": {
+      "mnemonic": "r+oost+er"
+    },
+    "mitten": {
+      "mnemonic": "m+itt+en"
+    },
+    "untiring": {
+      "mnemonic": "un+tir+ing"
+    },
+    "undocumented": {
+      "mnemonic": "un+document+ed"
+    },
+    "countermeasure": {
+      "mnemonic": "counter+measure"
+    },
+    "tropic": {
+      "mnemonic": "tr+op+ic"
+    },
+    "hurrah": {
+      "mnemonic": "h+ur+rah"
+    },
+    "oxidize": {
+      "mnemonic": "oxid+ize"
+    },
+    "layoff": {
+      "mnemonic": "lay+off"
+    },
+    "easter": {
+      "mnemonic": "E+ast+er=复活"
+    },
+    "anode": {
+      "mnemonic": "an+ode=极"
+    },
+    "predestine": {
+      "mnemonic": "pre+destin+e"
+    },
+    "rigor": {
+      "mnemonic": "r+igor=严"
+    },
+    "underrepresented": {
+      "mnemonic": "under+represent+ed"
+    },
+    "guesstimate": {
+      "mnemonic": "guess+timate"
+    },
+    "aspirational": {
+      "mnemonic": "aspira+tional"
+    },
+    "cropland": {
+      "mnemonic": "crop+land"
+    },
+    "authorities": {
+      "mnemonic": "author+ities"
+    },
+    "counselor": {
+      "mnemonic": "c+ounsel+or"
+    },
+    "criteria": {
+      "mnemonic": "criter+ia"
+    },
+    "denationalize": {
+      "mnemonic": "de+nation+al+ize"
+    },
+    "flavor": {
+      "mnemonic": "f+lav+or"
+    },
+    "outsource": {
+      "mnemonic": "out+source"
+    },
+    "overexcited": {
+      "mnemonic": "over+excit+ed"
+    },
+    "paralyze": {
+      "mnemonic": "para+lyze"
+    },
+    "preindustrial": {
+      "mnemonic": "pre+industr+ial"
+    },
+    "skeptical": {
+      "mnemonic": "s+kep+tical"
+    },
+    "immersive": {
+      "mnemonic": "imm+ers+ive"
+    },
+    "tradeoff": {
+      "mnemonic": "trade+off"
+    },
+    "shrank": {
+      "mnemonic": "sh+r+ank"
+    },
+    "proximately": {
+      "mnemonic": "proxi+m+ately"
+    },
+    "misled": {
+      "mnemonic": "m+isl+ed"
+    },
+    "datum": {
+      "mnemonic": "d+at+um"
+    },
+    "inasmuch": {
+      "mnemonic": "in+as+much"
+    }
   }
 }

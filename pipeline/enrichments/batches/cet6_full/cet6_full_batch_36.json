@@ -4,105 +4,301 @@
   "deckId": "cet6_full",
   "batch": 36,
   "words": {
-    "shipbuilding": {},
-    "queer": {},
-    "wharf": {},
-    "clatter": {},
-    "frock": {},
-    "botanical": {},
-    "softness": {},
-    "symposium": {},
-    "mobilize": {},
-    "shrill": {},
-    "stabilize": {},
-    "consul": {},
-    "sexism": {},
-    "jupiter": {},
-    "materialism": {},
-    "propagation": {},
-    "leakage": {},
-    "multiplication": {},
-    "soluble": {},
-    "ruby": {},
-    "bleach": {},
-    "renewable": {},
-    "lunar": {},
-    "bridle": {},
-    "generalize": {},
-    "snore": {},
-    "napkin": {},
-    "electrode": {},
-    "elemental": {},
-    "interpersonal": {},
-    "analogue": {},
-    "planetary": {},
-    "corrosion": {},
-    "quartz": {},
-    "decimal": {},
-    "hydrocarbon": {},
-    "calorie": {},
-    "ecosystem": {},
-    "capacitor": {},
-    "enlighten": {},
-    "disillusion": {},
-    "avail": {},
-    "worldly": {},
-    "paralysis": {},
-    "shameful": {},
-    "saturate": {},
-    "persevere": {},
-    "inescapable": {},
-    "tiresome": {},
-    "persecute": {},
-    "overload": {},
-    "illiterate": {},
-    "navigate": {},
-    "merchandise": {},
-    "dazzle": {},
-    "undecided": {},
-    "puzzling": {},
-    "misinterpret": {},
-    "appease": {},
-    "slang": {},
-    "priceless": {},
-    "outdated": {},
-    "intricacy": {},
-    "rebuke": {},
-    "uproar": {},
+    "shipbuilding": {
+      "mnemonic": "ship+building"
+    },
+    "queer": {
+      "mnemonic": "qu+eer=怪"
+    },
+    "wharf": {
+      "mnemonic": "wh+arf=头"
+    },
+    "clatter": {
+      "mnemonic": "cl+atter=得"
+    },
+    "frock": {
+      "mnemonic": "fr+ock=裙"
+    },
+    "botanical": {
+      "mnemonic": "botan+ical"
+    },
+    "softness": {
+      "mnemonic": "soft+ness"
+    },
+    "symposium": {
+      "mnemonic": "sym+pos+ium"
+    },
+    "mobilize": {
+      "mnemonic": "mobil+ize=动"
+    },
+    "shrill": {
+      "mnemonic": "sh+rill=尖"
+    },
+    "stabilize": {
+      "mnemonic": "stab+il+ize"
+    },
+    "consul": {
+      "mnemonic": "c+onsul=领"
+    },
+    "sexism": {
+      "mnemonic": "sex+ism"
+    },
+    "jupiter": {
+      "mnemonic": "J+upiter"
+    },
+    "materialism": {
+      "mnemonic": "materi+al+ism"
+    },
+    "propagation": {
+      "mnemonic": "propag+ation"
+    },
+    "leakage": {
+      "mnemonic": "l+eak+age"
+    },
+    "multiplication": {
+      "mnemonic": "multiplic+ation"
+    },
+    "soluble": {
+      "mnemonic": "sol+uble=溶"
+    },
+    "ruby": {
+      "mnemonic": "r+ub+ y"
+    },
+    "bleach": {
+      "mnemonic": "bl+each=白"
+    },
+    "renewable": {
+      "mnemonic": "renew+able"
+    },
+    "lunar": {
+      "mnemonic": "lun月+ar"
+    },
+    "bridle": {
+      "mnemonic": "br+idl+e=勒"
+    },
+    "generalize": {
+      "mnemonic": "general+ize"
+    },
+    "snore": {
+      "mnemonic": "sn+ore=鼾"
+    },
+    "napkin": {
+      "mnemonic": "n+apkin=巾"
+    },
+    "electrode": {
+      "mnemonic": "electr+ode=极"
+    },
+    "elemental": {
+      "mnemonic": "element+al"
+    },
+    "interpersonal": {
+      "mnemonic": "inter+person+al"
+    },
+    "analogue": {
+      "mnemonic": "ana+logue=似"
+    },
+    "planetary": {
+      "mnemonic": "planet+ary"
+    },
+    "corrosion": {
+      "mnemonic": "corros+ion=蚀"
+    },
+    "quartz": {
+      "mnemonic": "qu+artz=英"
+    },
+    "decimal": {
+      "mnemonic": "dec+imal"
+    },
+    "hydrocarbon": {
+      "mnemonic": "hydro+carbon"
+    },
+    "calorie": {
+      "mnemonic": "cal+or+ie"
+    },
+    "ecosystem": {
+      "mnemonic": "eco+system"
+    },
+    "capacitor": {
+      "mnemonic": "cap+ac+itor"
+    },
+    "enlighten": {
+      "mnemonic": "en+light+en"
+    },
+    "disillusion": {
+      "mnemonic": "dis+illusion"
+    },
+    "avail": {
+      "mnemonic": "a+v+ail=益"
+    },
+    "worldly": {
+      "mnemonic": "world+ly=世"
+    },
+    "paralysis": {
+      "mnemonic": "para+lys+is"
+    },
+    "shameful": {
+      "mnemonic": "shame+ful"
+    },
+    "saturate": {
+      "mnemonic": "sat+ur+ate"
+    },
+    "persevere": {
+      "mnemonic": "per+severe=持"
+    },
+    "inescapable": {
+      "mnemonic": "in+escap+able"
+    },
+    "tiresome": {
+      "mnemonic": "tire+some"
+    },
+    "persecute": {
+      "mnemonic": "per+secut+e=害"
+    },
+    "overload": {
+      "mnemonic": "over+load"
+    },
+    "illiterate": {
+      "mnemonic": "il+liter+ate"
+    },
+    "navigate": {
+      "mnemonic": "navig+ate=航"
+    },
+    "merchandise": {
+      "mnemonic": "merch+and+ise"
+    },
+    "dazzle": {
+      "mnemonic": "d+azz+le=眩"
+    },
+    "undecided": {
+      "mnemonic": "un+decided"
+    },
+    "puzzling": {
+      "mnemonic": "p+uzzl+ing"
+    },
+    "misinterpret": {
+      "mnemonic": "mis+interpret"
+    },
+    "appease": {
+      "mnemonic": "ap+pease=息"
+    },
+    "slang": {
+      "mnemonic": "sl+ang=语"
+    },
+    "priceless": {
+      "mnemonic": "price+less"
+    },
+    "outdated": {
+      "mnemonic": "out+dated"
+    },
+    "intricacy": {
+      "mnemonic": "intr+ic+acy"
+    },
+    "rebuke": {
+      "mnemonic": "re+buke=斥"
+    },
+    "uproar": {
+      "mnemonic": "up+roar=动"
+    },
     "pretext": {},
-    "tact": {},
-    "considerate": {},
-    "condense": {},
-    "sham": {},
-    "reassess": {},
-    "cornerstone": {},
-    "appreciative": {},
-    "taper": {},
+    "tact": {
+      "mnemonic": "t+act=敏"
+    },
+    "considerate": {
+      "mnemonic": "consider+ate"
+    },
+    "condense": {
+      "mnemonic": "con+dense=缩"
+    },
+    "sham": {
+      "mnemonic": "sh+am=假"
+    },
+    "reassess": {
+      "mnemonic": "re+assess"
+    },
+    "cornerstone": {
+      "mnemonic": "corner+stone=基"
+    },
+    "appreciative": {
+      "mnemonic": "appreciat+ive"
+    },
+    "taper": {
+      "mnemonic": "t+ap+er=烛"
+    },
     "aptly": {},
-    "overstate": {},
-    "accustom": {},
-    "wrinkle": {},
-    "hijack": {},
-    "slick": {},
-    "overestimate": {},
-    "peculiarity": {},
-    "obedient": {},
-    "mountainous": {},
-    "exertion": {},
-    "resolute": {},
-    "fearless": {},
-    "pendulum": {},
-    "burner": {},
-    "nourishment": {},
-    "hearty": {},
-    "wholesome": {},
-    "adversity": {},
-    "auxiliary": {},
-    "disproportionately": {},
-    "instantaneous": {},
-    "wishful": {},
-    "squalor": {},
-    "radiant": {},
-    "elaborately": {}
+    "overstate": {
+      "mnemonic": "over+state"
+    },
+    "accustom": {
+      "mnemonic": "ac+custom"
+    },
+    "wrinkle": {
+      "mnemonic": "wr+inkle=皱"
+    },
+    "hijack": {
+      "mnemonic": "hi+jack=劫"
+    },
+    "slick": {
+      "mnemonic": "sl+ick=滑"
+    },
+    "overestimate": {
+      "mnemonic": "over+estimate"
+    },
+    "peculiarity": {
+      "mnemonic": "peculiar+ity"
+    },
+    "obedient": {
+      "mnemonic": "obed+ient=从"
+    },
+    "mountainous": {
+      "mnemonic": "mountain+ous"
+    },
+    "exertion": {
+      "mnemonic": "ex+ert+ion"
+    },
+    "resolute": {
+      "mnemonic": "reso+l+ute"
+    },
+    "fearless": {
+      "mnemonic": "fear+less"
+    },
+    "pendulum": {
+      "mnemonic": "pend+ulum=摆"
+    },
+    "burner": {
+      "mnemonic": "burn+er=炉"
+    },
+    "nourishment": {
+      "mnemonic": "nourish+ment"
+    },
+    "hearty": {
+      "mnemonic": "h+eart+ y"
+    },
+    "wholesome": {
+      "mnemonic": "whole+some"
+    },
+    "adversity": {
+      "mnemonic": "ad+vers+ity=逆"
+    },
+    "auxiliary": {
+      "mnemonic": "aux+iliary=辅"
+    },
+    "disproportionately": {
+      "mnemonic": "dis+proportion+ately"
+    },
+    "instantaneous": {
+      "mnemonic": "instant+aneous"
+    },
+    "wishful": {
+      "mnemonic": "wish+ful"
+    },
+    "squalor": {
+      "mnemonic": "squ+al+or"
+    },
+    "radiant": {
+      "mnemonic": "r+ad+iant"
+    },
+    "elaborately": {
+      "mnemonic": "elaborate+ly"
+    }
   }
 }

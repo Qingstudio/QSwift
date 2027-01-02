@@ -4,105 +4,285 @@
   "deckId": "cet4_core",
   "batch": 3,
   "words": {
-    "political": {},
-    "minister": {},
-    "able": {},
+    "political": {
+      "mnemonic": "politic政务+al"
+    },
+    "minister": {
+      "mnemonic": "mini仆+ster=大臣"
+    },
+    "able": {
+      "mnemonic": "able有本事"
+    },
     "produce": {},
-    "rate": {},
-    "late": {},
-    "hour": {},
-    "door": {},
-    "general": {},
-    "office": {},
-    "mother": {},
+    "rate": {
+      "mnemonic": "rate定级=评估"
+    },
+    "late": {
+      "mnemonic": "late晚到"
+    },
+    "hour": {
+      "mnemonic": "hour=钟点"
+    },
+    "door": {
+      "mnemonic": "door=门"
+    },
+    "general": {
+      "mnemonic": "gener总+al=将军"
+    },
+    "office": {
+      "mnemonic": "office办公之房"
+    },
+    "mother": {
+      "mnemonic": "mother=妈妈"
+    },
     "offer": {},
     "person": {},
-    "full": {},
-    "reason": {},
-    "view": {},
-    "consider": {},
+    "full": {
+      "mnemonic": "full装满"
+    },
+    "reason": {
+      "mnemonic": "reason讲理=理由"
+    },
+    "view": {
+      "mnemonic": "view看景=看待"
+    },
+    "consider": {
+      "mnemonic": "consider反复掂量"
+    },
     "expect": {},
-    "anything": {},
-    "low": {},
-    "public": {},
-    "let": {},
-    "require": {},
-    "read": {},
-    "continue": {},
-    "period": {},
-    "figure": {},
-    "centre": {},
-    "police": {},
-    "lose": {},
-    "add": {},
-    "city": {},
-    "fall": {},
-    "probably": {},
-    "available": {},
-    "community": {},
-    "million": {},
-    "kind": {},
-    "price": {},
-    "control": {},
-    "action": {},
-    "issue": {},
-    "cost": {},
+    "anything": {
+      "mnemonic": "any+thing=任何事"
+    },
+    "low": {
+      "mnemonic": "low位置低"
+    },
+    "public": {
+      "mnemonic": "public大众的"
+    },
+    "let": {
+      "mnemonic": "let松手放行"
+    },
+    "require": {
+      "mnemonic": "re+quire索要"
+    },
+    "read": {
+      "mnemonic": "read认字=读"
+    },
+    "continue": {
+      "mnemonic": "continu接着走"
+    },
+    "period": {
+      "mnemonic": "period一段时"
+    },
+    "figure": {
+      "mnemonic": "figure划数字=计算"
+    },
+    "centre": {
+      "mnemonic": "cent+re"
+    },
+    "police": {
+      "mnemonic": "police护城者=警"
+    },
+    "lose": {
+      "mnemonic": "lose松手就丢"
+    },
+    "add": {
+      "mnemonic": "add往上加"
+    },
+    "city": {
+      "mnemonic": "city市民之城"
+    },
+    "fall": {
+      "mnemonic": "fall往下掉=秋"
+    },
+    "probably": {
+      "mnemonic": "probabl+y十有八九"
+    },
+    "available": {
+      "mnemonic": "avail有用+able=可得到"
+    },
+    "community": {
+      "mnemonic": "commun共+ity=社区"
+    },
+    "million": {
+      "mnemonic": "milli千千=百万"
+    },
+    "kind": {
+      "mnemonic": "kind一类=种类"
+    },
+    "price": {
+      "mnemonic": "price标价"
+    },
+    "control": {
+      "mnemonic": "control握在手=控制"
+    },
+    "action": {
+      "mnemonic": "act做+ion=行动"
+    },
+    "issue": {
+      "mnemonic": "is+su+e发出去"
+    },
+    "cost": {
+      "mnemonic": "cost花掉的本钱"
+    },
     "process": {},
-    "remain": {},
-    "position": {},
-    "remember": {},
+    "remain": {
+      "mnemonic": "re+main剩下"
+    },
+    "position": {
+      "mnemonic": "posit站位+ion"
+    },
+    "remember": {
+      "mnemonic": "re+member忆起来"
+    },
     "course": {},
-    "minute": {},
-    "bad": {},
-    "buy": {},
-    "education": {},
-    "actually": {},
+    "minute": {
+      "mnemonic": "minu微小=分秒"
+    },
+    "bad": {
+      "mnemonic": "bad=差劲"
+    },
+    "buy": {
+      "mnemonic": "buy花钱买"
+    },
+    "education": {
+      "mnemonic": "e出+duc引+ation=教育"
+    },
+    "actually": {
+      "mnemonic": "actual实况+ly"
+    },
     "ever": {},
-    "type": {},
+    "type": {
+      "mnemonic": "type同一型"
+    },
     "subject": {},
-    "moment": {},
-    "girl": {},
-    "age": {},
-    "father": {},
-    "britain": {},
-    "value": {},
+    "moment": {
+      "mnemonic": "moment一转眼"
+    },
+    "girl": {
+      "mnemonic": "girl=姑娘"
+    },
+    "age": {
+      "mnemonic": "age活多久=年龄"
+    },
+    "father": {
+      "mnemonic": "father=爸爸"
+    },
+    "britain": {
+      "mnemonic": "Britain=英"
+    },
+    "value": {
+      "mnemonic": "val值钱=重视"
+    },
     "order": {},
-    "force": {},
-    "matter": {},
-    "act": {},
-    "receive": {},
-    "health": {},
-    "lot": {},
-    "decide": {},
-    "main": {},
-    "enough": {},
-    "less": {},
-    "decision": {},
-    "industry": {},
-    "patient": {},
-    "mind": {},
-    "class": {},
-    "clear": {},
-    "major": {},
-    "church": {},
-    "paper": {},
-    "itself": {},
-    "around": {},
+    "force": {
+      "mnemonic": "forc力+e=强迫"
+    },
+    "matter": {
+      "mnemonic": "matter事大=要紧"
+    },
+    "act": {
+      "mnemonic": "act行动见效"
+    },
+    "receive": {
+      "mnemonic": "re+ceive接住=收到"
+    },
+    "health": {
+      "mnemonic": "heal愈+th=健康"
+    },
+    "lot": {
+      "mnemonic": "lot划一地皮"
+    },
+    "decide": {
+      "mnemonic": "de+cid裁断=决定"
+    },
+    "main": {
+      "mnemonic": "main主线=主要"
+    },
+    "enough": {
+      "mnemonic": "enough够用了"
+    },
+    "less": {
+      "mnemonic": "less再少些"
+    },
+    "decision": {
+      "mnemonic": "decid定+ion=决心"
+    },
+    "industry": {
+      "mnemonic": "industry勤干实业"
+    },
+    "patient": {
+      "mnemonic": "pati忍+ent=忍着的病人"
+    },
+    "mind": {
+      "mnemonic": "mind心挂着=介意"
+    },
+    "class": {
+      "mnemonic": "class一堂课"
+    },
+    "clear": {
+      "mnemonic": "clear拨云见日"
+    },
+    "major": {
+      "mnemonic": "maj大+or=主修"
+    },
+    "church": {
+      "mnemonic": "church=教堂"
+    },
+    "paper": {
+      "mnemonic": "paper莎草纸=论文"
+    },
+    "itself": {
+      "mnemonic": "it+self=它自身"
+    },
+    "around": {
+      "mnemonic": "around绕一圈"
+    },
     "describe": {},
-    "condition": {},
-    "develop": {},
-    "agree": {},
-    "economic": {},
-    "open": {},
-    "reach": {},
-    "bank": {},
-    "century": {},
-    "therefore": {},
-    "section": {},
-    "england": {},
-    "activity": {},
-    "hundred": {},
-    "death": {},
-    "build": {}
+    "condition": {
+      "mnemonic": "con+dit给定状况"
+    },
+    "develop": {
+      "mnemonic": "de+velop展开"
+    },
+    "agree": {
+      "mnemonic": "agree对得上=同意"
+    },
+    "economic": {
+      "mnemonic": "econom节俭+ic=经济"
+    },
+    "open": {
+      "mnemonic": "open敞开"
+    },
+    "reach": {
+      "mnemonic": "reach伸手够到"
+    },
+    "bank": {
+      "mnemonic": "bank=银行堤岸"
+    },
+    "century": {
+      "mnemonic": "cent百+ury=百年"
+    },
+    "therefore": {
+      "mnemonic": "there那+fore=所以"
+    },
+    "section": {
+      "mnemonic": "sect切+ion=章节"
+    },
+    "england": {
+      "mnemonic": "England=英格"
+    },
+    "activity": {
+      "mnemonic": "act+ivity活力"
+    },
+    "hundred": {
+      "mnemonic": "hund+red=一百"
+    },
+    "death": {
+      "mnemonic": "dead死+th=死亡"
+    },
+    "build": {
+      "mnemonic": "build垒起来"
+    }
   }
 }

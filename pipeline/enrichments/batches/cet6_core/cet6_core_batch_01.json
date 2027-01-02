@@ -4,105 +4,303 @@
   "deckId": "cet6_core",
   "batch": 1,
   "words": {
-    "what": {},
-    "should": {},
-    "way": {},
-    "through": {},
-    "start": {},
-    "set": {},
-    "second": {},
-    "towards": {},
-    "team": {},
-    "white": {},
-    "rule": {},
-    "simple": {},
-    "wonder": {},
-    "visit": {},
-    "stone": {},
-    "opposition": {},
-    "shoulder": {},
-    "environmental": {},
-    "strength": {},
-    "assessment": {},
-    "strike": {},
-    "sight": {},
-    "theatre": {},
-    "unemployment": {},
-    "offence": {},
-    "tape": {},
-    "enterprise": {},
-    "educational": {},
-    "module": {},
-    "jack": {},
-    "expenditure": {},
-    "widely": {},
-    "jesus": {},
-    "criterion": {},
-    "representation": {},
-    "creation": {},
-    "defendant": {},
-    "ticket": {},
-    "negotiation": {},
-    "warning": {},
-    "diet": {},
+    "what": {
+      "mnemonic": "what=什么"
+    },
+    "should": {
+      "mnemonic": "shall→should=应该"
+    },
+    "way": {
+      "mnemonic": "way=路方式"
+    },
+    "through": {
+      "mnemonic": "through穿透=凭借"
+    },
+    "start": {
+      "mnemonic": "start动身=开始"
+    },
+    "set": {
+      "mnemonic": "set放=一套"
+    },
+    "second": {
+      "mnemonic": "sec分秒+ond=第二"
+    },
+    "towards": {
+      "mnemonic": "toward+s=朝"
+    },
+    "team": {
+      "mnemonic": "team=队协作"
+    },
+    "white": {
+      "mnemonic": "white=白"
+    },
+    "rule": {
+      "mnemonic": "rule尺=统治裁定"
+    },
+    "simple": {
+      "mnemonic": "simpl单+e=朴素"
+    },
+    "wonder": {
+      "mnemonic": "wonder奇=想知道"
+    },
+    "visit": {
+      "mnemonic": "vis看+it=拜访"
+    },
+    "stone": {
+      "mnemonic": "stone=石"
+    },
+    "opposition": {
+      "mnemonic": "oppos对+ition"
+    },
+    "shoulder": {
+      "mnemonic": "shoulder肩=承担"
+    },
+    "environmental": {
+      "mnemonic": "environment境+al"
+    },
+    "strength": {
+      "mnemonic": "strong→strength=力"
+    },
+    "assessment": {
+      "mnemonic": "assess评+ment"
+    },
+    "strike": {
+      "mnemonic": "strike打=罢工"
+    },
+    "sight": {
+      "mnemonic": "sight看=视力"
+    },
+    "theatre": {
+      "mnemonic": "th+eat+re"
+    },
+    "unemployment": {
+      "mnemonic": "un+employ+ment"
+    },
+    "offence": {
+      "mnemonic": "off+ence=罪"
+    },
+    "tape": {
+      "mnemonic": "tape带=系捆"
+    },
+    "enterprise": {
+      "mnemonic": "enter+prise握=事业"
+    },
+    "educational": {
+      "mnemonic": "education育+al"
+    },
+    "module": {
+      "mnemonic": "modu块+le"
+    },
+    "jack": {
+      "mnemonic": "j+ack=起重"
+    },
+    "expenditure": {
+      "mnemonic": "expend费+iture"
+    },
+    "widely": {
+      "mnemonic": "wide宽+ly"
+    },
+    "jesus": {
+      "mnemonic": "J+esus"
+    },
+    "criterion": {
+      "mnemonic": "crit+er+ion"
+    },
+    "representation": {
+      "mnemonic": "represent+ation=陈述"
+    },
+    "creation": {
+      "mnemonic": "creat造+ion"
+    },
+    "defendant": {
+      "mnemonic": "defend辩+ant=被告"
+    },
+    "ticket": {
+      "mnemonic": "tick签+et=票"
+    },
+    "negotiation": {
+      "mnemonic": "negoti谈+ation"
+    },
+    "warning": {
+      "mnemonic": "warn警+ing"
+    },
+    "diet": {
+      "mnemonic": "diet=饮食"
+    },
     "tenant": {},
-    "database": {},
-    "incorporate": {},
-    "proceeding": {},
-    "premise": {},
-    "regime": {},
-    "bishop": {},
-    "valuable": {},
-    "shareholder": {},
-    "promotion": {},
-    "producer": {},
-    "subsequently": {},
-    "duke": {},
-    "dealer": {},
-    "breach": {},
-    "mortgage": {},
-    "demonstration": {},
-    "sink": {},
-    "catholic": {},
-    "earnings": {},
-    "inevitably": {},
-    "satisfaction": {},
-    "jean": {},
-    "historian": {},
-    "processing": {},
-    "economics": {},
-    "residential": {},
-    "consultation": {},
-    "turnover": {},
-    "squad": {},
-    "deliberately": {},
-    "automatically": {},
-    "magistrate": {},
-    "sergeant": {},
-    "participant": {},
-    "monetary": {},
-    "storm": {},
-    "transition": {},
-    "deficit": {},
-    "discourse": {},
-    "ward": {},
-    "guardian": {},
-    "assault": {},
-    "psychology": {},
-    "expertise": {},
-    "constraint": {},
-    "coalition": {},
-    "vulnerable": {},
-    "medieval": {},
-    "completion": {},
-    "dividend": {},
-    "sharply": {},
-    "printer": {},
-    "ideology": {},
-    "judicial": {},
-    "junction": {},
-    "potentially": {},
-    "imperial": {},
-    "assurance": {}
+    "database": {
+      "mnemonic": "data+base=库"
+    },
+    "incorporate": {
+      "mnemonic": "in+corpor体+ate=并入"
+    },
+    "proceeding": {
+      "mnemonic": "proceed+ing"
+    },
+    "premise": {
+      "mnemonic": "pre+mis先送=前提"
+    },
+    "regime": {
+      "mnemonic": "reg治+ime=制度"
+    },
+    "bishop": {
+      "mnemonic": "bi+shop=主教"
+    },
+    "valuable": {
+      "mnemonic": "valu值+able=贵重"
+    },
+    "shareholder": {
+      "mnemonic": "share+hold+er=股东"
+    },
+    "promotion": {
+      "mnemonic": "promot促+ion=促销"
+    },
+    "producer": {
+      "mnemonic": "produc产+er"
+    },
+    "subsequently": {
+      "mnemonic": "subsequ+ently"
+    },
+    "duke": {
+      "mnemonic": "d+uke=公"
+    },
+    "dealer": {
+      "mnemonic": "deal交易+er=商"
+    },
+    "breach": {
+      "mnemonic": "br+each=破"
+    },
+    "mortgage": {
+      "mnemonic": "mort死+gage押"
+    },
+    "demonstration": {
+      "mnemonic": "demonstr+ation=展示"
+    },
+    "sink": {
+      "mnemonic": "sink沉=水槽"
+    },
+    "catholic": {
+      "mnemonic": "cathol普+ic=天主教"
+    },
+    "earnings": {
+      "mnemonic": "earn挣+ings"
+    },
+    "inevitably": {
+      "mnemonic": "inevitabl+ly"
+    },
+    "satisfaction": {
+      "mnemonic": "satis满+faction"
+    },
+    "jean": {
+      "mnemonic": "j+ean=布"
+    },
+    "historian": {
+      "mnemonic": "histori史+an"
+    },
+    "processing": {
+      "mnemonic": "process+ing=加工"
+    },
+    "economics": {
+      "mnemonic": "econom+ics=经济"
+    },
+    "residential": {
+      "mnemonic": "resid住+ential"
+    },
+    "consultation": {
+      "mnemonic": "consult+ation"
+    },
+    "turnover": {
+      "mnemonic": "turn+over=额"
+    },
+    "squad": {
+      "mnemonic": "squa+ d=班"
+    },
+    "deliberately": {
+      "mnemonic": "deliberat+ely=故意"
+    },
+    "automatically": {
+      "mnemonic": "automat自+ically"
+    },
+    "magistrate": {
+      "mnemonic": "magistr+ate=官"
+    },
+    "sergeant": {
+      "mnemonic": "serg+eant=士"
+    },
+    "participant": {
+      "mnemonic": "particip+ant=参加者"
+    },
+    "monetary": {
+      "mnemonic": "monet钱+ary"
+    },
+    "storm": {
+      "mnemonic": "storm风暴=猛攻"
+    },
+    "transition": {
+      "mnemonic": "trans+it过+ion"
+    },
+    "deficit": {
+      "mnemonic": "de+ficit不足=赤字"
+    },
+    "discourse": {
+      "mnemonic": "dis+cours说+e=演说"
+    },
+    "ward": {
+      "mnemonic": "war+ d=房"
+    },
+    "guardian": {
+      "mnemonic": "guard守+ian"
+    },
+    "assault": {
+      "mnemonic": "as+sault扑=袭"
+    },
+    "psychology": {
+      "mnemonic": "psych心+ology=心理"
+    },
+    "expertise": {
+      "mnemonic": "expert家+ise=专知"
+    },
+    "constraint": {
+      "mnemonic": "con+strain束=缚"
+    },
+    "coalition": {
+      "mnemonic": "co+ali结+tion"
+    },
+    "vulnerable": {
+      "mnemonic": "vulner伤+able=脆"
+    },
+    "medieval": {
+      "mnemonic": "medi中+eval龄=中古"
+    },
+    "completion": {
+      "mnemonic": "complet+ion"
+    },
+    "dividend": {
+      "mnemonic": "di+vid分+end=红"
+    },
+    "sharply": {
+      "mnemonic": "sharp利+ly=苛刻"
+    },
+    "printer": {
+      "mnemonic": "print+er=印"
+    },
+    "ideology": {
+      "mnemonic": "ideo意+logy=思想"
+    },
+    "judicial": {
+      "mnemonic": "judic判+ial=司法"
+    },
+    "junction": {
+      "mnemonic": "junct接+ion"
+    },
+    "potentially": {
+      "mnemonic": "potenti潜+ally"
+    },
+    "imperial": {
+      "mnemonic": "imperi帝+al"
+    },
+    "assurance": {
+      "mnemonic": "assur+ance=把握"
+    }
   }
 }

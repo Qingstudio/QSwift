@@ -4,105 +4,271 @@
   "deckId": "cet6_full",
   "batch": 3,
   "words": {
-    "culture": {},
-    "majority": {},
+    "culture": {
+      "mnemonic": "cult耕培+ure=文化"
+    },
+    "majority": {
+      "mnemonic": "major大+ity=多数"
+    },
     "extent": {},
-    "competition": {},
-    "check": {},
+    "competition": {
+      "mnemonic": "compet争+ition=比赛"
+    },
+    "check": {
+      "mnemonic": "check核查=支票"
+    },
     "access": {},
-    "effective": {},
-    "facility": {},
-    "survey": {},
-    "reference": {},
+    "effective": {
+      "mnemonic": "effect效+ive"
+    },
+    "facility": {
+      "mnemonic": "facil便利+ity=设施"
+    },
+    "survey": {
+      "mnemonic": "sur上+vey看=勘测"
+    },
+    "reference": {
+      "mnemonic": "refer+ence=参考"
+    },
     "context": {},
     "extend": {},
     "object": {},
-    "possibility": {},
-    "communication": {},
-    "considerable": {},
-    "arise": {},
-    "species": {},
-    "define": {},
-    "responsible": {},
+    "possibility": {
+      "mnemonic": "possibl+ity=可能"
+    },
+    "communication": {
+      "mnemonic": "communic通+ation"
+    },
+    "considerable": {
+      "mnemonic": "consider量+able=相当大"
+    },
+    "arise": {
+      "mnemonic": "a+rise起=出现"
+    },
+    "species": {
+      "mnemonic": "speci种+es=类"
+    },
+    "define": {
+      "mnemonic": "de+fine定界=下定义"
+    },
+    "responsible": {
+      "mnemonic": "respons应+ible=负责"
+    },
     "solution": {},
     "influence": {},
-    "budget": {},
-    "software": {},
-    "extra": {},
-    "stock": {},
-    "blue": {},
-    "exchange": {},
-    "option": {},
-    "opposition": {},
-    "arrangement": {},
-    "executive": {},
-    "target": {},
-    "aid": {},
+    "budget": {
+      "mnemonic": "budg+et=预算"
+    },
+    "software": {
+      "mnemonic": "soft软+ware"
+    },
+    "extra": {
+      "mnemonic": "extra=额外"
+    },
+    "stock": {
+      "mnemonic": "stock存货=股票"
+    },
+    "blue": {
+      "mnemonic": "blue=蓝"
+    },
+    "exchange": {
+      "mnemonic": "ex+change=互换"
+    },
+    "option": {
+      "mnemonic": "opt选+ion=选择权"
+    },
+    "opposition": {
+      "mnemonic": "oppos对+ition"
+    },
+    "arrangement": {
+      "mnemonic": "arrange排+ment"
+    },
+    "executive": {
+      "mnemonic": "execut执行+ive=行政"
+    },
+    "target": {
+      "mnemonic": "target靶=目标"
+    },
+    "aid": {
+      "mnemonic": "aid=帮助"
+    },
     "concept": {},
-    "network": {},
-    "lack": {},
-    "fly": {},
-    "slightly": {},
-    "scale": {},
-    "message": {},
-    "crime": {},
-    "strategy": {},
-    "otherwise": {},
-    "status": {},
-    "expression": {},
-    "band": {},
-    "shoulder": {},
-    "fair": {},
-    "essential": {},
+    "network": {
+      "mnemonic": "net网+work=网络"
+    },
+    "lack": {
+      "mnemonic": "lack缺"
+    },
+    "fly": {
+      "mnemonic": "fly飞=蝇"
+    },
+    "slightly": {
+      "mnemonic": "slight微+ly"
+    },
+    "scale": {
+      "mnemonic": "scale刻度=规模鳞"
+    },
+    "message": {
+      "mnemonic": "mess送+age=信息"
+    },
+    "crime": {
+      "mnemonic": "crimin罪→crime"
+    },
+    "strategy": {
+      "mnemonic": "strat+egy=战略"
+    },
+    "otherwise": {
+      "mnemonic": "other+wise=要不然"
+    },
+    "status": {
+      "mnemonic": "stat站+us=地位"
+    },
+    "expression": {
+      "mnemonic": "express达+ion=词句"
+    },
+    "band": {
+      "mnemonic": "band带=乐队"
+    },
+    "shoulder": {
+      "mnemonic": "shoulder肩=承担"
+    },
+    "fair": {
+      "mnemonic": "fair公平=集市"
+    },
+    "essential": {
+      "mnemonic": "essen质+ial=必须"
+    },
     "confirm": {},
     "adopt": {},
-    "trial": {},
-    "primary": {},
-    "length": {},
-    "branch": {},
-    "wind": {},
-    "accident": {},
-    "studio": {},
-    "environmental": {},
-    "strength": {},
+    "trial": {
+      "mnemonic": "try→trial=试验"
+    },
+    "primary": {
+      "mnemonic": "prim首+ary"
+    },
+    "length": {
+      "mnemonic": "long→length=长度"
+    },
+    "branch": {
+      "mnemonic": "branch枝=分部"
+    },
+    "wind": {
+      "mnemonic": "wind绕卷=风"
+    },
+    "accident": {
+      "mnemonic": "ac+cid落+ent=意外"
+    },
+    "studio": {
+      "mnemonic": "stud+io=画室"
+    },
+    "environmental": {
+      "mnemonic": "environment境+al"
+    },
+    "strength": {
+      "mnemonic": "strong→strength=力"
+    },
     "contact": {},
     "positive": {},
-    "contribution": {},
+    "contribution": {
+      "mnemonic": "contribut+ion=捐献"
+    },
     "transport": {},
-    "debate": {},
+    "debate": {
+      "mnemonic": "de+bate对打嘴仗=辩论"
+    },
     "reform": {},
-    "agent": {},
+    "agent": {
+      "mnemonic": "ag做+ent=代理人"
+    },
     "annual": {},
-    "associate": {},
-    "candidate": {},
-    "release": {},
-    "consequence": {},
-    "commercial": {},
-    "relevant": {},
-    "assessment": {},
-    "emerge": {},
-    "deny": {},
-    "practical": {},
-    "credit": {},
-    "impact": {},
-    "track": {},
-    "reaction": {},
-    "video": {},
-    "appoint": {},
-    "merely": {},
+    "associate": {
+      "mnemonic": "as+soci伴+ate=联系"
+    },
+    "candidate": {
+      "mnemonic": "candid白袍求官=候选人"
+    },
+    "release": {
+      "mnemonic": "re+lease松手=释放"
+    },
+    "consequence": {
+      "mnemonic": "con+sequ随+ence=后果"
+    },
+    "commercial": {
+      "mnemonic": "commerc商+ial=商品化"
+    },
+    "relevant": {
+      "mnemonic": "relev相关+ant"
+    },
+    "assessment": {
+      "mnemonic": "assess评+ment"
+    },
+    "emerge": {
+      "mnemonic": "e+merg冒出=涌现"
+    },
+    "deny": {
+      "mnemonic": "de+ny说不=否定"
+    },
+    "practical": {
+      "mnemonic": "pract做+ical=实用"
+    },
+    "credit": {
+      "mnemonic": "cred信+it=信用"
+    },
+    "impact": {
+      "mnemonic": "im+pact撞上=影响"
+    },
+    "track": {
+      "mnemonic": "track踪迹=跟踪"
+    },
+    "reaction": {
+      "mnemonic": "react+ion=反作用"
+    },
+    "video": {
+      "mnemonic": "vid看+eo=录像"
+    },
+    "appoint": {
+      "mnemonic": "ap+point指派=任命"
+    },
+    "merely": {
+      "mnemonic": "mere只+ly=仅仅"
+    },
     "content": {},
-    "chief": {},
-    "politics": {},
-    "justice": {},
-    "observe": {},
-    "strike": {},
-    "settle": {},
-    "ignore": {},
-    "sight": {},
-    "estate": {},
-    "propose": {},
-    "additional": {},
+    "chief": {
+      "mnemonic": "chief=首席主要"
+    },
+    "politics": {
+      "mnemonic": "politic政+ics=政治学"
+    },
+    "justice": {
+      "mnemonic": "just正+ice=公正"
+    },
+    "observe": {
+      "mnemonic": "ob+serve守=看到遵守"
+    },
+    "strike": {
+      "mnemonic": "strike打=罢工"
+    },
+    "settle": {
+      "mnemonic": "settle安坐=定居"
+    },
+    "ignore": {
+      "mnemonic": "i+gnor不看=忽视"
+    },
+    "sight": {
+      "mnemonic": "sight看=视力"
+    },
+    "estate": {
+      "mnemonic": "estat产+e=住宅区"
+    },
+    "propose": {
+      "mnemonic": "pro+pose摆前=提议"
+    },
+    "additional": {
+      "mnemonic": "add加+itional"
+    },
     "respond": {},
-    "vehicle": {}
+    "vehicle": {
+      "mnemonic": "vehic载+le=车"
+    }
   }
 }

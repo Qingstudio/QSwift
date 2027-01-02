@@ -4,105 +4,301 @@
   "deckId": "cet4_core",
   "batch": 44,
   "words": {
-    "dishwasher": {},
-    "relativity": {},
-    "subdivision": {},
-    "elective": {},
-    "violet": {},
-    "analyze": {},
-    "transformer": {},
-    "modernization": {},
-    "equivalence": {},
-    "biotechnology": {},
-    "criminology": {},
-    "avail": {},
-    "rainy": {},
-    "eyesight": {},
-    "worst": {},
-    "respectful": {},
-    "overload": {},
-    "puzzling": {},
-    "misconception": {},
-    "inflate": {},
-    "considerate": {},
-    "condense": {},
-    "reassess": {},
-    "foothold": {},
-    "overstate": {},
-    "accustom": {},
-    "passively": {},
-    "joyful": {},
-    "overestimate": {},
-    "laborious": {},
-    "bristle": {},
-    "rust": {},
-    "dormitory": {},
-    "dew": {},
-    "adversity": {},
-    "auxiliary": {},
-    "hamburger": {},
-    "fussy": {},
-    "deceit": {},
-    "scary": {},
-    "humid": {},
-    "loudspeaker": {},
-    "everlasting": {},
-    "spite": {},
+    "dishwasher": {
+      "mnemonic": "dish+washer"
+    },
+    "relativity": {
+      "mnemonic": "relativ+ity"
+    },
+    "subdivision": {
+      "mnemonic": "sub+divis+ion"
+    },
+    "elective": {
+      "mnemonic": "elect+ive"
+    },
+    "violet": {
+      "mnemonic": "vi+ol+et=紫"
+    },
+    "analyze": {
+      "mnemonic": "ana+lyze=析"
+    },
+    "transformer": {
+      "mnemonic": "trans+form+er"
+    },
+    "modernization": {
+      "mnemonic": "moderniza+tion"
+    },
+    "equivalence": {
+      "mnemonic": "equ+ival+ence"
+    },
+    "biotechnology": {
+      "mnemonic": "bio+technology"
+    },
+    "criminology": {
+      "mnemonic": "crimin+ology"
+    },
+    "avail": {
+      "mnemonic": "a+v+ail=益"
+    },
+    "rainy": {
+      "mnemonic": "r+ain+ y"
+    },
+    "eyesight": {
+      "mnemonic": "eye+sight=视"
+    },
+    "worst": {
+      "mnemonic": "w+orst"
+    },
+    "respectful": {
+      "mnemonic": "respect+ful"
+    },
+    "overload": {
+      "mnemonic": "over+load"
+    },
+    "puzzling": {
+      "mnemonic": "p+uzzl+ing"
+    },
+    "misconception": {
+      "mnemonic": "mis+concept+ion"
+    },
+    "inflate": {
+      "mnemonic": "in+flat+e=胀"
+    },
+    "considerate": {
+      "mnemonic": "consider+ate"
+    },
+    "condense": {
+      "mnemonic": "con+dense=缩"
+    },
+    "reassess": {
+      "mnemonic": "re+assess"
+    },
+    "foothold": {
+      "mnemonic": "foot+hold=足"
+    },
+    "overstate": {
+      "mnemonic": "over+state"
+    },
+    "accustom": {
+      "mnemonic": "ac+custom"
+    },
+    "passively": {
+      "mnemonic": "pass+ively"
+    },
+    "joyful": {
+      "mnemonic": "joy+ful"
+    },
+    "overestimate": {
+      "mnemonic": "over+estimate"
+    },
+    "laborious": {
+      "mnemonic": "labor+ious=劳"
+    },
+    "bristle": {
+      "mnemonic": "br+istle=鬃"
+    },
+    "rust": {
+      "mnemonic": "r+ust=锈"
+    },
+    "dormitory": {
+      "mnemonic": "d+orm+itory"
+    },
+    "dew": {
+      "mnemonic": "d+ew=露"
+    },
+    "adversity": {
+      "mnemonic": "ad+vers+ity=逆"
+    },
+    "auxiliary": {
+      "mnemonic": "aux+iliary=辅"
+    },
+    "hamburger": {
+      "mnemonic": "hamburg+er"
+    },
+    "fussy": {
+      "mnemonic": "f+uss+ y"
+    },
+    "deceit": {
+      "mnemonic": "de+c+eit=骗"
+    },
+    "scary": {
+      "mnemonic": "sc+ar+ y"
+    },
+    "humid": {
+      "mnemonic": "h+um+id=湿"
+    },
+    "loudspeaker": {
+      "mnemonic": "loud+speaker"
+    },
+    "everlasting": {
+      "mnemonic": "ever+lasting"
+    },
+    "spite": {
+      "mnemonic": "sp+ite=怨"
+    },
     "oppress": {},
-    "immobile": {},
-    "mute": {},
-    "erroneous": {},
-    "fable": {},
-    "coward": {},
-    "bough": {},
-    "arabian": {},
-    "statistic": {},
-    "undervalue": {},
-    "sympathize": {},
-    "typist": {},
-    "northwest": {},
-    "nap": {},
-    "outdoors": {},
-    "surf": {},
-    "thermometer": {},
-    "recharge": {},
-    "disorderly": {},
-    "circumference": {},
-    "brim": {},
-    "publicize": {},
-    "mutton": {},
-    "me": {},
-    "oar": {},
-    "brood": {},
-    "gymnasium": {},
-    "durability": {},
-    "sightseeing": {},
-    "cashier": {},
-    "refuel": {},
-    "subway": {},
-    "plural": {},
-    "indian": {},
-    "interdependence": {},
-    "badminton": {},
-    "scold": {},
-    "subsidize": {},
-    "negro": {},
-    "kilogram": {},
-    "northeast": {},
-    "basketball": {},
-    "trash": {},
-    "gunpowder": {},
-    "astronaut": {},
-    "waken": {},
-    "makeup": {},
-    "nutritious": {},
-    "forefinger": {},
-    "multicultural": {},
-    "spacecraft": {},
-    "heterogeneity": {},
+    "immobile": {
+      "mnemonic": "im+mobile"
+    },
+    "mute": {
+      "mnemonic": "m+ut+e=默"
+    },
+    "erroneous": {
+      "mnemonic": "erro+ne+ous"
+    },
+    "fable": {
+      "mnemonic": "f+able=寓"
+    },
+    "coward": {
+      "mnemonic": "c+oward=懦"
+    },
+    "bough": {
+      "mnemonic": "b+ough=枝"
+    },
+    "arabian": {
+      "mnemonic": "Arab+ian"
+    },
+    "statistic": {
+      "mnemonic": "st+at+istic"
+    },
+    "undervalue": {
+      "mnemonic": "under+value"
+    },
+    "sympathize": {
+      "mnemonic": "sympath+ize"
+    },
+    "typist": {
+      "mnemonic": "typ+ist"
+    },
+    "northwest": {
+      "mnemonic": "north+west"
+    },
+    "nap": {
+      "mnemonic": "n+ap=盹"
+    },
+    "outdoors": {
+      "mnemonic": "out+doors"
+    },
+    "surf": {
+      "mnemonic": "s+urf=浪"
+    },
+    "thermometer": {
+      "mnemonic": "thermo+meter=温"
+    },
+    "recharge": {
+      "mnemonic": "re+charge"
+    },
+    "disorderly": {
+      "mnemonic": "dis+order+ly"
+    },
+    "circumference": {
+      "mnemonic": "circum+fer+ence"
+    },
+    "brim": {
+      "mnemonic": "br+im=缘"
+    },
+    "publicize": {
+      "mnemonic": "public+ize"
+    },
+    "mutton": {
+      "mnemonic": "m+utton=羊"
+    },
+    "me": {
+      "mnemonic": "me=我"
+    },
+    "oar": {
+      "mnemonic": "o+ar=桨"
+    },
+    "brood": {
+      "mnemonic": "br+ood=窝"
+    },
+    "gymnasium": {
+      "mnemonic": "gym+nas+ium"
+    },
+    "durability": {
+      "mnemonic": "dur+ability"
+    },
+    "sightseeing": {
+      "mnemonic": "sight+seeing"
+    },
+    "cashier": {
+      "mnemonic": "cash+ier=纳"
+    },
+    "refuel": {
+      "mnemonic": "re+fuel=油"
+    },
+    "subway": {
+      "mnemonic": "sub+way=地"
+    },
+    "plural": {
+      "mnemonic": "plur+al=复"
+    },
+    "indian": {
+      "mnemonic": "India印+an"
+    },
+    "interdependence": {
+      "mnemonic": "inter+depend+ence"
+    },
+    "badminton": {
+      "mnemonic": "b+adm+inton"
+    },
+    "scold": {
+      "mnemonic": "sc+old=骂"
+    },
+    "subsidize": {
+      "mnemonic": "subsid+ize"
+    },
+    "negro": {
+      "mnemonic": "n+egr+o"
+    },
+    "kilogram": {
+      "mnemonic": "k+ilo+gram"
+    },
+    "northeast": {
+      "mnemonic": "north+east"
+    },
+    "basketball": {
+      "mnemonic": "basket+ball"
+    },
+    "trash": {
+      "mnemonic": "tr+ash=垃"
+    },
+    "gunpowder": {
+      "mnemonic": "gun+powder"
+    },
+    "astronaut": {
+      "mnemonic": "astro+naut=航"
+    },
+    "waken": {
+      "mnemonic": "w+ak+en"
+    },
+    "makeup": {
+      "mnemonic": "make+up=妆"
+    },
+    "nutritious": {
+      "mnemonic": "nutr+itious"
+    },
+    "forefinger": {
+      "mnemonic": "fore+finger"
+    },
+    "multicultural": {
+      "mnemonic": "multi+cult+ural"
+    },
+    "spacecraft": {
+      "mnemonic": "space+craft"
+    },
+    "heterogeneity": {
+      "mnemonic": "hetero+gene+ity"
+    },
     "adverb": {},
-    "diligent": {},
-    "english": {},
-    "resourceful": {}
+    "diligent": {
+      "mnemonic": "dilig+ent=勤"
+    },
+    "english": {
+      "mnemonic": "English=语"
+    },
+    "resourceful": {
+      "mnemonic": "resource+ful"
+    }
   }
 }

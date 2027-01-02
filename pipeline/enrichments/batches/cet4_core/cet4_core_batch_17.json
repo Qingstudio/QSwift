@@ -4,105 +4,285 @@
   "deckId": "cet4_core",
   "batch": 17,
   "words": {
-    "metre": {},
+    "metre": {
+      "mnemonic": "m+etr+e"
+    },
     "dismiss": {},
-    "african": {},
-    "acknowledge": {},
-    "minority": {},
-    "novel": {},
-    "moreover": {},
-    "subsequent": {},
-    "currency": {},
-    "suit": {},
-    "enormous": {},
-    "alter": {},
-    "rarely": {},
-    "extension": {},
-    "expand": {},
-    "prize": {},
-    "guilty": {},
-    "mill": {},
-    "possess": {},
-    "defend": {},
-    "tower": {},
-    "bother": {},
-    "arrest": {},
-    "lucky": {},
-    "coat": {},
-    "involvement": {},
-    "analyse": {},
-    "spokesman": {},
-    "communist": {},
-    "pollution": {},
-    "constitution": {},
-    "implement": {},
-    "gene": {},
-    "unusual": {},
-    "heavily": {},
+    "african": {
+      "mnemonic": "Africa非+an"
+    },
+    "acknowledge": {
+      "mnemonic": "ac+know认+ledge=承认"
+    },
+    "minority": {
+      "mnemonic": "minor少+ity"
+    },
+    "novel": {
+      "mnemonic": "nov新+el=新颖"
+    },
+    "moreover": {
+      "mnemonic": "more+over=再者"
+    },
+    "subsequent": {
+      "mnemonic": "sub+sequ随+ent"
+    },
+    "currency": {
+      "mnemonic": "curr流+ency=货币"
+    },
+    "suit": {
+      "mnemonic": "suit相配=一套"
+    },
+    "enormous": {
+      "mnemonic": "e+norm超常+ous=庞大"
+    },
+    "alter": {
+      "mnemonic": "alter变"
+    },
+    "rarely": {
+      "mnemonic": "rare罕+ly"
+    },
+    "extension": {
+      "mnemonic": "ex+tend延+ion"
+    },
+    "expand": {
+      "mnemonic": "ex+pand展开=膨胀"
+    },
+    "prize": {
+      "mnemonic": "prize奖=珍视"
+    },
+    "guilty": {
+      "mnemonic": "guilt罪+y=内疚"
+    },
+    "mill": {
+      "mnemonic": "mill磨=厂"
+    },
+    "possess": {
+      "mnemonic": "pos+sess坐拥=占用"
+    },
+    "defend": {
+      "mnemonic": "de+fend挡=防守"
+    },
+    "tower": {
+      "mnemonic": "tower塔"
+    },
+    "bother": {
+      "mnemonic": "both+er两边烦=打扰"
+    },
+    "arrest": {
+      "mnemonic": "ar+rest扣住=逮捕"
+    },
+    "lucky": {
+      "mnemonic": "luck运+y"
+    },
+    "coat": {
+      "mnemonic": "coat=外套"
+    },
+    "involvement": {
+      "mnemonic": "involve卷+ment=连累"
+    },
+    "analyse": {
+      "mnemonic": "ana+lys+e=析"
+    },
+    "spokesman": {
+      "mnemonic": "speak+s+man=代言"
+    },
+    "communist": {
+      "mnemonic": "commun共+ist"
+    },
+    "pollution": {
+      "mnemonic": "pollut污+ion"
+    },
+    "constitution": {
+      "mnemonic": "constitut+ion=章程"
+    },
+    "implement": {
+      "mnemonic": "imple装+ment=实施"
+    },
+    "gene": {
+      "mnemonic": "gene=基因"
+    },
+    "unusual": {
+      "mnemonic": "un+usual=少有"
+    },
+    "heavily": {
+      "mnemonic": "heavy重+ily"
+    },
     "except": {},
     "suspect": {},
-    "mix": {},
-    "anywhere": {},
-    "inch": {},
-    "depth": {},
-    "tough": {},
-    "frame": {},
-    "assist": {},
-    "saving": {},
-    "ice": {},
-    "port": {},
+    "mix": {
+      "mnemonic": "mix混"
+    },
+    "anywhere": {
+      "mnemonic": "any+where何处"
+    },
+    "inch": {
+      "mnemonic": "in+ch=寸"
+    },
+    "depth": {
+      "mnemonic": "deep→depth=深"
+    },
+    "tough": {
+      "mnemonic": "tough韧=难"
+    },
+    "frame": {
+      "mnemonic": "frame框=框架"
+    },
+    "assist": {
+      "mnemonic": "as+sist站旁=帮"
+    },
+    "saving": {
+      "mnemonic": "save省+ing"
+    },
+    "ice": {
+      "mnemonic": "ice=冰"
+    },
+    "port": {
+      "mnemonic": "port=港"
+    },
     "command": {},
-    "dear": {},
-    "calculate": {},
-    "delivery": {},
-    "string": {},
+    "dear": {
+      "mnemonic": "dear亲=贵"
+    },
+    "calculate": {
+      "mnemonic": "calcul算+ate"
+    },
+    "delivery": {
+      "mnemonic": "deliver投+ery"
+    },
+    "string": {
+      "mnemonic": "str线+ing=弦"
+    },
     "resolve": {},
-    "wheel": {},
-    "boot": {},
-    "framework": {},
-    "poem": {},
-    "obligation": {},
-    "extensive": {},
-    "glad": {},
-    "net": {},
-    "decline": {},
-    "glance": {},
-    "protein": {},
-    "unlike": {},
-    "comfortable": {},
-    "efficient": {},
-    "setting": {},
-    "maintenance": {},
-    "healthy": {},
+    "wheel": {
+      "mnemonic": "wheel轮"
+    },
+    "boot": {
+      "mnemonic": "boot=靴"
+    },
+    "framework": {
+      "mnemonic": "frame框+work"
+    },
+    "poem": {
+      "mnemonic": "poe+em=诗"
+    },
+    "obligation": {
+      "mnemonic": "oblig责+ation"
+    },
+    "extensive": {
+      "mnemonic": "extens广+ive"
+    },
+    "glad": {
+      "mnemonic": "glad乐"
+    },
+    "net": {
+      "mnemonic": "net=网"
+    },
+    "decline": {
+      "mnemonic": "de+cline斜下=下降"
+    },
+    "glance": {
+      "mnemonic": "glance扫视"
+    },
+    "protein": {
+      "mnemonic": "prote+in=朊"
+    },
+    "unlike": {
+      "mnemonic": "un+like=不像"
+    },
+    "comfortable": {
+      "mnemonic": "comfort安+able"
+    },
+    "efficient": {
+      "mnemonic": "ef+fic出效+ient"
+    },
+    "setting": {
+      "mnemonic": "set置+ing=背景"
+    },
+    "maintenance": {
+      "mnemonic": "mainten持+ance"
+    },
+    "healthy": {
+      "mnemonic": "health健+y"
+    },
     "cycle": {},
-    "italian": {},
-    "crew": {},
-    "reckon": {},
-    "governor": {},
-    "occasionally": {},
+    "italian": {
+      "mnemonic": "Italy意+an"
+    },
+    "crew": {
+      "mnemonic": "crew=船员一队"
+    },
+    "reckon": {
+      "mnemonic": "reck+on=估"
+    },
+    "governor": {
+      "mnemonic": "govern管+or=州长"
+    },
+    "occasionally": {
+      "mnemonic": "occasion偶+ally"
+    },
     "restrict": {},
-    "recommendation": {},
-    "hat": {},
-    "profession": {},
-    "load": {},
-    "chest": {},
-    "chinese": {},
-    "restore": {},
-    "guess": {},
-    "mode": {},
-    "gently": {},
-    "approval": {},
-    "cottage": {},
-    "principal": {},
-    "restriction": {},
-    "boss": {},
+    "recommendation": {
+      "mnemonic": "recommend+ation"
+    },
+    "hat": {
+      "mnemonic": "hat=帽"
+    },
+    "profession": {
+      "mnemonic": "profess职+ion"
+    },
+    "load": {
+      "mnemonic": "load装=负载"
+    },
+    "chest": {
+      "mnemonic": "chest=胸"
+    },
+    "chinese": {
+      "mnemonic": "China中+ese=中国话"
+    },
+    "restore": {
+      "mnemonic": "re+store存回=修复"
+    },
+    "guess": {
+      "mnemonic": "guess猜"
+    },
+    "mode": {
+      "mnemonic": "mod式+e"
+    },
+    "gently": {
+      "mnemonic": "gent柔+ly"
+    },
+    "approval": {
+      "mnemonic": "approv准+al"
+    },
+    "cottage": {
+      "mnemonic": "cott村+age=舍"
+    },
+    "principal": {
+      "mnemonic": "princip首+al"
+    },
+    "restriction": {
+      "mnemonic": "restrict限+ion"
+    },
+    "boss": {
+      "mnemonic": "boss=老板"
+    },
     "protest": {},
     "specify": {},
     "export": {},
-    "willing": {},
-    "mostly": {},
-    "reputation": {},
-    "slight": {},
-    "regularly": {}
+    "willing": {
+      "mnemonic": "will愿+ing=心甘"
+    },
+    "mostly": {
+      "mnemonic": "most大+ly=主要"
+    },
+    "reputation": {
+      "mnemonic": "reput名+ation"
+    },
+    "slight": {
+      "mnemonic": "slight轻=轻视"
+    },
+    "regularly": {
+      "mnemonic": "regular规+arly"
+    }
   }
 }

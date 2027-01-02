@@ -4,105 +4,287 @@
   "deckId": "cet6_full",
   "batch": 21,
   "words": {
-    "clearance": {},
-    "reluctance": {},
-    "admiration": {},
-    "simplicity": {},
-    "retrieve": {},
-    "arena": {},
-    "foster": {},
-    "mighty": {},
-    "combat": {},
-    "feast": {},
-    "irony": {},
-    "documentary": {},
-    "momentum": {},
-    "rehearsal": {},
+    "clearance": {
+      "mnemonic": "clear+ance=空"
+    },
+    "reluctance": {
+      "mnemonic": "reluct+ance"
+    },
+    "admiration": {
+      "mnemonic": "admir+ation"
+    },
+    "simplicity": {
+      "mnemonic": "simpl+icity"
+    },
+    "retrieve": {
+      "mnemonic": "re+trieve再寻=取"
+    },
+    "arena": {
+      "mnemonic": "ar+ena=场"
+    },
+    "foster": {
+      "mnemonic": "f+oster=养"
+    },
+    "mighty": {
+      "mnemonic": "might+ y=强"
+    },
+    "combat": {
+      "mnemonic": "com+bat共打=斗"
+    },
+    "feast": {
+      "mnemonic": "f+east=宴"
+    },
+    "irony": {
+      "mnemonic": "iron+ y=讽"
+    },
+    "documentary": {
+      "mnemonic": "document+ary=片"
+    },
+    "momentum": {
+      "mnemonic": "moment动+um"
+    },
+    "rehearsal": {
+      "mnemonic": "rehears+al=排"
+    },
     "biography": {},
-    "immune": {},
-    "imaginative": {},
-    "cord": {},
-    "prolonged": {},
-    "outset": {},
-    "prestige": {},
+    "immune": {
+      "mnemonic": "im+mune免=疫"
+    },
+    "imaginative": {
+      "mnemonic": "imagin+ative"
+    },
+    "cord": {
+      "mnemonic": "c+ord=绳"
+    },
+    "prolonged": {
+      "mnemonic": "prolong+ed"
+    },
+    "outset": {
+      "mnemonic": "out+set=始"
+    },
+    "prestige": {
+      "mnemonic": "presti+ge=望"
+    },
     "donate": {},
-    "chew": {},
-    "notify": {},
-    "cemetery": {},
-    "lieutenant": {},
-    "chop": {},
-    "trench": {},
-    "absurd": {},
-    "principally": {},
-    "versus": {},
-    "linen": {},
-    "soar": {},
-    "constrain": {},
-    "slap": {},
+    "chew": {
+      "mnemonic": "ch+ew=嚼"
+    },
+    "notify": {
+      "mnemonic": "not+ify=知"
+    },
+    "cemetery": {
+      "mnemonic": "cemet睡+ery=墓"
+    },
+    "lieutenant": {
+      "mnemonic": "lieu+tenant=尉"
+    },
+    "chop": {
+      "mnemonic": "ch+op=劈"
+    },
+    "trench": {
+      "mnemonic": "tr+ench=沟"
+    },
+    "absurd": {
+      "mnemonic": "ab+surd=谬"
+    },
+    "principally": {
+      "mnemonic": "principal+ly"
+    },
+    "versus": {
+      "mnemonic": "vers转+us=对"
+    },
+    "linen": {
+      "mnemonic": "line+ n=麻"
+    },
+    "soar": {
+      "mnemonic": "s+oar=升"
+    },
+    "constrain": {
+      "mnemonic": "con+strain=束"
+    },
+    "slap": {
+      "mnemonic": "sl+ap=掴"
+    },
     "nominate": {},
     "belly": {},
-    "pledge": {},
-    "offset": {},
-    "complement": {},
-    "recreation": {},
-    "egyptian": {},
-    "diagnose": {},
-    "drainage": {},
-    "gloom": {},
-    "economically": {},
-    "offspring": {},
-    "evoke": {},
-    "ego": {},
-    "monarch": {},
-    "nun": {},
-    "pistol": {},
-    "pasture": {},
-    "bulletin": {},
-    "herd": {},
-    "freight": {},
-    "treasurer": {},
-    "straighten": {},
-    "stain": {},
-    "chord": {},
-    "axis": {},
-    "magnitude": {},
-    "allegedly": {},
+    "pledge": {
+      "mnemonic": "pl+edge=誓"
+    },
+    "offset": {
+      "mnemonic": "off+set=抵"
+    },
+    "complement": {
+      "mnemonic": "com+ple+ment=补"
+    },
+    "recreation": {
+      "mnemonic": "recre+ation=消"
+    },
+    "egyptian": {
+      "mnemonic": "Egypt+ian"
+    },
+    "diagnose": {
+      "mnemonic": "dia+gnose知=诊"
+    },
+    "drainage": {
+      "mnemonic": "drain+age=排"
+    },
+    "gloom": {
+      "mnemonic": "gl+oom=暗"
+    },
+    "economically": {
+      "mnemonic": "economic+ally"
+    },
+    "offspring": {
+      "mnemonic": "off+spring=子"
+    },
+    "evoke": {
+      "mnemonic": "e+voke唤=起"
+    },
+    "ego": {
+      "mnemonic": "ego=我"
+    },
+    "monarch": {
+      "mnemonic": "mon+arch=君"
+    },
+    "nun": {
+      "mnemonic": "n+un=尼"
+    },
+    "pistol": {
+      "mnemonic": "pis+tol=枪"
+    },
+    "pasture": {
+      "mnemonic": "past+ure=牧场"
+    },
+    "bulletin": {
+      "mnemonic": "bull+etin=告"
+    },
+    "herd": {
+      "mnemonic": "h+erd=群"
+    },
+    "freight": {
+      "mnemonic": "fr+eight=货"
+    },
+    "treasurer": {
+      "mnemonic": "treasur+er=库"
+    },
+    "straighten": {
+      "mnemonic": "straight+en"
+    },
+    "stain": {
+      "mnemonic": "st+ain=污"
+    },
+    "chord": {
+      "mnemonic": "ch+ord=弦"
+    },
+    "axis": {
+      "mnemonic": "ax+is=轴"
+    },
+    "magnitude": {
+      "mnemonic": "magni大+tude"
+    },
+    "allegedly": {
+      "mnemonic": "alleged+ly"
+    },
     "prohibit": {},
-    "gown": {},
-    "symphony": {},
-    "absorption": {},
-    "sheriff": {},
-    "supplementary": {},
-    "vegetation": {},
-    "default": {},
-    "bourgeois": {},
-    "hemisphere": {},
-    "nucleus": {},
-    "galaxy": {},
-    "sip": {},
-    "literacy": {},
-    "vocational": {},
-    "velocity": {},
-    "aviation": {},
-    "jerk": {},
-    "prevalence": {},
-    "vector": {},
-    "vicious": {},
-    "exaggerate": {},
-    "bore": {},
-    "overtake": {},
+    "gown": {
+      "mnemonic": "g+own=袍"
+    },
+    "symphony": {
+      "mnemonic": "sym+phon+ y=交响"
+    },
+    "absorption": {
+      "mnemonic": "absor+ption"
+    },
+    "sheriff": {
+      "mnemonic": "sher+iff=郡长"
+    },
+    "supplementary": {
+      "mnemonic": "supplement+ary"
+    },
+    "vegetation": {
+      "mnemonic": "veget+ation=植"
+    },
+    "default": {
+      "mnemonic": "de+fault=违"
+    },
+    "bourgeois": {
+      "mnemonic": "bourg+eois=资"
+    },
+    "hemisphere": {
+      "mnemonic": "hemi半+sphere=球"
+    },
+    "nucleus": {
+      "mnemonic": "nucle+us=核"
+    },
+    "galaxy": {
+      "mnemonic": "gal+axy=系"
+    },
+    "sip": {
+      "mnemonic": "s+ip=抿"
+    },
+    "literacy": {
+      "mnemonic": "liter字+acy=文"
+    },
+    "vocational": {
+      "mnemonic": "vocation+al=职"
+    },
+    "velocity": {
+      "mnemonic": "veloc+ity=速"
+    },
+    "aviation": {
+      "mnemonic": "avi飞+ation"
+    },
+    "jerk": {
+      "mnemonic": "j+erk=拽"
+    },
+    "prevalence": {
+      "mnemonic": "preval+ence=普"
+    },
+    "vector": {
+      "mnemonic": "vec+tor=矢"
+    },
+    "vicious": {
+      "mnemonic": "vici恶+ous"
+    },
+    "exaggerate": {
+      "mnemonic": "ex+agger+ate=夸"
+    },
+    "bore": {
+      "mnemonic": "b+ore=烦"
+    },
+    "overtake": {
+      "mnemonic": "over+take=超"
+    },
     "distort": {},
-    "cheat": {},
-    "trivial": {},
-    "fragile": {},
-    "discard": {},
+    "cheat": {
+      "mnemonic": "ch+eat=骗"
+    },
+    "trivial": {
+      "mnemonic": "triv+i+al=琐"
+    },
+    "fragile": {
+      "mnemonic": "frag脆+ile"
+    },
+    "discard": {
+      "mnemonic": "dis+card抛=丢"
+    },
     "resent": {},
-    "offensive": {},
+    "offensive": {
+      "mnemonic": "offens+ive=冒犯"
+    },
     "disrupt": {},
-    "skeleton": {},
-    "swap": {},
+    "skeleton": {
+      "mnemonic": "skelet+on=骨"
+    },
+    "swap": {
+      "mnemonic": "sw+ap=换"
+    },
     "distract": {},
-    "bleak": {},
-    "inferior": {}
+    "bleak": {
+      "mnemonic": "bl+eak=荒"
+    },
+    "inferior": {
+      "mnemonic": "infer+ior=劣"
+    }
   }
 }

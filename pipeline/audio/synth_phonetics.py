@@ -10,7 +10,7 @@ Outputs:
   src/data/phoneticsAudio.ts (manifest, auto-generated)
 
 Reuses the Kokoro wrapper / ffmpeg transcode helpers from synth_challenge_100.py
-so both audio pipelines share one 24kbps / 22.05kHz / mono spec.
+so both audio pipelines share one 48kbps / 44.1kHz / mono spec.
 """
 from __future__ import annotations
 
@@ -32,11 +32,43 @@ BUILTIN_ROOT = ROOT / "static" / "audio" / "builtin"
 MANIFEST_TS = ROOT / "src" / "data" / "phoneticsAudio.ts"
 PHONICS_TS = ROOT / "src" / "data" / "phonicsData.ts"
 EXAMPLES_TS = ROOT / "src" / "data" / "phonemeQuizExamples.ts"
+MINIMAL_PAIRS_TS = ROOT / "src" / "data" / "phonemeMinimalPairs.ts"
 UI_TS = ROOT / "src" / "utils" / "phoneticsUi.ts"
 
 ACCENT_CFG = {
+    # 美音固定 af_heart：音标课堂的既有音色（SPOT_CHECK.md 同款），
+    # 曾因默认值误改为 af_nova 导致整批重合成换声，勿再改。
     "us": {"lang": "en-us", "voice": "af_heart", "prefix": "a", "label": "American"},
     "uk": {"lang": "en-gb", "voice": "bf_emma", "prefix": "b", "label": "British"},
+}
+
+# 提示词 → 精确 IPA（跳过 phonemizer，经 kokoro.create(is_phonemes=True) 直喂模型）。
+# 背景：espeak 会把 ih/eh/ay/ow/oor/th/sh/ch/zh/ng/ts/dz/tr/dr 等提示词
+# 读成字母名（如 th→"tee-aitch"、ih→"eye"），且英文拼写无法单独表示
+# 多数元音。下表 IPA 全部取自 espeak-ng 对参考词/[[音素码]] 的音素化
+# 输出（与 phonemizer 同引擎），保证符号都在模型词表内：
+#   ɪ←sit  ɛ←bed  æ/a←cat  ə←[[@]]  ʊ←book  ɑː/ɒ←hot  eɪ←day
+#   aʊ←now  ʊɹ/ʊə←tour  θ/ð/ʃ/ʒ/tʃ/ŋ/ts/dz/tɹ/dɹ + ʌ←[[XV]] 音节码
+PROMPT_IPA: dict[str, dict[str, str]] = {
+    "ih": {"us": "ˈɪ", "uk": "ˈɪ"},
+    "eh": {"us": "ˈɛ", "uk": "ˈɛ"},
+    "ae": {"us": "ˈæ", "uk": "ˈa"},
+    "schwa": {"us": "ˈə", "uk": "ˈə"},
+    "oo_short": {"us": "ˈʊ", "uk": "ˈʊ"},
+    "o_short": {"us": "ˈɑː", "uk": "ˈɒ"},
+    "ay": {"us": "ˈeɪ", "uk": "ˈeɪ"},
+    "ow": {"us": "ˈaʊ", "uk": "ˈaʊ"},
+    "oor": {"us": "ˈʊɹ", "uk": "ˈʊə"},
+    "th": {"us": "θˈʌ", "uk": "θˈʌ"},
+    "dh": {"us": "ðˈʌ", "uk": "ðˈʌ"},
+    "sh": {"us": "ʃˈʌ", "uk": "ʃˈʌ"},
+    "zh": {"us": "ʒˈʌ", "uk": "ʒˈʌ"},
+    "ch": {"us": "tʃˈʌ", "uk": "tʃˈʌ"},
+    "ng": {"us": "ŋˈʌ", "uk": "ŋˈʌ"},
+    "ts": {"us": "tsˈʌ", "uk": "tsˈʌ"},
+    "dz": {"us": "dzˈʌ", "uk": "dzˈʌ"},
+    "tr": {"us": "tɹˈʌ", "uk": "tɹˈʌ"},
+    "dr": {"us": "dɹˈʌ", "uk": "dɹˈʌ"},
 }
 
 
@@ -54,6 +86,18 @@ def collect_prompt_texts() -> list[str]:
     if not m:
         raise RuntimeError("cannot parse PHONEME_TTS_TEXT")
     return sorted({v for _, v in re.findall(r'"([^"]+)":\s*"([^"]+)"', m.group(1))})
+
+
+def collect_minimal_pair_words() -> set[str]:
+    """易混对比词（含 targetWord），供 synth_phonetics 补录双口音音频。"""
+    words: set[str] = set()
+    text = MINIMAL_PAIRS_TS.read_text(encoding="utf-8")
+    for key in ("word", "targetWord"):
+        for m in re.finditer(rf'"{key}":\s*"([^"]+)"', text):
+            w = m.group(1).strip().lower()
+            if w:
+                words.add(w)
+    return words
 
 
 def collect_example_words() -> list[str]:
@@ -75,6 +119,7 @@ def collect_example_words() -> list[str]:
             w = str(row.get("word", "")).strip().lower()
             if w:
                 words.add(w)
+    words |= collect_minimal_pair_words()
     return sorted(words)
 
 
@@ -136,6 +181,14 @@ def synth_accent(
     voices: list[str],
 ) -> tuple[int, list[str]]:
     cfg = ACCENT_CFG[accent]
+    locked = base.LOCKED_VOICE[accent]
+    if voice != locked:
+        err = (
+            f"统一音色已锁定为 {locked}（af_heart 不可更改），"
+            f"拒绝使用 voice={voice} 合成 {accent} 音频"
+        )
+        print(f"ERROR [{accent}]: {err}", file=sys.stderr)
+        return 1, [err]
     err = base.validate_voice(accent, voice, voices)
     if err:
         print(f"ERROR [{accent}]: {err}", file=sys.stderr)
@@ -161,7 +214,15 @@ def synth_accent(
                 continue
         print(f"[{idx:03d}/{len(todo)}] {key:16s} {text}", flush=True)
         try:
-            audio = base.synthesize_word(kokoro, text, voice, cfg["lang"], sr_holder)
+            prompt_ipa = PROMPT_IPA.get(text) if kind == "p" else None
+            if prompt_ipa:
+                # 精确 IPA 直喂模型，绕过 phonemizer（见 PROMPT_IPA 注释）
+                audio, sr = kokoro.create(
+                    prompt_ipa[accent], voice=voice, lang=cfg["lang"], is_phonemes=True
+                )
+                sr_holder[0] = sr
+            else:
+                audio = base.synthesize_word(kokoro, text, voice, cfg["lang"], sr_holder)
             with tempfile.TemporaryDirectory(dir=WORK_DIR) as td:
                 wav = Path(td) / "raw.wav"
                 sf.write(str(wav), audio, sr_holder[0])
@@ -178,6 +239,13 @@ def synth_accent(
         save_state(accent, state)
 
     save_state(accent, state)
+
+    # 全量运行时裁剪状态：数据里已移除的词/提示词不再保留（清理孤儿文件）
+    if not only:
+        item_keys = {it[0] for it in items}
+        for k in [k for k in completed if k not in item_keys]:
+            completed.pop(k, None)
+        save_state(accent, state)
 
     keep = {
         e.get("file")

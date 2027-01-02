@@ -14,10 +14,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from context_lib import validate_word_example, validate_word_rare_meanings  # noqa: E402
 DATA = ROOT / "static" / "data"
 
 IPA_RE = re.compile(r"^/.+/$")
 LEGACY_ID_RE = re.compile(r"^c100_\d{4}$")
+PLACEHOLDER_RE = re.compile(r"释义待补|待补全|TODO", re.I)
 
 CET_PACKS = ["pack_cet4_core.json", "pack_cet4_full.json", "pack_cet6_inc.json", "pack_cet6_full.json"]
 ALL_PACKS = CET_PACKS + ["pack_challenge_100.json"]
@@ -31,6 +34,10 @@ def calc_threshold_ms(word: str) -> int:
 
 def meaning_pos_prefix(meaning: str) -> str:
     return meaning.split(".", 1)[0].strip() + "."
+
+
+def placeholder_hits(*texts: str) -> list[str]:
+    return [t for t in texts if t and PLACEHOLDER_RE.search(t)]
 
 
 def validate_common(item: dict, idx: int) -> list[str]:
@@ -50,6 +57,8 @@ def validate_common(item: dict, idx: int) -> list[str]:
         if key in item and item.get(key) and not IPA_RE.match(str(item[key])):
             errs.append(f"{wid}: {key} must be wrapped in /.../")
     meaning = str(item.get("meaning", ""))
+    if placeholder_hits(meaning):
+        errs.append(f"{wid}: placeholder in meaning")
     if ". " not in meaning:
         errs.append(f"{wid}: meaning must be POS. gloss")
     pos = meaning_pos_prefix(meaning) if ". " in meaning else ""
@@ -60,14 +69,20 @@ def validate_common(item: dict, idx: int) -> list[str]:
         if len(set(dist)) < 3:
             errs.append(f"{wid}: distractors must be unique")
         for d in dist:
+            if placeholder_hits(str(d)):
+                errs.append(f"{wid}: placeholder in distractor {d!r}")
             if pos and meaning_pos_prefix(str(d)) != pos:
                 errs.append(f"{wid}: distractor wrong POS {d!r}")
             if d == meaning:
                 errs.append(f"{wid}: distractor duplicates meaning")
+    if placeholder_hits(str(item.get("mnemonic", ""))):
+        errs.append(f"{wid}: placeholder in mnemonic")
     if len(str(item.get("mnemonic", ""))) > 25:
         errs.append(f"{wid}: mnemonic >25 chars")
     if item.get("thresholdMs") != calc_threshold_ms(word):
         errs.append(f"{wid}: thresholdMs mismatch")
+    errs.extend(validate_word_example(item))
+    errs.extend(validate_word_rare_meanings(item))
     return errs
 
 
@@ -98,6 +113,15 @@ def validate_cet_pack(data: dict) -> list[str]:
             errs.append(f"{wid}: missing examMeaning")
         if not item.get("fullMeanings"):
             errs.append(f"{wid}: missing fullMeanings")
+        else:
+            for grp in item.get("fullMeanings") or []:
+                for g in grp.get("glosses") or []:
+                    if placeholder_hits(str(g)):
+                        errs.append(f"{wid}: placeholder in fullMeanings gloss {g!r}")
+        exam = item.get("examMeaning") or {}
+        for g in exam.get("glosses") or []:
+            if placeholder_hits(str(g)):
+                errs.append(f"{wid}: placeholder in examMeaning {g!r}")
         note = str(item.get("etymologyNote") or "")
         if len(note) > 50:
             errs.append(f"{wid}: etymologyNote >50 chars")
@@ -134,7 +158,7 @@ def validate_file(path: Path) -> list[str]:
     deck_id = data.get("meta", {}).get("id", "")
     if deck_id == "challenge_100":
         return validate_legacy_pack(data)
-    if deck_id in {"cet4_core", "cet4_full", "cet6_inc", "cet6_full"}:
+    if deck_id in {"cet4_core", "cet4_full", "cet6_inc", "cet6_full", "kaoyan_full"}:
         return validate_cet_pack(data)
     return [f"unknown deck id {deck_id!r}"]
 

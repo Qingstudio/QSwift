@@ -4,105 +4,301 @@
   "deckId": "cet6_core",
   "batch": 7,
   "words": {
-    "denial": {},
-    "unprecedented": {},
-    "plaster": {},
-    "gossip": {},
-    "hospitality": {},
-    "dentist": {},
-    "instructor": {},
-    "deprivation": {},
-    "detain": {},
-    "solitary": {},
-    "memorable": {},
-    "haunt": {},
-    "trolley": {},
-    "spy": {},
-    "robbery": {},
-    "nominal": {},
-    "tract": {},
-    "tease": {},
-    "contend": {},
-    "disposition": {},
-    "soften": {},
-    "siege": {},
-    "spouse": {},
-    "denounce": {},
-    "violation": {},
-    "dome": {},
-    "transit": {},
-    "hover": {},
-    "decorative": {},
-    "compartment": {},
-    "boiler": {},
-    "prose": {},
-    "prevailing": {},
-    "consolidate": {},
-    "shrub": {},
-    "ham": {},
-    "denote": {},
-    "fellowship": {},
-    "diplomat": {},
-    "velvet": {},
-    "slump": {},
-    "instrumental": {},
-    "municipal": {},
-    "distortion": {},
-    "reliance": {},
-    "scramble": {},
-    "upgrade": {},
-    "fixture": {},
-    "subordinate": {},
-    "peripheral": {},
-    "dwarf": {},
-    "interact": {},
-    "limestone": {},
-    "fluctuation": {},
-    "detector": {},
-    "citizenship": {},
-    "intercourse": {},
-    "differentiation": {},
-    "sodium": {},
-    "quantitative": {},
-    "interactive": {},
-    "blink": {},
-    "ion": {},
-    "deteriorate": {},
-    "incapable": {},
-    "prone": {},
-    "distinctly": {},
-    "ample": {},
-    "token": {},
-    "cynical": {},
-    "naive": {},
-    "badge": {},
-    "foresee": {},
-    "destructive": {},
-    "destiny": {},
-    "premature": {},
-    "adhere": {},
-    "invaluable": {},
-    "warfare": {},
-    "shepherd": {},
-    "circus": {},
-    "brutal": {},
-    "slogan": {},
-    "preside": {},
-    "petty": {},
-    "miniature": {},
-    "imminent": {},
-    "testimony": {},
-    "tilt": {},
-    "underestimate": {},
-    "quest": {},
+    "denial": {
+      "mnemonic": "deni+al=拒"
+    },
+    "unprecedented": {
+      "mnemonic": "un+precedent+ed"
+    },
+    "plaster": {
+      "mnemonic": "pl+aster=灰"
+    },
+    "gossip": {
+      "mnemonic": "goss+ip=闲"
+    },
+    "hospitality": {
+      "mnemonic": "hospit+ality=客"
+    },
+    "dentist": {
+      "mnemonic": "dent牙+ist"
+    },
+    "instructor": {
+      "mnemonic": "instruct+or=教"
+    },
+    "deprivation": {
+      "mnemonic": "depriv+ation"
+    },
+    "detain": {
+      "mnemonic": "de+tain扣=拘"
+    },
+    "solitary": {
+      "mnemonic": "solit独+ary"
+    },
+    "memorable": {
+      "mnemonic": "memor+able"
+    },
+    "haunt": {
+      "mnemonic": "h+unt=常出没"
+    },
+    "trolley": {
+      "mnemonic": "tr+ol+ley=车"
+    },
+    "spy": {
+      "mnemonic": "sp+y=谍"
+    },
+    "robbery": {
+      "mnemonic": "robb+ery"
+    },
+    "nominal": {
+      "mnemonic": "nomin+al=名"
+    },
+    "tract": {
+      "mnemonic": "tr+act=册"
+    },
+    "tease": {
+      "mnemonic": "t+eas+e=逗"
+    },
+    "contend": {
+      "mnemonic": "con+tend争"
+    },
+    "disposition": {
+      "mnemonic": "dispos+ition=性"
+    },
+    "soften": {
+      "mnemonic": "soft+en=软"
+    },
+    "siege": {
+      "mnemonic": "si+ege=围"
+    },
+    "spouse": {
+      "mnemonic": "spous+e=偶"
+    },
+    "denounce": {
+      "mnemonic": "de+nounce=讨"
+    },
+    "violation": {
+      "mnemonic": "violat+ion=违"
+    },
+    "dome": {
+      "mnemonic": "d+ome=顶"
+    },
+    "transit": {
+      "mnemonic": "trans+it=运"
+    },
+    "hover": {
+      "mnemonic": "h+over=悬"
+    },
+    "decorative": {
+      "mnemonic": "decor+ative"
+    },
+    "compartment": {
+      "mnemonic": "compart+ment=厢"
+    },
+    "boiler": {
+      "mnemonic": "b+oiler=锅"
+    },
+    "prose": {
+      "mnemonic": "pr+ose=文"
+    },
+    "prevailing": {
+      "mnemonic": "prevail+ing"
+    },
+    "consolidate": {
+      "mnemonic": "con+solid+ate=并"
+    },
+    "shrub": {
+      "mnemonic": "sh+rub=灌"
+    },
+    "ham": {
+      "mnemonic": "h+am=腿"
+    },
+    "denote": {
+      "mnemonic": "de+note=指"
+    },
+    "fellowship": {
+      "mnemonic": "fellow+ship"
+    },
+    "diplomat": {
+      "mnemonic": "dipl+omat=使"
+    },
+    "velvet": {
+      "mnemonic": "velv+et=绒"
+    },
+    "slump": {
+      "mnemonic": "sl+ump=跌"
+    },
+    "instrumental": {
+      "mnemonic": "instrument+al"
+    },
+    "municipal": {
+      "mnemonic": "municip+al=市"
+    },
+    "distortion": {
+      "mnemonic": "dist+ortion"
+    },
+    "reliance": {
+      "mnemonic": "reli+ance=依"
+    },
+    "scramble": {
+      "mnemonic": "scram+ble爬"
+    },
+    "upgrade": {
+      "mnemonic": "up+grade=级"
+    },
+    "fixture": {
+      "mnemonic": "fix+ture=装"
+    },
+    "subordinate": {
+      "mnemonic": "sub+ordin+ate"
+    },
+    "peripheral": {
+      "mnemonic": "peri+pher=周"
+    },
+    "dwarf": {
+      "mnemonic": "dw+arf=矮"
+    },
+    "interact": {
+      "mnemonic": "inter+act=互"
+    },
+    "limestone": {
+      "mnemonic": "lime+stone=石"
+    },
+    "fluctuation": {
+      "mnemonic": "fluctu+ation=动"
+    },
+    "detector": {
+      "mnemonic": "detect+or"
+    },
+    "citizenship": {
+      "mnemonic": "citizen+ship"
+    },
+    "intercourse": {
+      "mnemonic": "inter+course=往"
+    },
+    "differentiation": {
+      "mnemonic": "differentia+tion"
+    },
+    "sodium": {
+      "mnemonic": "sod+ium=钠"
+    },
+    "quantitative": {
+      "mnemonic": "quant+itative"
+    },
+    "interactive": {
+      "mnemonic": "inter+act+ive"
+    },
+    "blink": {
+      "mnemonic": "bl+ink=眨"
+    },
+    "ion": {
+      "mnemonic": "i+on=子"
+    },
+    "deteriorate": {
+      "mnemonic": "deterior+ate=坏"
+    },
+    "incapable": {
+      "mnemonic": "in+capable"
+    },
+    "prone": {
+      "mnemonic": "pr+one=易于"
+    },
+    "distinctly": {
+      "mnemonic": "distinct+ly"
+    },
+    "ample": {
+      "mnemonic": "a+mple=足"
+    },
+    "token": {
+      "mnemonic": "t+oken=币"
+    },
+    "cynical": {
+      "mnemonic": "cynic+al=愤"
+    },
+    "naive": {
+      "mnemonic": "na+ive=嫩"
+    },
+    "badge": {
+      "mnemonic": "b+adge=徽"
+    },
+    "foresee": {
+      "mnemonic": "fore+see=预"
+    },
+    "destructive": {
+      "mnemonic": "destruct+ive"
+    },
+    "destiny": {
+      "mnemonic": "destin+ y=命"
+    },
+    "premature": {
+      "mnemonic": "pre+mature=早"
+    },
+    "adhere": {
+      "mnemonic": "ad+here粘"
+    },
+    "invaluable": {
+      "mnemonic": "in+valu+able"
+    },
+    "warfare": {
+      "mnemonic": "war+fare=战"
+    },
+    "shepherd": {
+      "mnemonic": "shep+herd=牧"
+    },
+    "circus": {
+      "mnemonic": "circ环+us=戏"
+    },
+    "brutal": {
+      "mnemonic": "br+utal=残"
+    },
+    "slogan": {
+      "mnemonic": "s+logan=号"
+    },
+    "preside": {
+      "mnemonic": "pre+side坐前=主持"
+    },
+    "petty": {
+      "mnemonic": "pe+tt+ y=小"
+    },
+    "miniature": {
+      "mnemonic": "mini小+ature"
+    },
+    "imminent": {
+      "mnemonic": "im+min+ent=逼"
+    },
+    "testimony": {
+      "mnemonic": "testi证+mony"
+    },
+    "tilt": {
+      "mnemonic": "t+ilt=倾"
+    },
+    "underestimate": {
+      "mnemonic": "under+estimate"
+    },
+    "quest": {
+      "mnemonic": "qu+est=寻"
+    },
     "mansion": {},
-    "manifest": {},
-    "debris": {},
+    "manifest": {
+      "mnemonic": "mani手+fest=显"
+    },
+    "debris": {
+      "mnemonic": "de+bris=屑"
+    },
     "erupt": {},
-    "ambiguous": {},
-    "destine": {},
-    "customary": {},
-    "cocktail": {},
-    "mob": {}
+    "ambiguous": {
+      "mnemonic": "ambi+guous=两可"
+    },
+    "destine": {
+      "mnemonic": "dest+ine=命"
+    },
+    "customary": {
+      "mnemonic": "custom+ary=惯"
+    },
+    "cocktail": {
+      "mnemonic": "cock+tail=鸡尾"
+    },
+    "mob": {
+      "mnemonic": "m+ob=围"
+    }
   }
 }

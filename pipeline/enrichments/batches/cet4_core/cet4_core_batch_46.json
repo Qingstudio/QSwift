@@ -4,44 +4,122 @@
   "deckId": "cet4_core",
   "batch": 46,
   "words": {
-    "interracial": {},
-    "favor": {},
-    "neighborhood": {},
-    "catalog": {},
-    "advocator": {},
-    "aviate": {},
-    "caregiver": {},
-    "dissatisfy": {},
-    "enroll": {},
-    "enrollment": {},
-    "extracurricular": {},
-    "favorable": {},
-    "groundlessly": {},
-    "impermanency": {},
-    "installment": {},
-    "marvelous": {},
-    "repave": {},
-    "skyrocket": {},
-    "tumor": {},
-    "counseling": {},
-    "reframe": {},
-    "misguide": {},
-    "bacteria": {},
-    "startup": {},
-    "accessary": {},
-    "ampere": {},
-    "cigaret": {},
-    "him": {},
-    "liter": {},
-    "mechanics": {},
-    "outskirt": {},
-    "reflexion": {},
-    "reservior": {},
-    "stair": {},
-    "sulfur": {},
-    "systematical": {},
-    "internship": {},
-    "media": {},
-    "astrophysics": {}
+    "interracial": {
+      "mnemonic": "inter+rac+ial"
+    },
+    "favor": {
+      "mnemonic": "f+av+or"
+    },
+    "neighborhood": {
+      "mnemonic": "n+eighbor+hood"
+    },
+    "catalog": {
+      "mnemonic": "c+at+al+og"
+    },
+    "advocator": {
+      "mnemonic": "advoc+ator"
+    },
+    "aviate": {
+      "mnemonic": "av+i+ate"
+    },
+    "caregiver": {
+      "mnemonic": "care+giver"
+    },
+    "dissatisfy": {
+      "mnemonic": "dis+satisfy"
+    },
+    "enroll": {
+      "mnemonic": "en+roll"
+    },
+    "enrollment": {
+      "mnemonic": "en+roll+ment"
+    },
+    "extracurricular": {
+      "mnemonic": "extra+curr+icular"
+    },
+    "favorable": {
+      "mnemonic": "favor+able"
+    },
+    "groundlessly": {
+      "mnemonic": "ground+lessly"
+    },
+    "impermanency": {
+      "mnemonic": "im+perman+ency"
+    },
+    "installment": {
+      "mnemonic": "install+ment"
+    },
+    "marvelous": {
+      "mnemonic": "marv+el+ous"
+    },
+    "repave": {
+      "mnemonic": "re+pave"
+    },
+    "skyrocket": {
+      "mnemonic": "sky+rocket"
+    },
+    "tumor": {
+      "mnemonic": "t+umor=瘤"
+    },
+    "counseling": {
+      "mnemonic": "counsel+ing"
+    },
+    "reframe": {
+      "mnemonic": "re+frame"
+    },
+    "misguide": {
+      "mnemonic": "mis+guide"
+    },
+    "bacteria": {
+      "mnemonic": "bact+eria"
+    },
+    "startup": {
+      "mnemonic": "st+art+up"
+    },
+    "accessary": {
+      "mnemonic": "ac+cess+ary"
+    },
+    "ampere": {
+      "mnemonic": "am+p+ere"
+    },
+    "cigaret": {
+      "mnemonic": "c+ig+ar+et"
+    },
+    "him": {
+      "mnemonic": "him=他"
+    },
+    "liter": {
+      "mnemonic": "l+iter=升"
+    },
+    "mechanics": {
+      "mnemonic": "mechan+ics"
+    },
+    "outskirt": {
+      "mnemonic": "out+skirt"
+    },
+    "reflexion": {
+      "mnemonic": "refle+x+ion"
+    },
+    "reservior": {
+      "mnemonic": "res+erv+ior"
+    },
+    "stair": {
+      "mnemonic": "st+air=梯"
+    },
+    "sulfur": {
+      "mnemonic": "s+ulf+ur"
+    },
+    "systematical": {
+      "mnemonic": "system+atical"
+    },
+    "internship": {
+      "mnemonic": "intern+ship"
+    },
+    "media": {
+      "mnemonic": "m+edia=媒"
+    },
+    "astrophysics": {
+      "mnemonic": "astro+physics"
+    }
   }
 }

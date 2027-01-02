@@ -4,105 +4,301 @@
   "deckId": "cet6_full",
   "batch": 10,
   "words": {
-    "highlight": {},
-    "sergeant": {},
-    "participant": {},
-    "monetary": {},
-    "shrug": {},
-    "trace": {},
-    "storm": {},
-    "absorb": {},
-    "gesture": {},
-    "entitle": {},
-    "grateful": {},
-    "venture": {},
-    "architect": {},
-    "encounter": {},
-    "cathedral": {},
-    "confine": {},
-    "acceptance": {},
-    "limitation": {},
-    "universe": {},
-    "detective": {},
-    "summit": {},
-    "composition": {},
-    "transition": {},
-    "pacific": {},
-    "deficit": {},
-    "discourse": {},
-    "steady": {},
-    "occasional": {},
-    "blind": {},
-    "reception": {},
-    "objection": {},
-    "dust": {},
-    "desperate": {},
-    "concert": {},
-    "pole": {},
-    "infant": {},
-    "ward": {},
-    "guardian": {},
-    "passion": {},
-    "clerk": {},
-    "virtue": {},
-    "margin": {},
-    "coin": {},
-    "classic": {},
-    "assault": {},
-    "evident": {},
-    "leather": {},
-    "psychology": {},
-    "expertise": {},
-    "consciousness": {},
-    "constraint": {},
-    "overseas": {},
-    "album": {},
-    "cite": {},
-    "coalition": {},
-    "vulnerable": {},
-    "ultimate": {},
-    "publicity": {},
-    "alarm": {},
-    "communicate": {},
-    "volunteer": {},
-    "privilege": {},
-    "sophisticated": {},
-    "craft": {},
-    "consequently": {},
-    "companion": {},
-    "agenda": {},
-    "van": {},
-    "cable": {},
-    "exploit": {},
-    "allocate": {},
-    "intellectual": {},
-    "medieval": {},
-    "completion": {},
-    "lease": {},
-    "govern": {},
-    "equivalent": {},
+    "highlight": {
+      "mnemonic": "high+light点亮=突出"
+    },
+    "sergeant": {
+      "mnemonic": "serg+eant=士"
+    },
+    "participant": {
+      "mnemonic": "particip+ant=参加者"
+    },
+    "monetary": {
+      "mnemonic": "monet钱+ary"
+    },
+    "shrug": {
+      "mnemonic": "shrug耸肩"
+    },
+    "trace": {
+      "mnemonic": "trac描+e=痕迹"
+    },
+    "storm": {
+      "mnemonic": "storm风暴=猛攻"
+    },
+    "absorb": {
+      "mnemonic": "ab+sorb吸进"
+    },
+    "gesture": {
+      "mnemonic": "gest姿+ure"
+    },
+    "entitle": {
+      "mnemonic": "en+title给名=赋权"
+    },
+    "grateful": {
+      "mnemonic": "grat喜+eful=谢"
+    },
+    "venture": {
+      "mnemonic": "vent来冒险+ure"
+    },
+    "architect": {
+      "mnemonic": "archi首+tect造=建筑师"
+    },
+    "encounter": {
+      "mnemonic": "en+counter相撞=遇"
+    },
+    "cathedral": {
+      "mnemonic": "cathed+ral=大堂"
+    },
+    "confine": {
+      "mnemonic": "con+fine限=禁"
+    },
+    "acceptance": {
+      "mnemonic": "accept+ance=验收"
+    },
+    "limitation": {
+      "mnemonic": "limit限+ation"
+    },
+    "universe": {
+      "mnemonic": "uni一+verse转=宇宙"
+    },
+    "detective": {
+      "mnemonic": "detect查+ive=侦探"
+    },
+    "summit": {
+      "mnemonic": "summ顶+it=峰"
+    },
+    "composition": {
+      "mnemonic": "compos+ition=作品"
+    },
+    "transition": {
+      "mnemonic": "trans+it过+ion"
+    },
+    "pacific": {
+      "mnemonic": "pac+ific=平"
+    },
+    "deficit": {
+      "mnemonic": "de+ficit不足=赤字"
+    },
+    "discourse": {
+      "mnemonic": "dis+cours说+e=演说"
+    },
+    "steady": {
+      "mnemonic": "stead立+y=稳步"
+    },
+    "occasional": {
+      "mnemonic": "occasion偶+al"
+    },
+    "blind": {
+      "mnemonic": "blind盲=瞎"
+    },
+    "reception": {
+      "mnemonic": "receiv接+ion=招待"
+    },
+    "objection": {
+      "mnemonic": "object+ion=反对"
+    },
+    "dust": {
+      "mnemonic": "dust=尘"
+    },
+    "desperate": {
+      "mnemonic": "de+sper绝望+ate"
+    },
+    "concert": {
+      "mnemonic": "con+cert同奏"
+    },
+    "pole": {
+      "mnemonic": "pole=杆极"
+    },
+    "infant": {
+      "mnemonic": "in+fant=婴儿"
+    },
+    "ward": {
+      "mnemonic": "war+ d=房"
+    },
+    "guardian": {
+      "mnemonic": "guard守+ian"
+    },
+    "passion": {
+      "mnemonic": "pass受+ion=激情"
+    },
+    "clerk": {
+      "mnemonic": "cler+k=店员"
+    },
+    "virtue": {
+      "mnemonic": "virtu德+e=善"
+    },
+    "margin": {
+      "mnemonic": "marg边+in"
+    },
+    "coin": {
+      "mnemonic": "co+in=硬币"
+    },
+    "classic": {
+      "mnemonic": "class级+ic=典型"
+    },
+    "assault": {
+      "mnemonic": "as+sault扑=袭"
+    },
+    "evident": {
+      "mnemonic": "e+vid见+ent=明"
+    },
+    "leather": {
+      "mnemonic": "leath皮+er"
+    },
+    "psychology": {
+      "mnemonic": "psych心+ology=心理"
+    },
+    "expertise": {
+      "mnemonic": "expert家+ise=专知"
+    },
+    "consciousness": {
+      "mnemonic": "conscious觉+ness"
+    },
+    "constraint": {
+      "mnemonic": "con+strain束=缚"
+    },
+    "overseas": {
+      "mnemonic": "over+seas=海外"
+    },
+    "album": {
+      "mnemonic": "album=册"
+    },
+    "cite": {
+      "mnemonic": "cit引+e"
+    },
+    "coalition": {
+      "mnemonic": "co+ali结+tion"
+    },
+    "vulnerable": {
+      "mnemonic": "vulner伤+able=脆"
+    },
+    "ultimate": {
+      "mnemonic": "ultim终+ate=最终"
+    },
+    "publicity": {
+      "mnemonic": "public众+ity"
+    },
+    "alarm": {
+      "mnemonic": "al+arm武装起=惊恐"
+    },
+    "communicate": {
+      "mnemonic": "communic通+ate"
+    },
+    "volunteer": {
+      "mnemonic": "volunt愿+eer"
+    },
+    "privilege": {
+      "mnemonic": "privi私+lege法=特权"
+    },
+    "sophisticated": {
+      "mnemonic": "sophistic+ated=世故"
+    },
+    "craft": {
+      "mnemonic": "craft=手艺"
+    },
+    "consequently": {
+      "mnemonic": "consequ+ently=因此"
+    },
+    "companion": {
+      "mnemonic": "com+pan面包+ion=同伴"
+    },
+    "agenda": {
+      "mnemonic": "ag做+enda=议程"
+    },
+    "van": {
+      "mnemonic": "van=篷车"
+    },
+    "cable": {
+      "mnemonic": "cable缆"
+    },
+    "exploit": {
+      "mnemonic": "ex+ploit挖出=开采"
+    },
+    "allocate": {
+      "mnemonic": "al+loc拨+ate"
+    },
+    "intellectual": {
+      "mnemonic": "intellect智+ual"
+    },
+    "medieval": {
+      "mnemonic": "medi中+eval龄=中古"
+    },
+    "completion": {
+      "mnemonic": "complet+ion"
+    },
+    "lease": {
+      "mnemonic": "le+ase=租"
+    },
+    "govern": {
+      "mnemonic": "govern=管"
+    },
+    "equivalent": {
+      "mnemonic": "equi等+val+ent"
+    },
     "jury": {},
-    "dividend": {},
-    "sharply": {},
-    "rival": {},
-    "undergo": {},
-    "disorder": {},
-    "charter": {},
-    "printer": {},
+    "dividend": {
+      "mnemonic": "di+vid分+end=红"
+    },
+    "sharply": {
+      "mnemonic": "sharp利+ly=苛刻"
+    },
+    "rival": {
+      "mnemonic": "riv河岸争水+al=对手"
+    },
+    "undergo": {
+      "mnemonic": "under+go在下走过=经历"
+    },
+    "disorder": {
+      "mnemonic": "dis+order=杂乱"
+    },
+    "charter": {
+      "mnemonic": "chart证+er=包租"
+    },
+    "printer": {
+      "mnemonic": "print+er=印"
+    },
     "evolution": {},
-    "specimen": {},
-    "conservation": {},
-    "ideology": {},
-    "format": {},
-    "judicial": {},
-    "sympathy": {},
-    "strip": {},
-    "collapse": {},
-    "bitter": {},
-    "plot": {},
-    "machinery": {},
-    "illegal": {},
-    "confront": {},
-    "anticipate": {}
+    "specimen": {
+      "mnemonic": "speci种+men=样"
+    },
+    "conservation": {
+      "mnemonic": "conserv存+ation"
+    },
+    "ideology": {
+      "mnemonic": "ideo意+logy=思想"
+    },
+    "format": {
+      "mnemonic": "form+at=设计"
+    },
+    "judicial": {
+      "mnemonic": "judic判+ial=司法"
+    },
+    "sympathy": {
+      "mnemonic": "sym+path同感+y"
+    },
+    "strip": {
+      "mnemonic": "strip剥=条"
+    },
+    "collapse": {
+      "mnemonic": "col+ lapse滑落=崩溃"
+    },
+    "bitter": {
+      "mnemonic": "bit咬+er=苦"
+    },
+    "plot": {
+      "mnemonic": "plot地=情节"
+    },
+    "machinery": {
+      "mnemonic": "machin+ery=械"
+    },
+    "illegal": {
+      "mnemonic": "il+legal=非法"
+    },
+    "confront": {
+      "mnemonic": "con+front迎面"
+    },
+    "anticipate": {
+      "mnemonic": "anti先+cipate拿=预料"
+    }
   }
 }

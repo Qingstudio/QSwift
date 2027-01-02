@@ -4,105 +4,291 @@
   "deckId": "cet4_core",
   "batch": 13,
   "words": {
-    "overall": {},
-    "neck": {},
-    "recognize": {},
-    "kid": {},
-    "nod": {},
-    "spread": {},
-    "handle": {},
-    "expensive": {},
-    "recommend": {},
-    "correct": {},
-    "combine": {},
-    "sufficient": {},
-    "store": {},
-    "bottle": {},
-    "absence": {},
-    "wave": {},
-    "criticism": {},
-    "eastern": {},
-    "birth": {},
+    "overall": {
+      "mnemonic": "over+all=罩衫全"
+    },
+    "neck": {
+      "mnemonic": "neck=颈"
+    },
+    "recognize": {
+      "mnemonic": "re+cogn认出=识"
+    },
+    "kid": {
+      "mnemonic": "kid=小孩"
+    },
+    "nod": {
+      "mnemonic": "nod点头"
+    },
+    "spread": {
+      "mnemonic": "spread展开=蔓延"
+    },
+    "handle": {
+      "mnemonic": "hand手+le=应付"
+    },
+    "expensive": {
+      "mnemonic": "ex+pens花+ive=昂贵"
+    },
+    "recommend": {
+      "mnemonic": "re+commend托=推荐"
+    },
+    "correct": {
+      "mnemonic": "cor+rect扶正=正确"
+    },
+    "combine": {
+      "mnemonic": "com+bin+e=结合"
+    },
+    "sufficient": {
+      "mnemonic": "suf+fic足+ent"
+    },
+    "store": {
+      "mnemonic": "store储存=店"
+    },
+    "bottle": {
+      "mnemonic": "bottl+e=瓶"
+    },
+    "absence": {
+      "mnemonic": "absent缺+ence"
+    },
+    "wave": {
+      "mnemonic": "wave挥=波"
+    },
+    "criticism": {
+      "mnemonic": "critic评+ism"
+    },
+    "eastern": {
+      "mnemonic": "east东+ern"
+    },
+    "birth": {
+      "mnemonic": "bear→birth=分娩"
+    },
     "transfer": {},
     "instruction": {},
-    "error": {},
-    "assembly": {},
-    "acid": {},
-    "ear": {},
-    "settlement": {},
-    "scientific": {},
-    "realize": {},
-    "undertake": {},
-    "democratic": {},
-    "dangerous": {},
+    "error": {
+      "mnemonic": "err错+or"
+    },
+    "assembly": {
+      "mnemonic": "assembl集+y=装配"
+    },
+    "acid": {
+      "mnemonic": "ac酸+id"
+    },
+    "ear": {
+      "mnemonic": "ear=耳"
+    },
+    "settlement": {
+      "mnemonic": "settle定+ment=殖民"
+    },
+    "scientific": {
+      "mnemonic": "scient知+ific=科学"
+    },
+    "realize": {
+      "mnemonic": "real真+ize=认识到"
+    },
+    "undertake": {
+      "mnemonic": "under+take接=承担"
+    },
+    "democratic": {
+      "mnemonic": "democrat民+ic"
+    },
+    "dangerous": {
+      "mnemonic": "danger危+ous"
+    },
     "photograph": {},
-    "whilst": {},
-    "pleasure": {},
-    "select": {},
-    "lunch": {},
-    "critical": {},
-    "channel": {},
-    "fee": {},
-    "absolutely": {},
-    "mental": {},
-    "friday": {},
-    "beside": {},
-    "solicitor": {},
-    "frequently": {},
-    "implication": {},
-    "recognition": {},
-    "desire": {},
-    "institute": {},
-    "component": {},
-    "republic": {},
-    "familiar": {},
-    "unlikely": {},
-    "recall": {},
-    "partly": {},
-    "elsewhere": {},
-    "double": {},
-    "block": {},
-    "necessarily": {},
-    "brain": {},
-    "household": {},
-    "guide": {},
-    "climb": {},
-    "screen": {},
-    "guest": {},
-    "nurse": {},
-    "experiment": {},
-    "silence": {},
-    "secure": {},
-    "publication": {},
-    "treaty": {},
+    "whilst": {
+      "mnemonic": "wh+ilst=当"
+    },
+    "pleasure": {
+      "mnemonic": "pleas悦+ure"
+    },
+    "select": {
+      "mnemonic": "se+lect挑=精选"
+    },
+    "lunch": {
+      "mnemonic": "lun+ch=午餐"
+    },
+    "critical": {
+      "mnemonic": "critic评+al=挑剔"
+    },
+    "channel": {
+      "mnemonic": "chann管+el=海峡"
+    },
+    "fee": {
+      "mnemonic": "fee=酬金"
+    },
+    "absolutely": {
+      "mnemonic": "absolute绝+ly"
+    },
+    "mental": {
+      "mnemonic": "ment心+al=精神"
+    },
+    "friday": {
+      "mnemonic": "F+rid+ay"
+    },
+    "beside": {
+      "mnemonic": "be+side=在旁"
+    },
+    "solicitor": {
+      "mnemonic": "solicit+or=律"
+    },
+    "frequently": {
+      "mnemonic": "frequent屡+ly"
+    },
+    "implication": {
+      "mnemonic": "impli含+ication=暗示"
+    },
+    "recognition": {
+      "mnemonic": "recogn认+ition"
+    },
+    "desire": {
+      "mnemonic": "de+sid星落=渴望"
+    },
+    "institute": {
+      "mnemonic": "in+stitut立=所"
+    },
+    "component": {
+      "mnemonic": "com+pon放+ent=成分"
+    },
+    "republic": {
+      "mnemonic": "res公共+public=共和"
+    },
+    "familiar": {
+      "mnemonic": "famili家+ar=熟"
+    },
+    "unlikely": {
+      "mnemonic": "un+likely=未必"
+    },
+    "recall": {
+      "mnemonic": "re+call唤回=回忆"
+    },
+    "partly": {
+      "mnemonic": "part部+ly"
+    },
+    "elsewhere": {
+      "mnemonic": "else+where=别处"
+    },
+    "double": {
+      "mnemonic": "doubl两=双"
+    },
+    "block": {
+      "mnemonic": "block块=街区阻碍"
+    },
+    "necessarily": {
+      "mnemonic": "necessar+ily=必定"
+    },
+    "brain": {
+      "mnemonic": "brain=脑"
+    },
+    "household": {
+      "mnemonic": "hous+hold=一家"
+    },
+    "guide": {
+      "mnemonic": "guid引导+e"
+    },
+    "climb": {
+      "mnemonic": "climb攀"
+    },
+    "screen": {
+      "mnemonic": "screen屏=筛查"
+    },
+    "guest": {
+      "mnemonic": "guest=客"
+    },
+    "nurse": {
+      "mnemonic": "nurs照护+e"
+    },
+    "experiment": {
+      "mnemonic": "ex+peri试+ment"
+    },
+    "silence": {
+      "mnemonic": "sile静+nce=沉默"
+    },
+    "secure": {
+      "mnemonic": "se+cure稳=确保"
+    },
+    "publication": {
+      "mnemonic": "public公+ation=出版"
+    },
+    "treaty": {
+      "mnemonic": "treat谈+treaty=条约"
+    },
     "program": {},
-    "journey": {},
-    "disappear": {},
-    "dry": {},
+    "journey": {
+      "mnemonic": "journ日+ey=旅程"
+    },
+    "disappear": {
+      "mnemonic": "dis+appear=消失"
+    },
+    "dry": {
+      "mnemonic": "dry干"
+    },
     "tiny": {},
-    "noise": {},
-    "metal": {},
-    "connection": {},
-    "sum": {},
-    "dress": {},
+    "noise": {
+      "mnemonic": "nois闹+e"
+    },
+    "metal": {
+      "mnemonic": "metall→metal=金属"
+    },
+    "connection": {
+      "mnemonic": "connect接+ion"
+    },
+    "sum": {
+      "mnemonic": "sum总=金额"
+    },
+    "dress": {
+      "mnemonic": "dress=女服"
+    },
     "imply": {},
-    "illustrate": {},
-    "violence": {},
-    "pool": {},
-    "monday": {},
-    "captain": {},
-    "map": {},
-    "phase": {},
-    "display": {},
-    "perfect": {},
-    "crowd": {},
-    "conclude": {},
-    "initiative": {},
-    "historical": {},
-    "sequence": {},
-    "assumption": {},
-    "curriculum": {},
+    "illustrate": {
+      "mnemonic": "il+lustr照亮=阐明"
+    },
+    "violence": {
+      "mnemonic": "viol猛+ence"
+    },
+    "pool": {
+      "mnemonic": "pool池=集中"
+    },
+    "monday": {
+      "mnemonic": "M+on+day"
+    },
+    "captain": {
+      "mnemonic": "capit头+ain=上尉"
+    },
+    "map": {
+      "mnemonic": "map=地图"
+    },
+    "phase": {
+      "mnemonic": "phas现+e=阶段"
+    },
+    "display": {
+      "mnemonic": "dis+play铺开=陈列"
+    },
+    "perfect": {
+      "mnemonic": "per+fect做全=完美"
+    },
+    "crowd": {
+      "mnemonic": "crowd挤=群"
+    },
+    "conclude": {
+      "mnemonic": "con+clude收拢=推断"
+    },
+    "initiative": {
+      "mnemonic": "initi始+ative=主动"
+    },
+    "historical": {
+      "mnemonic": "histor史+ical"
+    },
+    "sequence": {
+      "mnemonic": "sequ随+ence=连续"
+    },
+    "assumption": {
+      "mnemonic": "assum假+ption"
+    },
+    "curriculum": {
+      "mnemonic": "curr跑+iculum=课程"
+    },
     "congress": {},
-    "escape": {}
+    "escape": {
+      "mnemonic": "es+cape跑掉"
+    }
   }
 }

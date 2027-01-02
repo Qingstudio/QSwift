@@ -5,104 +5,292 @@
   "batch": 40,
   "words": {
     "conquer": {},
-    "breadth": {},
+    "breadth": {
+      "mnemonic": "br+eadth=宽"
+    },
     "verify": {},
-    "scare": {},
-    "saint": {},
-    "persuasion": {},
-    "generosity": {},
-    "upward": {},
-    "loosen": {},
-    "inadequacy": {},
-    "midday": {},
-    "aboard": {},
-    "bankrupt": {},
-    "withstand": {},
-    "unload": {},
-    "sometime": {},
-    "ornament": {},
-    "heroic": {},
-    "merry": {},
-    "imitate": {},
-    "thoughtful": {},
-    "typewriter": {},
-    "mutually": {},
-    "fertile": {},
-    "muddy": {},
-    "careless": {},
-    "anchor": {},
-    "plague": {},
-    "logically": {},
-    "authoritative": {},
-    "masterpiece": {},
-    "rental": {},
-    "cube": {},
-    "outgoing": {},
-    "laundry": {},
-    "lime": {},
-    "storey": {},
-    "pork": {},
-    "pinch": {},
-    "annoy": {},
+    "scare": {
+      "mnemonic": "sc+are=吓"
+    },
+    "saint": {
+      "mnemonic": "s+aint=圣"
+    },
+    "persuasion": {
+      "mnemonic": "persuas+ion"
+    },
+    "generosity": {
+      "mnemonic": "gener+osity"
+    },
+    "upward": {
+      "mnemonic": "up+ward=上"
+    },
+    "loosen": {
+      "mnemonic": "loos+en=松"
+    },
+    "inadequacy": {
+      "mnemonic": "in+adequ+acy"
+    },
+    "midday": {
+      "mnemonic": "mid+day=午"
+    },
+    "aboard": {
+      "mnemonic": "a+board=船"
+    },
+    "bankrupt": {
+      "mnemonic": "bank+rupt=破"
+    },
+    "withstand": {
+      "mnemonic": "with+stand=抗"
+    },
+    "unload": {
+      "mnemonic": "un+load=卸"
+    },
+    "sometime": {
+      "mnemonic": "some+time=某时"
+    },
+    "ornament": {
+      "mnemonic": "orna+ment=饰"
+    },
+    "heroic": {
+      "mnemonic": "hero+ic=英"
+    },
+    "merry": {
+      "mnemonic": "m+erry=乐"
+    },
+    "imitate": {
+      "mnemonic": "imit+ate=仿"
+    },
+    "thoughtful": {
+      "mnemonic": "thought+ful"
+    },
+    "typewriter": {
+      "mnemonic": "type+writer"
+    },
+    "mutually": {
+      "mnemonic": "mutual+ly"
+    },
+    "fertile": {
+      "mnemonic": "fert+ile=沃"
+    },
+    "muddy": {
+      "mnemonic": "mud+dy=泥"
+    },
+    "careless": {
+      "mnemonic": "care+less"
+    },
+    "anchor": {
+      "mnemonic": "anc+hor=锚"
+    },
+    "plague": {
+      "mnemonic": "pl+ague=扰"
+    },
+    "logically": {
+      "mnemonic": "logic+ally"
+    },
+    "authoritative": {
+      "mnemonic": "author+itative"
+    },
+    "masterpiece": {
+      "mnemonic": "master+piece"
+    },
+    "rental": {
+      "mnemonic": "rent+al=租"
+    },
+    "cube": {
+      "mnemonic": "c+ube=立"
+    },
+    "outgoing": {
+      "mnemonic": "out+going=外"
+    },
+    "laundry": {
+      "mnemonic": "laun+dry=洗"
+    },
+    "lime": {
+      "mnemonic": "l+ime=灰"
+    },
+    "storey": {
+      "mnemonic": "st+ore+ y"
+    },
+    "pork": {
+      "mnemonic": "p+ork=猪"
+    },
+    "pinch": {
+      "mnemonic": "p+inch=捏"
+    },
+    "annoy": {
+      "mnemonic": "an+noy=烦"
+    },
     "deduce": {},
-    "compassion": {},
-    "sunset": {},
-    "responsive": {},
-    "indoors": {},
-    "applause": {},
-    "wax": {},
-    "sour": {},
-    "quarrel": {},
-    "pants": {},
-    "loaf": {},
-    "inefficient": {},
-    "irritate": {},
-    "abundant": {},
-    "sway": {},
-    "handwriting": {},
-    "refine": {},
-    "transportation": {},
-    "flare": {},
-    "dye": {},
-    "fatigue": {},
-    "dusk": {},
-    "moist": {},
-    "disgust": {},
-    "camel": {},
-    "startle": {},
-    "hatch": {},
-    "glue": {},
-    "comprehension": {},
-    "gum": {},
-    "empower": {},
+    "compassion": {
+      "mnemonic": "com+passion=怜"
+    },
+    "sunset": {
+      "mnemonic": "sun+set=落"
+    },
+    "responsive": {
+      "mnemonic": "respons+ive=应"
+    },
+    "indoors": {
+      "mnemonic": "in+doors"
+    },
+    "applause": {
+      "mnemonic": "applaud→applause"
+    },
+    "wax": {
+      "mnemonic": "w+ax=蜡"
+    },
+    "sour": {
+      "mnemonic": "s+our=酸"
+    },
+    "quarrel": {
+      "mnemonic": "qu+arrel=吵"
+    },
+    "pants": {
+      "mnemonic": "p+ants"
+    },
+    "loaf": {
+      "mnemonic": "l+oaf=条"
+    },
+    "inefficient": {
+      "mnemonic": "in+efficient"
+    },
+    "irritate": {
+      "mnemonic": "irrit+ate=激"
+    },
+    "abundant": {
+      "mnemonic": "ab+und+ant=丰"
+    },
+    "sway": {
+      "mnemonic": "sw+ay=摇"
+    },
+    "handwriting": {
+      "mnemonic": "hand+writing"
+    },
+    "refine": {
+      "mnemonic": "re+fine=精"
+    },
+    "transportation": {
+      "mnemonic": "transport+ation"
+    },
+    "flare": {
+      "mnemonic": "fl+are=闪"
+    },
+    "dye": {
+      "mnemonic": "d+ye=染"
+    },
+    "fatigue": {
+      "mnemonic": "fati+gue=疲"
+    },
+    "dusk": {
+      "mnemonic": "d+usk=暮"
+    },
+    "moist": {
+      "mnemonic": "m+oist=湿"
+    },
+    "disgust": {
+      "mnemonic": "dis+gust=恶"
+    },
+    "camel": {
+      "mnemonic": "c+amel=驼"
+    },
+    "startle": {
+      "mnemonic": "start+le=惊"
+    },
+    "hatch": {
+      "mnemonic": "h+atch=孵"
+    },
+    "glue": {
+      "mnemonic": "gl+ue=胶"
+    },
+    "comprehension": {
+      "mnemonic": "comprehens+ion"
+    },
+    "gum": {
+      "mnemonic": "g+um=胶"
+    },
+    "empower": {
+      "mnemonic": "em+power=权"
+    },
     "affirm": {},
-    "dental": {},
+    "dental": {
+      "mnemonic": "dent牙+al"
+    },
     "emit": {},
-    "honeymoon": {},
-    "inward": {},
-    "vapour": {},
-    "addiction": {},
-    "stereotype": {},
-    "despise": {},
-    "cock": {},
-    "niece": {},
-    "bloom": {},
-    "coil": {},
-    "invalid": {},
-    "elimination": {},
-    "coordinate": {},
-    "bruise": {},
-    "clap": {},
-    "flu": {},
-    "atmospheric": {},
-    "competitiveness": {},
-    "claw": {},
-    "campus": {},
-    "altitude": {},
-    "audio": {},
-    "cooperative": {},
-    "center": {},
+    "honeymoon": {
+      "mnemonic": "honey+moon"
+    },
+    "inward": {
+      "mnemonic": "in+ward=内"
+    },
+    "vapour": {
+      "mnemonic": "v+ap+our"
+    },
+    "addiction": {
+      "mnemonic": "addict+ion=瘾"
+    },
+    "stereotype": {
+      "mnemonic": "stereo+type=套"
+    },
+    "despise": {
+      "mnemonic": "de+spise=鄙"
+    },
+    "cock": {
+      "mnemonic": "c+ock=鸡"
+    },
+    "niece": {
+      "mnemonic": "n+iece=甥"
+    },
+    "bloom": {
+      "mnemonic": "bl+oom=花"
+    },
+    "coil": {
+      "mnemonic": "c+oil=卷"
+    },
+    "invalid": {
+      "mnemonic": "in+valid"
+    },
+    "elimination": {
+      "mnemonic": "elimin+ation"
+    },
+    "coordinate": {
+      "mnemonic": "co+ordin+ate=调"
+    },
+    "bruise": {
+      "mnemonic": "b+ruise=肿"
+    },
+    "clap": {
+      "mnemonic": "cl+ap=拍"
+    },
+    "flu": {
+      "mnemonic": "influenza缩=感"
+    },
+    "atmospheric": {
+      "mnemonic": "atmospher+ic"
+    },
+    "competitiveness": {
+      "mnemonic": "competit+iveness"
+    },
+    "claw": {
+      "mnemonic": "cl+aw=爪"
+    },
+    "campus": {
+      "mnemonic": "camp场+us=校"
+    },
+    "altitude": {
+      "mnemonic": "alt高+itude"
+    },
+    "audio": {
+      "mnemonic": "aud听+io"
+    },
+    "cooperative": {
+      "mnemonic": "cooperat+ive"
+    },
+    "center": {
+      "mnemonic": "cent+er=心"
+    },
     "generic": {},
-    "petroleum": {}
+    "petroleum": {
+      "mnemonic": "petr+oleum=油"
+    }
   }
 }
