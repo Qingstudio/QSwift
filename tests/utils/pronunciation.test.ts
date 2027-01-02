@@ -43,7 +43,7 @@ describe("pronunciation", () => {
       "/static/audio/builtin/uk/c100_0001_b1b2c3.mp3"
     );
     const sources = await buildFallbackSources(both, { accent: "uk" });
-    expect(sources.map((s) => s.kind)).toEqual(["builtin", "tts"]);
+    expect(sources.map((s) => s.kind)).toEqual(["builtin"]);
     expect(getCachedAudioUrl).toHaveBeenCalledWith("uk:kokoro:c100_0001");
     expect(builtinReachable).toHaveBeenCalledWith(
       "c100_0001_b1b2c3.mp3",

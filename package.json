@@ -1,6 +1,6 @@
 {
   "name": "uni-preset-vue",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "dev:custom": "uni -p",
     "dev:app": "uni -p app",
@@ -33,6 +33,7 @@
     "audio:human": "python3 pipeline/audio/clean_human.py",
     "audio:human:audit": "python3 pipeline/audio/clean_human.py --limit 20",
     "audio:releases": "python3 pipeline/audio/package_releases.py",
+    "audio:merge-packs": "python3 pipeline/audio/merge_kokoro_into_packs.py",
     "build:phonetics-examples": "python3 pipeline/build_phonetics_examples.py",
     "test:watch": "vitest",
     "build:h5:ssr": "uni build --ssr",
@@ -51,6 +52,7 @@
     "build:quickapp-webview-union": "uni build -p quickapp-webview-union",
     "type-check": "vue-tsc --noEmit",
     "validate:pack": "python3 pipeline/validate_pack.py",
+    "audit:pack": "python3 pipeline/audit_distractors.py static/data/pack_challenge_100.json",
     "validate:cet4": "python3 pipeline/validate_pack.py static/data/pack_cet4_core.json",
     "validate:cet4-full": "python3 pipeline/validate_pack.py static/data/pack_cet4_full.json",
     "validate:cet6-inc": "python3 pipeline/validate_pack.py static/data/pack_cet6_inc.json",
@@ -79,8 +81,7 @@
     "@dcloudio/uni-mp-xhs": "3.0.0-5030920261208003",
     "@dcloudio/uni-quickapp-webview": "3.0.0-5030920261208003",
     "fflate": "^0.8.4",
-    "vue": "^3.4.21",
-    "vue-i18n": "^9.1.9"
+    "vue": "^3.4.21"
   },
   "devDependencies": {
     "@dcloudio/types": "^3.4.8",

@@ -76,7 +76,7 @@ function cleanup() {
 
 function goHome() {
   cleanup();
-  uni.redirectTo({ url: "/pages/index/index" });
+  uni.reLaunch({ url: "/pages/index/index" });
 }
 
 function onQuizComplete(finishedFullDeck: boolean) {

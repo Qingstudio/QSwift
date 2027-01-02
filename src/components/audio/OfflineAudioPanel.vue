@@ -1,25 +1,11 @@
 <template>
   <view class="op-panel">
-    <view class="op-field">
-      <text class="op-field-label">离线包镜像地址（GitHub Releases / Cloudflare R2）</text>
-      <view class="op-field-row">
-        <input
-          v-model="baseInput"
-          class="op-input"
-          type="text"
-          confirm-type="done"
-          placeholder="https://pub-xxxx.r2.dev/audio"
-          @blur="onSaveBase(false)"
-          @confirm="onSaveBase(true)"
-        />
-        <button type="button" class="op-mini-btn" @tap="onSaveBase(true)">刷新</button>
-      </view>
-      <text class="op-hint">
-        留空即停用离线包下载；未配置或清单未部署时，自动使用内置音频与系统发音，不会报错。
-      </text>
+    <view class="op-hint op-hint--box">
+      100 词闪电包与四六级美/英音统一包已随首包内置，离线即用、无需下载。
+      真人增强包为可选增强，需配置下方镜像地址后下载。
     </view>
 
-    <view v-if="offlineState.status !== 'ready'" class="op-hint op-hint--box">
+    <view v-if="offlineState.status !== 'ready'" class="op-hint">
       {{ statusText }}
     </view>
 
@@ -37,6 +23,7 @@
           :subtitle="row.subtitle"
           :installed="row.installed"
           :outdated="row.outdated"
+          :builtin="row.builtin"
           :install="row.install"
           @download="onDownload(row.pack)"
           @cancel="onCancel(row.key)"
@@ -48,6 +35,25 @@
         播放时以「真人」微标展示录音者署名。
       </text>
     </template>
+
+    <view class="op-field">
+      <text class="op-field-label">可选增强包镜像地址（高级 · GitHub Releases / Cloudflare R2）</text>
+      <view class="op-field-row">
+        <input
+          v-model="baseInput"
+          class="op-input"
+          type="text"
+          confirm-type="done"
+          placeholder="https://pub-xxxx.r2.dev/audio"
+          @blur="onSaveBase(false)"
+          @confirm="onSaveBase(true)"
+        />
+        <button type="button" class="op-mini-btn" @tap="onSaveBase(true)">刷新</button>
+      </view>
+      <text class="op-hint">
+        仅用于下载真人增强包等可选内容；不配置不影响四六级美/英音发音。
+      </text>
+    </view>
   </view>
 </template>
 
@@ -86,6 +92,7 @@ interface PanelRow {
   subtitle: string;
   installed: boolean;
   outdated: boolean;
+  builtin: boolean;
   install: PackInstallState | null;
 }
 
@@ -214,10 +221,10 @@ function onRemove(key: string): void {
 .op-mini-btn {
   margin: 0;
   padding: 6px 10px;
-  border: 1px solid #111111;
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  background: #111111;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-size: 11px;
   line-height: 1.4;
   white-space: nowrap;

@@ -37,7 +37,7 @@ const tabs = [
   margin: 10px 12px 0;
   padding: 4px;
   border-radius: 12px;
-  background: #f3f4f6;
+  background: var(--surface-muted);
   flex-shrink: 0;
 }
 

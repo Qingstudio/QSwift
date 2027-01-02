@@ -5,6 +5,8 @@ import {
   filenameFromAudioUrl,
   parseAudioFilename,
 } from "./audioFilename";
+import { challengeLemmaBuiltinFile } from "@/data/challengeLemmaAudio";
+import { hasBundledKokoroRelease, isKokoroOnlyDeck } from "./audioManifest";
 
 export type WordAudioMeta = WordItem & {
   /** 旧版美音回写字段（兼容） */
@@ -65,4 +67,40 @@ export function resolveCdnUrl(
     return word.audioUrlUk;
   }
   return word.audioUrlUs || word.audioUrl;
+}
+
+/** 按口音解析原生慢速轨文件名（无慢速轨时返回 null，由播放层降速兜底） */
+export function resolveSlowFilename(
+  word: WordItem,
+  accent: PronunciationAccent = "us"
+): string | null {
+  const file = accent === "uk" ? word.audioFileUkSlow : word.audioFileUsSlow;
+  if (!file) return null;
+  return parseAudioFilename(file) ? file : null;
+}
+
+/** 按口音解析慢速轨 CDN 远程地址 */
+export function resolveSlowCdnUrl(
+  word: WordItem,
+  accent: PronunciationAccent = "us"
+): string | undefined {
+  return accent === "uk" ? word.audioUrlUkSlow : word.audioUrlUsSlow;
+}
+
+/**
+ * 四六级与 100 词闪电包词形重合时，复用首包已内置的 Kokoro 文件名（c100_*）。
+ */
+export function resolveChallengeLemmaBuiltinFilename(
+  word: WordItem,
+  accent: PronunciationAccent = "us"
+): string | null {
+  if (word.deckId === "challenge_100" || !isKokoroOnlyDeck(word.deckId)) {
+    return null;
+  }
+  if (!hasBundledKokoroRelease(word.deckId)) {
+    return null;
+  }
+  const file = challengeLemmaBuiltinFile(word.word, accent);
+  if (!file || !parseAudioFilename(file)) return null;
+  return file;
 }

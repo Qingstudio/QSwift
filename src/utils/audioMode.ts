@@ -26,3 +26,20 @@ export function audioBaseUrlFromSettings(
 ): string {
   return normalizeAudioBaseUrl(settings?.audioBaseUrl);
 }
+
+/** 清单 / Kokoro 流媒体基地址：设置项优先；H5 开发时默认本机 dist/releases */
+export function effectiveAudioBaseUrl(
+  settings: StorageRoot["settings"] | undefined
+): string {
+  const custom = audioBaseUrlFromSettings(settings);
+  if (custom) return custom;
+  try {
+    const env = typeof import.meta !== "undefined" ? import.meta.env : undefined;
+    if (env?.DEV && env?.MODE !== "test") {
+      return "/dev-audio";
+    }
+  } catch {
+    /* ignore */
+  }
+  return "";
+}

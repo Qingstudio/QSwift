@@ -199,8 +199,8 @@ const pauseOptions = PAUSE_MS_STEPS;
 }
 
 .lead-seg-btn.active {
-  background: var(--ink, #18181b);
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-contrast);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 

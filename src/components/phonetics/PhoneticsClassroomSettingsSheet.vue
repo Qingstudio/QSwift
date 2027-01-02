@@ -8,16 +8,34 @@
 
       <view class="pass-card">
         <view class="pass-card-copy">
-          <text class="pass-card-title">音标通关状态</text>
+          <text class="pass-card-title">我已学过音标</text>
           <text class="pass-card-sub">
-            开启后首页显示「音标已通关」，关闭可重新检验
+            自评标记，不等同检验通过；正式通关须在「通关检验」中完成题库
           </text>
         </view>
         <CapsuleToggleSwitch
-          :model-value="phoneticsPassed"
-          aria-label="音标通关状态"
-          @update:model-value="onPassToggle"
+          :model-value="phoneticsStudiedAck"
+          aria-label="我已学过音标"
+          @update:model-value="onStudiedToggle"
         />
+      </view>
+
+      <view class="pass-card">
+        <view class="pass-card-copy">
+          <text class="pass-card-title">检验通过</text>
+          <text class="pass-card-sub">
+            {{ phoneticsPassed ? "已通过正式检验" : "尚未通过正式检验" }}
+          </text>
+        </view>
+        <button
+          v-if="phoneticsPassed"
+          type="button"
+          class="reset-verify-btn"
+          @tap="onResetVerified"
+        >
+          重置检验
+        </button>
+        <text v-else class="verify-muted">仅检验页完成出题后置为通过</text>
       </view>
 
       <text class="rhythm-hint">
@@ -41,19 +59,22 @@ const phoneticsPassed = computed(
   () => storageRoot.value?.settings.phoneticsPassed === true
 );
 
-function onPassToggle(next: boolean) {
-  if (next === phoneticsPassed.value) return;
+const phoneticsStudiedAck = computed(
+  () => storageRoot.value?.settings.phoneticsStudiedAck === true
+);
 
-  if (next) {
-    const root = initAppStorage();
-    saveAppStorageRoot(updateSettings(root, { phoneticsPassed: true }, Date.now()));
-    return;
-  }
+function onStudiedToggle(next: boolean) {
+  const root = initAppStorage();
+  saveAppStorageRoot(
+    updateSettings(root, { phoneticsStudiedAck: next ? true : undefined }, Date.now())
+  );
+}
 
+function onResetVerified() {
   uni.showModal({
-    title: "关闭通关状态",
-    content: "将清除首页「音标已通关」标记，便于重新进入检验。",
-    confirmText: "确认关闭",
+    title: "重置检验通过",
+    content: "清除正式检验通过记录，自评「学过」状态保留。",
+    confirmText: "确认重置",
     success: (res) => {
       if (!res.confirm) return;
       const root = initAppStorage();
@@ -156,5 +177,26 @@ function onPassToggle(next: boolean) {
   font-size: 12px;
   line-height: 1.4;
   color: #6b7280;
+}
+
+.reset-verify-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  color: var(--ink);
+}
+
+.reset-verify-btn::after {
+  border: none;
+}
+
+.verify-muted {
+  font-size: 11px;
+  color: var(--ink-2);
+  flex-shrink: 0;
 }
 </style>

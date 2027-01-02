@@ -9,13 +9,26 @@ import {
 import { audioCacheKey, type AudioTrack } from "./audioCacheKeys";
 import {
   buildHumanAudioUrl,
+  buildKokoroAudioUrl,
   getActiveAudioBaseUrl,
   getActiveAudioManifest,
   getHumanAttribution,
+  joinBaseUrl,
+  hasBundledKokoroRelease,
+  isKokoroOnlyDeck,
+  kokoroStoragePackCandidates,
   type AudioManifest,
   type HumanAttribution,
 } from "./audioManifest";
-import { resolveCanonicalFilename, resolveCdnUrl } from "./wordAudio";
+import { effectiveAudioBaseUrl } from "@/utils/audioMode";
+import type { StorageRoot } from "@/core/types";
+import {
+  resolveCanonicalFilename,
+  resolveCdnUrl,
+  resolveChallengeLemmaBuiltinFilename,
+  resolveSlowCdnUrl,
+  resolveSlowFilename,
+} from "./wordAudio";
 
 export type AudioSourceKind = "cache" | "builtin" | "cdn" | "tts";
 
@@ -46,6 +59,12 @@ export type BuildFallbackOpts = {
   manifest?: AudioManifest | null;
   /** 离线包 / CDN 基地址（缺省读取模块级生效基地址） */
   baseUrl?: string;
+  settings?: StorageRoot["settings"];
+  /**
+   * normal（默认）= 常速主链；slow = 原生慢速复听轨链（缓存 → 内置 slow → CDN），
+   * 不回退 TTS；全部未命中时由 playWord 用常速音源降速兜底。
+   */
+  variant?: "normal" | "slow";
 };
 
 function resolveHumanForWord(
@@ -75,11 +94,53 @@ export async function buildFallbackSources(
   const accent: PronunciationAccent = opts?.accent === "uk" ? "uk" : "us";
   const mode: AudioMode = opts?.mode === "human_first" ? "human_first" : "unified";
   const sources: AudioSource[] = [];
+
+  if (opts?.variant === "slow") {
+    const slowKey = audioCacheKey(accent, "kokoro_slow", word.id);
+    const slowFilename = resolveSlowFilename(word, accent);
+    const cachedSlow = await getCachedAudioUrl(slowKey);
+    if (cachedSlow) {
+      sources.push({
+        kind: "cache",
+        target: cachedSlow,
+        filename: slowFilename,
+        accent,
+        track: "kokoro_slow",
+        cacheKey: slowKey,
+      });
+    }
+    if (slowFilename) {
+      const builtinSlow = await builtinReachable(slowFilename, accent, "slow");
+      if (builtinSlow) {
+        sources.push({
+          kind: "builtin",
+          target: builtinSlow,
+          filename: slowFilename,
+          accent,
+          track: "kokoro_slow",
+          cacheKey: slowKey,
+        });
+      }
+    }
+    const slowCdn = resolveSlowCdnUrl(word, accent);
+    if (slowCdn) {
+      sources.push({
+        kind: "cdn",
+        target: slowCdn,
+        filename: slowFilename,
+        accent,
+        track: "kokoro_slow",
+        cacheKey: slowKey,
+      });
+    }
+    return sources;
+  }
+
   const humanKey = audioCacheKey(accent, "human", word.id);
   const kokoroKey = audioCacheKey(accent, "kokoro", word.id);
 
-  // ---- 第一段：真人轨道（仅 human_first） ----
-  if (mode === "human_first") {
+  // ---- 第一段：真人轨道（仅 human_first；四六级 / 闪电包不走真人） ----
+  if (mode === "human_first" && !isKokoroOnlyDeck(word.deckId)) {
     const human = resolveHumanForWord(word, accent, opts ?? {});
     if (human) {
       const cached = await getCachedAudioUrl(humanKey);
@@ -136,33 +197,73 @@ export async function buildFallbackSources(
     }
   }
 
-  const cdnUrl = resolveCdnUrl(word, accent);
-  if (cdnUrl) {
+  const lemmaBuiltinFile = resolveChallengeLemmaBuiltinFilename(word, accent);
+  if (lemmaBuiltinFile && lemmaBuiltinFile !== filename) {
+    const lemmaBuiltin = await builtinReachable(lemmaBuiltinFile, accent);
+    if (lemmaBuiltin) {
+      sources.push({
+        kind: "builtin",
+        target: lemmaBuiltin,
+        filename: lemmaBuiltinFile,
+        accent,
+        track: "kokoro",
+        cacheKey: kokoroKey,
+      });
+    }
+  }
+
+  const rawCdn = resolveCdnUrl(word, accent);
+  const baseUrl =
+    opts?.baseUrl !== undefined
+      ? opts.baseUrl
+      : getActiveAudioBaseUrl() || effectiveAudioBaseUrl(opts?.settings);
+  if (rawCdn) {
+    const target = /^https?:\/\//i.test(rawCdn)
+      ? rawCdn
+      : joinBaseUrl(baseUrl, rawCdn);
+    if (target) {
+      sources.push({
+        kind: "cdn",
+        target,
+        filename,
+        accent,
+        track: "kokoro",
+        cacheKey: kokoroKey,
+      });
+    }
+  } else if (filename && baseUrl && hasBundledKokoroRelease(word.deckId)) {
+    for (const packId of kokoroStoragePackCandidates(word.deckId)) {
+      const target = buildKokoroAudioUrl(baseUrl, packId, accent, filename);
+      if (!target) continue;
+      sources.push({
+        kind: "cdn",
+        target,
+        filename,
+        accent,
+        track: "kokoro",
+        cacheKey: kokoroKey,
+      });
+    }
+  }
+
+  if (!isKokoroOnlyDeck(word.deckId)) {
     sources.push({
-      kind: "cdn",
-      target: cdnUrl,
+      kind: "tts",
+      target: word.word,
       filename,
       accent,
       track: "kokoro",
       cacheKey: kokoroKey,
     });
   }
-
-  sources.push({
-    kind: "tts",
-    target: word.word,
-    filename,
-    accent,
-    track: "kokoro",
-    cacheKey: kokoroKey,
-  });
   return sources;
 }
 
 /**
  * 后台预取单词语音到对应轨道缓存：
  * - human_first 且该词有真人录音 → 预取真人轨；
- * - 否则预取 Kokoro 轨 CDN 音频（若词包未配置 CDN 地址则跳过）。
+ * - 否则复用播放降级链解析出的远程 CDN 音源（相对 audioUrl 会拼上镜像/CDN Base），
+ *   仅预取完整 http(s) 地址；未配置 Base 时的相对路径直接跳过，避免每组上百个 404。
  */
 export async function prefetchWordAudio(
   word: WordItem,
@@ -180,9 +281,18 @@ export async function prefetchWordAudio(
       }
       if (human) return;
     }
-    const url = resolveCdnUrl(word, acc);
-    if (!url) return;
-    await cacheRemoteAudio(url, audioCacheKey(acc, "kokoro", word.id));
+    const sources = await buildFallbackSources(word, {
+      accent: acc,
+      mode,
+      manifest: opts?.manifest,
+      baseUrl: opts?.baseUrl,
+    });
+    const remoteTargets = sources
+      .filter((s) => s.kind === "cdn" && /^https?:\/\//i.test(s.target))
+      .map((s) => ({ target: s.target, cacheKey: s.cacheKey }));
+    await Promise.all(
+      remoteTargets.map(({ target, cacheKey }) => cacheRemoteAudio(target, cacheKey))
+    );
   } catch (e) {
     logFallback("prefetch failed", { wordId: word.id, accent: acc, e });
   }

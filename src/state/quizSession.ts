@@ -1,6 +1,8 @@
 import { ref } from "vue";
+import type { StudyFlowKind } from "@/core/flowKind";
 import type { WordItem, WordProgress } from "@/core/types";
 import { getProgressEntry } from "@/core/progress";
+import type { PracticeScope } from "./activeGroup";
 import type { QuizJudgmentUndoFrame } from "./quizUndoStack";
 
 export type QuizRhythm = "reinforce" | "fast";
@@ -27,6 +29,7 @@ export interface QuizSessionStats {
   /** 本组最后一题（自动进结算时可补测） */
   lastGroupWordId?: string;
   lastGroupWord?: string;
+  practiceScope?: PracticeScope;
 }
 
 interface UnstableCapsuleTarget {
@@ -42,6 +45,7 @@ interface QuizSessionState {
   masteredBefore: number;
   initialGroupSize: number;
   groupWordIds: string[];
+  flowKind: StudyFlowKind;
   /** 战报补测时沿用原验收组的词 id 列表 */
   reportAnchorGroupWordIds?: string[];
   reportAnchorPromoWordIds?: string[];
@@ -78,6 +82,7 @@ export function initQuizSession(params: {
   words: WordItem[];
   progress: WordProgress[];
   scheduleMode?: import("@/core/types").ScheduleMode;
+  flowKind?: StudyFlowKind;
   /** 战报切片补测：保留原组词列表与累计 promo，用于结算平账 */
   reportAnchorGroupWordIds?: string[];
   reportAnchorPromoWordIds?: string[];
@@ -104,6 +109,7 @@ export function initQuizSession(params: {
     reportAnchorGroupWordIds: params.reportAnchorGroupWordIds,
     reportAnchorPromoWordIds: params.reportAnchorPromoWordIds,
     scheduleMode: params.scheduleMode ?? "all",
+    flowKind: params.flowKind ?? "classic",
     queue,
     index: 0,
     rhythm: "reinforce",
@@ -230,15 +236,36 @@ export function getCurrentQueueEntry(): QuizQueueEntry | null {
   return session.queue[session.index];
 }
 
-/** 进度分母锁定为本组初始词数：重测动态插入队列时不改变显示总数，避免焦虑 */
-export function getQueueProgress(): { current: number; total: number } {
+/** 进度分母锁定为本组初始词数；超出部分作为重测溢出显示，避免"卡在 15/15"的错觉 */
+/** 清偿流：尚未在本轮确认掌握的初始组内词数 */
+export function countDebtQueueRemaining(): number {
+  if (!session || session.flowKind !== "debt") {
+    return 0;
+  }
+  let n = 0;
+  for (const id of session.groupWordIds) {
+    if (!session.sessionConfirmedIds.has(id)) {
+      n += 1;
+    }
+  }
+  return n;
+}
+
+export function getQueueProgress(): {
+  current: number;
+  total: number;
+  /** 超出本组初始词数的重测词数量（>0 时进度条已到顶，后面是补测） */
+  retestExtra: number;
+} {
   if (!session) {
-    return { current: 0, total: 0 };
+    return { current: 0, total: 0, retestExtra: 0 };
   }
   const total = session.initialGroupSize;
+  const rawCurrent = session.index + 1;
   return {
-    current: Math.min(session.index + 1, total),
+    current: Math.min(rawCurrent, total),
     total,
+    retestExtra: Math.max(0, rawCurrent - total),
   };
 }
 
@@ -247,15 +274,61 @@ export function requeueWord(entry: QuizQueueEntry): void {
 }
 
 export function requeueWordById(wordId: string): void {
+  void enqueueIdempotentRetest(wordId);
+}
+
+/** 同一词在本轮仅保留一个未来待测项 */
+export function enqueueIdempotentRetest(wordId: string): boolean {
   if (!session) {
-    return;
+    return false;
   }
+  const future = session.queue.slice(session.index + 1);
+  if (future.some((e) => e.wordId === wordId)) {
+    return false;
+  }
+  const starred = session.groupStarredIds.has(wordId);
+  const current = getCurrentQueueEntry();
+  const starRemaining =
+    starred && current?.wordId === wordId
+      ? Math.max(1, current.starPassesRemaining)
+      : starred
+        ? 2
+        : 1;
   session.queue.push({
     wordId,
     isRetest: true,
-    starPassesRemaining: 1,
+    starPassesRemaining: starRemaining,
   });
   touchQuizSession();
+  return true;
+}
+
+export function consumeStarPassAfterCorrect(wordId: string): void {
+  const entry = getCurrentQueueEntry();
+  if (!entry || entry.wordId !== wordId || entry.starPassesRemaining <= 1) {
+    return;
+  }
+  entry.starPassesRemaining -= 1;
+  touchQuizSession();
+}
+
+export function countDistinctQueueRemaining(): number {
+  if (!session) {
+    return 0;
+  }
+  const seen = new Set<string>();
+  let n = 0;
+  for (let i = session.index; i < session.queue.length; i++) {
+    const id = session.queue[i].wordId;
+    if (session.sessionConfirmedIds.has(id)) {
+      continue;
+    }
+    if (!seen.has(id)) {
+      seen.add(id);
+      n += 1;
+    }
+  }
+  return n;
 }
 
 export function setUnstableCapsuleTarget(wordId: string, word: string): void {
@@ -278,7 +351,12 @@ export function recordAnswerStats(
   wordId: string,
   promotedToPool1: boolean,
   newValidHits: 0 | 1 | 2,
-  newPool: 1 | 2 | 3
+  newPool: 1 | 2 | 3,
+  /**
+   * 是否计入"本轮新进入跨轮巩固（1/2）"。
+   * 调用方需排除：提示作答、冷却拦截、作答前已处于 1/2 等未发生状态迁移的情况。
+   */
+  countAsNewConsolidate: boolean = true
 ): void {
   if (!session) {
     return;
@@ -287,7 +365,7 @@ export function recordAnswerStats(
     session.promoCount += 1;
     session.promoWordIds.add(wordId);
   }
-  if (newValidHits === 1 && newPool === 2) {
+  if (countAsNewConsolidate && newValidHits === 1 && newPool === 2) {
     session.consolidateIds.add(wordId);
   }
 }
@@ -324,7 +402,8 @@ export function advanceQuizIndex(): boolean {
 
 export function finishQuizSession(
   masteredTotal: number,
-  lastWord?: { wordId: string; word: string }
+  lastWord?: { wordId: string; word: string },
+  practiceScope?: PracticeScope
 ): QuizSessionStats {
   const stats: QuizSessionStats = {
     promoCount: session?.promoCount ?? 0,
@@ -351,6 +430,7 @@ export function finishQuizSession(
       : [],
     lastGroupWordId: lastWord?.wordId,
     lastGroupWord: lastWord?.word,
+    practiceScope,
   };
   lastResult = stats;
   session = null;
@@ -365,4 +445,82 @@ export function getLastQuizResult(): QuizSessionStats | null {
 
 export function getWordInSession(wordId: string): WordItem | undefined {
   return session?.wordsById.get(wordId);
+}
+
+export interface ExportedQuizSession {
+  deckId: string;
+  deckTotal: number;
+  masteredBefore: number;
+  initialGroupSize: number;
+  groupWordIds: string[];
+  reportAnchorGroupWordIds?: string[];
+  reportAnchorPromoWordIds?: string[];
+  scheduleMode: import("@/core/types").ScheduleMode;
+  flowKind: StudyFlowKind;
+  queue: QuizQueueEntry[];
+  index: number;
+  rhythm: QuizRhythm;
+  promoCount: number;
+  promoWordIds: string[];
+  consolidateIds: string[];
+  groupStarredIds: string[];
+  sessionConfirmedIds: string[];
+  groupWrongIds: string[];
+}
+
+export function exportQuizSessionState(): ExportedQuizSession | null {
+  if (!session) {
+    return null;
+  }
+  return {
+    deckId: session.deckId,
+    deckTotal: session.deckTotal,
+    masteredBefore: session.masteredBefore,
+    initialGroupSize: session.initialGroupSize,
+    groupWordIds: [...session.groupWordIds],
+    reportAnchorGroupWordIds: session.reportAnchorGroupWordIds,
+    reportAnchorPromoWordIds: session.reportAnchorPromoWordIds,
+    scheduleMode: session.scheduleMode,
+    flowKind: session.flowKind,
+    queue: cloneQueue(session.queue),
+    index: session.index,
+    rhythm: session.rhythm,
+    promoCount: session.promoCount,
+    promoWordIds: [...session.promoWordIds],
+    consolidateIds: [...session.consolidateIds],
+    groupStarredIds: [...session.groupStarredIds],
+    sessionConfirmedIds: [...session.sessionConfirmedIds],
+    groupWrongIds: [...session.groupWrongIds],
+  };
+}
+
+export function restoreQuizSessionFromExport(
+  data: ExportedQuizSession,
+  words: WordItem[]
+): void {
+  const wordsById = new Map(words.map((w) => [w.id, w]));
+  session = {
+    deckId: data.deckId,
+    deckTotal: data.deckTotal,
+    masteredBefore: data.masteredBefore,
+    initialGroupSize: data.initialGroupSize,
+    groupWordIds: [...data.groupWordIds],
+    reportAnchorGroupWordIds: data.reportAnchorGroupWordIds,
+    reportAnchorPromoWordIds: data.reportAnchorPromoWordIds,
+    scheduleMode: data.scheduleMode,
+    flowKind: data.flowKind ?? "classic",
+    queue: cloneQueue(data.queue),
+    index: data.index,
+    rhythm: data.rhythm,
+    promoCount: data.promoCount,
+    promoWordIds: new Set(data.promoWordIds),
+    consolidateIds: new Set(data.consolidateIds),
+    groupStarredIds: new Set(data.groupStarredIds),
+    wordsById,
+    sessionConfirmedIds: new Set(data.sessionConfirmedIds),
+    groupWrongIds: new Set(data.groupWrongIds),
+  };
+  lastResult = null;
+  unstableCapsuleTarget = null;
+  touchQuizSession();
 }

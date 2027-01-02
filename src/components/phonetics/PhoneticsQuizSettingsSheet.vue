@@ -176,9 +176,9 @@ function setAutoReplay(on: boolean) {
 }
 
 .rhythm-chip.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .toggle-row {
@@ -217,8 +217,8 @@ function setAutoReplay(on: boolean) {
 }
 
 .toggle-pill.on {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 </style>

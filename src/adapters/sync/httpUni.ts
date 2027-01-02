@@ -18,9 +18,15 @@ export function createUniHttpClient(): HttpClient {
                 : res.data != null
                   ? JSON.stringify(res.data)
                   : "";
+            // 必须透传响应头：WebDAV 的 ETag 乐观锁依赖它，
+            // 丢弃会导致 If-Match 永不发送、412 分支成为死代码
+            const rawHeaders =
+              (res as unknown as { header?: Record<string, string | string[] | undefined> })
+                .header ?? {};
             resolve({
               statusCode: res.statusCode ?? 0,
               data,
+              headers: { ...rawHeaders },
             });
           },
           fail: (err) => {

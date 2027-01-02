@@ -1,12 +1,12 @@
 <template>
-  <view
+  <button
+    type="button"
     class="icon-frame-btn"
-    role="button"
     :aria-label="ariaLabel"
     @tap="$emit('tap')"
   >
     <slot />
-  </view>
+  </button>
 </template>
 
 <script setup lang="ts">
@@ -34,6 +34,15 @@ defineEmits<{
   align-items: center;
   justify-content: center;
   line-height: 0;
+  cursor: pointer;
 }
 
+/* 去除 uni-app button 默认边框与按压灰底，保持图标按钮视觉 */
+.icon-frame-btn::after {
+  border: none;
+}
+
+.icon-frame-btn:active {
+  opacity: 0.7;
+}
 </style>

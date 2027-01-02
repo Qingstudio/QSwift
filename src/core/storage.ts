@@ -1,4 +1,9 @@
-import { ALLOWED_DECK_IDS, DEFAULT_DECK_ID, SCHEMA_VERSION, STORAGE_KEY } from "./constants";
+import {
+  DEFAULT_DECK_ID,
+  isAllowedDeckId,
+  SCHEMA_VERSION,
+  STORAGE_KEY,
+} from "./constants";
 import type { StorageRoot, WordItem, WordProgress } from "./types";
 import { upsertProgress } from "./progress";
 
@@ -101,6 +106,9 @@ export function createDefaultStorageRoot(deviceId: string, now: number): Storage
       randomAccent: false,
       audioMode: "unified",
       audioBaseUrl: "",
+      speechRate: 0.85,
+      doubleRead: true,
+      readGapMs: 900,
       autoNextOnCorrectMs: 1500,
       quizOptionLayout: "list",
       phoneticsAutoNextOnCorrectMs: 1500,
@@ -134,7 +142,7 @@ export function assertStorageRoot(value: unknown): StorageRoot {
     throw new Error("Missing settings");
   }
   const { settings } = root;
-  if (!ALLOWED_DECK_IDS.has(settings.deckId)) {
+  if (!isAllowedDeckId(settings.deckId)) {
     throw new Error(`Invalid deckId: ${settings.deckId}`);
   }
   if (

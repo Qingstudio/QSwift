@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   beginStudySessionRecording,
   finalizeStudySession,
+  pauseStudySessionRecording,
   recordStudyAttempt,
   resetStudySessionRecording,
+  resumeStudySessionRecording,
 } from "@/state/studySessionRecorder";
 
 describe("studySessionRecorder", () => {
@@ -26,5 +28,19 @@ describe("studySessionRecorder", () => {
       attempt_count: 1,
     });
     expect(session!.duration_ms).toBeGreaterThanOrEqual(0);
+  });
+
+  it("duration_ms 扣除后台暂停时长", () => {
+    resetStudySessionRecording();
+    const t0 = 10_000;
+    beginStudySessionRecording(["a"], t0);
+    recordStudyAttempt("a", true);
+    // 模拟 1 秒后切后台、5 秒后回前台、再 1 秒结算
+    pauseStudySessionRecording(t0 + 1000);
+    resumeStudySessionRecording(t0 + 6000);
+    const session = finalizeStudySession(t0 + 7000);
+    expect(session).not.toBeNull();
+    // 墙钟 7s，扣除 5s 暂停 → 活动耗时 2s
+    expect(session!.duration_ms).toBe(2000);
   });
 });

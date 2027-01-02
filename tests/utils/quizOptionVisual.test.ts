@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { resolveOptionVisual } from "../../src/utils/quizOptionVisual";
+import {
+  resolveOptionVisual,
+  showsHitSuccessCopy,
+} from "../../src/utils/quizOptionVisual";
 
 const opts = [
   { isCorrect: false },
@@ -23,5 +26,13 @@ describe("resolveOptionVisual", () => {
   it("看提示：仅正确项绿", () => {
     expect(resolveOptionVisual(1, "hinted", null, opts)).toBe("reveal-correct");
     expect(resolveOptionVisual(0, "hinted", null, opts)).toBe("muted");
+  });
+
+  it("答错/放弃时不出现命中成功文案判定", () => {
+    expect(showsHitSuccessCopy("wrong", ["wrong", "reveal", "muted"])).toBe(
+      false
+    );
+    expect(showsHitSuccessCopy("hinted", ["reveal", "muted"])).toBe(false);
+    expect(showsHitSuccessCopy("correct", ["correct", "muted"])).toBe(true);
   });
 });

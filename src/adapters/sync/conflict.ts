@@ -1,20 +1,48 @@
 import { assertStorageRoot } from "@/core/storage";
 import type { StorageRoot } from "@/core/types";
 
+export type SyncDirection = "noop" | "push_only" | "pull_only" | "conflict";
+
 /**
- * 阻断静默 PUT：远端与本机 progress 自上次对齐后均有变更。
- * 仅比较 progressUpdatedAt，settings 变更不参与（SPEC §6.2 / ARBITRATION §C.10）。
+ * 自上次对齐以来的 progress 变更方向（仅 progressUpdatedAt；settings 不参与）。
  */
+export function classifySyncDirection(params: {
+  lastSyncedRemoteUpdatedAt: number;
+  localProgressUpdatedAt: number;
+  remoteProgressUpdatedAt: number | null;
+  hasRemoteFile: boolean;
+}): SyncDirection {
+  const { lastSyncedRemoteUpdatedAt, localProgressUpdatedAt, remoteProgressUpdatedAt, hasRemoteFile } =
+    params;
+  const localChanged = localProgressUpdatedAt > lastSyncedRemoteUpdatedAt;
+  const remoteChanged =
+    hasRemoteFile &&
+    remoteProgressUpdatedAt != null &&
+    remoteProgressUpdatedAt > lastSyncedRemoteUpdatedAt;
+  if (!localChanged && !remoteChanged) {
+    return "noop";
+  }
+  if (localChanged && remoteChanged) {
+    return "conflict";
+  }
+  if (localChanged) {
+    return "push_only";
+  }
+  return "pull_only";
+}
+
+/** @deprecated 使用 classifySyncDirection === 'conflict' */
 export function shouldBlockSilentPush(params: {
   lastSyncedRemoteUpdatedAt: number;
   localProgressUpdatedAt: number;
   remoteProgressUpdatedAt: number;
 }): boolean {
-  const { lastSyncedRemoteUpdatedAt, localProgressUpdatedAt, remoteProgressUpdatedAt } =
-    params;
   return (
-    remoteProgressUpdatedAt > lastSyncedRemoteUpdatedAt &&
-    localProgressUpdatedAt > lastSyncedRemoteUpdatedAt
+    classifySyncDirection({
+      ...params,
+      remoteProgressUpdatedAt: params.remoteProgressUpdatedAt,
+      hasRemoteFile: true,
+    }) === "conflict"
   );
 }
 

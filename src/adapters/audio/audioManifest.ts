@@ -64,7 +64,7 @@ function isAccent(v: unknown): v is AudioAccent {
 }
 
 function isTrack(v: unknown): v is AudioTrack {
-  return v === "kokoro" || v === "human";
+  return v === "kokoro" || v === "human" || v === "kokoro_slow";
 }
 
 const SHA256_RE = /^[a-f0-9]{64}$/i;
@@ -252,6 +252,58 @@ export function buildHumanAudioUrl(
   const base = (baseUrl ?? "").trim().replace(/\/+$/, "");
   if (!base || !attr.file) return null;
   return `${base}/human/${accent}/${attr.file}`;
+}
+
+/** Kokoro 统一音色在线地址：{base}/kokoro/{packId}/{accent}/{filename} */
+export function buildKokoroAudioUrl(
+  baseUrl: string,
+  packId: string,
+  accent: AudioAccent,
+  filename: string
+): string | null {
+  const base = (baseUrl ?? "").trim().replace(/\/+$/, "");
+  if (!base || !packId || !filename) return null;
+  return `${base}/kokoro/${packId}/${accent}/${filename}`;
+}
+
+const KOKORO_PACK_CANDIDATES: Record<string, readonly string[]> = {
+  cet4_core: ["cet4_full"],
+  cet4_full: ["cet4_full"],
+  cet6_inc: ["cet6_inc"],
+  cet6_full: ["cet6_inc", "cet4_full"],
+  kaoyan_full: ["kaoyan_full"],
+};
+
+export function kokoroStoragePackCandidates(deckId: string): readonly string[] {
+  return KOKORO_PACK_CANDIDATES[deckId] ?? [deckId];
+}
+
+/**
+ * 已随首包内置的离线语音包（无需下载、不可删除缓存）：
+ * 四六级、考研美/英音 Kokoro 统一包全部打进 static/audio/builtin/{us,uk}/。
+ */
+const BUILTIN_OFFLINE_PACK_KEYS: ReadonlySet<string> = new Set([
+  "cet4_full:us:kokoro",
+  "cet4_full:uk:kokoro",
+  "cet6_inc:us:kokoro",
+  "cet6_inc:uk:kokoro",
+  "kaoyan_full:us:kokoro",
+  "kaoyan_full:uk:kokoro",
+]);
+
+export function isBuiltinOfflinePack(
+  pack: Pick<ManifestPack, "packId" | "accent" | "track">
+): boolean {
+  return BUILTIN_OFFLINE_PACK_KEYS.has(`${pack.packId}:${pack.accent}:${pack.track}`);
+}
+
+export function hasBundledKokoroRelease(deckId: string): boolean {
+  return deckId in KOKORO_PACK_CANDIDATES;
+}
+
+/** 与 100 词闪电包一致：只播 Kokoro 统一音色，禁止真人轨 / 系统 TTS 兜底 */
+export function isKokoroOnlyDeck(deckId: string): boolean {
+  return deckId === "challenge_100" || hasBundledKokoroRelease(deckId);
 }
 
 // ---------------------------------------------------------------------------

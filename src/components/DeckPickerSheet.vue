@@ -11,6 +11,14 @@
       </view>
 
       <scroll-view scroll-y class="deck-scroll">
+        <view class="import-entry" @tap="emit('open-import')">
+          <view class="import-entry-text">
+            <text class="import-entry-title">从文本导入词单</text>
+            <text class="import-entry-sub">粘贴外刊 / 文章，本地生成本地专属词单</text>
+          </view>
+          <text class="import-entry-arrow">＋</text>
+        </view>
+
         <view
           v-for="deck in stats"
           :key="deck.id"
@@ -20,7 +28,8 @@
           <view class="deck-top" @tap="onPick(deck)">
             <view class="deck-name-line">
               <text class="deck-name">{{ deck.name }}</text>
-              <text v-if="deck.tier" class="deck-tier">{{ tierLabel(deck.tier) }}</text>
+              <text v-if="isCustomDeckId(deck.id)" class="deck-tier">自定义</text>
+              <text v-else-if="deck.tier" class="deck-tier">{{ tierLabel(deck.tier) }}</text>
               <text v-if="deck.id === currentDeckId" class="deck-current-tag">当前</text>
             </view>
             <text v-if="deck.description" class="deck-desc">{{ deck.description }}</text>
@@ -30,12 +39,14 @@
               <view class="deck-fill" :style="{ width: percent(deck) + '%' }" />
             </view>
             <text class="deck-count">
-              <template v-if="deck.loading">加载中…</template>
+              <template v-if="deck.loading">统计中…</template>
               <template v-else>{{ deck.mastered }} / {{ deck.totalCount }} 词</template>
             </text>
           </view>
           <view class="deck-foot">
-            <text class="deck-total">共 {{ deck.totalCount }} 词 · 已掌握 {{ percent(deck) }}%</text>
+            <text class="deck-total">
+              共 {{ deck.totalCount }} 词 · 已掌握 {{ deck.loading ? "—" : percent(deck) }}%
+            </text>
             <button type="button" class="deck-pick-btn" @tap.stop="onPick(deck)">
               {{ deck.id === currentDeckId ? "继续学习" : "切换" }}
             </button>
@@ -49,8 +60,10 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import { listDecks, loadDeck } from "@/adapters/deck/loadDeck";
+import { isCustomDeckId } from "@/core/constants";
+import { getStorageIO } from "@/state/appStorage";
 import type { DeckListItem } from "@/adapters/deck/types";
-import { findProgressForWord } from "@/core/storage";
+import { normalizeLemma } from "@/core/storage";
 import type { WordProgress } from "@/core/types";
 
 interface DeckStat extends DeckListItem {
@@ -67,6 +80,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   close: [];
   select: [deckId: string];
+  "open-import": [];
 }>();
 
 const stats = ref<DeckStat[]>([]);
@@ -91,46 +105,83 @@ function percent(deck: DeckStat): number {
   return Math.min(100, Math.round((deck.mastered / deck.totalCount) * 100));
 }
 
-function masteredFor(progress: WordProgress[], word: { id: string; word: string; lemma?: string }): boolean {
-  const byKey = findProgressForWord(progress, word) ??
-    progress.find((p) => p.wordId === word.id);
-  return byKey?.pool === 1;
+/** 按 progress 数组引用缓存各词库已掌握数；进度更新后引用变化自动失效 */
+const statsCache = new WeakMap<WordProgress[], Map<string, number>>();
+let refreshGen = 0;
+
+function buildMasteredSet(progress: WordProgress[]): Set<string> {
+  const set = new Set<string>();
+  for (const p of progress) {
+    if (p.pool === 1) set.add(normalizeLemma(p.wordId));
+  }
+  return set;
+}
+
+function isMastered(set: Set<string>, word: { id: string; word: string; lemma?: string }): boolean {
+  return set.has(normalizeLemma(word.lemma || word.word)) || set.has(word.id);
+}
+
+function setDeckStat(deckId: string, mastered: number, loading: boolean) {
+  const idx = stats.value.findIndex((d) => d.id === deckId);
+  if (idx >= 0) stats.value[idx] = { ...stats.value[idx], mastered, loading };
 }
 
 async function refreshStats() {
-  const decks = listDecks();
-  stats.value = decks.map((d) => ({ ...d, mastered: 0, loading: true }));
-  await Promise.all(
-    decks.map(async (d, index) => {
-      try {
-        const pack = await loadDeck(d.id);
-        const mastered = pack.words.reduce(
-          (n, w) => n + (masteredFor(props.progress, w) ? 1 : 0),
-          0
-        );
-        stats.value[index] = {
-          ...stats.value[index],
-          totalCount: pack.words.length,
-          mastered,
-          loading: false,
-        };
-      } catch {
-        stats.value[index] = { ...stats.value[index], loading: false };
-      }
-    })
-  );
+  const gen = ++refreshGen;
+  const decks = listDecks(getStorageIO());
+  const progress = props.progress;
+  let cached = statsCache.get(progress);
+  if (!cached) {
+    cached = new Map<string, number>();
+    statsCache.set(progress, cached);
+  }
+  const cache = cached;
+  // 先用静态词数秒开面板，再按「当前词库优先、其余串行」补齐掌握数
+  stats.value = decks.map((d) => ({
+    ...d,
+    mastered: cache.get(d.id) ?? 0,
+    loading: !cache.has(d.id),
+  }));
+  const masteredSet = buildMasteredSet(progress);
+  const order = [
+    ...decks.filter((d) => d.id === props.currentDeckId),
+    ...decks.filter((d) => d.id !== props.currentDeckId),
+  ];
+  for (const d of order) {
+    if (gen !== refreshGen) return;
+    const hit = cache.get(d.id);
+    if (hit !== undefined) {
+      setDeckStat(d.id, hit, false);
+      continue;
+    }
+    try {
+      const pack = await loadDeck(d.id);
+      if (gen !== refreshGen) return;
+      const mastered = pack.words.reduce(
+        (n, w) => n + (isMastered(masteredSet, w) ? 1 : 0),
+        0
+      );
+      cache.set(d.id, mastered);
+      setDeckStat(d.id, mastered, false);
+    } catch {
+      if (gen !== refreshGen) return;
+      setDeckStat(d.id, 0, false);
+    }
+    // 让出主线程，避免连续解析大包阻塞切换与点击
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+  }
 }
 
 watch(
   () => props.open,
   (v) => {
     if (v) void refreshStats();
+    else refreshGen += 1;
   },
   { immediate: true }
 );
 
 function onPick(deck: DeckStat) {
-  if (deck.loading) return;
   emit("select", deck.id);
   emit("close");
 }
@@ -217,6 +268,44 @@ function onPick(deck: DeckStat) {
   padding-top: 10px;
 }
 
+.import-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+
+.import-entry-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.import-entry-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.import-entry-sub {
+  font-size: 10px;
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+
+.import-entry-arrow {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+}
+
 .deck-card {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -262,8 +351,8 @@ function onPick(deck: DeckStat) {
   font-weight: 700;
   padding: 1px 5px;
   border-radius: 3px;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .deck-desc {
@@ -290,7 +379,7 @@ function onPick(deck: DeckStat) {
 
 .deck-fill {
   height: 100%;
-  background: var(--ink);
+  background: var(--accent);
   transition: width 0.3s ease;
 }
 
@@ -318,10 +407,10 @@ function onPick(deck: DeckStat) {
 .deck-pick-btn {
   margin: 0;
   padding: 4px 10px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-size: 11px;
   font-weight: 700;
   line-height: 1.2;

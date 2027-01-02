@@ -7,24 +7,8 @@
       :class="`is-${states[i]}`"
       @tap="emit('pick', i)"
     >
-      <view
-        class="grid-letter"
-        :class="{
-          'is-correct': states[i] === 'correct',
-          'is-wrong': states[i] === 'wrong',
-        }"
-      >
-        <text>{{ states[i] === "wrong" ? "✕" : letters[i] }}</text>
-      </view>
-      <text
-        v-if="states[i] === 'correct'"
-        class="grid-feedback-pill"
-      >✓ 回答正确</text>
-      <text
-        v-else-if="states[i] === 'wrong'"
-        class="grid-feedback-pill is-wrong"
-      >✕ 回答有误</text>
       <view class="grid-content">
+        <text v-if="captions[i]" class="grid-caption">{{ captions[i] }}</text>
         <text v-if="opt.pos" class="grid-pos">{{ opt.pos }}</text>
         <text class="grid-meaning">{{ opt.meaning }}</text>
       </view>
@@ -33,6 +17,7 @@
 </template>
 
 <script setup lang="ts">
+import { withDefaults } from "vue";
 import type { OptionDisplayState } from "@/utils/quizOptionLayout";
 import type { QuizOptionItem } from "./OptionListView.vue";
 
@@ -40,12 +25,9 @@ withDefaults(
   defineProps<{
     options: QuizOptionItem[];
     states: OptionDisplayState[];
-    letters: readonly string[];
-    showDesktopKeyHint?: boolean;
+    captions?: string[];
   }>(),
-  {
-    showDesktopKeyHint: false,
-  }
+  { captions: () => [] }
 );
 
 const emit = defineEmits<{
@@ -60,11 +42,10 @@ const emit = defineEmits<{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  gap: 12px;
+  gap: clamp(8px, 1.4vh, 12px);
 }
 
 .grid-card {
-  position: relative;
   min-height: 0;
   padding: 16px 12px;
   background: var(--surface-option);
@@ -77,58 +58,20 @@ const emit = defineEmits<{
     opacity 0.18s ease;
 }
 
-.grid-letter {
-  position: absolute;
-  top: 11px;
-  left: 11px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--option-badge-bg);
-  color: var(--option-badge-ink);
-  font-size: 11px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.grid-feedback-pill {
-  position: absolute;
-  top: 11px;
-  right: 10px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--hit-border);
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.grid-feedback-pill.is-wrong {
-  background: var(--miss-border);
-}
-
 .grid-content {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
   text-align: center;
 }
 
 .grid-pos {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--option-badge-bg);
   font-size: 11px;
-  font-weight: 500;
-  color: var(--option-badge-ink);
+  font-weight: 400;
+  color: var(--ink-3);
   line-height: 1.3;
 }
 
@@ -146,18 +89,25 @@ const emit = defineEmits<{
   -webkit-box-orient: vertical;
 }
 
+.grid-caption {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-bottom: 2px;
+}
+
+.grid-card.is-reveal {
+  background: var(--surface);
+  border-color: var(--ink);
+  border-style: dashed;
+}
+
 .grid-card.is-correct {
   background: var(--hit-bg);
   border-color: var(--hit-border);
 }
 
-.grid-card.is-correct .grid-letter {
-  background: var(--hit-border);
-  color: #ffffff;
-}
-
 .grid-card.is-correct .grid-pos {
-  background: var(--hit-pill-bg);
   color: var(--hit-pill-ink);
 }
 
@@ -170,13 +120,7 @@ const emit = defineEmits<{
   border-color: var(--miss-border);
 }
 
-.grid-card.is-wrong .grid-letter {
-  background: var(--miss-border);
-  color: #ffffff;
-}
-
 .grid-card.is-wrong .grid-pos {
-  background: var(--miss-pill-bg);
   color: var(--miss-pill-ink);
 }
 

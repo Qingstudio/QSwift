@@ -1,6 +1,22 @@
 <template>
   <DeviceShell>
-    <view v-if="currentWord" class="screen-quiz">
+    <view v-if="pageError" class="quiz-fallback">
+      <text class="quiz-fallback-title">答题页加载失败</text>
+      <text class="quiz-fallback-sub">词库读取异常，请重试或返回列表</text>
+      <button type="button" class="quiz-fallback-btn" @tap="retryQuizBootstrap">重新加载</button>
+      <button type="button" class="quiz-fallback-ghost" @tap="goBackToList">返回列表</button>
+    </view>
+    <view v-else-if="debtCompleteVisible" class="screen-quiz screen-quiz--done">
+      <DebtClearCompleteCard
+        @continue-free="onDebtContinueFree"
+        @home="onDebtGoHome"
+      />
+    </view>
+    <view v-else-if="!currentWord" class="quiz-fallback">
+      <text class="quiz-fallback-sub">正在准备题目…</text>
+    </view>
+    <view v-else class="screen-quiz">
+      <view class="sr-only" aria-live="polite" role="status">{{ liveAnnouncement }}</view>
       <QuizHeader
         :progress-text="stepLabel"
         :progress-percent="railPercent"
@@ -14,6 +30,7 @@
 
       <view class="quiz-body">
         <WordStageCard
+          v-if="!spellingGateActive"
           :layout="optionLayout"
           :word="currentWord.word"
           :ipa="currentIpa"
@@ -22,15 +39,31 @@
           :syllable-nodes="syllableNodes"
           :show-syllable="showSyllableRow"
           :show-ipa="showFaceIpa"
+          :ipa-masked="ipaMasked"
           :face-hidden="faceHidden"
           :is-star="isStarWord"
           :requeue-pending="requeuePending"
           :mnemonic-visible="mnemonicVisible"
           :mnemonic-text="mnemonicText"
+          :rare-meanings="feedbackRareMeanings"
+          :example="feedbackExample"
+          :stage-feedback="stageFeedbackLine"
           @replay="onWordFaceTap"
+          @slow="onSlowRead"
+          @reveal-ipa="onRevealIpa"
         />
 
-        <view class="quiz-options">
+        <SpellingGatePanel
+          v-if="spellingGateActive"
+          :word="currentWord.word"
+          :meaning-text="spellingGateMeaning"
+          :ipa="showFaceIpa ? currentIpa : undefined"
+          @pass="onSpellingGatePass"
+          @skip="onSpellingGateSkip"
+          @play-once="onSpellingGatePlayOnce"
+        />
+
+        <view v-else class="quiz-options">
           <FeedbackAutoNextFrame
             :active="autoNextProgressVisible"
             :running="autoNextRunning"
@@ -44,14 +77,14 @@
             >
               <view
                 class="options-frame"
-                :class="{ 'is-locked': optionsLocked }"
+                :class="{ 'is-locked': directOptionPickBlocked }"
               >
                 <OptionListView
                   v-if="optionLayout === 'list'"
                   :options="options"
                   :states="optionStates"
+                  :captions="optionCaptions"
                   :distractor-words="distractorWords"
-                  :letters="OPTION_LETTERS"
                   :show-desktop-key-hint="showDesktopKeyHint"
                   @pick="onOptionIndexTap"
                 />
@@ -59,8 +92,7 @@
                   v-else
                   :options="options"
                   :states="optionStates"
-                  :letters="OPTION_LETTERS"
-                  :show-desktop-key-hint="showDesktopKeyHint"
+                  :captions="optionCaptions"
                   @pick="onOptionIndexTap"
                 />
               </view>
@@ -70,12 +102,17 @@
       </view>
 
       <QuizActionBar
+        v-if="!spellingGateActive"
         :answer-phase="answerPhase"
         :give-up-label="giveUpButtonLabel"
         :blind-hint-only="blindListen && blindHintStep === 0"
+        :blind-spelling-revealed="blindListen && blindHintStep === 1"
+        :can-undo="canUndoLastJudgment"
+        :can-slip-correct="canSlipCorrect"
         @fuzzy="onFuzzy"
         @give-up="onGiveUp"
-        @unstable="onUnstableFromCorrect"
+        @secondary="onAnswerSecondary"
+        @undo="onUndoLastJudgment"
         @next="onNextWordTap"
       />
     </view>
@@ -84,7 +121,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
-import { onShow, onUnload } from "@dcloudio/uni-app";
+import { onBackPress, onHide, onShow, onUnload } from "@dcloudio/uni-app";
 import DeviceShell from "@/components/DeviceShell.vue";
 import QuizHeader from "@/components/quiz/QuizHeader.vue";
 import WordStageCard from "@/components/quiz/WordStageCard.vue";
@@ -96,15 +133,23 @@ import QuizActionBar from "@/components/quiz/QuizActionBar.vue";
 import FeedbackAutoNextFrame from "@/components/FeedbackAutoNextFrame.vue";
 import QuizRecallOptionGate from "@/components/QuizRecallOptionGate.vue";
 import QuizRhythmSheet from "@/components/QuizRhythmSheet.vue";
+import SpellingGatePanel from "@/components/quiz/SpellingGatePanel.vue";
+import DebtClearCompleteCard from "@/components/quiz/DebtClearCompleteCard.vue";
+import {
+  startFreeBrushFromDebt,
+  useQuizSessionHeaderProgress,
+} from "@/composables/useQuizSession";
 import { useFeedbackAutoNext } from "@/composables/useFeedbackAutoNext";
+import { useQuizAccent } from "@/composables/useQuizAccent";
+import { useQuizAudio } from "@/composables/useQuizAudio";
+import { useQuizOptions } from "@/composables/useQuizOptions";
+import { useQuizCheckpoint } from "@/composables/useQuizCheckpoint";
+import { useQuizKeyboard } from "@/composables/useQuizKeyboard";
 import {
   buildQuizUndoFrame,
   restoreQuizJudgmentUndo,
 } from "@/composables/useQuizJudgmentUndo";
-import {
-  cancelInFlightWordAudio,
-  playWordNonBlocking,
-} from "@/composables/useNonBlockingWordAudio";
+import { cancelInFlightWordAudio } from "@/composables/useNonBlockingWordAudio";
 import { stop } from "@/adapters/audio";
 import { loadDeck } from "@/adapters/deck/loadDeck";
 import {
@@ -114,6 +159,11 @@ import {
   judgeAnswer,
   makeProgressSnapshot,
   resetProgressToFresh,
+  applyLongReviewAfterAnswer,
+  isLongReviewDue,
+  isLongReviewEnabled,
+  appendLongReviewMetric,
+  settleSpellingGate,
 } from "@/core";
 import type { ProgressSnapshot, WordProgress } from "@/core/types";
 import {
@@ -127,7 +177,8 @@ import {
   noteSessionCorrect,
   noteSessionWrong,
   quizSessionRevision,
-  requeueWord,
+  consumeStarPassAfterCorrect,
+  enqueueIdempotentRetest,
   requeueWordById,
   recordAnswerStats,
   undoPromoStat,
@@ -140,53 +191,60 @@ import {
   quizUndoRevision,
 } from "@/state/quizUndoStack";
 import { updateSettings } from "@/core/settings";
-import { getStorageIO, initAppStorage, saveAppStorageRoot, storageRoot } from "@/state/appStorage";
+import { flushAppStorage, getStorageIO, initAppStorage, saveAppStorageRoot, storageRoot } from "@/state/appStorage";
 import { appendStudySession } from "@/core/studySessionLog";
 import {
   beginStudySessionRecording,
+  exportStudyRecorderState,
   finalizeStudySession,
+  pauseStudySessionRecording,
   peekStudyAttemptMeta,
   recordStudyAttempt,
+  resumeStudySessionRecording,
 } from "@/state/studySessionRecorder";
-import { countMasteredInDeck } from "@/utils/deckMastered";
+import { countVerifiedMasteredInDeck } from "@/utils/deckMastered";
+import type { QuizAnswerPhase } from "@/utils/quizOptionVisual";
+import { quizOptionLayoutFromSettings } from "@/utils/quizOptionLayout";
+import { buildWordStageFeedbackLine } from "@/utils/quizFeedback";
 import {
-  type QuizAnswerPhase,
-  resolveOptionVisual,
-} from "@/utils/quizOptionVisual";
-import {
-  buildMeaningToWordIndex,
-  lookupDistractorWord,
-  OPTION_LETTERS,
-  quizOptionLayoutFromSettings,
-  resolveOptionDisplayState,
-  type OptionDisplayState,
-} from "@/utils/quizOptionLayout";
+  createQuizAnswerClock,
+  elapsedAnswerMs,
+  markBlindSpellingRevealed,
+  markRecallOptionsRevealed,
+  pauseQuizClock,
+  resumeQuizClock,
+  startQuizClock,
+  type QuizAnswerClock,
+} from "@/utils/quizAnswerClock";
 import {
   calcFontSize,
   formatSyllablesHtml,
   shouldShowSyllableBreakdown,
-  splitPosAndMeaning,
 } from "@/utils/wordDisplay";
-import { displayIpa, phoneticSystemFromSettings } from "@/utils/pronunciation";
-import {
-  isRandomAccentEnabled,
-  resolveCardAccent,
-  type AccentLock,
-} from "@/utils/accentMode";
-import type { PhoneticSystem } from "@/utils/pronunciation";
+import { displayIpa } from "@/utils/pronunciation";
 import { normalizeAutoNextOnCorrectMs } from "@/utils/autoNextOnCorrect";
+import {
+  blocksDirectOptionPick,
+  isQuizJudgmentLocked,
+  optionsRevealOnRecallToggle,
+} from "@/utils/quizRecallGate";
+import { getActiveGroup, clearActiveGroup } from "@/state/activeGroup";
+import { discardGroupCheckpoint } from "@/utils/groupCheckpointSync";
 
 const optionsRevealed = ref(false);
 const answerPhase = ref<QuizAnswerPhase>("unanswered");
 const selectedIndex = ref<number | null>(null);
 const hintUsed = ref(false);
+/** 音标是否已主动揭开（quiz 页音标默认遮蔽，揭开即计为使用提示） */
+const ipaRevealed = ref(false);
 /** 盲听：0=遮罩 1=已掀拼写仍可作答 */
 const blindHintStep = ref(0);
 const wordFaceRevealed = ref(false);
 const requeuePending = ref(false);
-const startTs = ref(0);
+const stageFeedbackLine = ref("");
+let beatToken = 0;
+const answerClock = ref<QuizAnswerClock>(createQuizAnswerClock(0));
 const options = ref<QuizOptionItem[]>([]);
-const distractorIndex = ref<Map<string, string>>(new Map());
 const fastHighlight = ref(false);
 const lastSnapshot = ref<ProgressSnapshot | null>(null);
 const lastPromoted = ref(false);
@@ -194,6 +252,8 @@ const showDesktopKeyHint = ref(false);
 const rhythmSheetOpen = ref(false);
 let fastTimer: ReturnType<typeof setTimeout> | null = null;
 const autoNextDurationMs = ref(0);
+const judgmentSeq = ref(0);
+const spellingGateActive = ref(false);
 
 const autoNextMsSetting = computed(() =>
   normalizeAutoNextOnCorrectMs(storageRoot.value?.settings.autoNextOnCorrectMs)
@@ -216,35 +276,67 @@ const {
   proceedNextWord();
 });
 
-const optionsLocked = computed(
-  () =>
-    answerPhase.value !== "unanswered" ||
-    fastHighlight.value ||
-    !optionsRevealed.value
+const judgmentLocked = computed(() =>
+  isQuizJudgmentLocked(answerPhase.value, fastHighlight.value)
 );
-
-function optionRole(index: number) {
-  if (fastHighlight.value) {
-    return options.value[index]?.isCorrect ? ("picked-correct" as const) : ("muted" as const);
-  }
-  return resolveOptionVisual(index, answerPhase.value, selectedIndex.value, options.value);
-}
-
-const optionStates = computed<OptionDisplayState[]>(() =>
-  options.value.map((_, i) => resolveOptionDisplayState(optionRole(i)))
-);
-
-const distractorWords = computed<string[]>(() =>
-  options.value.map((opt) =>
-    opt.isCorrect ? "" : lookupDistractorWord(opt.text, distractorIndex.value)
+const directOptionPickBlocked = computed(() =>
+  blocksDirectOptionPick(
+    recallBeforeOptions.value,
+    optionsRevealed.value,
+    judgmentLocked.value
   )
 );
+
+/** 是否存在可撤回的历史判定（随 undo 栈变化实时更新） */
+const canUndoLastJudgment = computed(() => {
+  quizUndoRevision.value;
+  return canQuizUndo();
+});
+
+/** 答对态"记错了"需要作答前快照；从检查点恢复的反馈卡没有内存快照，应禁用 */
+const canSlipCorrect = computed(() => lastSnapshot.value !== null);
+
+/** 读屏器播报：反馈行 + 答错/提示态补出正确释义（视觉区已有，aria-live 兜底） */
+const liveAnnouncement = computed(() => {
+  const parts: string[] = [];
+  if (stageFeedbackLine.value) {
+    parts.push(stageFeedbackLine.value);
+  }
+  if (answerPhase.value === "wrong" || answerPhase.value === "hinted") {
+    const correct = options.value.find((o) => o.isCorrect);
+    if (correct?.text) {
+      parts.push(`正确答案：${correct.text}`);
+    }
+  }
+  return parts.join("。");
+});
+
+const {
+  loadDistractorIndex,
+  shuffleOptions,
+  optionStates,
+  optionCaptions,
+  distractorWords,
+} = useQuizOptions({
+  options,
+  answerPhase,
+  selectedIndex,
+  fastHighlight,
+});
 
 const rhythm = computed(() => {
   quizSessionRevision.value;
   return getQuizSession()?.rhythm ?? "reinforce";
 });
 const blindListen = computed(() => Boolean(storageRoot.value?.settings.blindListen));
+
+const spellingGateMeaning = computed(() => {
+  const w = currentWord.value;
+  if (!w) {
+    return "";
+  }
+  return w.examMeaning?.text ?? w.meaning;
+});
 const recallBeforeOptions = computed(() =>
   Boolean(storageRoot.value?.settings.recallBeforeOptions)
 );
@@ -254,7 +346,6 @@ const faceHidden = computed(
     !wordFaceRevealed.value &&
     answerPhase.value === "unanswered"
 );
-const globalShowIpa = computed(() => storageRoot.value?.settings.showIpa ?? true);
 /** 进题即展示音节注解；盲听未掀英文时仍隐藏 */
 const showSyllableRow = computed(() => {
   if (faceHidden.value) {
@@ -264,12 +355,27 @@ const showSyllableRow = computed(() => {
   return word ? shouldShowSyllableBreakdown(word) : false;
 });
 /** 进题即展示音标（跟列表「显示音标」同一 settings）；盲听未掀英文时仍隐藏 */
-const showFaceIpa = computed(() => !faceHidden.value && globalShowIpa.value);
+/** quiz 页音标默认遮蔽（与列表「显示音标」设置解耦）：
+ *  作答前揭开记为使用提示（不计有效命中），作答后自动完整展示辅助记忆 */
+const showFaceIpa = computed(
+  () => !faceHidden.value && (answerPhase.value !== "unanswered" || ipaRevealed.value)
+);
+const ipaMasked = computed(
+  () => !faceHidden.value && answerPhase.value === "unanswered" && !ipaRevealed.value
+);
+
+function onRevealIpa() {
+  if (answerPhase.value !== "unanswered" || ipaRevealed.value) {
+    return;
+  }
+  hintUsed.value = true;
+  ipaRevealed.value = true;
+}
 const mnemonicVisible = computed(() => answerPhase.value !== "unanswered");
 const giveUpButtonLabel = computed(() =>
   blindListen.value && blindHintStep.value === 1
     ? "还是不认识 · 看释义"
-    : "不认识 / 看提示"
+    : "不认识 · 看答案"
 );
 
 const queueEntry = computed(() => {
@@ -295,24 +401,9 @@ const isStarWord = computed(() => {
   return Boolean(getProgressEntry(storageRoot.value?.progress ?? [], wordId)?.isStarred);
 });
 
-/** 分母锁定：重点词/错题复测动态插入队列时，界面进度保持稳定 */
-const stepLabel = computed(() => {
-  quizSessionRevision.value;
-  const { current, total } = getQueueProgress();
-  if (!queueEntry.value || total === 0) {
-    return "";
-  }
-  return `${current} / ${total}`;
-});
-
-const railPercent = computed(() => {
-  quizSessionRevision.value;
-  const { current, total } = getQueueProgress();
-  if (total === 0) {
-    return 0;
-  }
-  return (current / total) * 100;
-});
+/** 分母锁定：重点词/错题复测动态插入队列时，界面进度保持稳定；溢出部分以 +N 形式提示重测 */
+const debtCompleteVisible = ref(false);
+const { stepLabel, railPercent } = useQuizSessionHeaderProgress();
 
 const wordFontSize = computed(() =>
   currentWord.value ? calcFontSize(currentWord.value.word.length, 34) : "34px"
@@ -326,53 +417,26 @@ const mnemonicText = computed(() =>
   (currentWord.value?.mnemonic || currentWord.value?.morphemeHint || "").trim()
 );
 
+/** 反馈卡第二拍：僻义 / 例句仅作答后展示，数据来自词条静态字段 */
+const feedbackRareMeanings = computed(() => {
+  const list = currentWord.value?.rareMeanings;
+  if (!list?.length) {
+    return undefined;
+  }
+  const trimmed = list.map((s) => s.trim()).filter(Boolean);
+  return trimmed.length ? trimmed : undefined;
+});
+
+const feedbackExample = computed(() => {
+  const ex = currentWord.value?.example;
+  if (!ex?.en?.trim()) {
+    return undefined;
+  }
+  return { en: ex.en.trim(), zh: (ex.zh ?? "").trim() };
+});
+
 /** 公共设置音标体系；关闭「随机口音」时展示与发音均与此一致 */
-const baseAccent = computed(() =>
-  phoneticSystemFromSettings(storageRoot.value?.settings)
-);
-const randomAccentEnabled = computed(() =>
-  isRandomAccentEnabled(storageRoot.value?.settings)
-);
-const accentLock = ref<AccentLock | null>(null);
-const activeCardKey = ref("");
-let cardAccentSeq = 0;
-
-function ensureCardAccentLock(): void {
-  if (!activeCardKey.value) return;
-  const decision = resolveCardAccent({
-    baseAccent: baseAccent.value,
-    randomAccent: randomAccentEnabled.value,
-    cardKey: activeCardKey.value,
-    locked: accentLock.value,
-  });
-  accentLock.value = decision.lock;
-}
-
-/** 每进入一张新卡片：生成新 key，并重新锁定本卡口音 */
-function startCardAccent(wordId: string): void {
-  cardAccentSeq += 1;
-  activeCardKey.value = `${wordId}#${cardAccentSeq}`;
-  accentLock.value = null;
-  ensureCardAccentLock();
-}
-
-const effectiveAccent = computed<PhoneticSystem>(() => {
-  if (!randomAccentEnabled.value) {
-    return baseAccent.value;
-  }
-  if (accentLock.value && accentLock.value.cardKey === activeCardKey.value) {
-    return accentLock.value.accent;
-  }
-  return baseAccent.value;
-});
-
-watch(randomAccentEnabled, (on) => {
-  if (on) {
-    ensureCardAccentLock();
-  } else {
-    accentLock.value = null;
-  }
-});
+const { effectiveAccent, startCardAccent } = useQuizAccent();
 
 const currentIpa = computed(() => {
   const word = currentWord.value;
@@ -390,34 +454,8 @@ async function masteredInDeck(): Promise<number> {
   const root = initAppStorage();
   const pack = await loadDeck(sess.deckId);
   const deckIds = new Set(pack.words.map((w) => w.id));
-  return countMasteredInDeck(root.progress, deckIds);
-}
-
-async function loadDistractorIndex() {
-  const sess = getQuizSession();
-  if (!sess) return;
-  try {
-    const pack = await loadDeck(sess.deckId);
-    distractorIndex.value = buildMeaningToWordIndex(pack.words);
-  } catch {
-    distractorIndex.value = new Map();
-  }
-}
-
-function shuffleOptions(word: NonNullable<typeof currentWord.value>): QuizOptionItem[] {
-  const toOption = (raw: string, isCorrect: boolean): QuizOptionItem => {
-    const { pos, meaning } = splitPosAndMeaning(raw);
-    return { text: raw, pos, meaning, isCorrect };
-  };
-  const list: QuizOptionItem[] = [
-    toOption(word.meaning, true),
-    ...word.distractors.map((d) => toOption(d, false)),
-  ];
-  for (let i = list.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [list[i], list[j]] = [list[j], list[i]];
-  }
-  return list;
+  // 战报/里程碑统一使用"验收掌握"口径（不含列表左滑手动标记）
+  return countVerifiedMasteredInDeck(root.progress, deckIds);
 }
 
 function resetQuestionUi() {
@@ -426,13 +464,20 @@ function resetQuestionUi() {
   answerPhase.value = "unanswered";
   selectedIndex.value = null;
   hintUsed.value = false;
+  ipaRevealed.value = false;
   blindHintStep.value = 0;
   wordFaceRevealed.value = !blindListen.value;
   requeuePending.value = false;
   fastHighlight.value = false;
   lastSnapshot.value = null;
   lastPromoted.value = false;
-  startTs.value = Date.now();
+  spellingGateActive.value = false;
+  stageFeedbackLine.value = "";
+  beatToken += 1;
+  answerClock.value = createQuizAnswerClock(beatToken);
+  if (!blindListen.value) {
+    startQuizClock(answerClock.value, Date.now());
+  }
   if (fastTimer) {
     clearTimeout(fastTimer);
     fastTimer = null;
@@ -451,39 +496,41 @@ function setupBeat1() {
   void replayAudio();
 }
 
-function replayAudio() {
-  const word = currentWord.value;
-  if (word) {
-    playWordNonBlocking(word, { accent: effectiveAccent.value });
-  }
-}
+const { replayAudio, onReplayTap, onSlowRead, onWordFaceTap } = useQuizAudio({
+  currentWord,
+  answerPhase,
+  blindListen,
+  answerClock,
+  effectiveAccent,
+  autoNextRunning,
+  cancelAutoNext,
+});
 
 function revealRecallOptions() {
   if (answerPhase.value !== "unanswered" || optionsRevealed.value) {
     return;
   }
   optionsRevealed.value = true;
-}
-
-function onReplayTap() {
-  if (answerPhase.value === "correct" && autoNextRunning.value) {
-    cancelAutoNext();
-  }
-  void replayAudio();
-}
-
-function onWordFaceTap() {
-  if (answerPhase.value === "correct" && autoNextRunning.value) {
-    cancelAutoNext();
-  }
-  void replayAudio();
+  markRecallOptionsRevealed(answerClock.value, Date.now());
 }
 
 function revealBlindSpellingHint() {
   hintUsed.value = true;
   blindHintStep.value = 1;
   wordFaceRevealed.value = true;
+  markBlindSpellingRevealed(answerClock.value, Date.now());
   void replayAudio();
+}
+
+function applyBlindListenForCurrentQuestion(blindOn: boolean) {
+  if (answerPhase.value !== "unanswered") {
+    return;
+  }
+  blindHintStep.value = 0;
+  wordFaceRevealed.value = !blindOn;
+  if (blindOn) {
+    void replayAudio();
+  }
 }
 
 function onToggleBlindListen() {
@@ -491,21 +538,52 @@ function onToggleBlindListen() {
   const nextVal = !Boolean(root.settings.blindListen);
   const next = updateSettings(root, { blindListen: nextVal }, Date.now());
   saveAppStorageRoot(next);
-  if (answerPhase.value === "unanswered") {
-    blindHintStep.value = 0;
-    wordFaceRevealed.value = !nextVal;
-    if (nextVal) {
-      void replayAudio();
-    }
-  }
+  applyBlindListenForCurrentQuestion(nextVal);
 }
+
+const { packWordsForCheckpoint, syncQuizCheckpoint, bootstrapQuizCheckpointUi } =
+  useQuizCheckpoint({
+    answerPhase,
+    selectedIndex,
+    hintUsed,
+    optionsRevealed,
+    wordFaceRevealed,
+    blindHintStep,
+    stageFeedbackLine,
+    judgmentSeq,
+    options,
+    answerClock,
+    recallBeforeOptions,
+    blindListen,
+    currentWord,
+  });
 
 function onClose() {
   cancelAutoNext();
   cancelInFlightWordAudio();
-  clearQuizUndoStack();
-  uni.navigateBack({
-    fail: () => uni.redirectTo({ url: "/pages/list/list" }),
+  uni.showActionSheet({
+    itemList: ["稍后继续", "结束本组"],
+    success: (res) => {
+      if (res.tapIndex === 0) {
+        // 稍后继续：保留检查点与进行中的组，回首页可续刷
+        syncQuizCheckpoint(
+          answerPhase.value === "unanswered" ? "quiz" : "quiz-feedback"
+        );
+        clearQuizUndoStack();
+        uni.navigateBack({
+          fail: () => uni.reLaunch({ url: "/pages/index/index" }),
+        });
+        return;
+      }
+      // 结束本组：丢弃未完成检查点与活动组，已逐题提交的进度保留
+      discardGroupCheckpoint(getStorageIO());
+      clearActiveGroup();
+      clearQuizUndoStack();
+      uni.reLaunch({ url: "/pages/index/index" });
+    },
+    fail: () => {
+      /* cancelled */
+    },
   });
 }
 
@@ -527,7 +605,8 @@ function revealFeedbackUi(phase: QuizAnswerPhase, selIdx: number | null) {
   wordFaceRevealed.value = true;
   answerPhase.value = phase;
   selectedIndex.value = selIdx;
-  void replayAudio();
+  /** 作答反馈只补一遍常速 Kokoro，避免再跑双读第二遍落到系统 TTS */
+  void replayAudio({ single: true });
 }
 
 function applyJudgement(
@@ -537,7 +616,7 @@ function applyJudgement(
 ) {
   const entry = queueEntry.value;
   const word = currentWord.value;
-  if (!entry || !word || optionsLocked.value) {
+  if (!entry || !word || judgmentLocked.value) {
     return;
   }
 
@@ -564,9 +643,13 @@ function applyJudgement(
     } as WordProgress);
   lastSnapshot.value = makeProgressSnapshot(snapshotBase);
 
-  const elapsedMs = Date.now() - startTs.value;
+  const now = Date.now();
+  const elapsedMs = elapsedAnswerMs(answerClock.value, now, {
+    recallBeforeOptions: recallBeforeOptions.value,
+    blindListen: blindListen.value,
+  });
   const isStarred = before?.isStarred ?? false;
-  const { result, progress } = judgeAnswer({
+  const { result, progress: judged } = judgeAnswer({
     word,
     progress: before,
     isCorrect,
@@ -576,8 +659,38 @@ function applyJudgement(
     isRetest: entry.isRetest,
     isStarred,
     starredCorrectCountInSession: starredCorrectCount(entry),
-    now: Date.now(),
+    now,
     deviceId: root.deviceId,
+  });
+  const experimentOn = isLongReviewEnabled(root.settings);
+  const wasDue =
+    experimentOn && before != null && isLongReviewDue(before, now);
+  const progress = applyLongReviewAfterAnswer(judged, {
+    experimentEnabled: experimentOn,
+    isCorrect,
+    isRetest: entry.isRetest,
+    usedIpaHint: hintUsed.value,
+    isFastValid: result.isFastValid,
+    now,
+  });
+  if (experimentOn && wasDue && !entry.isRetest) {
+    appendLongReviewMetric(getStorageIO(), {
+      at: now,
+      wordId: word.id,
+      kind: isCorrect && result.isFastValid && !hintUsed.value ? "due_pass" : "due_fail",
+      stage: before?.longReviewStage ?? 1,
+      elapsedMs,
+    });
+  }
+
+  const scheduledRequeue = result.requeueInSession;
+  stageFeedbackLine.value = buildWordStageFeedbackLine({
+    result,
+    isRetest: entry.isRetest,
+    usedHint: hintUsed.value,
+    isGiveUp: Boolean(opts?.hardResetOnMiss),
+    requeueScheduled: scheduledRequeue,
+    isStarred,
   });
 
   persistProgress(word.id, () => progress);
@@ -592,26 +705,103 @@ function applyJudgement(
   } else if (!entry.isRetest) {
     noteSessionWrong(word.id, true);
   }
-  recordAnswerStats(word.id, result.promotedToPool1, result.newValidHits, result.newPool);
-  lastPromoted.value = result.promotedToPool1;
+  // 仅把"本轮新迁移到 1/2 巩固态"的词计入 consolidate：
+  // 提示作答/冷却拦截/作答前已是 1/2（如提示重测）不产生新的巩固增量
+  const wasConsolidating = before?.pool === 2 && before?.validHits === 1;
+  const countsAsNewConsolidate =
+    !hintUsed.value &&
+    !wasConsolidating &&
+    result.newValidHits === 1 &&
+    result.newPool === 2;
+  recordAnswerStats(
+    word.id,
+    result.promotedToPool1 && !result.justGraduated,
+    result.newValidHits,
+    result.newPool,
+    countsAsNewConsolidate
+  );
+  lastPromoted.value = result.promotedToPool1 && !result.justGraduated;
   requeuePending.value = result.requeueInSession;
 
   if (result.requeueInSession) {
-    requeueWord(entry);
+    if (isCorrect && isStarred) {
+      consumeStarPassAfterCorrect(word.id);
+    }
+    enqueueIdempotentRetest(word.id);
   }
 
+  judgmentSeq.value += 1;
+  syncQuizCheckpoint("quiz-feedback");
+
   if (isCorrect) {
+    const entry = queueEntry.value;
+    if (result.justGraduated && entry && !entry.isRetest) {
+      cancelAutoNext();
+      spellingGateActive.value = true;
+      wordFaceRevealed.value = true;
+      const idx =
+        selectedIndex.value ?? options.value.findIndex((o) => o.isCorrect);
+      revealFeedbackUi("correct", idx >= 0 ? idx : null);
+      return;
+    }
     handleCorrectFlow();
   } else {
     handleWrongFlow(wrongText);
   }
 }
 
+function onSpellingGatePlayOnce() {
+  void replayAudio({ single: true });
+}
+
+function finishSpellingGate(outcome: "pass" | "skip") {
+  const word = currentWord.value;
+  if (!word) {
+    return;
+  }
+  const now = Date.now();
+  persistProgress(word.id, (cur) => {
+    const base =
+      cur ??
+      ({
+        wordId: word.id,
+        pool: 2,
+        validHits: 2,
+        lastValidHitAt: now,
+        isStarred: false,
+        isMasteredManual: false,
+        reviewCount: 0,
+        updatedAt: now,
+        deviceId: initAppStorage().deviceId,
+      } as WordProgress);
+    return settleSpellingGate(base, outcome, now);
+  });
+  if (outcome === "pass") {
+    recordAnswerStats(word.id, true, 2, 1, false);
+    lastPromoted.value = true;
+  }
+  spellingGateActive.value = false;
+  syncQuizCheckpoint("quiz");
+  proceedNextWord();
+}
+
+function onSpellingGatePass() {
+  finishSpellingGate("pass");
+}
+
+function onSpellingGateSkip() {
+  finishSpellingGate("skip");
+}
+
 function handleCorrectFlow() {
   if (rhythm.value === "fast") {
     selectedIndex.value = options.value.findIndex((o) => o.isCorrect);
     fastHighlight.value = true;
+    const token = beatToken;
     fastTimer = setTimeout(() => {
+      if (token !== beatToken) {
+        return;
+      }
       fastHighlight.value = false;
       if (advanceQuizIndex()) {
         void goToSummary();
@@ -650,7 +840,7 @@ function handleWrongFlow(wrongText: string | null) {
 }
 
 function onOptionTap(opt: QuizOptionItem, index: number) {
-  if (optionsLocked.value) {
+  if (directOptionPickBlocked.value) {
     return;
   }
   selectedIndex.value = index;
@@ -665,7 +855,7 @@ function onOptionIndexTap(index: number) {
 }
 
 function onFuzzy() {
-  if (optionsLocked.value) {
+  if (judgmentLocked.value) {
     return;
   }
   revealRecallOptions();
@@ -674,7 +864,7 @@ function onFuzzy() {
 }
 
 function onGiveUp() {
-  if (optionsLocked.value) {
+  if (judgmentLocked.value) {
     return;
   }
   if (blindListen.value && blindHintStep.value === 0) {
@@ -705,11 +895,16 @@ function hardResetWordToTail(
     undoPromoStat();
     lastPromoted.value = false;
   }
-  if (requeueCurrentEntry) {
-    requeueWord(requeueCurrentEntry);
-  } else {
-    requeueWordById(wordId);
+  enqueueIdempotentRetest(wordId);
+}
+
+/** 答题后副按钮：命中态走「记错了」（回退本次判定、队尾重测）；答错/看提示态走「还不稳」（清零重学） */
+function onAnswerSecondary() {
+  if (answerPhase.value === "correct") {
+    onSlipCorrect();
+    return;
   }
+  onUnstableFromCorrect();
 }
 
 function onUnstableFromCorrect() {
@@ -717,12 +912,16 @@ function onUnstableFromCorrect() {
     return;
   }
   cancelAutoNext();
-  const entry = queueEntry.value;
   const word = currentWord.value;
-  if (!entry || !word) {
+  if (!word) {
     return;
   }
-  hardResetWordToTail(word.id, entry);
+  const added = enqueueIdempotentRetest(word.id);
+  uni.showToast({
+    title: added ? "已安排复测" : "已在复测队列",
+    icon: "none",
+    duration: 1600,
+  });
   proceedNextWord();
 }
 
@@ -742,7 +941,7 @@ function rollbackLastAnswerProgress() {
   if (lastPromoted.value) {
     undoPromoStat();
   }
-  requeueWord(entry);
+  enqueueIdempotentRetest(word.id);
   return true;
 }
 
@@ -751,7 +950,12 @@ function onSlipCorrect() {
     return;
   }
   cancelAutoNext();
-  rollbackLastAnswerProgress();
+  const rolledBack = rollbackLastAnswerProgress();
+  if (!rolledBack) {
+    // 恢复自检查点的反馈卡缺少作答前快照：不能安全回滚，留在本题而非静默跳题
+    uni.showToast({ title: "恢复的答题态不支持「记错了」", icon: "none", duration: 1800 });
+    return;
+  }
   proceedNextWord();
 }
 
@@ -799,10 +1003,59 @@ function proceedNextWord() {
   cancelInFlightWordAudio();
   const word = currentWord.value;
   if (advanceQuizIndex()) {
+    const sess = getQuizSession();
+    if (sess?.flowKind === "debt") {
+      cancelInFlightWordAudio();
+      clearQuizUndoStack();
+      flushAppStorage();
+      const flowSession = finalizeStudySession();
+      if (flowSession) {
+        appendStudySession(getStorageIO(), flowSession);
+      }
+      discardGroupCheckpoint(getStorageIO());
+      debtCompleteVisible.value = true;
+      return;
+    }
     void goToSummary(word ?? undefined);
     return;
   }
+  syncQuizCheckpoint("quiz");
   setupBeat1();
+}
+
+async function onDebtContinueFree() {
+  debtCompleteVisible.value = false;
+  const root = initAppStorage();
+  const sess = getQuizSession();
+  const deckId = sess?.deckId ?? root.settings.deckId;
+  const pack = await loadDeck(deckId);
+  packWordsForCheckpoint.value = pack.words;
+  const mastered = await masteredInDeck();
+  const ids = startFreeBrushFromDebt({
+    root,
+    words: pack.words,
+    deckTotal: pack.words.length,
+    masteredBefore: mastered,
+    now: Date.now(),
+  });
+  if (ids.length === 0) {
+    uni.showToast({ title: "暂无可刷词", icon: "none" });
+    onDebtGoHome();
+    return;
+  }
+  beginStudySessionRecording(ids);
+  clearQuizUndoStack();
+  resetQuestionUi();
+  setupBeat1();
+}
+
+function onDebtGoHome() {
+  debtCompleteVisible.value = false;
+  discardGroupCheckpoint(getStorageIO());
+  clearActiveGroup();
+  clearQuizUndoStack();
+  finishQuizSession(0);
+  uni.reLaunch({ url: "/pages/index/index" });
 }
 
 async function goToSummary(lastAnswered?: NonNullable<typeof currentWord.value>) {
@@ -811,6 +1064,8 @@ async function goToSummary(lastAnswered?: NonNullable<typeof currentWord.value>)
   }
   cancelInFlightWordAudio();
   clearQuizUndoStack();
+  // 结算页（含 WebDAV 自动同步）会从磁盘读 root，先落盘节流中的进度
+  flushAppStorage();
   const mastered = await masteredInDeck();
   const flowSession = finalizeStudySession();
   if (flowSession) {
@@ -818,8 +1073,10 @@ async function goToSummary(lastAnswered?: NonNullable<typeof currentWord.value>)
   }
   finishQuizSession(
     mastered,
-    lastAnswered ? { wordId: lastAnswered.id, word: lastAnswered.word } : undefined
+    lastAnswered ? { wordId: lastAnswered.id, word: lastAnswered.word } : undefined,
+    getActiveGroup()?.practiceScope
   );
+  discardGroupCheckpoint(getStorageIO());
   uni.redirectTo({ url: "/pages/summary/summary" });
 }
 
@@ -829,72 +1086,88 @@ watch(answerPhase, (phase) => {
   }
 });
 
-function onKeyDown(e: KeyboardEvent) {
-  const sess = getQuizSession();
-  if (!sess || !currentWord.value) {
-    return;
+watch(recallBeforeOptions, (on) => {
+  const reveal = optionsRevealOnRecallToggle(on, answerPhase.value);
+  if (reveal === true) {
+    optionsRevealed.value = true;
+  } else if (reveal === false && on) {
+    optionsRevealed.value = false;
   }
+});
 
-  if (answerPhase.value === "unanswered" && ["1", "2", "3", "4"].includes(e.key)) {
-    revealRecallOptions();
-    const idx = parseInt(e.key, 10) - 1;
-    onOptionIndexTap(idx);
-    return;
+watch(blindListen, (on, prev) => {
+  if (on !== prev) {
+    applyBlindListenForCurrentQuestion(on);
   }
+});
 
-  if (e.code === "Space") {
-    e.preventDefault();
-    if (answerPhase.value !== "unanswered") {
-      onNextWord();
-    } else {
-      void replayAudio();
-    }
-    return;
+watch(rhythmSheetOpen, (open) => {
+  const now = Date.now();
+  if (open) {
+    pauseQuizClock(answerClock.value, now);
+    cancelAutoNext();
+  } else {
+    resumeQuizClock(answerClock.value, now);
   }
+});
 
-  if (e.key === "Enter" && answerPhase.value !== "unanswered") {
-    e.preventDefault();
-    onNextWord();
-    return;
-  }
-
-  if (e.key.toLowerCase() === "z") {
-    e.preventDefault();
-    if (canQuizUndo()) {
-      onUndoLastJudgment();
-    } else if (answerPhase.value === "correct") {
-      onSlipCorrect();
-    }
-    return;
-  }
-
-  if (
-    answerPhase.value === "unanswered" &&
-    (e.key.toLowerCase() === "r" || e.code === "KeyR")
-  ) {
-    revealRecallOptions();
-  }
-}
-
-function detectDesktopKeyHints() {
-  // #ifdef H5
-  if (typeof window !== "undefined") {
-    showDesktopKeyHint.value = window.matchMedia("(min-width: 501px)").matches;
-  }
-  // #endif
-}
+onHide(() => {
+  pauseQuizClock(answerClock.value, Date.now());
+  pauseStudySessionRecording();
+  cancelAutoNext();
+});
 
 onShow(() => {
+  resumeQuizClock(answerClock.value, Date.now());
+  resumeStudySessionRecording();
+});
+
+const { detectDesktopKeyHints } = useQuizKeyboard({
+  rhythmSheetOpen,
+  currentWord,
+  answerPhase,
+  recallBeforeOptions,
+  optionsRevealed,
+  directOptionPickBlocked,
+  ipaMasked,
+  showDesktopKeyHint,
+  revealRecallOptions,
+  onOptionIndexTap,
+  replayAudio,
+  onNextWord,
+  canUndo: canQuizUndo,
+  onUndoLastJudgment,
+  onSlipCorrect,
+  onRevealIpa,
+});
+
+onShow(() => {
+  if (debtCompleteVisible.value) {
+    return;
+  }
   const sess = getQuizSession();
-  if (!sess || !getCurrentQueueEntry()) {
-    uni.redirectTo({ url: "/pages/list/list" });
+  if (!sess || (!getCurrentQueueEntry() && sess.flowKind !== "debt")) {
+    uni.reLaunch({ url: "/pages/list/list" });
+    return;
+  }
+  if (!getCurrentQueueEntry()) {
     return;
   }
   if (!quizPageReady) {
-    clearQuizUndoStack();
-    beginStudySessionRecording(sess.groupWordIds);
-    setupBeat1();
+    if (!exportStudyRecorderState()) {
+      beginStudySessionRecording(sess.groupWordIds);
+    }
+    void bootstrapQuizPage();
     quizPageReady = true;
+  }
+});
+
+onHide(() => {
+  rhythmSheetOpen.value = false;
+  if (getQuizSession() && getActiveGroup() && packWordsForCheckpoint.value.length) {
+    syncQuizCheckpoint(
+      answerPhase.value === "unanswered" ? "quiz" : "quiz-feedback"
+    );
   }
 });
 
@@ -904,23 +1177,68 @@ onUnload(() => {
   disposeAutoNext();
 });
 
+// 系统返回键：先关节奏弹层；否则与顶栏 ✕ 一致走"稍后继续/结束本组"确认，
+// 避免答题中系统返回绕过检查点清理直接退页
+onBackPress(() => {
+  if (rhythmSheetOpen.value) {
+    rhythmSheetOpen.value = false;
+    return true;
+  }
+  onClose();
+  return true;
+});
+
+/** 词库/检查点恢复失败时展示兜底，避免整页空白 */
+const pageError = ref(false);
+
+/** 首次进入页面的统一引导：恢复检查点 UI，未作答则开新一题 */
+async function bootstrapQuizPage() {
+  pageError.value = false;
+  try {
+    await bootstrapQuizCheckpointUi();
+    if (answerPhase.value === "unanswered") {
+      setupBeat1();
+      return;
+    }
+    const word = currentWord.value;
+    if (word) {
+      if (options.value.length === 0) {
+        options.value = shuffleOptions(word);
+      }
+      startCardAccent(word.id);
+    }
+  } catch (err) {
+    console.error("[quiz] bootstrap failed", err);
+    pageError.value = true;
+  }
+}
+
+function retryQuizBootstrap() {
+  void bootstrapQuizPage();
+}
+
+function goBackToList() {
+  uni.reLaunch({ url: "/pages/list/list" });
+}
+
 onMounted(() => {
   detectDesktopKeyHints();
   const sess = getQuizSession();
   if (!sess || !getCurrentQueueEntry()) {
-    uni.redirectTo({ url: "/pages/list/list" });
+    uni.reLaunch({ url: "/pages/list/list" });
     return;
   }
   if (!quizPageReady) {
-    clearQuizUndoStack();
-    beginStudySessionRecording(sess.groupWordIds);
-    setupBeat1();
+    if (!exportStudyRecorderState()) {
+      beginStudySessionRecording(sess.groupWordIds);
+    }
+    void bootstrapQuizPage();
     quizPageReady = true;
   }
   void loadDistractorIndex();
-  // #ifdef H5
-  window.addEventListener("keydown", onKeyDown);
-  // #endif
+  void loadDeck(sess.deckId).then((pack) => {
+    packWordsForCheckpoint.value = pack.words;
+  });
 });
 
 onUnmounted(() => {
@@ -929,9 +1247,6 @@ onUnmounted(() => {
   if (fastTimer) {
     clearTimeout(fastTimer);
   }
-  // #ifdef H5
-  window.removeEventListener("keydown", onKeyDown);
-  // #endif
 });
 </script>
 
@@ -945,6 +1260,63 @@ onUnmounted(() => {
   overflow: hidden;
   background: var(--bg);
   scrollbar-width: none;
+}
+
+.quiz-fallback {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 28px;
+  text-align: center;
+  background: var(--bg);
+}
+
+.quiz-fallback-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.quiz-fallback-sub {
+  font-size: 13px;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+
+.quiz-fallback-btn {
+  width: 200px;
+  height: 44px;
+  margin: 8px 0 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 44px;
+}
+
+.quiz-fallback-btn::after {
+  border: none;
+}
+
+.quiz-fallback-ghost {
+  width: 200px;
+  height: 40px;
+  margin: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.quiz-fallback-ghost::after {
+  border: none;
 }
 
 .quiz-body {
@@ -962,6 +1334,8 @@ onUnmounted(() => {
   min-height: 0;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .options-frame {

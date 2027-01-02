@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createDefaultStorageRoot } from "@/core/storage";
 import { updateSettings } from "@/core/settings";
-import { isMkcolSuccess, shouldBlockSilentPush } from "@/adapters/sync/conflict";
+import { classifySyncDirection, isMkcolSuccess, shouldBlockSilentPush } from "@/adapters/sync/conflict";
 import { createMockHttpClient } from "@/adapters/sync/httpUni";
 import { ensureRemoteDirectory } from "@/adapters/sync/webdav";
 import { runAutoSyncAfterSettlement } from "@/adapters/sync/service";
@@ -32,6 +32,14 @@ describe("sync conflict", () => {
         remoteProgressUpdatedAt: 300,
       })
     ).toBe(true);
+    expect(
+      classifySyncDirection({
+        lastSyncedRemoteUpdatedAt: 100,
+        localProgressUpdatedAt: 100,
+        remoteProgressUpdatedAt: 300,
+        hasRemoteFile: true,
+      })
+    ).toBe("pull_only");
     expect(
       shouldBlockSilentPush({
         lastSyncedRemoteUpdatedAt: 100,

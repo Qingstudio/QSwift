@@ -82,7 +82,19 @@
         </view>
       </view>
 
+      <view v-if="bootstrapError" class="bootstrap-error">
+        <text class="bootstrap-error-title">词库加载失败</text>
+        <text class="bootstrap-error-sub">本地词包读取异常或网络不可用，请重试</text>
+        <button type="button" class="bootstrap-error-btn" @tap="bootstrapList">
+          重新加载
+        </button>
+        <button type="button" class="bootstrap-error-ghost" @tap="goBack">
+          返回首页
+        </button>
+      </view>
+
       <scroll-view
+        v-else
         class="scan-scroll"
         scroll-y
         :scroll-into-view="scrollIntoView"
@@ -115,19 +127,24 @@
       </scroll-view>
 
       <view
-        v-if="gestureHintVisible && !undoVisible"
+        v-if="!bootstrapError && gestureHintVisible && !undoVisible"
         class="gesture-hint show"
       >
         <text>{{ gestureHintText }}</text>
       </view>
 
-      <view v-if="undoVisible" class="undo-toast show">
+      <view v-if="!bootstrapError && undoVisible" class="undo-toast show">
         <text class="undo-text">{{ undoText }}</text>
         <button type="button" class="undo-btn" @tap="onUndo">撤回</button>
       </view>
 
-      <view class="list-footer">
-        <button type="button" class="btn-cta" @tap="onFooterPrimary">
+      <view v-if="!bootstrapError" class="list-footer">
+        <button
+          type="button"
+          class="btn-cta"
+          :disabled="footerPrimaryDisabled"
+          @tap="onFooterPrimary"
+        >
           {{ footerPrimaryLabel }}
         </button>
       </view>
@@ -147,14 +164,14 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { onHide, onShow, onUnload } from "@dcloudio/uni-app";
+import { onBackPress, onHide, onShow, onUnload } from "@dcloudio/uni-app";
 import DeviceShell from "@/components/DeviceShell.vue";
 import NavHomeIconButton from "@/components/NavHomeIconButton.vue";
 import ListScanRow from "@/components/ListScanRow.vue";
 import LeadReadingSettingsPopover from "@/components/LeadReadingSettingsPopover.vue";
 import RootNetworkDrawer from "@/components/RootNetworkDrawer.vue";
 import { loadDeck } from "@/adapters/deck/loadDeck";
-import { playWord, prefetchGroup, setPlaybackContext, stop } from "@/adapters/audio";
+import { playWordReading, prefetchGroup, setPlaybackContext, stop } from "@/adapters/audio";
 import { humanAttributionForPlayback } from "@/adapters/audio/playbackState";
 import type { HumanAttribution } from "@/adapters/audio/audioManifest";
 import { playWordNonBlocking } from "@/composables/useNonBlockingWordAudio";
@@ -181,8 +198,22 @@ import {
   sortReportSliceWordIds,
   type ReportListSlice,
 } from "@/utils/reportGroupStats";
-import { initAppStorage, saveAppStorageRoot, storageRoot } from "@/state/appStorage";
-import { countMasteredInDeck } from "@/utils/deckMastered";
+import {
+  getStorageIO,
+  initAppStorage,
+  saveAppStorageRoot,
+  storageRoot,
+} from "@/state/appStorage";
+import {
+  readValidCheckpoint,
+  restoreGroupCheckpoint,
+  writeGroupCheckpoint,
+} from "@/utils/groupCheckpointSync";
+import type { GroupCheckpoint } from "@/core/groupCheckpoint";
+import {
+  countMasteredInDeck,
+  countVerifiedMasteredInDeck,
+} from "@/utils/deckMastered";
 import { getLastQuizResult, initQuizSession } from "@/state/quizSession";
 import {
   findWordInPack,
@@ -193,9 +224,20 @@ import {
 } from "@/utils/listUi";
 import { usePhoneticSystem } from "@/composables/usePhoneticSystem";
 import { useListMnemonicDisplay } from "@/composables/useListMnemonicDisplay";
+import {
+  bindH5Keydown,
+  shouldIgnorePageShortcut,
+  unbindH5Keydown,
+} from "@/utils/h5PageKeyboard";
 
 const wordIds = ref<string[]>([]);
 const packWords = ref<WordItem[]>([]);
+/** 词库加载失败：展示重试视图，避免整页空白 */
+const bootstrapError = ref(false);
+/** 本组存在未完成的验收检查点时，底部主按钮变为"继续验收" */
+const resumeCheckpoint = ref<GroupCheckpoint | null>(null);
+/** 经"继续验收"跳 quiz 时，阻止 list onHide 用 phase=list 覆盖 quiz 反馈态检查点 */
+let suppressListCheckpointWrite = false;
 const wordMap = computed(() => {
   const m = new Map<string, WordItem>();
   for (const w of packWords.value) m.set(w.id, w);
@@ -236,10 +278,38 @@ function dismissGestureHint() {
   gestureHintTimer = null;
 }
 
-const undoVisible = ref(false);
-const undoText = ref("");
-let pendingUndo: ListSwipeUndoPayload | null = null;
-let undoTimer: ReturnType<typeof setTimeout> | null = null;
+interface PendingSwipeUndo {
+  undo: ListSwipeUndoPayload;
+  text: string;
+  timer: ReturnType<typeof setTimeout>;
+}
+
+const UNDO_TOAST_MS = 2800;
+const UNDO_STACK_MAX = 5;
+
+/** 多级撤回栈：连续左滑不互相覆盖，每条自带 2.8s 过期窗口，LIFO 撤回 */
+const undoStack = ref<PendingSwipeUndo[]>([]);
+const undoVisible = computed(() => undoStack.value.length > 0);
+const undoText = computed(
+  () => undoStack.value[undoStack.value.length - 1]?.text ?? ""
+);
+
+function removeUndoEntry(entry: PendingSwipeUndo) {
+  clearTimeout(entry.timer);
+  undoStack.value = undoStack.value.filter((e) => e !== entry);
+}
+
+function showUndoToast(text: string, undo: ListSwipeUndoPayload) {
+  const entry: PendingSwipeUndo = {
+    undo,
+    text,
+    timer: setTimeout(() => removeUndoEntry(entry), UNDO_TOAST_MS),
+  };
+  if (undoStack.value.length >= UNDO_STACK_MAX) {
+    removeUndoEntry(undoStack.value[0]);
+  }
+  undoStack.value = [...undoStack.value, entry];
+}
 
 let leadGen = 0;
 const timerIds: ReturnType<typeof setTimeout>[] = [];
@@ -341,6 +411,11 @@ const groupStatsLive = computed(() =>
 );
 
 const footerPrimaryLabel = computed(() => {
+  if (resumeCheckpoint.value?.quizSession) {
+    const s = resumeCheckpoint.value.quizSession;
+    const current = Math.min((s.index ?? 0) + 1, s.initialGroupSize);
+    return `继续验收 · 第 ${current}/${s.initialGroupSize} 词 →`;
+  }
   if (listSource.value === "report") {
     if (
       isReportRemedialSlice(reportSlice.value) &&
@@ -352,6 +427,14 @@ const footerPrimaryLabel = computed(() => {
   }
   return "开始 4 选 1 验收 →";
 });
+
+/** 普通学习态下整组为空（如专练词被左滑清空）时禁用 CTA，避免空组覆盖上下文 */
+const footerPrimaryDisabled = computed(
+  () =>
+    listSource.value !== "report" &&
+    !resumeCheckpoint.value &&
+    wordIds.value.length === 0
+);
 
 function ensureRoot(): StorageRoot {
   return initAppStorage();
@@ -437,7 +520,15 @@ async function playShadowCycle(
     if (stale()) return;
     rowPhase.value = "listen";
     try {
-      await playWord(item, { accent: phoneticSystem.value });
+      // 一轮 = 一遍完整朗读；双读由 playRepeat 控制，避免与「双读·跟读留白」叠乘
+      await playWordReading(item, {
+        accent: phoneticSystem.value,
+        doubleRead: false,
+        onPhase: (phase) => {
+          if (stale()) return;
+          rowPhase.value = phase === "gap" || phase === "tail" ? "pause" : "listen";
+        },
+      });
     } catch (e) {
       console.warn("[list] lead play failed", e);
     }
@@ -571,23 +662,17 @@ function onRowMean(wid: string) {
   revealedMeanIds.value = next;
 }
 
-function showUndoToast(text: string, undo: ListSwipeUndoPayload) {
-  undoText.value = text;
-  pendingUndo = undo;
-  undoVisible.value = true;
-  if (undoTimer) clearTimeout(undoTimer);
-  undoTimer = setTimeout(() => {
-    undoVisible.value = false;
-    pendingUndo = null;
-  }, 2800);
-}
-
 function onRowMaster(index: number, wid: string) {
   dismissGestureHint();
   const wasLeading = leadReading.value && activeRowId.value === wid;
   const root = ensureRoot();
   const words = packWords.value;
   const freezeGroup = listSource.value === "report";
+  const scope = getActiveGroup()?.practiceScope;
+  const nextGroupPreview = wordIds.value.filter((id) => id !== wid);
+  const replenishCandidateIds = scope?.orderedCandidateIds.filter(
+    (id) => !nextGroupPreview.includes(id)
+  );
   const result = swipeMaster({
     root,
     words,
@@ -597,6 +682,7 @@ function onRowMaster(index: number, wid: string) {
     mode: scheduleMode,
     now: Date.now(),
     freezeGroup,
+    replenishCandidateIds,
   });
   saveAppStorageRoot(result.root);
   let nextIds = result.groupWordIds;
@@ -628,9 +714,7 @@ function onRowMaster(index: number, wid: string) {
       : "已标记掌握"
     : repl && removed
       ? `已掌握「${removed.word}」并补入「${repl.word}」`
-      : removed
-        ? `已掌握「${removed.word}」`
-        : "已掌握并补入新词";
+      : `已掌握「${removed?.word ?? wid}」`;
   showUndoToast(toast, result.undo);
 
   if (wasLeading) {
@@ -649,20 +733,19 @@ function onRowStar(wid: string) {
 }
 
 function onUndo() {
-  if (!pendingUndo) return;
-  if (undoTimer) clearTimeout(undoTimer);
-  undoVisible.value = false;
+  const entry = undoStack.value[undoStack.value.length - 1];
+  if (!entry) return;
+  removeUndoEntry(entry);
   const now = Date.now();
   const undone = applyListSwipeUndo({
     root: ensureRoot(),
     groupWordIds: wordIds.value,
-    undo: pendingUndo,
+    undo: entry.undo,
     now,
   });
   saveAppStorageRoot(undone.root);
   wordIds.value = undone.groupWordIds;
   updateActiveGroupWordIds(undone.groupWordIds);
-  pendingUndo = null;
   refreshMasteredBadge();
 }
 
@@ -675,7 +758,23 @@ function goBack() {
   uni.reLaunch({ url: "/pages/index/index" });
 }
 
+/** 从列表直接恢复未完成的验收检查点（与首页主 CTA 同一恢复函数） */
+function resumeQuizFromList() {
+  const cp = resumeCheckpoint.value;
+  if (!cp || packWords.value.length === 0) {
+    return;
+  }
+  stopLeadReading();
+  suppressListCheckpointWrite = true;
+  restoreGroupCheckpoint(cp, packWords.value);
+  uni.navigateTo({ url: "/pages/quiz/quiz" });
+}
+
 function onFooterPrimary() {
+  if (resumeCheckpoint.value) {
+    resumeQuizFromList();
+    return;
+  }
   if (listSource.value === "report") {
     if (
       isReportRemedialSlice(reportSlice.value) &&
@@ -705,7 +804,8 @@ function startRemedialQuiz() {
   initQuizSession({
     deckId,
     deckTotal: deckTotalCount,
-    masteredBefore: countMasteredInDeck(root.progress, deckIds),
+    // 里程碑口径必须是全词书的"验收掌握"，不能用本补测小集合，否则节点会重复误报
+    masteredBefore: countVerifiedMasteredInDeck(root.progress, deckIds),
     wordIds: [...wordIds.value],
     words,
     progress: root.progress,
@@ -718,20 +818,34 @@ function startRemedialQuiz() {
 
 function enterQuiz() {
   stopLeadReading();
-  setActiveGroup({ deckId, mode: scheduleMode, wordIds: wordIds.value });
   const root = ensureRoot();
   const words = wordIds.value
     .map((id) => findWordInPack(packWords.value, id))
     .filter((w): w is WordItem => w != null);
   if (words.length === 0) {
+    // 必须在覆盖 activeGroup 之前拦截：空组写入会丢掉 practiceScope/source 等上下文
     uni.showToast({ title: "本组无词", icon: "none" });
     return;
   }
-  const deckIds = new Set(words.map((w) => w.id));
+  // 保留浏览/首错专练写入的 practiceScope、source、reportSlice，
+  // 否则战报"继续专练 N 词"与子轮归属会退化成普通再来一组
+  const previousGroup = getActiveGroup();
+  setActiveGroup({
+    deckId,
+    mode: scheduleMode,
+    wordIds: [...wordIds.value],
+    ...(previousGroup?.source ? { source: previousGroup.source } : {}),
+    ...(previousGroup?.reportSlice ? { reportSlice: previousGroup.reportSlice } : {}),
+    ...(previousGroup?.practiceScope
+      ? { practiceScope: previousGroup.practiceScope }
+      : {}),
+  });
+  // 里程碑 before/after 同为全词书"验收掌握"口径，避免每组重复误报
+  const allDeckIds = new Set(packWords.value.map((w) => w.id));
   initQuizSession({
     deckId,
     deckTotal: deckTotalCount,
-    masteredBefore: countMasteredInDeck(root.progress, deckIds),
+    masteredBefore: countVerifiedMasteredInDeck(root.progress, allDeckIds),
     wordIds: [...wordIds.value],
     words,
     progress: root.progress,
@@ -740,21 +854,36 @@ function enterQuiz() {
   uni.navigateTo({ url: "/pages/quiz/quiz" });
 }
 
-/** 每次进入本页三项均默认全开，避免上次关闭状态延续到下次进入 */
+/** 进入列表仅重置本页临时揭示，不覆盖用户默认音标/释义偏好 */
 function resetEntryDisplayDefaults() {
-  const root = ensureRoot();
-  if (root.settings.showIpa === false || root.settings.showMeaning === false) {
-    saveAppStorageRoot(
-      updateSettings(root, { showIpa: true, showMeaning: true }, Date.now())
-    );
-  }
   revealedMeanIds.value = new Set();
+}
+
+/** 识别与当前列表同组的未完成验收检查点（quiz / quiz-feedback） */
+function detectResumeCheckpoint() {
+  resumeCheckpoint.value = null;
+  const root = storageRoot.value ?? initAppStorage();
+  const cp = readValidCheckpoint({
+    io: getStorageIO(),
+    root,
+    words: packWords.value,
+  });
+  if (
+    cp &&
+    cp.quizSession &&
+    (cp.phase === "quiz" || cp.phase === "quiz-feedback") &&
+    cp.activeGroup.deckId === deckId &&
+    cp.activeGroup.wordIds.length === wordIds.value.length &&
+    cp.activeGroup.wordIds.every((id, i) => id === wordIds.value[i])
+  ) {
+    resumeCheckpoint.value = cp;
+  }
 }
 
 async function bootstrapList() {
   const group = getActiveGroup();
   if (!group) {
-    uni.redirectTo({ url: "/pages/index/index" });
+    uni.reLaunch({ url: "/pages/index/index" });
     return;
   }
   deckId = group.deckId;
@@ -763,23 +892,30 @@ async function bootstrapList() {
   listSource.value = group.source ?? "home";
   reportSlice.value = group.reportSlice;
   resetForReportSlice(group.reportSlice);
+  bootstrapError.value = false;
 
-  const pack = await loadDeck(group.deckId);
-  packWords.value = pack.words;
-  packRoots.value = pack.roots ?? {};
-  deckTotalCount = pack.meta.totalCount;
-  refreshMasteredBadge();
+  try {
+    const pack = await loadDeck(group.deckId);
+    packWords.value = pack.words;
+    packRoots.value = pack.roots ?? {};
+    deckTotalCount = pack.meta.totalCount;
+    refreshMasteredBadge();
+    detectResumeCheckpoint();
 
-  const groupItems = wordIds.value
-    .map((id) => wordMap.value.get(id))
-    .filter((w): w is WordItem => !!w);
-  await prefetchGroup(groupItems);
+    const groupItems = wordIds.value
+      .map((id) => wordMap.value.get(id))
+      .filter((w): w is WordItem => !!w);
+    await prefetchGroup(groupItems);
+  } catch (err) {
+    console.error("[list] deck bootstrap failed", group.deckId, err);
+    bootstrapError.value = true;
+  }
 }
 
 function onListKeydown(e: KeyboardEvent) {
-  if (typeof document === "undefined") return;
-  const listVisible = true;
-  if (!listVisible) return;
+  if (!listPageActive) return;
+  if (rootDrawerOpen.value || leadSettingsOpen.value) return;
+  if (shouldIgnorePageShortcut(e)) return;
 
   const list = wordIds.value
     .map((id) => wordMap.value.get(id))
@@ -807,7 +943,7 @@ function onListKeydown(e: KeyboardEvent) {
   }
 }
 
-let keyBound = false;
+let listPageActive = false;
 
 /** App 侧滑返回与左滑掌握冲突：列表页关闭 popGesture（pages.json + 运行时双保险） */
 function disableListPopGesture(): void {
@@ -821,29 +957,51 @@ function disableListPopGesture(): void {
 }
 
 onShow(() => {
+  listPageActive = true;
+  suppressListCheckpointWrite = false;
   resetEntryDisplayDefaults();
   void bootstrapList();
   armGestureHint();
   disableListPopGesture();
-  if (typeof window !== "undefined" && !keyBound) {
-    window.addEventListener("keydown", onListKeydown);
-    keyBound = true;
-  }
+  bindH5Keydown(onListKeydown);
 });
 
 onHide(() => {
+  listPageActive = false;
+  unbindH5Keydown(onListKeydown);
   rootDrawerOpen.value = false;
   dismissGestureHint();
   stopLeadReading();
+  const root = storageRoot.value ?? initAppStorage();
+  // 经"继续验收"跳 quiz 时不能用 phase=list 覆盖磁盘上的 quiz/quiz-feedback 检查点
+  if (!suppressListCheckpointWrite && getActiveGroup() && packWords.value.length) {
+    writeGroupCheckpoint({
+      io: getStorageIO(),
+      root,
+      words: packWords.value,
+      phase: "list",
+    });
+  }
 });
 
 onUnload(() => {
+  listPageActive = false;
+  unbindH5Keydown(onListKeydown);
   stopLeadReading();
   dismissGestureHint();
-  if (typeof window !== "undefined" && keyBound) {
-    window.removeEventListener("keydown", onListKeydown);
-    keyBound = false;
+});
+
+// 系统返回键优先关闭本页浮层（词根抽屉/领读设置），其余走默认返回
+onBackPress(() => {
+  if (rootDrawerOpen.value) {
+    rootDrawerOpen.value = false;
+    return true;
   }
+  if (leadSettingsOpen.value) {
+    closeLeadSettings();
+    return true;
+  }
+  return false;
 });
 
 watch(phoneticSystem, () => {
@@ -962,7 +1120,8 @@ watch(phoneticSystem, () => {
   align-items: stretch;
   height: 36px;
   border-radius: 10px;
-  background: #18181b;
+  background: var(--accent);
+  color: var(--accent-contrast);
   overflow: hidden;
 }
 
@@ -972,7 +1131,7 @@ watch(phoneticSystem, () => {
   padding: 0 12px;
   border: none;
   background: transparent;
-  color: #ffffff;
+  color: var(--accent-contrast);
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -1003,7 +1162,8 @@ watch(phoneticSystem, () => {
   width: 1px;
   align-self: stretch;
   margin: 8px 0;
-  background: rgba(255, 255, 255, 0.2);
+  background: currentColor;
+  opacity: 0.25;
   flex-shrink: 0;
 }
 
@@ -1016,7 +1176,7 @@ watch(phoneticSystem, () => {
 
 .ctrl-toggle {
   border: 1px solid var(--line);
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink-3);
   border-radius: 10px;
   font-size: 12px;
@@ -1037,9 +1197,9 @@ watch(phoneticSystem, () => {
 }
 
 .ctrl-toggle--on {
-  border-color: #18181b;
-  background: #18181b;
-  color: #ffffff;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-weight: 700;
 }
 
@@ -1085,7 +1245,7 @@ watch(phoneticSystem, () => {
   height: 40px;
   padding: 0 14px;
   background: var(--ink);
-  color: #ffffff;
+  color: var(--accent-contrast);
   border-radius: var(--radius-sm);
   display: none;
   align-items: center;
@@ -1135,9 +1295,9 @@ watch(phoneticSystem, () => {
 
 .btn-cta {
   width: 100%;
-  background: var(--ink);
-  color: #ffffff;
-  border: 1.5px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: 1.5px solid var(--accent);
   border-radius: var(--radius-md);
   font-size: 16px;
   font-weight: 700;
@@ -1146,5 +1306,67 @@ watch(phoneticSystem, () => {
 
 .btn-cta:active {
   opacity: 0.85;
+}
+
+.btn-cta[disabled] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.bootstrap-error {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.bootstrap-error-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.bootstrap-error-sub {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+
+.bootstrap-error-btn {
+  width: 200px;
+  height: 44px;
+  margin: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 44px;
+}
+
+.bootstrap-error-btn::after {
+  border: none;
+}
+
+.bootstrap-error-ghost {
+  width: 200px;
+  height: 40px;
+  margin: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.bootstrap-error-ghost::after {
+  border: none;
 }
 </style>

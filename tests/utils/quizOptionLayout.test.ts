@@ -4,7 +4,9 @@ import {
   lookupDistractorWord,
   normalizeQuizOptionLayout,
   quizOptionLayoutFromSettings,
+  optionStateCaption,
   resolveOptionDisplayState,
+  statusPillSafeForPhase,
 } from "../../src/utils/quizOptionLayout";
 import { createDefaultStorageRoot } from "../../src/core/storage";
 
@@ -25,9 +27,17 @@ describe("quizOptionLayout", () => {
   it("将选项视觉角色映射为列表/宫格共用展示态", () => {
     expect(resolveOptionDisplayState("default")).toBe("default");
     expect(resolveOptionDisplayState("picked-correct")).toBe("correct");
-    expect(resolveOptionDisplayState("reveal-correct")).toBe("correct");
+    expect(resolveOptionDisplayState("reveal-correct")).toBe("reveal");
     expect(resolveOptionDisplayState("picked-wrong")).toBe("wrong");
     expect(resolveOptionDisplayState("muted")).toBe("muted");
+  });
+
+  it("选项标注区分你的选择与正确答案", () => {
+    expect(optionStateCaption("wrong")).toBe("你的选择");
+    expect(optionStateCaption("reveal")).toBe("正确答案");
+    expect(optionStateCaption("correct")).toContain("正确");
+    expect(statusPillSafeForPhase("wrong")).not.toMatch(/命中|答对/);
+    expect(statusPillSafeForPhase("hinted")).not.toMatch(/命中/);
   });
 
   it("按释义索引回查干扰项英文原词", () => {

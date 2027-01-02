@@ -152,9 +152,9 @@ function pickGroup(id: string) {
 }
 
 .scope-chip.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .scope-group-list {

@@ -102,8 +102,8 @@ defineEmits<{
 }
 
 .lead-split-main--on {
-  background: var(--ink);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .lead-split-config {

@@ -38,6 +38,7 @@ export function resolveOptionVisual(
   return "muted";
 }
 
+/** @deprecated 使用 quizOptionLayout.statusPillSafeForPhase */
 export function statusPillForPhase(phase: QuizAnswerPhase): string {
   switch (phase) {
     case "correct":
@@ -45,8 +46,19 @@ export function statusPillForPhase(phase: QuizAnswerPhase): string {
     case "wrong":
       return "✕ 已纠错";
     case "hinted":
-      return "已看提示";
+      return "已揭示正解";
     default:
       return "";
   }
+}
+
+/** 任意反馈态下是否允许显示「已命中/答对」类文案 */
+export function showsHitSuccessCopy(
+  phase: QuizAnswerPhase,
+  states: readonly string[]
+): boolean {
+  if (phase !== "correct") {
+    return false;
+  }
+  return states.some((s) => s === "correct");
 }

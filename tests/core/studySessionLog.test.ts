@@ -5,6 +5,7 @@ import {
   clearLastStudySessionForTests,
   getLastStudySession,
   loadStudySessions,
+  todayLearnedCount,
   VOCAB_STUDY_SESSIONS_KEY,
 } from "@/core/studySessionLog";
 import type { VocabStudySession } from "@/core/studySessionTypes";
@@ -40,5 +41,37 @@ describe("studySessionLog", () => {
     expect(getLastStudySession()?.id).toBe("s1");
     expect(io.get(VOCAB_STUDY_SESSIONS_KEY)).toBeTruthy();
     expect(io.get("vocab.progress.v1")).toBeNull();
+  });
+
+  it("今日已学按 word_id 对父轮/子轮重叠词去重", () => {
+    const io = memoryIo();
+    const now = new Date("2027-01-02T10:00:00").getTime();
+    const parent: VocabStudySession = {
+      ...sample,
+      id: "parent",
+      started_at: now - 60000,
+      completed_at: now - 30000,
+      total_count: 3,
+      items: [
+        { word_id: "w1", first_outcome: "correct", attempt_count: 1 },
+        { word_id: "w2", first_outcome: "incorrect", attempt_count: 2 },
+        { word_id: "w3", first_outcome: "correct", attempt_count: 1 },
+      ],
+    };
+    // 首错专练子轮：w2 与父轮重叠，新增 w4
+    const child: VocabStudySession = {
+      ...sample,
+      id: "child",
+      started_at: now - 20000,
+      completed_at: now,
+      total_count: 2,
+      items: [
+        { word_id: "w2", first_outcome: "correct", attempt_count: 1 },
+        { word_id: "w4", first_outcome: "correct", attempt_count: 1 },
+      ],
+    };
+    appendStudySession(io, parent);
+    appendStudySession(io, child);
+    expect(todayLearnedCount(io, now)).toBe(4);
   });
 });

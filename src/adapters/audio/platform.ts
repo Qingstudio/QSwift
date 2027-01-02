@@ -28,10 +28,17 @@ export function isAppRuntime(): boolean {
 
 export type BuiltinAudioAccent = "us" | "uk";
 
-/** 首包内置目录（uni static），按口音分子目录 */
+/** 内置音频变体：normal = 常速；slow = 原生慢速复听轨（放在 {accent}/slow/ 子目录） */
+export type BuiltinAudioVariant = "normal" | "slow";
+
+/** 首包内置目录（uni static），按口音分子目录；慢速轨额外多一层 slow/ */
 export function builtinStaticUrl(
   filename: string,
-  accent: BuiltinAudioAccent = "us"
+  accent: BuiltinAudioAccent = "us",
+  variant: BuiltinAudioVariant = "normal"
 ): string {
+  if (variant === "slow") {
+    return `/static/audio/builtin/${accent}/slow/${filename}`;
+  }
   return `/static/audio/builtin/${accent}/${filename}`;
 }

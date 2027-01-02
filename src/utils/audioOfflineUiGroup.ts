@@ -1,4 +1,5 @@
 import type { ManifestPack } from "@/adapters/audio/audioManifest";
+import { isBuiltinOfflinePack } from "@/adapters/audio/audioManifest";
 import type { InstalledPackMeta } from "@/adapters/audio/offlineMeta";
 import type { AudioTrack } from "@/adapters/audio/audioCacheKeys";
 import type { AudioMode } from "@/utils/audioMode";
@@ -17,6 +18,8 @@ export interface OfflinePanelRow {
   subtitle: string;
   installed: boolean;
   outdated: boolean;
+  /** 已随首包内置（无需下载，不显示下载/删除按钮） */
+  builtin: boolean;
   install: OfflinePanelInstallView | null;
 }
 
@@ -51,8 +54,12 @@ export function allocatePackGroups<TInstall extends OfflinePanelInstallView>(
 ): Array<Omit<OfflinePanelGroup, "rows"> & { rows: Array<OfflinePanelRow & { install: TInstall | null }> }> {
   const accentRank = (accent: "us" | "uk") => (accent === input.preferredAccent ? 0 : 1);
   const trackRank = (track: AudioTrack) => {
-    if (input.mode === "human_first") return track === "human" ? 0 : 1;
-    return track === "kokoro" ? 0 : 1;
+    if (input.mode === "human_first") {
+      if (track === "human") return 0;
+      return track === "kokoro" ? 1 : 2;
+    }
+    if (track === "kokoro") return 0;
+    return track === "kokoro_slow" ? 1 : 2;
   };
   const sorted = [...input.packs].sort((a, b) => {
     const d =
@@ -96,6 +103,7 @@ export function allocatePackGroups<TInstall extends OfflinePanelInstallView>(
       subtitle: subtitleParts.join(" · "),
       installed: Boolean(installed),
       outdated,
+      builtin: isBuiltinOfflinePack(pack),
       install: input.installs[key] ?? null,
     });
   }

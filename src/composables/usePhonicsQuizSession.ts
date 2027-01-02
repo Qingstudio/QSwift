@@ -1,4 +1,4 @@
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import {
   buildQuizQueue,
   handleAnswerSubmit,
@@ -7,6 +7,12 @@ import {
 } from "@/core/phonicsQuiz";
 import type { AccentType } from "@/data/phonicsData";
 import { PHONEME_GROUPS } from "@/data/phonicsData";
+import {
+  clearPhonicsQuizCheckpoint,
+  readPhonicsQuizCheckpoint,
+  serializePhonicsQuizCheckpoint,
+  writePhonicsQuizCheckpoint,
+} from "./phonicsQuizCheckpoint";
 
 export function usePhonicsQuizSession(getAccent: () => AccentType = () => "us") {
   const mode = ref<QuizMode>("group");
@@ -17,6 +23,41 @@ export function usePhonicsQuizSession(getAccent: () => AccentType = () => "us") 
   const lastCorrect = ref(false);
   const selectedId = ref<string | null>(null);
   const completed = ref(false);
+
+  // 启动时同步恢复同口音、未完成的测验中断态（切 Tab/离页/杀进程后可续）
+  const restored = readPhonicsQuizCheckpoint(getAccent());
+  if (restored) {
+    mode.value = restored.mode;
+    groupId.value = restored.groupId;
+    queue.value = restored.queue;
+    currentIndex.value = restored.currentIndex;
+    answered.value = restored.answered;
+    lastCorrect.value = restored.lastCorrect;
+    selectedId.value = restored.selectedId;
+    completed.value = restored.completed;
+  }
+
+  // 任意状态变化后落盘；完成态/空队列清除检查点
+  watch(
+    [mode, groupId, queue, currentIndex, answered, lastCorrect, selectedId, completed],
+    () => {
+      const checkpoint = serializePhonicsQuizCheckpoint(getAccent(), {
+        mode: mode.value,
+        groupId: groupId.value,
+        queue: queue.value,
+        currentIndex: currentIndex.value,
+        answered: answered.value,
+        lastCorrect: lastCorrect.value,
+        selectedId: selectedId.value,
+        completed: completed.value,
+      });
+      if (checkpoint) {
+        writePhonicsQuizCheckpoint(checkpoint);
+      } else {
+        clearPhonicsQuizCheckpoint();
+      }
+    }
+  );
 
   const currentQuestion = computed(() => queue.value[currentIndex.value] ?? null);
 

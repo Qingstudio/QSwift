@@ -3,7 +3,8 @@
     <view class="op-row-main">
       <view class="op-row-head">
         <text class="op-row-title">{{ title }}</text>
-        <text v-if="isInstalled && !outdated" class="op-tag">已离线</text>
+        <text v-if="builtin" class="op-tag">已内置</text>
+        <text v-else-if="isInstalled && !outdated" class="op-tag">已离线</text>
         <text v-else-if="isInstalled && outdated" class="op-tag op-tag--warn">可更新</text>
       </view>
       <text class="op-row-sub">{{ subtitle }}</text>
@@ -19,7 +20,7 @@
       <text v-else-if="failed" class="op-error">{{ install!.error || "下载失败，请重试" }}</text>
     </view>
 
-    <view class="op-row-actions">
+    <view v-if="!builtin" class="op-row-actions">
       <template v-if="active">
         <button type="button" class="op-btn subtle" @tap="emit('cancel')">取消</button>
       </template>
@@ -53,6 +54,8 @@ const props = defineProps<{
   subtitle: string;
   installed: boolean;
   outdated: boolean;
+  /** 已随首包内置：显示「已内置」标签，不显示下载/删除按钮 */
+  builtin?: boolean;
   install: PackInstallState | null;
 }>();
 
@@ -120,8 +123,8 @@ const progressText = computed(() =>
   line-height: 1.4;
   padding: 0 5px;
   border-radius: 999px;
-  border: 1px solid #111111;
-  color: #111111;
+  border: 1px solid var(--ink, #111111);
+  color: var(--ink, #111111);
 }
 
 .op-tag--warn {
@@ -152,7 +155,7 @@ const progressText = computed(() =>
 .op-progress-bar {
   height: 100%;
   border-radius: 999px;
-  background: #111111;
+  background: var(--accent);
   transition: width 160ms ease;
 }
 
@@ -172,10 +175,10 @@ const progressText = computed(() =>
 .op-btn {
   margin: 0;
   padding: 5px 10px;
-  border: 1px solid #111111;
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  background: #111111;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-size: 11px;
   line-height: 1.4;
   white-space: nowrap;

@@ -51,13 +51,45 @@
           <text class="ph-tag">{{ selected.tag }}</text>
         </view>
 
-        <view
-          class="ph-ex-card ph-ex-card--solo"
-          @tap.stop="onTapExample"
-        >
-          <text class="ph-ex-word">{{ selected.example.word }}</text>
-          <text class="ph-ex-ipa">{{ exampleIpa(selected, accent) }}</text>
-          <text class="ph-ex-mean">{{ selected.example.meaning }}</text>
+        <view class="ph-ex-list">
+          <view
+            v-for="(row, i) in focusExamples"
+            :key="row.word + '-' + i"
+            class="ph-ex-row"
+            @tap.stop="onTapExampleRow(row, false)"
+          >
+            <view class="ph-ex-main">
+              <text class="ph-ex-word">{{ row.word }}</text>
+              <text class="ph-ex-mean">{{ row.meaning }}</text>
+            </view>
+            <text class="ph-ex-ipa">{{ rowIpa(row, accent) }}</text>
+            <button
+              type="button"
+              class="ph-ex-slow"
+              aria-label="慢速发音"
+              @tap.stop="onTapExampleRow(row, true)"
+            >慢</button>
+          </view>
+          <view
+            v-if="contrastExample"
+            class="ph-ex-row ph-ex-row--contrast"
+            @tap.stop="onTapExampleRow(contrastExample.row, false)"
+          >
+            <view class="ph-ex-main">
+              <view class="ph-ex-word-row">
+                <text class="ph-ex-word">{{ contrastExample.row.word }}</text>
+                <text class="ph-ex-badge">对比 {{ displayIpa(contrastExample.distractor, accent) }}</text>
+              </view>
+              <text class="ph-ex-mean">{{ contrastExample.row.meaning }}</text>
+            </view>
+            <text class="ph-ex-ipa">{{ rowIpa(contrastExample.row, accent) }}</text>
+            <button
+              type="button"
+              class="ph-ex-slow"
+              aria-label="慢速发音"
+              @tap.stop="onTapExampleRow(contrastExample.row, true)"
+            >慢</button>
+          </view>
         </view>
       </view>
     </view>
@@ -130,13 +162,18 @@ import type { StorageRoot } from "@/core/types";
 import { initAppStorage, saveAppStorageRoot, storageRoot } from "@/state/appStorage";
 import {
   displayIpa,
-  exampleIpa,
   phonemeCellId,
   phonemeTtsText,
   PHONETICS_READ_CONTENT_KEY,
   PHONETICS_TAP_HINT_KEY,
   type PhoneticsReadContent,
 } from "@/utils/phoneticsUi";
+import {
+  contrastExampleFor,
+  quizExamplesFor,
+  rowIpa,
+} from "@/utils/phonemeQuizExamples";
+import type { PhonemeQuizExampleRow } from "@/data/phonemeQuizExamples";
 import type { PronunciationAccent } from "@/utils/pronunciation";
 import {
   flatPhonemeList,
@@ -153,6 +190,17 @@ const props = defineProps<{
 }>();
 
 const PLAYBACK_RATE = 0.95;
+/** 例词慢速倍速，与 quiz 面板 toggleRate 的 0.8x 标准一致 */
+const SLOW_RATE = 0.8;
+
+/** focus 卡片的前两个例词（目标音变式），第三槽位为易混对比词 */
+const focusExamples = computed(() =>
+  selected.value ? quizExamplesFor(selected.value).slice(0, 2) : []
+);
+
+const contrastExample = computed(() =>
+  selected.value ? contrastExampleFor(selected.value) : null
+);
 
 const categoryKey = ref<PhoneticsChartCategoryKey>("all");
 const selectedId = ref<string | null>(null);
@@ -315,12 +363,16 @@ function toggleLead() {
   if (startId) startLeadFromId(startId, leadContext());
 }
 
-async function playTapFeedback(text: string, kind: "prompt" | "word") {
+async function playTapFeedback(
+  text: string,
+  kind: "prompt" | "word",
+  rate: number = PLAYBACK_RATE
+) {
   if (showTapHint.value) dismissTapHint();
   tapPlayGen += 1;
   haltPlayback();
   try {
-    await playPhoneticsAudio(kind, text, { accent: props.accent, rate: PLAYBACK_RATE });
+    await playPhoneticsAudio(kind, text, { accent: props.accent, rate });
   } catch (e) {
     console.warn("[phonetics] tap play", e);
   }
@@ -331,9 +383,9 @@ function onTapSymbolCard() {
   void playTapFeedback(phonemeTtsText(selected.value), "prompt");
 }
 
-function onTapExample() {
+function onTapExampleRow(row: PhonemeQuizExampleRow, slow: boolean) {
   if (!selected.value || leadReading.value) return;
-  void playTapFeedback(selected.value.example.word, "word");
+  void playTapFeedback(row.word, "word", slow ? SLOW_RATE : PLAYBACK_RATE);
 }
 
 function onSelectPhoneme(item: PhonemeItem) {
@@ -543,34 +595,92 @@ defineExpose({ cleanupChart });
   color: var(--ink-2);
 }
 
-.ph-ex-card--solo {
-  position: relative;
-  margin: 0;
-  border: none;
-  border-radius: 0;
-  padding: 12px 12px 14px;
-  text-align: center;
-  background: var(--bg);
-  overflow: hidden;
+.ph-ex-list {
+  padding: 2px 12px 10px;
+}
+
+.ph-ex-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ph-ex-row:last-child {
+  border-bottom: none;
+}
+
+.ph-ex-main {
+  flex: 1;
+  min-width: 0;
 }
 
 .ph-ex-word {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 800;
-}
-
-.ph-ex-ipa {
   display: block;
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ph-ex-mean {
   display: block;
   margin-top: 2px;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.ph-ex-ipa {
+  flex-shrink: 0;
+  max-width: 38%;
   font-size: 12px;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ph-ex-row--contrast {
+  border-top: 1px dashed var(--line);
+}
+
+.ph-ex-word-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ph-ex-badge {
+  flex-shrink: 0;
+  padding: 0 6px;
+  height: 16px;
+  line-height: 15px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.ph-ex-slow {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0 10px;
+  height: 28px;
+  line-height: 26px;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.ph-ex-slow::after {
+  border: none;
 }
 
 .ph-scroll {
@@ -616,8 +726,8 @@ defineExpose({ cleanupChart });
 }
 
 .ph-cell.selected {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 </style>

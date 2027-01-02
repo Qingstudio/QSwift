@@ -48,7 +48,7 @@ describe("buildFallbackSources · unified 四级降级链（含口音隔离）",
     vi.mocked(cacheRemoteAudio).mockReset();
   });
 
-  it("US: 按 cache -> builtin -> cdn -> tts 四级顺序构建，缓存 Key 含口音与轨道", async () => {
+  it("US: 按 cache -> builtin -> cdn 构建（闪电包不走 TTS）", async () => {
     const word = {
       ...makeWord("c100_0001", "government"),
       audioFileUs: "c100_0001_a9f3c2.mp3",
@@ -64,7 +64,7 @@ describe("buildFallbackSources · unified 四级降级链（含口音隔离）",
     );
 
     const sources = await buildFallbackSources(word, { accent: "us" });
-    expect(sources.map((s) => s.kind)).toEqual(["cache", "builtin", "cdn", "tts"]);
+    expect(sources.map((s) => s.kind)).toEqual(["cache", "builtin", "cdn"]);
     expect(sources.every((s) => s.track === "kokoro")).toBe(true);
     expect(getCachedAudioUrl).toHaveBeenCalledWith("us:kokoro:c100_0001");
     expect(builtinReachable).toHaveBeenCalledWith(
@@ -72,11 +72,21 @@ describe("buildFallbackSources · unified 四级降级链（含口音隔离）",
       "us"
     );
     expect(sources[2].target).toBe("https://cdn/x/us/c100_0001_a9f3c2.mp3");
-    expect(sources[3]).toMatchObject({
-      kind: "tts",
-      target: "government",
-      accent: "us",
-    });
+  });
+
+  it("四六级：不走系统 TTS 兜底", async () => {
+    const word = {
+      ...makeWord("be", "be"),
+      id: "be",
+      deckId: "cet4_core",
+      audioFileUs: "be_0ff49c.mp3",
+      audioHashUs: "0ff49c",
+    };
+    vi.mocked(getCachedAudioUrl).mockResolvedValue(null);
+    vi.mocked(builtinReachable).mockResolvedValue(null);
+    const sources = await buildFallbackSources(word, { accent: "us" });
+    expect(sources.every((s) => s.kind !== "tts")).toBe(true);
+    expect(sources.every((s) => s.track === "kokoro")).toBe(true);
   });
 
   it("UK: 严格使用英音文件与英音 CDN，不串用美音字段", async () => {
@@ -97,7 +107,7 @@ describe("buildFallbackSources · unified 四级降级链（含口音隔离）",
     );
 
     const sources = await buildFallbackSources(word, { accent: "uk" });
-    expect(sources.map((s) => s.kind)).toEqual(["builtin", "cdn", "tts"]);
+    expect(sources.map((s) => s.kind)).toEqual(["builtin", "cdn"]);
     expect(getCachedAudioUrl).toHaveBeenCalledWith("uk:kokoro:c100_0001");
     expect(getCachedAudioUrl).not.toHaveBeenCalledWith("uk:kokoro:c100_0002");
     expect(builtinReachable).toHaveBeenCalledWith(
@@ -108,18 +118,14 @@ describe("buildFallbackSources · unified 四级降级链（含口音隔离）",
       "/static/audio/builtin/uk/c100_0001_b1b2c3.mp3"
     );
     expect(sources[1].target).toBe("https://cdn/x/uk/c100_0001_b1b2c3.mp3");
-    expect(sources[2]).toMatchObject({
-      kind: "tts",
-      target: "government",
-      accent: "uk",
-    });
   });
 
   it("UK 缺失英音元数据时不回退美音文件，直接落到 en-GB TTS", async () => {
     const usOnly = {
-      ...makeWord("c100_0001", "government"),
-      audioFile: "c100_0001_a9f3c2.mp3",
-      audioUrl: "https://cdn/x/us/c100_0001_a9f3c2.mp3",
+      ...makeWord("w_no_uk", "government"),
+      deckId: "legacy_misc",
+      audioFile: "w_no_uk_a9f3c2.mp3",
+      audioUrl: "https://cdn/x/us/w_no_uk_a9f3c2.mp3",
     };
     vi.mocked(getCachedAudioUrl).mockResolvedValue(null);
     vi.mocked(builtinReachable).mockResolvedValue(null);
@@ -146,13 +152,13 @@ describe("buildFallbackSources · unified 四级降级链（含口音隔离）",
     );
 
     const sources = await buildFallbackSources(legacy);
-    expect(sources.map((s) => s.kind)).toEqual(["builtin", "cdn", "tts"]);
+    expect(sources.map((s) => s.kind)).toEqual(["builtin", "cdn"]);
     expect(sources[0].filename).toBe("c100_0002_22168a.mp3");
     expect(sources[1].target).toBe("https://cdn/x/us/c100_0002_22168a.mp3");
   });
 
   it("无任何 mp3 元数据时仅保留 TTS", async () => {
-    const word = makeWord("c100_0099", "test");
+    const word = { ...makeWord("w_plain", "test"), deckId: "legacy_misc" };
     vi.mocked(getCachedAudioUrl).mockResolvedValue(null);
     vi.mocked(builtinReachable).mockResolvedValue(null);
     const sources = await buildFallbackSources(word);
@@ -162,7 +168,7 @@ describe("buildFallbackSources · unified 四级降级链（含口音隔离）",
   });
 
   it("unified 模式即使有真人录音与缓存也不走真人轨", async () => {
-    const word = makeWord("c4_0001", "government");
+    const word = { ...makeWord("c4_0001", "government"), deckId: "legacy_misc" };
     vi.mocked(getCachedAudioUrl).mockImplementation(async (key) =>
       key === "us:human:c4_0001" ? "blob:human-cache" : null
     );
@@ -188,6 +194,7 @@ describe("buildFallbackSources · human_first 双轨级联", () => {
   it("真人未缓存：真人 CDN → Kokoro 轨 → TTS", async () => {
     const word = {
       ...makeWord("c4_0001", "government"),
+      deckId: "legacy_misc",
       audioFileUs: "c4_0001_aaaaaa.mp3",
       audioUrl: "https://cdn.example.com/audio/kokoro/c4_0001_aaaaaa.mp3",
     };
@@ -216,7 +223,7 @@ describe("buildFallbackSources · human_first 双轨级联", () => {
   });
 
   it("真人已离线（缓存命中）：缓存真人优先，其后仍保留统一轨兜底", async () => {
-    const word = makeWord("c4_0001", "government");
+    const word = { ...makeWord("c4_0001", "government"), deckId: "legacy_misc" };
     vi.mocked(getCachedAudioUrl).mockImplementation(async (key) =>
       key === "us:human:c4_0001" ? "blob:human" : null
     );
@@ -240,6 +247,7 @@ describe("buildFallbackSources · human_first 双轨级联", () => {
   it("该词无真人录音：无缝回退统一轨（不产生 human 音源）", async () => {
     const word = {
       ...makeWord("c4_9999", "absent"),
+      deckId: "legacy_misc",
       audioFileUs: "c4_9999_111111.mp3",
     };
     vi.mocked(getCachedAudioUrl).mockResolvedValue(null);
@@ -259,7 +267,7 @@ describe("buildFallbackSources · human_first 双轨级联", () => {
   });
 
   it("英音请求只取英音真人轨，不串用美音真人录音", async () => {
-    const word = makeWord("c4_0001", "government");
+    const word = { ...makeWord("c4_0001", "government"), deckId: "legacy_misc" };
     vi.mocked(getCachedAudioUrl).mockResolvedValue(null);
     vi.mocked(builtinReachable).mockResolvedValue(null);
 
@@ -274,7 +282,7 @@ describe("buildFallbackSources · human_first 双轨级联", () => {
   });
 
   it("清单为空（未部署）时无报错地回退 TTS", async () => {
-    const word = makeWord("c4_0001", "government");
+    const word = { ...makeWord("c4_0001", "government"), deckId: "legacy_misc" };
     vi.mocked(getCachedAudioUrl).mockResolvedValue(null);
     vi.mocked(builtinReachable).mockResolvedValue(null);
 
@@ -284,6 +292,64 @@ describe("buildFallbackSources · human_first 双轨级联", () => {
       baseUrl: "",
     });
     expect(sources.map((s) => s.kind)).toEqual(["tts"]);
+  });
+});
+
+describe("buildFallbackSources · 原生慢速复听轨（kokoro_slow）", () => {
+  beforeEach(() => {
+    vi.mocked(getCachedAudioUrl).mockReset();
+    vi.mocked(builtinReachable).mockReset();
+    vi.mocked(cacheRemoteAudio).mockReset();
+  });
+
+  it("按 缓存 → 内置 slow → CDN 慢速 构建，轨道路由 kokoro_slow，不混入 TTS", async () => {
+    const word = {
+      ...makeWord("c100_0001", "government"),
+      audioFileUs: "c100_0001_a9f3c2.mp3",
+      audioFileUsSlow: "c100_0001_bb11cc.mp3",
+      audioUrlUsSlow: "https://cdn/x/us/slow/c100_0001_bb11cc.mp3",
+    };
+    vi.mocked(getCachedAudioUrl).mockResolvedValue(null);
+    vi.mocked(builtinReachable).mockResolvedValue(
+      "/static/audio/builtin/us/slow/c100_0001_bb11cc.mp3"
+    );
+
+    const sources = await buildFallbackSources(word, { accent: "us", variant: "slow" });
+    expect(sources.map((s) => s.kind)).toEqual(["builtin", "cdn"]);
+    expect(sources.every((s) => s.track === "kokoro_slow")).toBe(true);
+    expect(getCachedAudioUrl).toHaveBeenCalledWith("us:kokoro_slow:c100_0001");
+    expect(builtinReachable).toHaveBeenCalledWith("c100_0001_bb11cc.mp3", "us", "slow");
+    expect(sources[0].target).toBe("/static/audio/builtin/us/slow/c100_0001_bb11cc.mp3");
+    expect(sources[1].target).toBe("https://cdn/x/us/slow/c100_0001_bb11cc.mp3");
+  });
+
+  it("已下载慢速离线包时优先命中缓存 Key", async () => {
+    const word = {
+      ...makeWord("c100_0001", "government"),
+      audioFileUsSlow: "c100_0001_bb11cc.mp3",
+    };
+    vi.mocked(getCachedAudioUrl).mockImplementation(async (key) =>
+      key === "us:kokoro_slow:c100_0001" ? "blob:slow-cache" : null
+    );
+    vi.mocked(builtinReachable).mockResolvedValue(null);
+
+    const sources = await buildFallbackSources(word, { accent: "us", variant: "slow" });
+    expect(sources).toHaveLength(1);
+    expect(sources[0]).toMatchObject({
+      kind: "cache",
+      target: "blob:slow-cache",
+      track: "kokoro_slow",
+      cacheKey: "us:kokoro_slow:c100_0001",
+    });
+  });
+
+  it("没有慢速字段时返回空列表，由播放层降速兜底", async () => {
+    const word = makeWord("c100_0002", "system");
+    vi.mocked(getCachedAudioUrl).mockResolvedValue(null);
+
+    const sources = await buildFallbackSources(word, { variant: "slow" });
+    expect(sources).toEqual([]);
+    expect(builtinReachable).not.toHaveBeenCalled();
   });
 });
 
@@ -317,5 +383,37 @@ describe("prefetchWordAudio", () => {
       "https://cdn.example.com/kokoro/c4_0001_ff0000.mp3",
       "us:kokoro:c4_0001"
     );
+  });
+
+  it("相对 audioUrl 预取时拼上镜像/CDN Base（修复每组上百个无效请求）", async () => {
+    const word = {
+      ...makeWord("abuse", "abuse"),
+      id: "abuse",
+      deckId: "cet4_core",
+      audioFileUs: "abuse_cdbdc5.mp3",
+      audioHashUs: "cdbdc5",
+      audioUrlUs: "kokoro/cet4_full/us/abuse_cdbdc5.mp3",
+    };
+    await prefetchWordAudio(word, "us", {
+      mode: "unified",
+      baseUrl: "https://cdn.example.com/audio/",
+    });
+    expect(vi.mocked(cacheRemoteAudio)).toHaveBeenCalledWith(
+      "https://cdn.example.com/audio/kokoro/cet4_full/us/abuse_cdbdc5.mp3",
+      "us:kokoro:abuse"
+    );
+  });
+
+  it("相对 audioUrl 但未配置 Base 时跳过预取，不发相对路径请求", async () => {
+    const word = {
+      ...makeWord("abuse", "abuse"),
+      id: "abuse",
+      deckId: "cet4_core",
+      audioFileUs: "abuse_cdbdc5.mp3",
+      audioHashUs: "cdbdc5",
+      audioUrlUs: "kokoro/cet4_full/us/abuse_cdbdc5.mp3",
+    };
+    await prefetchWordAudio(word, "us", { mode: "unified", baseUrl: "" });
+    expect(vi.mocked(cacheRemoteAudio)).not.toHaveBeenCalled();
   });
 });

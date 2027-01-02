@@ -73,9 +73,9 @@ function onTap() {
 }
 
 .quiz-bottom-btn.answered {
-  border: 1.5px solid var(--ink);
-  background: var(--ink);
-  color: #ffffff;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .quiz-bottom-fill {

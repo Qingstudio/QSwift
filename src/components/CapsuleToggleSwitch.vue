@@ -51,7 +51,7 @@ function onTap() {
 }
 
 .capsule-switch.on {
-  background: #111111;
+  background: var(--accent);
   justify-content: flex-end;
 }
 

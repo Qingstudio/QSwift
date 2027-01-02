@@ -74,7 +74,6 @@
         <view class="mnemonic-slot-inner">
           <view class="row-mnemonic" @tap.stop>
             <text class="mnemonic-icon">💡</text>
-            <text class="mnemonic-label">助记</text>
             <text class="mnemonic-text">{{ item.mnemonic }}</text>
           </view>
         </view>
@@ -370,8 +369,8 @@ function onMeanTap() {
 }
 
 .swipe-underlay.underlay-left {
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-contrast);
   justify-content: flex-end;
   opacity: 1;
 }
@@ -400,7 +399,7 @@ function onMeanTap() {
 
 .scan-row.active-row {
   background: var(--pause-bg);
-  box-shadow: inset 3px 0 0 var(--ink);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .scan-row.active-row.phase-listen {
@@ -575,14 +574,6 @@ function onMeanTap() {
 
 .mnemonic-icon {
   font-size: 11px;
-  line-height: 1.45;
-  flex-shrink: 0;
-}
-
-.mnemonic-label {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink-2);
   line-height: 1.45;
   flex-shrink: 0;
 }

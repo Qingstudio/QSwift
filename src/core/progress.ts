@@ -1,3 +1,4 @@
+import { isPool2InCooldown as ladderPool2Cooldown } from "./scheduler/ladder";
 import type { PoolId, WordProgress } from "./types";
 
 export const DEFAULT_POOL: PoolId = 3;
@@ -31,13 +32,13 @@ export function isPool2InCooldown(
   progress: WordProgress[],
   wordId: string,
   now: number,
-  cooldownMs: number
+  _cooldownMs?: number
 ): boolean {
   const entry = getProgressEntry(progress, wordId);
-  if (!entry || entry.pool !== 2 || entry.validHits !== 1) {
+  if (!entry) {
     return false;
   }
-  return now - entry.lastValidHitAt < cooldownMs;
+  return ladderPool2Cooldown(entry, now);
 }
 
 /** 真实掌握量 = progress 中 pool===1 的条数 */

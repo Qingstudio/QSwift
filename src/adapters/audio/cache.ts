@@ -282,8 +282,14 @@ async function probeBuiltinUrl(url: string, appLocalPath: string): Promise<strin
 
 export async function builtinReachable(
   filename: string,
-  accent: BuiltinAudioAccent = "us"
+  accent: BuiltinAudioAccent = "us",
+  variant: "normal" | "slow" = "normal"
 ): Promise<string | null> {
+  if (variant === "slow") {
+    const slowUrl = builtinStaticUrl(filename, accent, "slow");
+    const slowApp = `_www/static/audio/builtin/${accent}/slow/${filename}`;
+    return probeBuiltinUrl(slowUrl, slowApp);
+  }
   const url = builtinStaticUrl(filename, accent);
   const appPath = `_www/static/audio/builtin/${accent}/${filename}`;
   const hit = await probeBuiltinUrl(url, appPath);

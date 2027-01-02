@@ -1,7 +1,23 @@
 import type { WordItem } from "@/core/types";
+import { findProgressForWord } from "@/core/storage";
 import { initAppStorage } from "@/state/appStorage";
-import { phoneticSystemFromSettings } from "@/utils/pronunciation";
+import { phoneticSystemFromSettings, type PronunciationAccent } from "@/utils/pronunciation";
 import { audioModeFromSettings, type AudioMode } from "@/utils/audioMode";
+import {
+  DEFAULT_DOUBLE_READ,
+  DEFAULT_READ_GAP_MS,
+  DEFAULT_SPEECH_RATE,
+  doubleReadFromSettings,
+  readGapMsFromSettings,
+  resolveWordPlaybackRate,
+  resolveSlowRepeatRate,
+  speechRateFromSettings,
+} from "@/utils/speechRate";
+import {
+  buildReadingPlan,
+  runReadingPlan,
+  type ReadingPhase,
+} from "@/utils/readingPlan";
 import { buildFallbackSources, prefetchWordAudio, type AudioSourceKind } from "./fallback";
 import { SingletonPlayer } from "./singletonPlayer";
 import { speakWord } from "./tts";
@@ -12,7 +28,12 @@ import {
   getCachedAudioUrl,
 } from "./cache";
 import { audioCacheKey, type AudioTrack } from "./audioCacheKeys";
-import { getActiveHumanAttribution, type HumanAttribution } from "./audioManifest";
+import {
+  getActiveHumanAttribution,
+  hasBundledKokoroRelease,
+  isKokoroOnlyDeck,
+  type HumanAttribution,
+} from "./audioManifest";
 import { publishPlayback } from "./playbackState";
 import { ensureManifestLoaded } from "./offlineManager";
 import {
@@ -35,6 +56,24 @@ export interface PlayWordOptions {
   accent?: "us" | "uk";
   /** 覆盖设置中的音源模式（缺省读 settings.audioMode） */
   mode?: AudioMode;
+  /**
+   * normal（默认）= 常速主链；
+   * slow = 原生慢速复听轨（kokoro_slow）优先，缺失时自动回退「常速音源降速播放」。
+   */
+  variant?: "normal" | "slow";
+}
+
+export interface PlayReadingOptions {
+  accent?: "us" | "uk";
+  mode?: AudioMode;
+  /** 覆盖设置中的「双读」开关；领读由 playRepeat 精确控制遍数时传 false */
+  doubleRead?: boolean;
+  /** 朗读阶段回调：pre / normal / slow / gap / tail */
+  onPhase?: (phase: ReadingPhase) => void;
+}
+
+export interface PlayReadingResult {
+  completed: boolean;
 }
 
 export interface PlayWordResult {
@@ -54,6 +93,9 @@ export interface ResolvedLocalPath {
 const player = new SingletonPlayer();
 
 let prefetchNextPromise: Promise<ResolvedLocalPath | null> | null = null;
+
+/** 朗读序列代号：stop() / 新一次朗读都会让它自增，旧序列据此静默退出 */
+let readingToken = 0;
 
 function logAudio(msg: string, detail?: unknown): void {
   console.info(`[audio] ${msg}`, detail ?? "");
@@ -101,6 +143,7 @@ export async function resolveLocalPath(
 }
 
 export function stop(): void {
+  readingToken += 1;
   player.stop();
   prefetchNextPromise = null;
 }
@@ -168,26 +211,115 @@ export async function playPhoneticsAudio(
   });
 }
 
+/** 只尝试 mp3 音源（不走系统 TTS），供慢速复听降速兜底等场景 */
+async function playWordFromMp3Sources(
+  word: WordItem,
+  opts: {
+    accent: PronunciationAccent;
+    mode: AudioMode;
+    rate?: number;
+    onEnded?: () => void;
+  }
+): Promise<PlayWordResult | null> {
+  const sources = await buildFallbackSources(word, {
+    accent: opts.accent,
+    mode: opts.mode,
+    settings: initAppStorage().settings,
+  });
+  for (const src of sources) {
+    if (src.kind === "tts") continue;
+    try {
+      const ok = await player.playMp3(src.target, {
+        onEnded: opts.onEnded,
+        rate: opts.rate,
+      });
+      if (ok) {
+        if (src.kind === "cdn") void cacheRemoteAudio(src.target, src.cacheKey);
+        publishPlayback(word.id, opts.accent, src.track, src.kind, src.attribution);
+        return { track: src.track, kind: src.kind, attribution: src.attribution };
+      }
+    } catch (e) {
+      logAudio("mp3-only source threw", { kind: src.kind, wordId: word.id, e });
+    }
+  }
+  return null;
+}
+
 export async function playWord(word: WordItem, opts?: PlayWordOptions): Promise<PlayWordResult> {
   const accent = opts?.accent ?? currentAccent();
-  const mode = opts?.mode ?? currentAudioMode();
+  const mode = isKokoroOnlyDeck(word.deckId)
+    ? "unified"
+    : (opts?.mode ?? currentAudioMode());
+
+  // ---- 原生慢速轨：缓存 → 内置 slow → CDN；全缺失时回退常速降速 ----
+  if (opts?.variant === "slow") {
+    const slowSources = await buildFallbackSources(word, {
+      accent,
+      mode,
+      variant: "slow",
+      settings: initAppStorage().settings,
+    });
+    for (const src of slowSources) {
+      try {
+        const ok = await player.playMp3(src.target, { onEnded: opts?.onEnded, rate: 1 });
+        if (ok) {
+          if (src.kind === "cdn") void cacheRemoteAudio(src.target, src.cacheKey);
+          publishPlayback(word.id, accent, src.track, src.kind, src.attribution);
+          return { track: src.track, kind: src.kind, attribution: src.attribution };
+        }
+        logAudio("slow source failed, try next", { kind: src.kind, track: src.track, wordId: word.id });
+      } catch (e) {
+        logAudio("slow source threw", { kind: src.kind, track: src.track, wordId: word.id, e });
+      }
+    }
+    const slowRate = resolveSlowRepeatRate(
+      accent,
+      opts?.rate !== undefined && opts.rate < 1 ? opts.rate : currentSpeechRate()
+    );
+    const mp3Only = await playWordFromMp3Sources(word, {
+      accent,
+      mode,
+      rate: slowRate,
+      onEnded: opts?.onEnded,
+    });
+    if (mp3Only) {
+      return mp3Only;
+    }
+    logAudio("slow step: no kokoro mp3; skip TTS to keep voice consistent", {
+      wordId: word.id,
+    });
+    return { track: "kokoro", kind: "cdn" };
+  }
+
+  // 英音 normal 已烤入 0.85 学习者语速：默认语速档下以 1× 播放，避免双重放慢
+  const rate = resolveWordPlaybackRate(accent, "normal", opts?.rate);
   if (mode === "human_first") {
     // 首次进入 human_first 时兜底拉一次清单（已加载则立即返回；失败静默→回退 Kokoro）
     await ensureManifestLoaded({ timeoutMs: 2500 });
   }
-  const sources = await buildFallbackSources(word, { accent, mode });
+  const sources = await buildFallbackSources(word, {
+    accent,
+    mode,
+    settings: initAppStorage().settings,
+  });
   for (const src of sources) {
     try {
       if (src.kind === "tts") {
+        if (isKokoroOnlyDeck(word.deckId)) {
+          logAudio("kokoro-only deck: skip system TTS", { wordId: word.id });
+          break;
+        }
         await speakWord(src.target, {
           onEnded: opts?.onEnded,
           accent: src.accent ?? accent,
+          rate,
         });
         publishPlayback(word.id, accent, "kokoro", "tts");
         return { track: "kokoro", kind: "tts" };
       }
       const ok = await player.playMp3(src.target, {
         onEnded: opts?.onEnded,
+        rate,
       });
       if (ok) {
         if (src.kind === "cdn") {
@@ -202,17 +334,128 @@ export async function playWord(word: WordItem, opts?: PlayWordOptions): Promise<
       logAudio("source threw", { kind: src.kind, track: src.track, e });
     }
   }
-  await speakWord(word.word, { onEnded: opts?.onEnded, accent });
-  publishPlayback(word.id, accent, "kokoro", "tts");
-  return { track: "kokoro", kind: "tts" };
+  if (!isKokoroOnlyDeck(word.deckId)) {
+    await speakWord(word.word, { onEnded: opts?.onEnded, accent, rate });
+    publishPlayback(word.id, accent, "kokoro", "tts");
+    return { track: "kokoro", kind: "tts" };
+  }
+  logAudio("kokoro-only deck: all mp3 sources missed; silent", { wordId: word.id });
+  return { track: "kokoro", kind: "cdn" };
 }
 
-/** 后台并发预取一组词的 CDN 音频（按当前音源模式选择轨道） */
+function currentSpeechRate(): number {
+  try {
+    return speechRateFromSettings(initAppStorage().settings);
+  } catch {
+    return DEFAULT_SPEECH_RATE;
+  }
+}
+
+function readReadingConfig(): {
+  speechRate: number;
+  doubleRead: boolean;
+  readGapMs: number;
+} {
+  try {
+    const { settings } = initAppStorage();
+    return {
+      speechRate: speechRateFromSettings(settings),
+      doubleRead: doubleReadFromSettings(settings),
+      readGapMs: readGapMsFromSettings(settings),
+    };
+  } catch {
+    return {
+      speechRate: DEFAULT_SPEECH_RATE,
+      doubleRead: DEFAULT_DOUBLE_READ,
+      readGapMs: DEFAULT_READ_GAP_MS,
+    };
+  }
+}
+
+function isNewWordForReading(word: WordItem): boolean {
+  try {
+    return !findProgressForWord(initAppStorage().progress, word);
+  } catch {
+    return false;
+  }
+}
+
+function waitMs(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * 按设置执行一次完整发音节奏（C 方案）：
+ * 单读：点一下即读；双读：预备 0.3s → 常速 → 留白 → 慢速复听 → 尾留白。
+ * 新词先慢后常，已学过的词先常后慢。stop() / 再次调用会立即取消当前序列。
+ */
+export async function playWordReading(
+  word: WordItem,
+  opts?: PlayReadingOptions
+): Promise<PlayReadingResult> {
+  const accent = opts?.accent ?? currentAccent();
+  const mode = opts?.mode;
+  const token = ++readingToken;
+  const { speechRate, doubleRead, readGapMs } = readReadingConfig();
+  /** 四六级词书：与闪电包同音色，仅 Kokoro 常速一遍（不跑慢速 / 系统音） */
+  const effectiveDoubleRead =
+    (opts?.doubleRead ?? doubleRead) && !hasBundledKokoroRelease(word.deckId);
+  const plan = buildReadingPlan({
+    speechRate,
+    doubleRead: effectiveDoubleRead,
+    isNewWord: isNewWordForReading(word),
+    readGapMs,
+  });
+  const completed = await runReadingPlan(plan, {
+    play: async (step) => {
+      if (token !== readingToken) return;
+      try {
+        await playWord(word, {
+          accent,
+          mode,
+          rate: step.rate,
+          variant: step.kind === "slow" ? "slow" : "normal",
+        });
+      } catch (e) {
+        logAudio("reading step failed", { wordId: word.id, step: step.kind, e });
+      }
+    },
+    sleep: waitMs,
+    isCancelled: () => token !== readingToken,
+    onPhase: opts?.onPhase,
+  });
+  return { completed };
+}
+
+/** 只读慢速一遍（慢读按钮 / 跟读卡顿时的即时复听） */
+export async function playWordSlow(
+  word: WordItem,
+  opts?: { accent?: "us" | "uk"; mode?: AudioMode }
+): Promise<PlayWordResult> {
+  return playWord(word, { accent: opts?.accent, mode: opts?.mode, variant: "slow", rate: 1 });
+}
+
+/** 预取并发上限：整组最多 100 词，避免一次性打满连接/缓存写入 */
+const PREFETCH_CONCURRENCY = 6;
+
+/** 后台受限并发预取一组词的音频（按当前音源模式选择轨道） */
 export async function prefetchGroup(words: WordItem[]): Promise<void> {
   const accent = currentAccent();
   const mode = currentAudioMode();
-  const tasks = words.map((w) => prefetchWordAudio(w, accent, { mode }));
-  await Promise.allSettled(tasks);
+  let cursor = 0;
+  const worker = async (): Promise<void> => {
+    while (cursor < words.length) {
+      const word = words[cursor];
+      cursor += 1;
+      try {
+        await prefetchWordAudio(word, accent, { mode });
+      } catch {
+        /* 单条预取失败不影响其余词 */
+      }
+    }
+  };
+  const workerCount = Math.max(1, Math.min(PREFETCH_CONCURRENCY, words.length));
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
 }
 
 /** 播放当前词时预解析下一词本地路径（SPEC §4.4） */
@@ -242,4 +485,5 @@ export function __getPlayerForTests(): SingletonPlayer {
 export function __resetAudioForTests(): void {
   player.resetForTests();
   prefetchNextPromise = null;
+  readingToken = 0;
 }

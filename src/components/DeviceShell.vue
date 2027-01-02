@@ -4,15 +4,13 @@
       <slot />
     </view>
     <!-- #ifdef H5 -->
-    <view class="kbd-bar">
-      快捷键：Space 播音/下一词 · L 领读 · ←/X 左滑掌握补词 · →/S 右滑标星 · Z 撤回 · 1-4 选义
-    </view>
+    <view class="kbd-bar">{{ kbdHint }}</view>
     <!-- #endif -->
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 import { initTheme, themeMode } from "@/state/theme";
 import { applyStatusBarPadding, statusBarPaddingPx } from "@/utils/layoutInsets";
 
@@ -20,6 +18,20 @@ initTheme();
 applyStatusBarPadding();
 onMounted(() => {
   applyStatusBarPadding();
+  // #ifdef H5
+  if (typeof window !== "undefined") {
+    updateRoute();
+    window.addEventListener("hashchange", updateRoute);
+  }
+  // #endif
+});
+
+onUnmounted(() => {
+  // #ifdef H5
+  if (typeof window !== "undefined") {
+    window.removeEventListener("hashchange", updateRoute);
+  }
+  // #endif
 });
 
 const isDark = computed(() => themeMode.value === "dark");
@@ -27,6 +39,33 @@ const isDark = computed(() => themeMode.value === "dark");
 const shellStyle = computed(() => ({
   "--shell-status-bar-height": `${statusBarPaddingPx.value}px`,
 }));
+
+/** 桌面底部快捷键提示随当前页面切换，避免在答题页展示无效的列表按键 */
+const routeHash = ref("");
+
+function updateRoute() {
+  routeHash.value = typeof window !== "undefined" ? window.location.hash : "";
+}
+
+const kbdHint = computed(() => {
+  const hash = routeHash.value;
+  if (hash.includes("/pages/quiz/quiz")) {
+    return "快捷键：1-4 选义 · Space 播音/下一词 · Enter 下一词 · R 回忆 · I 音标 · Z 撤回/记错";
+  }
+  if (hash.includes("/pages/list/list")) {
+    return "快捷键：Space 播音 · L 领读 · ←/X 左滑掌握 · →/S 标星 · Z 撤回";
+  }
+  if (hash.includes("/pages/browse/browse")) {
+    return "浏览：点击词条播放发音 · 支持中英文搜索与筛选";
+  }
+  if (hash.includes("/pages/phonetics/phonetics")) {
+    return "音标课堂：点按音标或例词播放发音";
+  }
+  if (hash.includes("/pages/summary/summary")) {
+    return "战报：Tab 在按钮间移动 · Enter 激活当前操作";
+  }
+  return "快捷键：Tab 切换控件 · Enter 确认 · ←/→ 切换学习/段位";
+});
 </script>
 
 <style scoped>

@@ -8,22 +8,26 @@
   --listen-bg: #eceef2;
   --pause-bg: #f5f6f8;
   --ink: #111111;
-  --ink-2: #666666;
-  --ink-3: #999999;
+  --ink-2: #5f5f5f;
+  /* #6f6f6f on #f6f6f4 ≈ 4.6:1，满足小字 WCAG AA（原 #999 仅 2.6:1） */
+  --ink-3: #6f6f6f;
   --line: #e5e7eb;
   --line-soft: #f0f1f3;
   --hairline: rgba(0, 0, 0, 0.06);
-  /* 动态主题色：严格跟随明暗主题变量，不写死炭黑/纯黑 */
+  /* 交互强调色：回归墨黑（随明暗主题反转）。强调层走 --accent 单一出口，
+     内容徽章、品牌标与音频波形同样保持墨黑；对/错反馈仍用 hit/miss 绿红 */
   --accent: var(--ink);
   --accent-contrast: var(--bg);
-  --mnemonic-bg: #fffbeb;
-  /* 单词列表助记通栏独立使用克制浅灰，不跟随暖黄主题 */
+  /* 助记与收藏星标已去琥珀（用户拍板 2027-01-02）：统一走中性灰阶，
+     消费方（WordStageCard 状态徽章、ListScanRow 星标）无需改动 */
+  --mnemonic-bg: var(--surface-muted);
+  /* 单词列表助记通栏独立使用克制浅灰 */
   --list-mnemonic-bg: #f5f5f7;
-  --mnemonic-border: #fde68a;
-  --mnemonic-ink: #92400e;
-  --star: #f59e0b;
-  --star-bg: #fef3c7;
-  --star-ink: #b45309;
+  --mnemonic-border: var(--line);
+  --mnemonic-ink: var(--ink-2);
+  --star: var(--ink);
+  --star-bg: var(--surface-muted);
+  --star-ink: var(--ink);
 
   --hit-bg: #f0fdf4;
   --hit-border: #16a34a;
@@ -49,20 +53,21 @@
   --listen-bg: #1c1e22;
   --pause-bg: #141518;
   --ink: #f5f5f5;
-  --ink-2: #a3a3a3;
-  --ink-3: #6b6b6b;
+  --ink-2: #b0b0b0;
+  /* #8a8a8a on #000 ≈ 6.1:1，满足小字 WCAG AA（原 #6b6b6b 仅 3.9:1） */
+  --ink-3: #8a8a8a;
   --line: #2a2a2a;
   --line-soft: #1f1f1f;
   --hairline: rgba(255, 255, 255, 0.08);
   --accent: var(--ink);
   --accent-contrast: var(--bg);
-  --mnemonic-bg: #241f13;
+  --mnemonic-bg: var(--surface-muted);
   --list-mnemonic-bg: #1c1c1e;
-  --mnemonic-border: #5c4a24;
-  --mnemonic-ink: #fcd34d;
-  --star: #fbbf24;
-  --star-bg: #3a2c12;
-  --star-ink: #fbbf24;
+  --mnemonic-border: var(--line);
+  --mnemonic-ink: var(--ink-2);
+  --star: var(--ink);
+  --star-bg: var(--surface-muted);
+  --star-ink: var(--ink);
 
   --hit-bg: #0a1f14;
   --hit-border: #22c55e;

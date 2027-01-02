@@ -26,7 +26,7 @@
             </view>
             <switch
               :checked="randomAccent"
-              color="#111111"
+              :color="switchOnColor"
               @change="onRandomAccentChange"
             />
           </view>
@@ -45,7 +45,18 @@
           <text class="phonetic-preview">{{ audioModePreview }}</text>
         </view>
 
-        <view class="sec-label">离线语音包</view>
+        <view class="phonetic-card">
+          <text class="phonetic-card-title">朗读语速与节奏</text>
+          <text class="phonetic-card-sub">
+            全局生效：列表、背词测试、浏览、战报与词根抽屉的单词发音都按这里的语速与节奏播放
+          </text>
+          <SpeechReadingPanel />
+        </view>
+
+        <view class="sec-label">离线语音包（四六级）</view>
+        <text class="phonetic-card-sub settings-offline-lead">
+          背「100 词闪电挑战」自带发音；背四级/六级全量或核心词库时，在下方配置镜像并下载「统一包」。
+        </text>
         <OfflineAudioPanel />
 
         <view class="sec-label">外观</view>
@@ -59,7 +70,50 @@
         </view>
         <view class="row-toggle">
           <text>纯黑夜间模式</text>
-          <switch :checked="isDark" color="#111111" @change="onThemeChange" />
+          <switch :checked="isDark" :color="switchOnColor" @change="onThemeChange" />
+        </view>
+
+        <view class="sec-label">背词规则</view>
+        <view class="rules-card">
+          <text class="rules-title">作答后果与进度链</text>
+          <view class="rule-row">
+            <text class="rule-key">快速答对</text>
+            <text class="rule-val">有效命中 +1：陌生 0/2 → 待加强 1/2 → 已掌握 2/2。两次命中需间隔 30 分钟，期间为「冷却中」，答对暂不计次</text>
+          </view>
+          <view class="rule-row">
+            <text class="rule-key">答对但偏慢</text>
+            <text class="rule-val">留待巩固，不计次，进度不变</text>
+          </view>
+          <view class="rule-row">
+            <text class="rule-key">选错 · 有点模糊</text>
+            <text class="rule-val">算一次未通过（轻惩罚）：仅「已掌握」降回待加强 1/2，其余进度不动；本轮稍后队尾重测，直到答对</text>
+          </view>
+          <view class="rule-row">
+            <text class="rule-key">不认识 · 看答案</text>
+            <text class="rule-val">清零为陌生 0/2：无视原进度，并揭示正确答案，本轮稍后重测</text>
+          </view>
+          <view class="rule-row">
+            <text class="rule-key">撤回上一题</text>
+            <text class="rule-val">完全回滚上一次判定：进度、队列、统计全部还原，该词重新作答，不产生任何标记；仅当前组内可用</text>
+          </view>
+          <text class="rules-note">
+            词库筛选对应：陌生 = 0/2 · 待加强 = 1/2 · 冷却中 = 1/2 且命中后 30 分钟内 · 已掌握 = 2/2。
+            盲听模式下「不认识」分两步：先掀拼写作答，再点一次才揭示答案并清零。
+          </text>
+        </view>
+
+        <view class="row-toggle">
+          <view class="row-toggle-copy">
+            <text>长期复习（1/3/7 天间隔）</text>
+            <text class="row-toggle-sub">
+              开启后，已掌握 2/2 的词按 1→3→7 天节奏抽检，防止遗忘；关闭则只做快速抽测
+            </text>
+          </view>
+          <switch
+            :checked="longReviewExperiment"
+            :color="switchOnColor"
+            @change="onLongReviewExperimentChange"
+          />
         </view>
 
         <view class="sec-label">词库</view>
@@ -132,10 +186,23 @@
 
         <view class="sec-label">关于与数据来源</view>
         <view class="about-card">
+          <view class="about-brand">
+            <view class="about-brand-mark">
+              <text class="about-brand-q">Q</text>
+            </view>
+            <view class="about-brand-meta">
+              <view class="about-brand-name-row">
+                <text class="about-brand-name">QSwift 极简背词</text>
+                <text class="about-beta-badge">{{ channelLabel }}</text>
+              </view>
+              <text class="about-version">版本 v{{ appVersion }} · 灰度公测通道</text>
+            </view>
+          </view>
           <text class="about-line">词表 · 词频 · 词形：ECDICT（MIT）</text>
           <text class="about-line">双音标：open-dict-data / ipa-dict（MIT）</text>
           <text class="about-line">词源 · 词根：Wiktionary · kaikki.org Wiktextract（CC BY-SA 4.0）</text>
           <text class="about-line">离线音频：Kokoro-82M（Apache-2.0）</text>
+          <text class="about-line">词书发音：Kokoro 统一音色 · 100 词包随包内置，其余按组预取</text>
           <text class="about-note">
             四六级四包词库、词根同源索引、熟词僻义与干扰项均在构建期固化，运行时不联网；完整署名见仓库 DATA_SOURCES.md。
           </text>
@@ -156,11 +223,14 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from "vue";
 import type { StorageRoot } from "@/core/types";
+import { isLongReviewEnabled } from "@/core/longReview";
+import { APP_CHANNEL_LABEL, APP_VERSION } from "@/core/constants";
 import {
   backupFilenameForDate,
   buildBackupJson,
   downloadBackupH5,
   importBackupFromJson,
+  previewBackupFromJson,
   isH5Runtime,
   loadLastSyncTimeMs,
   loadProgressSnapshot,
@@ -184,6 +254,7 @@ import {
   type QuizOptionLayout,
 } from "@/utils/quizOptionLayout";
 import AudioModeSegment from "@/components/audio/AudioModeSegment.vue";
+import SpeechReadingPanel from "@/components/audio/SpeechReadingPanel.vue";
 import OfflineAudioPanel from "@/components/audio/OfflineAudioPanel.vue";
 import {
   audioModeFromSettings,
@@ -195,6 +266,11 @@ import {
   phoneticSystemFromSettings,
   type PhoneticSystem,
 } from "@/utils/pronunciation";
+
+const appVersion = APP_VERSION;
+const channelLabel = APP_CHANNEL_LABEL;
+/** switch 开启色跟随明暗主题，避免暗色下黑色开关融于背景 */
+const switchOnColor = computed(() => (themeMode.value === "dark" ? "#f5f5f5" : "#111111"));
 
 const props = defineProps<{
   open: boolean;
@@ -249,6 +325,10 @@ const randomAccent = computed(
   () => storageRoot.value?.settings.randomAccent === true
 );
 
+const longReviewExperiment = computed(() =>
+  isLongReviewEnabled(storageRoot.value?.settings ?? {})
+);
+
 const audioMode = computed(() =>
   audioModeFromSettings(storageRoot.value?.settings)
 );
@@ -292,6 +372,16 @@ function onRandomAccentChange(e: Event) {
   if (Boolean(root.settings.randomAccent) === checked) return;
   saveAppStorageRoot(
     updateSettings(root, { randomAccent: checked }, Date.now())
+  );
+}
+
+function onLongReviewExperimentChange(e: Event) {
+  const root = ensureRoot();
+  const checked = switchValue(e);
+  // 默认开启（undefined 视为开）；关闭时写入显式 false，开启写回 true
+  if (isLongReviewEnabled(root.settings) === checked) return;
+  saveAppStorageRoot(
+    updateSettings(root, { longReviewExperiment: checked }, Date.now())
   );
 }
 
@@ -448,18 +538,34 @@ function onH5FilePicked(e: Event) {
 
 function applyImport(raw: string) {
   const current = ensureRoot();
-  const beforeCount = current.progress.length;
-  const result = importBackupFromJson(io, raw, current);
-  if (!result.ok) {
-    uni.showToast({ title: result.error, icon: "none", duration: 2800 });
+  const preview = previewBackupFromJson(raw, current);
+  if (!preview.ok) {
+    uni.showToast({ title: preview.error, icon: "none", duration: 2800 });
     return;
   }
-  saveAppStorageRoot(result.root);
-  emit("storage-replaced");
-  uni.showToast({
-    title: `已恢复 · progress ${beforeCount}→${result.progressCount}`,
-    icon: "none",
-    duration: 2600,
+  uni.showModal({
+    title: "确认恢复备份",
+    content: `${preview.summary}\n将替换本机全部学习进度，可先导出当前备份。`,
+    confirmText: "恢复",
+    cancelText: "取消",
+    success: (res) => {
+      if (!res.confirm) {
+        return;
+      }
+      const beforeCount = current.progress.length;
+      const result = importBackupFromJson(io, raw, current);
+      if (!result.ok) {
+        uni.showToast({ title: result.error, icon: "none", duration: 2800 });
+        return;
+      }
+      saveAppStorageRoot(result.root);
+      emit("storage-replaced");
+      uni.showToast({
+        title: `已恢复 · progress ${beforeCount}→${result.progressCount}`,
+        icon: "none",
+        duration: 2600,
+      });
+    },
   });
 }
 
@@ -524,6 +630,9 @@ async function onPull() {
   display: flex;
   flex-direction: column;
   box-shadow: -8px 0 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
 }
 
 .drawer-head {
@@ -553,7 +662,12 @@ async function onPull() {
 
 .drawer-body {
   flex: 1;
+  /* scroll-view 在 App flex 布局里必须拿到确定高度，否则无法纵向滑动 */
+  min-height: 0;
+  height: 0;
+  width: 100%;
   padding: 12px 16px 24px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
   box-sizing: border-box;
 }
 
@@ -581,18 +695,18 @@ async function onPull() {
 .phonetic-card-title {
   font-size: 14px;
   font-weight: 700;
-  color: #111111;
+  color: var(--ink);
 }
 
 .phonetic-card-sub {
   font-size: 12px;
   line-height: 1.45;
-  color: #6b7280;
+  color: var(--ink-2);
 }
 
 .phonetic-preview {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--ink-2);
   margin-top: 2px;
 }
 
@@ -616,7 +730,7 @@ async function onPull() {
 .random-accent-title {
   font-size: 13px;
   font-weight: 600;
-  color: #111111;
+  color: var(--ink);
   line-height: 1.35;
 }
 
@@ -648,10 +762,25 @@ async function onPull() {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid var(--line-soft);
   font-size: 13px;
   color: var(--ink);
+}
+
+.row-toggle-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row-toggle-sub {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-2);
 }
 
 .field {
@@ -671,7 +800,8 @@ async function onPull() {
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
-  font-size: 12px;
+  /* ≥16px 避免 iOS 聚焦自动放大 */
+  font-size: 16px;
   color: var(--ink);
   background: var(--bg);
 }
@@ -700,6 +830,55 @@ async function onPull() {
 }
 </style>
 <style scoped>
+.rules-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: var(--bg);
+}
+
+.rules-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.rule-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rule-key {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rule-val {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.settings-offline-lead {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0 2px;
+}
+
+.rules-note {
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 10px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
 .about-card {
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -708,6 +887,71 @@ async function onPull() {
   flex-direction: column;
   gap: 5px;
   background: var(--bg);
+}
+
+.about-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line-soft, var(--line));
+}
+
+.about-brand-mark {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-brand-q {
+  color: var(--surface);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.about-brand-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.about-brand-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.about-brand-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.about-beta-badge {
+  flex: 0 0 auto;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 4px;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  background: var(--surface);
+}
+
+.about-version {
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
 }
 
 .about-line {

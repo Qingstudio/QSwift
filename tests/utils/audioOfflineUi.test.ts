@@ -34,11 +34,12 @@ describe("离线语音包展示文案", () => {
         pack({ accent: "uk", track: "human", byteSize: Math.round(5.8 * 1024 * 1024) })
       )
     ).toBe("英音真人增强包 · 5.8 MB");
+    expect(packDisplayTitle(pack({ track: "kokoro_slow" }))).toBe("美音慢速复听包 · 7.1 MB");
     expect(formatMegabytes(0)).toBe("0.0 MB");
   });
 
   it("清单状态与安装阶段有明确中文提示", () => {
-    expect(describeManifestStatus("unconfigured", "")).toContain("尚未配置");
+    expect(describeManifestStatus("unconfigured", "")).toContain("镜像地址");
     expect(describeManifestStatus("ready", "")).toBe("");
     expect(describeManifestStatus("missing", "x")).toContain("x");
     expect(describeInstallPhase("extracting")).toBe("解压写入中");
@@ -119,5 +120,32 @@ describe("allocatePackGroups", () => {
       mode: "unified",
     });
     expect(groups[0].rows[0].subtitle).toBe("CET-4 核心高频 · 20 词 · 部分收录");
+  });
+
+  it("四六级美/英音统一包标记为已内置（无需下载），真人增强包仍可下载", () => {
+    const groups = allocatePackGroups({
+      packs: [
+        pack({ packId: "cet4_full", accent: "us", track: "kokoro", url: "b1.zip" }),
+        pack({ packId: "cet4_full", accent: "uk", track: "kokoro", url: "b2.zip" }),
+        pack({ packId: "cet4_full", accent: "us", track: "human", url: "b4.zip" }),
+        pack({ packId: "cet6_inc", accent: "us", track: "kokoro", url: "b3.zip" }),
+      ],
+      installed: {},
+      installs: {},
+      deckOrder: new Map([
+        ["cet4_full", 0],
+        ["cet6_inc", 1],
+      ]),
+      deckName: new Map([
+        ["cet4_full", "CET-4 全量"],
+        ["cet6_inc", "CET-6 进阶增量"],
+      ]),
+      preferredAccent: "us",
+      mode: "unified",
+    });
+    expect(groups[0].rows.find((r) => r.key === "cet4_full:us:kokoro")?.builtin).toBe(true);
+    expect(groups[0].rows.find((r) => r.key === "cet4_full:uk:kokoro")?.builtin).toBe(true);
+    expect(groups[0].rows.find((r) => r.key === "cet4_full:us:human")?.builtin).toBe(false);
+    expect(groups[1].rows.find((r) => r.key === "cet6_inc:us:kokoro")?.builtin).toBe(true);
   });
 });

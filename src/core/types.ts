@@ -21,6 +21,12 @@ export interface PosMeaningGroup {
   glosses: string[];
 }
 
+/** 反馈卡例句（仅作答后第二拍展示） */
+export interface WordExample {
+  en: string;
+  zh: string;
+}
+
 /** 词根同源索引条目（仅索引 >= 2 个同根词的词根） */
 export interface RootEntry {
   root: string;
@@ -37,7 +43,7 @@ export interface DeckMeta {
   name: string;
   totalCount: number;
   isBuiltinOffline: boolean;
-  /** 四六级分层：cet4_core / cet4_full / cet6_inc / cet6_full */
+  /** 词库分层：cet4_core / cet4_full / cet6_inc / cet6_full / kaoyan_full */
   tier?: string;
   description?: string;
   /** 词包内同根词族数量 */
@@ -71,6 +77,10 @@ export interface WordItem {
   rootId?: string;
   /** 折叠式词源典故（<=50 字，可为空） */
   etymologyNote?: string;
+  /** 熟词僻义补充列表，如 ["v. 挪用", "adj. 恰当的"]；反馈卡展示 */
+  rareMeanings?: string[];
+  /** 英文短例句 + 浅色中文译文；反馈卡展示，作答前不渲染 */
+  example?: WordExample;
   thresholdMs: number;
   /** 旧版美音 CDN 地址（兼容字段，等价于 audioUrlUs） */
   audioUrl?: string;
@@ -90,6 +100,14 @@ export interface WordItem {
   audioHashUk?: string;
   /** 英音 CDN 远程地址 */
   audioUrlUk?: string;
+  /** 原生慢速轨（Kokoro 慢速重合成）美音内置/离线 mp3 文件名 */
+  audioFileUsSlow?: string;
+  /** 原生慢速轨英音内置/离线 mp3 文件名 */
+  audioFileUkSlow?: string;
+  /** 慢速轨美音 CDN 远程地址 */
+  audioUrlUsSlow?: string;
+  /** 慢速轨英音 CDN 远程地址 */
+  audioUrlUkSlow?: string;
 }
 
 /** 词包 JSON 结构（words 为词条数组，roots 为顶层词根索引） */
@@ -105,11 +123,25 @@ export interface WordProgress {
   pool: PoolId;
   validHits: 0 | 1 | 2;
   lastValidHitAt: number;
+  /** 最近一次实际练到该词的时间（含慢答/复测）；旧备份无此字段时回退 lastValidHitAt */
+  lastPracticedAt?: number;
   isStarred: boolean;
   isMasteredManual: boolean;
   reviewCount: number;
   updatedAt: number;
   deviceId: string;
+  /** 长期复习试验：阶段 1–4，默认无（按需渐进加入） */
+  longReviewStage?: 1 | 2 | 3 | 4 | 5 | 6;
+  /** 长期复习下次到期时间戳（本地日界） */
+  longReviewDueAt?: number;
+  /** 慢答对累计：2 次慢答对等效 1 次有效命中（仅作用于 0/2 → 1/2） */
+  softCorrectCount?: number;
+  /** Pool 2 阶梯冷却档位 0–4（见 scheduler/ladder） */
+  step?: number;
+  /** 连续 FAST_HIT 计数，用于毕业判定 */
+  fastStreak?: number;
+  /** 答错回落累计（调度紧急度权重） */
+  lapses?: number;
 }
 
 /** 单次 4 选 1 作答判定结果 */
@@ -119,9 +151,13 @@ export interface QuizAnswerResult {
   isFastValid: boolean;
   isCooldownBlocked: boolean;
   promotedToPool1: boolean;
+  /** 常规 4 选 1 已达 2/2 条件，待拼写门禁确认后才正式掌握 */
+  justGraduated: boolean;
   newValidHits: 0 | 1 | 2;
   newPool: PoolId;
   requeueInSession: boolean;
+  /** 慢答对软增量生效（0/2 → 1/2） */
+  softBumpedToPool2: boolean;
 }
 
 export interface StorageRoot {
@@ -138,6 +174,10 @@ export interface StorageRoot {
     showIpa: boolean;
     showMeaning: boolean;
     phoneticsPassed: boolean;
+    /** 用户自述已学过音标（不视为正式检验通过） */
+    phoneticsStudiedAck?: boolean;
+    /** 默认关闭的长期复习试验 */
+    longReviewExperiment?: boolean;
     blindListen?: boolean;
     /** 验收四选一前是否先遮罩，让用户主动回忆释义后再点开选项；默认关（直接显示选项） */
     recallBeforeOptions?: boolean;
@@ -147,6 +187,12 @@ export interface StorageRoot {
     randomAccent: boolean;
     /** 音源模式：unified=极简统一音色（全量 Kokoro，默认）；human_first=真人原声优先（缺失回退 Kokoro） */
     audioMode?: "unified" | "human_first";
+    /** 单词朗读语速档位：0.75 / 0.85 / 0.95 / 1.0；默认 0.85 */
+    speechRate?: 0.75 | 0.85 | 0.95 | 1.0;
+    /** 双读：一次发音 = 常速 + 留白 + 慢速复听；默认开 */
+    doubleRead?: boolean;
+    /** 双读中间留给用户跟读的留白（毫秒）：600 / 900 / 1200；默认 900 */
+    readGapMs?: 600 | 900 | 1200;
     /** 离线语音包 / 清单的镜像基地址（GitHub Releases 下载前缀、R2 自定义域等）；留空=不启用离线包远程拉取 */
     audioBaseUrl?: string;
     /** 答对后自动下一词：0=关闭；默认 1500ms */
@@ -173,6 +219,8 @@ export interface ScheduleResult {
     pool2Cooldown: number;
   };
   warning?: string;
+  /** pool2 专项：本组中含冷却词仅练习不计次 */
+  practiceOnlyCooldown?: boolean;
 }
 
 export interface ProgressSnapshot {
@@ -180,7 +228,10 @@ export interface ProgressSnapshot {
   pool: PoolId;
   validHits: 0 | 1 | 2;
   lastValidHitAt: number;
+  lastPracticedAt?: number;
   isMasteredManual: boolean;
+  longReviewStage?: 1 | 2 | 3 | 4 | 5 | 6;
+  longReviewDueAt?: number;
 }
 
 export interface ListSwipeUndoPayload {
@@ -188,4 +239,6 @@ export interface ListSwipeUndoPayload {
   index: number;
   progressBefore: ProgressSnapshot;
   replenishedWordId: string | null;
+  /** 左滑前是否已存在进度记录；false 表示该词是本次左滑新建，撤回时直接删除以保持稀疏存储 */
+  existedBefore: boolean;
 }

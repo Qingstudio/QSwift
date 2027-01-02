@@ -31,7 +31,7 @@ import {
   sha256Hex,
 } from "./offlineTransfer";
 import { extractZipEntries } from "./zipExtract";
-import { audioBaseUrlFromSettings, type AudioMode } from "@/utils/audioMode";
+import { effectiveAudioBaseUrl, type AudioMode } from "@/utils/audioMode";
 import { initAppStorage } from "@/state/appStorage";
 
 export type ManifestLoadStatus =
@@ -73,7 +73,7 @@ let manifestInflight: { base: string; promise: Promise<AudioManifest | null> } |
 
 function readSettingsBaseUrl(): string {
   try {
-    return audioBaseUrlFromSettings(initAppStorage().settings);
+    return effectiveAudioBaseUrl(initAppStorage().settings);
   } catch {
     return "";
   }
@@ -204,7 +204,7 @@ export function installedMetaFor(key: string): InstalledPackMeta | null {
 // 离线包下载 / 解压 / 清理
 // ---------------------------------------------------------------------------
 
-const SUPPORTED_TRACKS: readonly AudioTrack[] = ["kokoro", "human"];
+const SUPPORTED_TRACKS: readonly AudioTrack[] = ["kokoro", "kokoro_slow", "human"];
 
 function assertInstallEnv(): void {
   if (!hasCacheStorage() && isAppRuntime()) {
@@ -352,6 +352,7 @@ export function resetInstallState(key: string): void {
 
 /** 离线包条目对应的音源模式说明（UI 展示用） */
 export function modeHintForTrack(track: AudioTrack, mode: AudioMode): string {
+  if (track === "kokoro_slow") return "双读慢速复听使用（未安装时以常速降速兜底）";
   if (track === "kokoro") return mode === "unified" ? "当前模式使用" : "真人缺失时回退使用";
   return mode === "human_first" ? "当前模式使用" : "切换到真人原声优先后使用";
 }

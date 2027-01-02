@@ -499,7 +499,7 @@ onBeforeUnmount(() => {
 
 .progress-fill {
   height: 100%;
-  background: var(--ink);
+  background: var(--accent);
   border-radius: 2px;
   transition: width 0.25s ease;
 }
@@ -540,9 +540,9 @@ onBeforeUnmount(() => {
 
 .mode-pill.active,
 .group-pill.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .quiz-body {
@@ -675,9 +675,9 @@ onBeforeUnmount(() => {
   padding: 0 20px;
   height: 44px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: #fff;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-size: 13px;
   font-weight: 700;
 }

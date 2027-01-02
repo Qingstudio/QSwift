@@ -33,6 +33,12 @@
               本组 {{ liveStats.groupTotal }} 词 ›
             </button>
           </view>
+          <MasteryBar
+            class="sum-mastery-bar"
+            :mastered="liveStats.masteredCount"
+            :consolidate="liveStats.consolidateCount"
+            :fresh="liveStats.freshCount"
+          />
           <button
             type="button"
             class="sum-row"
@@ -41,7 +47,10 @@
             @tap="openSlice('group_mastered')"
           >
             <view class="sum-row-label">
-              <text>已掌握（2/2）</text>
+              <view class="sum-row-lead">
+                <text class="sum-dot sum-dot--mastered" />
+                <text>已掌握（2/2）</text>
+              </view>
               <text
                 v-if="liveStats.promoInGroupCount > 0"
                 class="sum-sub"
@@ -58,7 +67,10 @@
             :disabled="liveStats.consolidateCount === 0"
             @tap="openSlice('group_consolidate')"
           >
-            <text>进入跨轮巩固（1/2）</text>
+            <view class="sum-row-lead">
+              <text class="sum-dot sum-dot--consolidate" />
+              <text>进入跨轮巩固（1/2）</text>
+            </view>
             <text class="sum-val">{{ liveStats.consolidateCount }} 词 ›</text>
           </button>
           <button
@@ -68,7 +80,10 @@
             :disabled="liveStats.freshCount === 0"
             @tap="openSlice('group_fresh')"
           >
-            <text>仍需初记（0/2）</text>
+            <view class="sum-row-lead">
+              <text class="sum-dot sum-dot--fresh" />
+              <text>仍需初记（0/2）</text>
+            </view>
             <text class="sum-val">{{ liveStats.freshCount }} 词 ›</text>
           </button>
 
@@ -85,7 +100,12 @@
             <text class="sum-val">{{ liveStats.starredInGroupCount }} 词 ›</text>
           </button>
           <button type="button" class="sum-row" @tap="openDeckMasteredList">
-            <text>当前真实掌握总量</text>
+            <view class="sum-row-label">
+              <text>验收掌握总量</text>
+              <text v-if="manualMasteredLive > 0" class="sum-sub">
+                另有扫读标记 {{ manualMasteredLive }} 词
+              </text>
+            </view>
             <text class="sum-val">
               {{ masteredTotalLive }} / {{ baseStats.deckTotal }} 词 ›
             </text>
@@ -93,8 +113,45 @@
         </view>
       </view>
       <view class="sum-actions">
-        <button type="button" class="btn-cta" @tap="onNextBatch">
-          再来一组 {{ groupSize }} 词 →
+        <button
+          v-if="pinnedReportLabel"
+          type="button"
+          class="btn-cta secondary-cta"
+          @tap="onViewPinnedReport"
+        >
+          {{ pinnedReportLabel }}
+        </button>
+        <button
+          v-if="showBackToRecommend"
+          type="button"
+          class="btn-cta secondary-cta"
+          @tap="onBackToRecommend"
+        >
+          切回推荐配比
+        </button>
+        <button
+          v-if="firstWrongCount > 0"
+          type="button"
+          class="btn-cta"
+          @tap="onFirstWrongPractice"
+        >
+          只练首次答错 {{ firstWrongCount }} 词 →
+        </button>
+        <button
+          v-else
+          type="button"
+          class="btn-cta"
+          @tap="onNextBatch"
+        >
+          {{ nextBatchLabel }}
+        </button>
+        <button
+          v-if="firstWrongCount > 0"
+          type="button"
+          class="btn-cta secondary-cta"
+          @tap="onNextBatch"
+        >
+          {{ nextBatchLabel }}
         </button>
       </view>
     </view>
@@ -111,7 +168,8 @@ import { onShow } from "@dcloudio/uni-app";
 import DeviceShell from "@/components/DeviceShell.vue";
 import NavHomeIconButton from "@/components/NavHomeIconButton.vue";
 import SummarySessionFlowCard from "@/components/SummarySessionFlowCard.vue";
-import { playWord, stop as stopAudio } from "@/adapters/audio";
+import MasteryBar from "@/components/MasteryBar.vue";
+import { playWordReading as playWord, stop as stopAudio } from "@/adapters/audio";
 import { usePhoneticSystem } from "@/composables/usePhoneticSystem";
 import { loadDeck } from "@/adapters/deck/loadDeck";
 import { getLastStudySession } from "@/core/studySessionLog";
@@ -120,9 +178,21 @@ import { onSummaryReady } from "@/adapters/sync/onSummaryReady";
 import { applyProgressChange, getProgressEntry, resetProgressToFresh, scheduleGroup } from "@/core";
 import { getLastQuizResult, initQuizSession, type QuizSessionStats } from "@/state/quizSession";
 import { getStorageIO, initAppStorage, saveAppStorageRoot } from "@/state/appStorage";
-import { setActiveGroup } from "@/state/activeGroup";
 import {
-  countMasteredInDeck,
+  getActiveGroup,
+  getRotateExcludeWordIds,
+  setActiveGroup,
+  type PracticeScope,
+} from "@/state/activeGroup";
+import {
+  mergeConsumedIds,
+  nextPracticeBatch,
+  practiceBatchButtonLabel,
+  remainingPracticeCount,
+} from "@/utils/practiceScope";
+import {
+  countManualMasteredInDeck,
+  countVerifiedMasteredInDeck,
   summaryMilestoneBannerText,
 } from "@/utils/deckMastered";
 import {
@@ -131,6 +201,12 @@ import {
   sortReportSliceWordIds,
   type ReportListSlice,
 } from "@/utils/reportGroupStats";
+import { buildFirstWrongPracticeScope } from "@/utils/firstWrongPractice";
+import {
+  getPinnedBattleReport,
+  pinBattleReport,
+} from "@/state/battleReportPin";
+import { discardGroupCheckpoint } from "@/utils/groupCheckpointSync";
 
 const baseStats = ref<QuizSessionStats | null>(normalizeResult(getLastQuizResult()));
 let summaryHookCalled = false;
@@ -139,7 +215,7 @@ const { phoneticSystem } = usePhoneticSystem();
 const progressSnapshot = ref(initAppStorage().progress);
 
 const liveStats = computed(() => {
-  const s = baseStats.value;
+  const s = displayStats.value ?? baseStats.value;
   if (!s) {
     return {
       groupTotal: 0,
@@ -157,6 +233,7 @@ const liveStats = computed(() => {
   });
 });
 
+/** 验收掌握总量（pool1 且非左滑手动标记）：里程碑信用口径 */
 const masteredTotalLive = computed(() => {
   const s = baseStats.value;
   if (!s) return 0;
@@ -167,11 +244,40 @@ const masteredTotalLive = computed(() => {
   if (deckIds.size === 0) {
     return s.masteredTotal;
   }
-  return countMasteredInDeck(progressSnapshot.value, deckIds);
+  return countVerifiedMasteredInDeck(progressSnapshot.value, deckIds);
+});
+
+/** 扫读手动标记、尚未验收的掌握数（双口径展示，不混入里程碑/段位） */
+const manualMasteredLive = computed(() => {
+  if (!baseStats.value || deckWordsCache.value.length === 0) return 0;
+  const deckIds = new Set<string>();
+  for (const w of deckWordsCache.value) {
+    deckIds.add(w.id);
+  }
+  return countManualMasteredInDeck(progressSnapshot.value, deckIds);
 });
 
 const deckWordsCache = ref<{ id: string }[]>([]);
 const studySession = ref(getLastStudySession());
+const displayStats = ref<QuizSessionStats | null>(null);
+
+const anchorSession = computed(() => studySession.value);
+const firstWrongCount = computed(() => {
+  const sess = anchorSession.value;
+  const s = displayStats.value ?? baseStats.value;
+  if (!sess || !s) {
+    return 0;
+  }
+  return sess.items.filter((i) => i.first_outcome === "incorrect").length;
+});
+
+const pinnedReportLabel = computed(() => {
+  const pin = getPinnedBattleReport();
+  if (!pin || !baseStats.value?.practiceScope?.parentStudySessionId) {
+    return "";
+  }
+  return "查看原战报";
+});
 
 const deckWordsMap = computed(() => {
   const m = new Map<string, WordItem>();
@@ -197,6 +303,37 @@ const groupSize = computed(() => {
   return root.settings.groupSize;
 });
 
+const practiceScope = computed(
+  (): PracticeScope | undefined =>
+    baseStats.value?.practiceScope ?? getActiveGroup()?.practiceScope
+);
+
+const practiceRemaining = computed(() => {
+  const scope = practiceScope.value;
+  const s = baseStats.value;
+  if (!scope || !s) {
+    return 0;
+  }
+  return remainingPracticeCount(scope, s.groupWordIds);
+});
+
+const nextBatchLabel = computed(() => {
+  const scope = practiceScope.value;
+  const s = baseStats.value;
+  if (!scope || !s) {
+    return `再来一组 ${groupSize.value} 词 →`;
+  }
+  return practiceBatchButtonLabel({
+    scope,
+    groupSize: groupSize.value,
+    extraConsumed: s.groupWordIds,
+  });
+});
+
+const showBackToRecommend = computed(
+  () => Boolean(practiceScope.value) && practiceRemaining.value <= 0
+);
+
 const lastWordSupplementLabel = computed(() => {
   const s = baseStats.value;
   if (!s?.lastGroupWordId || !s.lastGroupWord) {
@@ -212,12 +349,22 @@ function normalizeResult(raw: QuizSessionStats | null): QuizSessionStats | null 
     groupWordIds: raw.groupWordIds ?? [],
     promoWordIds: raw.promoWordIds ?? [],
     scheduleMode: raw.scheduleMode ?? "all",
+    practiceScope: raw.practiceScope,
   };
 }
 
 onShow(() => {
-  baseStats.value = normalizeResult(getLastQuizResult());
-  studySession.value = getLastStudySession();
+  const last = normalizeResult(getLastQuizResult());
+  const pin = getPinnedBattleReport();
+  if (pin && last?.practiceScope?.kind === "first-wrong") {
+    baseStats.value = normalizeResult(pin.stats);
+    displayStats.value = pin.stats;
+    studySession.value = pin.session;
+  } else {
+    baseStats.value = last;
+    displayStats.value = last;
+    studySession.value = getLastStudySession();
+  }
   const root = initAppStorage();
   progressSnapshot.value = root.progress;
   void refreshDeckWords();
@@ -251,7 +398,8 @@ async function refreshDeckWords() {
 }
 
 function onPlayStudyWord(word: WordItem) {
-  void playWord(word, { accent: phoneticSystem.value });
+  stopAudio();
+  void playWord(word, { accent: phoneticSystem.value }).catch(() => {});
 }
 
 function openSlice(slice: ReportListSlice) {
@@ -281,7 +429,8 @@ function openDeckMasteredList() {
 }
 
 function goHome() {
-  uni.redirectTo({ url: "/pages/index/index" });
+  // 回首页统一 reLaunch 清空陈旧的列表/战报/答题栈，避免硬件返回穿过重复页面
+  uni.reLaunch({ url: "/pages/index/index" });
 }
 
 async function onLastWordSupplement() {
@@ -316,9 +465,87 @@ async function onLastWordSupplement() {
   uni.redirectTo({ url: "/pages/quiz/quiz" });
 }
 
+function onBackToRecommend() {
+  uni.reLaunch({ url: "/pages/index/index" });
+}
+
+function onViewPinnedReport() {
+  const pin = getPinnedBattleReport();
+  if (!pin) {
+    return;
+  }
+  baseStats.value = normalizeResult(pin.stats);
+  displayStats.value = pin.stats;
+  studySession.value = pin.session;
+}
+
+async function onFirstWrongPractice() {
+  const s = displayStats.value ?? baseStats.value;
+  const sess = anchorSession.value;
+  if (!s || !sess) {
+    return;
+  }
+  pinBattleReport(s, sess);
+  const scope = buildFirstWrongPracticeScope({
+    session: sess,
+    anchorGroupWordIds: s.groupWordIds,
+  });
+  if (!scope) {
+    uni.showToast({ title: "没有首错词", icon: "none" });
+    return;
+  }
+  discardGroupCheckpoint(getStorageIO());
+  setActiveGroup({
+    deckId: s.deckId,
+    mode: s.scheduleMode,
+    wordIds: scope.orderedCandidateIds,
+    source: "home",
+    practiceScope: scope,
+  });
+  const pack = await loadDeck(s.deckId);
+  const root = initAppStorage();
+  initQuizSession({
+    deckId: s.deckId,
+    deckTotal: s.deckTotal,
+    masteredBefore: s.masteredBefore,
+    wordIds: scope.orderedCandidateIds,
+    words: pack.words,
+    progress: root.progress,
+    scheduleMode: s.scheduleMode,
+    reportAnchorGroupWordIds: s.groupWordIds,
+    reportAnchorPromoWordIds: s.promoWordIds,
+  });
+  uni.redirectTo({ url: "/pages/quiz/quiz" });
+}
+
 async function onNextBatch() {
   const root = initAppStorage();
   const pack = await loadDeck(root.settings.deckId);
+  const stats = baseStats.value;
+  const scope = practiceScope.value;
+  if (scope && stats) {
+    const consumed = mergeConsumedIds(scope, stats.groupWordIds);
+    const wordIds = nextPracticeBatch(
+      { ...scope, consumedIds: consumed },
+      root.settings.groupSize
+    );
+    if (wordIds.length === 0) {
+      uni.showToast({
+        title: scope.starredOnly ? "星标词已练完" : "本筛选词已练完",
+        icon: "none",
+      });
+      return;
+    }
+    setActiveGroup({
+      deckId: root.settings.deckId,
+      mode: "all",
+      wordIds,
+      source: "home",
+      practiceScope: { ...scope, consumedIds: consumed },
+    });
+    uni.reLaunch({ url: "/pages/list/list" });
+    return;
+  }
   const now = Date.now();
   const scheduled = scheduleGroup({
     words: pack.words,
@@ -326,6 +553,7 @@ async function onNextBatch() {
     mode: "all",
     groupSize: root.settings.groupSize,
     now,
+    rotateExcludeWordIds: getRotateExcludeWordIds(),
   });
   if (scheduled.wordIds.length === 0) {
     uni.showToast({ title: "暂无可用词", icon: "none" });
@@ -337,7 +565,7 @@ async function onNextBatch() {
     wordIds: scheduled.wordIds,
     source: "home",
   });
-  uni.redirectTo({ url: "/pages/list/list" });
+  uni.reLaunch({ url: "/pages/list/list" });
 }
 </script>
 
@@ -370,11 +598,21 @@ async function onNextBatch() {
 
 .summary-wrap {
   flex: 1;
+  min-height: 0;
   padding: 20px 16px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   overflow-y: auto;
+}
+
+/* 用首尾弹性占位替代 justify-content:center：空间充足时内容垂直居中，
+   矮屏（如安卓三键导航占位）内容超高时从顶部正常滚动，不会把顶部内容裁掉 */
+.summary-wrap::before,
+.summary-wrap::after {
+  content: "";
+  flex: 1 0 0;
+  min-height: 0;
 }
 
 .last-word-supplement {
@@ -396,9 +634,9 @@ async function onNextBatch() {
 }
 
 .milestone-celebrate {
-  border: 1.5px solid var(--ink);
-  background: var(--ink);
-  color: #ffffff;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   margin-bottom: 14px;
@@ -426,6 +664,38 @@ async function onNextBatch() {
   margin-bottom: 14px;
   font-size: 14px;
   font-weight: 800;
+}
+
+/* 掌握度分布条：颜色只在数据层（绿=掌握 · 黑=巩固 · 灰=初记），与下方圆点对应 */
+.sum-mastery-bar {
+  margin-bottom: 6px;
+}
+
+.sum-row-lead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sum-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sum-dot--mastered {
+  background: var(--hit-border);
+}
+
+.sum-dot--consolidate {
+  background: var(--ink);
+}
+
+.sum-dot--fresh {
+  background: var(--ink-3);
 }
 
 .batch-tag {
@@ -514,11 +784,17 @@ async function onNextBatch() {
   width: 100%;
   height: 58px;
   border: none;
-  background: var(--ink);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-contrast);
   border-radius: var(--radius-md);
   font-size: 16px;
   font-weight: 700;
+}
+
+.secondary-cta {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
 }
 
 .empty {

@@ -11,21 +11,24 @@ export function accentToDataAccent(accent: PronunciationAccent): AccentType {
   return accent === "uk" ? "uk" : "us";
 }
 
-/** TTS 可读的单音/音位提示词（无录音时的音标单音朗读） */
+/** TTS 可读的单音/音位提示词（无录音时的音标单音朗读）
+ *  提示词仅作为音频清单 key 使用；实际发音由 synth_phonetics.py 的
+ *  PROMPT_IPA 表控制（绕过 phonemizer 直接喂 IPA 给 Kokoro），
+ *  因为 espeak 会把 ih/eh/ay/ow/oor/th/sh/ch/zh/ng 等误读成字母名。 */
 export const PHONEME_TTS_TEXT: Readonly<Record<string, string>> = {
   "/iː/": "ee",
   "/ɪ/": "ih",
   "/e/": "eh",
-  "/æ/": "ah",
+  "/æ/": "ae",
   "/ɜː/": "er",
-  "/ə/": "uh",
+  "/ə/": "schwa",
   "/ʌ/": "uh",
   "/ɑː/": "ah",
   "/ɑ/": "ah",
   "/uː/": "oo",
-  "/ʊ/": "oo",
+  "/ʊ/": "oo_short",
   "/ɔː/": "aw",
-  "/ɒ/": "oh",
+  "/ɒ/": "o_short",
   "/eɪ/": "ay",
   "/aɪ/": "eye",
   "/ɔɪ/": "oy",
@@ -43,7 +46,7 @@ export const PHONEME_TTS_TEXT: Readonly<Record<string, string>> = {
   "/f/": "fuh",
   "/v/": "vuh",
   "/θ/": "th",
-  "/ð/": "th",
+  "/ð/": "dh",
   "/s/": "sss",
   "/z/": "zzz",
   "/ʃ/": "sh",

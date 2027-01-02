@@ -45,6 +45,13 @@
         "navigationStyle": "custom",
         "navigationBarTitleText": "词库检索"
       }
+    },
+    {
+      "path": "pages/history/history",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "学习记录"
+      }
     }
   ],
   "globalStyle": {

@@ -36,6 +36,55 @@ export function buildMissMetaText(isGiveUp: boolean): string {
   return isGiveUp ? "已揭示正确义项" : "本轮稍后巩固";
 }
 
+export interface WordStageFeedbackInput {
+  result: QuizAnswerResult;
+  isRetest: boolean;
+  usedHint: boolean;
+  isGiveUp: boolean;
+  requeueScheduled: boolean;
+  isStarred: boolean;
+}
+
+/** 单词区一行短反馈（不重复判分） */
+export function buildWordStageFeedbackLine(input: WordStageFeedbackInput): string {
+  const { result, isRetest, usedHint, isGiveUp, requeueScheduled, isStarred } =
+    input;
+  if (!result.isCorrect) {
+    if (isGiveUp) {
+      return "已用提示 · 本次不计";
+    }
+    return requeueScheduled ? "答错 · 已安排复测" : "答错 · 本轮稍后巩固";
+  }
+  if (usedHint) {
+    return "已用提示 · 本次不计";
+  }
+  if (result.isCooldownBlocked) {
+    return "冷却中 · 本次不计";
+  }
+  if (result.justGraduated) {
+    return "答对 · 请拼写确认掌握";
+  }
+  if (isRetest && result.isFastValid) {
+    return "复测通过";
+  }
+  if (result.isFastValid && result.newValidHits === 2 && result.newPool === 1) {
+    return isStarred ? "答对 · 已掌握 ★" : "答对 · 已掌握 · 2/2";
+  }
+  if (result.isFastValid && result.newValidHits === 1 && result.newPool === 2) {
+    return "答对 · 1/2，30 分钟后再测";
+  }
+  if (result.softBumpedToPool2) {
+    return "慢答对 ×2 · 已进 1/2 巩固";
+  }
+  if (result.isCorrect && !result.isFastValid) {
+    return isRetest ? "复测偏慢 · 留待巩固" : "答对偏慢 · 累计强化中";
+  }
+  if (result.newPool === 1) {
+    return "抽查通过";
+  }
+  return "答对";
+}
+
 export function buildSpeedMetaText(result: QuizAnswerResult, isRetest: boolean): string {
   if (result.isCorrect && result.isFastValid) {
     return "反应迅速";

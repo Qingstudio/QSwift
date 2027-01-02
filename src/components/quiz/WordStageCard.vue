@@ -1,15 +1,12 @@
 <template>
   <view class="word-stage" :class="layout === 'grid' ? 'is-grid' : 'is-list'">
-    <view class="badge-row">
-      <view
-        v-if="badgeText"
-        class="status-badge"
-        :class="{ 'is-consolidating': requeuePending }"
-      >
-        <text v-if="isStar" class="badge-star">★</text>
-        <text class="badge-text">{{ badgeText }}</text>
-      </view>
-    </view>
+    <WordStageStatusBar
+      :is-star="isStar"
+      :requeue-pending="requeuePending"
+      :stage-feedback="stageFeedback"
+      :badge-text="badgeText"
+      @slow="emit('slow')"
+    />
 
     <view v-if="faceHidden" class="blind-slot" @tap="emit('replay')">
       <button type="button" class="blind-replay-btn" @tap.stop="emit('replay')">
@@ -33,21 +30,32 @@
           <text class="ipa-accent">{{ accent === "uk" ? "英" : "美" }}</text>
           <text class="ipa-value">{{ ipa }}</text>
         </template>
+        <button
+          v-else-if="ipaMasked"
+          type="button"
+          class="ipa-mask-btn"
+          @tap.stop="emit('reveal-ipa')"
+        >
+          看音标
+        </button>
       </view>
     </view>
 
-    <!-- 固定高度助记槽位：未答题时透明占位，答题后渐显，避免垂直位移 -->
-    <view class="mnemonic-slot" :class="{ 'is-visible': mnemonicVisible }">
-      <view v-if="mnemonicText" class="mnemonic-card">
-        <text class="mnemonic-label">💡 词根助记：</text>
-        <text class="mnemonic-body">{{ mnemonicText }}</text>
-      </view>
-    </view>
+    <WordStageFeedbackDetail
+      :visible="mnemonicVisible"
+      :mnemonic-text="mnemonicText"
+      :highlight-word="word"
+      :rare-meanings="rareMeanings"
+      :example="example"
+    />
   </view>
 </template>
 
 <script setup lang="ts">
 import { computed } from "vue";
+import WordStageFeedbackDetail from "@/components/quiz/WordStageFeedbackDetail.vue";
+import WordStageStatusBar from "@/components/quiz/WordStageStatusBar.vue";
+import type { WordExample } from "@/core/types";
 import type { PhoneticSystem } from "@/utils/pronunciation";
 import type { QuizOptionLayout } from "@/utils/quizOptionLayout";
 
@@ -61,18 +69,26 @@ const props = withDefaults(
     syllableNodes: string;
     showSyllable: boolean;
     showIpa: boolean;
+    /** 作答前音标遮蔽态：显示「看音标」按钮，揭开计为使用提示 */
+    ipaMasked?: boolean;
     faceHidden: boolean;
     isStar: boolean;
     requeuePending: boolean;
     mnemonicVisible: boolean;
     mnemonicText: string;
+    rareMeanings?: string[];
+    example?: WordExample;
+    stageFeedback?: string;
   }>(),
   {
+    stageFeedback: "",
   }
 );
 
 const emit = defineEmits<{
   replay: [];
+  slow: [];
+  "reveal-ipa": [];
 }>();
 
 const badgeText = computed(() => {
@@ -84,101 +100,33 @@ const badgeText = computed(() => {
 </script>
 
 <style scoped>
+/* 顶部展示卡：高度恒定（固定占位），单词/音标/助记统一走同一条中心纵轴 */
 .word-stage {
   flex: 0 0 auto;
   width: 100%;
-  padding: 14px 16px 12px;
+  /* 随视口高度自适应：高屏保持 16px，矮屏（如安卓三键导航占位）收紧到 12px */
+  padding: clamp(12px, 2vh, 16px);
   background: var(--surface);
   border: 1px solid var(--hairline);
   border-radius: 14px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
   display: flex;
   flex-direction: column;
-}
-
-.word-stage.is-list {
-  align-items: flex-start;
-  text-align: left;
-}
-
-.word-stage.is-grid {
   align-items: center;
+  justify-content: center;
   text-align: center;
-}
-
-.badge-row {
-  width: 100%;
-  height: 24px;
-  flex: 0 0 24px;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-}
-
-.is-grid .badge-row {
-  justify-content: flex-start;
-}
-
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: var(--star-bg);
-  color: var(--star-ink);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  transition: background-color 0.22s ease, color 0.22s ease;
-}
-
-.status-badge.is-consolidating {
-  background: var(--star-bg);
-  color: var(--ink-2);
-  animation: badge-soft-in 0.24s ease;
-}
-
-.badge-star {
-  color: var(--star);
-  font-size: 11px;
-}
-
-.badge-text {
-  white-space: nowrap;
-}
-
-@keyframes badge-soft-in {
-  from {
-    opacity: 0.6;
-    transform: translateX(-2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
 
 .word-face,
 .blind-slot {
   width: 100%;
-  height: 116px;
-  flex: 0 0 116px;
+  height: clamp(92px, 14.5vh, 116px);
+  flex: 0 0 clamp(92px, 14.5vh, 116px);
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: 4px;
-}
-
-.is-list .word-face,
-.is-list .blind-slot {
-  align-items: flex-start;
-}
-
-.is-grid .word-face,
-.is-grid .blind-slot {
-  align-items: center;
 }
 
 .word-head {
@@ -198,9 +146,6 @@ const badgeText = computed(() => {
   flex: 0 0 20px;
   display: flex;
   align-items: center;
-}
-
-.is-grid .syllable-row {
   justify-content: center;
 }
 
@@ -217,12 +162,8 @@ const badgeText = computed(() => {
   flex: 0 0 24px;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 5px;
-}
-
-.is-grid .ipa-row {
   justify-content: center;
+  gap: 5px;
 }
 
 .ipa-accent {
@@ -235,6 +176,26 @@ const badgeText = computed(() => {
   font-size: 13px;
   color: var(--ink-2);
   line-height: 1.2;
+}
+
+/* 音标遮蔽按钮：浅灰占位，与行高一致，揭开后即消失 */
+.ipa-mask-btn {
+  margin: 0;
+  height: 24px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px dashed var(--line);
+  background: var(--surface-muted);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ipa-mask-btn::after {
+  border: none;
 }
 
 .blind-replay-btn {
@@ -259,51 +220,6 @@ const badgeText = computed(() => {
   font-size: 10px;
 }
 
-.mnemonic-slot {
-  width: 100%;
-  height: 62px;
-  flex: 0 0 62px;
-  margin-top: 4px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease;
-}
-
-.mnemonic-slot.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.mnemonic-card {
-  width: 100%;
-  height: 100%;
-  color: var(--ink);
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 2px 6px;
-  font-size: 15px;
-  line-height: 1.5;
-  text-align: center;
-  overflow: hidden;
-}
-
-.mnemonic-label {
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.mnemonic-body {
-  flex: 0 1 auto;
-  max-width: 100%;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
 </style>
 
 <style>

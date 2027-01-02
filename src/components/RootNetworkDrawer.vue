@@ -49,7 +49,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { playWord } from "@/adapters/audio";
+import { playWordReading } from "@/adapters/audio";
 import { displayIpa } from "@/utils/pronunciation";
 import { getEffectivePool } from "@/core/progress";
 import { findProgressForWord } from "@/core/storage";
@@ -121,7 +121,7 @@ async function onSpeak(word: WordItem) {
     speakingId.value = null;
   }, 1200);
   try {
-    await playWord(word, { accent: props.accent });
+    await playWordReading(word, { accent: props.accent });
   } catch {
     /* audio chain has its own fallbacks */
   }
@@ -258,7 +258,7 @@ async function onSpeak(word: WordItem) {
   padding-left: 8px;
   padding-right: 8px;
   margin: 0 -8px;
-  border-left: 3px solid var(--ink);
+  border-left: 3px solid var(--accent);
   background: var(--surface-muted);
   border-radius: 4px;
 }
@@ -288,8 +288,8 @@ async function onSpeak(word: WordItem) {
   font-weight: 700;
   padding: 1px 5px;
   border-radius: 3px;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .member-ipa {
@@ -348,9 +348,9 @@ async function onSpeak(word: WordItem) {
 }
 
 .speaker-btn.playing {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--surface);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 @keyframes slide-up {

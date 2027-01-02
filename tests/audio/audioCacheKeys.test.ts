@@ -39,6 +39,16 @@ describe("双轨缓存 Key 隔离", () => {
     expect(parseAudioCacheKey("us:human")).toBeNull();
   });
 
+  it("原生慢速复听轨使用独立缓存 Key，与常速/真人轨互不覆盖", () => {
+    expect(audioCacheKey("us", "kokoro_slow", "c4_0001")).toBe("us:kokoro_slow:c4_0001");
+    expect(parseAudioCacheKey("uk:kokoro_slow:c4_0001")).toEqual({
+      accent: "uk",
+      track: "kokoro_slow",
+      wordId: "c4_0001",
+    });
+    expect(packCacheKey("cet4_full", "us", "kokoro_slow")).toBe("cet4_full:us:kokoro_slow");
+  });
+
   it("按音源模式给出轨道顺序", () => {
     expect(trackOrderForMode("unified")).toEqual(["kokoro"]);
     expect(trackOrderForMode("human_first")).toEqual(["human", "kokoro"]);

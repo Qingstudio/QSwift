@@ -1,10 +1,20 @@
 <template>
   <view class="recall-gate-wrap">
-    <view v-if="enabled && !revealed" class="recall-mask" @tap="emit('reveal')">
+    <button
+      v-if="enabled && !revealed"
+      type="button"
+      class="recall-mask"
+      aria-label="回忆释义，想好了再点开选项"
+      @tap="emit('reveal')"
+    >
       <text class="recall-mask-title">回忆释义</text>
       <text class="recall-mask-hint">想好了再点开选项</text>
-    </view>
-    <view class="recall-slot" :class="{ 'recall-slot--hidden': enabled && !revealed }">
+    </button>
+    <view
+      class="recall-slot"
+      :class="{ 'recall-slot--hidden': enabled && !revealed }"
+      :aria-hidden="enabled && !revealed ? 'true' : 'false'"
+    >
       <slot />
     </view>
   </view>
@@ -46,6 +56,14 @@ const emit = defineEmits<{
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.recall-mask::after {
+  border: none;
 }
 
 .recall-mask-title {

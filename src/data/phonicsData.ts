@@ -56,7 +56,7 @@ export const PHONEMES_48: PhonemeItem[] = [
     example: { word: 'bird', uk: '/bɜːd/', us: '/bɜːrd/', meaning: '鸟' },
   },
   {
-    id: 'schwa', ukIpa: '/ə/', usIpa: '/ər/', groupId: 'monophthongs', tag: '短单元音',
+    id: 'schwa', ukIpa: '/ə/', usIpa: '/ə/', groupId: 'monophthongs', tag: '短单元音',
     distractors: ['er_long', 'uh', 'o_short'],
     example: { word: 'about', uk: '/əˈbaʊt/', us: '/əˈbaʊt/', meaning: '关于' },
   },

@@ -27,6 +27,11 @@ export class SingletonPlayer {
   private inner: UniApp.InnerAudioContext | null = null;
   private html: HTMLAudioElement | null = null;
   private innerCreateCount = 0;
+  /** H5 当前挂载的 ended/error 监听引用，stop 时显式移除，避免打断后旧回调滞留 */
+  private htmlEndedHandler: (() => void) | null = null;
+  private htmlErrorHandler: (() => void) | null = null;
+  /** 当前 audio 元素使用的 blob: ObjectURL，换曲/停止时 revoke，防止长时间学习累积内存 */
+  private htmlObjectUrl: string | null = null;
 
   constructor(
     private readonly innerFactory: InnerAudioFactory = defaultInnerFactory,
@@ -52,17 +57,44 @@ export class SingletonPlayer {
     return this.html;
   }
 
+  /** 释放并清空当前记录的 H5 blob: ObjectURL（http/data 地址不处理） */
+  private releaseHtmlObjectUrl(): void {
+    const url = this.htmlObjectUrl;
+    this.htmlObjectUrl = null;
+    if (
+      url &&
+      url.startsWith("blob:") &&
+      typeof URL !== "undefined" &&
+      typeof URL.revokeObjectURL === "function"
+    ) {
+      try {
+        URL.revokeObjectURL(url);
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+
   stop(): void {
     cancelTts();
     if (isH5Runtime() && this.html) {
       try {
         this.html.pause();
+        if (this.htmlEndedHandler) {
+          this.html.removeEventListener("ended", this.htmlEndedHandler);
+          this.htmlEndedHandler = null;
+        }
+        if (this.htmlErrorHandler) {
+          this.html.removeEventListener("error", this.htmlErrorHandler);
+          this.htmlErrorHandler = null;
+        }
         this.html.currentTime = 0;
         this.html.removeAttribute("src");
         this.html.load();
       } catch {
         /* ignore */
       }
+      this.releaseHtmlObjectUrl();
     }
     if (this.inner) {
       try {
@@ -97,6 +129,8 @@ export class SingletonPlayer {
 
       if (isH5Runtime()) {
         const el = this.ensureHtml();
+        // 本曲独占的 blob 地址：终态/换曲时精确释放，不影响新曲的 URL
+        const objectUrl = src.startsWith("blob:") ? src : null;
         const onEnded = () => {
           cleanup();
           opts?.onEnded?.();
@@ -109,15 +143,39 @@ export class SingletonPlayer {
         const cleanup = () => {
           el.removeEventListener("ended", onEnded);
           el.removeEventListener("error", onError);
+          if (this.htmlEndedHandler === onEnded) this.htmlEndedHandler = null;
+          if (this.htmlErrorHandler === onError) this.htmlErrorHandler = null;
+          if (objectUrl && this.htmlObjectUrl === objectUrl) {
+            this.htmlObjectUrl = null;
+            if (typeof URL !== "undefined" && typeof URL.revokeObjectURL === "function") {
+              try {
+                URL.revokeObjectURL(objectUrl);
+              } catch {
+                /* ignore */
+              }
+            }
+          }
         };
+        this.htmlEndedHandler = onEnded;
+        this.htmlErrorHandler = onError;
         el.addEventListener("ended", onEnded);
         el.addEventListener("error", onError);
         try {
           el.playbackRate = opts?.rate ?? 1;
+          // 降速时保持音高，避免 0.75–0.95× 听起来闷、发颤
+          const pitchEl = el as HTMLAudioElement & {
+            preservesPitch?: boolean;
+            webkitPreservesPitch?: boolean;
+            mozPreservesPitch?: boolean;
+          };
+          pitchEl.preservesPitch = true;
+          pitchEl.webkitPreservesPitch = true;
+          pitchEl.mozPreservesPitch = true;
         } catch {
           /* ignore */
         }
         el.src = src;
+        this.htmlObjectUrl = objectUrl;
         const p = el.play();
         if (p && typeof p.catch === "function") {
           p.catch(() => {

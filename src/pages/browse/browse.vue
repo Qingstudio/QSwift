@@ -55,7 +55,11 @@
       </view>
 
       <scroll-view scroll-y class="list-scroll">
-        <view v-if="visibleRows.length === 0" class="empty-state">
+        <view v-if="loadError" class="empty-state">
+          <text>词库加载失败</text>
+          <button type="button" class="retry-btn" @tap="reloadBrowseDeck">重新加载</button>
+        </view>
+        <view v-else-if="visibleRows.length === 0" class="empty-state">
           <text>当前筛选下暂无词条</text>
         </view>
         <view
@@ -105,15 +109,15 @@ import { computed, ref, watch } from "vue";
 import { onLoad, onShow, onUnload } from "@dcloudio/uni-app";
 import DeviceShell from "@/components/DeviceShell.vue";
 import NavHomeIconButton from "@/components/NavHomeIconButton.vue";
-import { playWord, stop as stopAudio } from "@/adapters/audio";
+import { playWordReading, stop as stopAudio } from "@/adapters/audio";
 import { getDeckMeta, loadDeck } from "@/adapters/deck/loadDeck";
 import { COOLDOWN_MS } from "@/core/constants";
 import {
-  getEffectivePool,
-  getEffectiveValidHits,
-  getProgressEntry,
-  isPool2InCooldown,
-} from "@/core/progress";
+  buildProgressIndex,
+  getEffectivePoolFromIndex,
+  getEffectiveValidHitsFromIndex,
+  isPool2InCooldownFromIndex,
+} from "@/core/progressIndex";
 import { toggleStar } from "@/core/session";
 import { applyProgressChange } from "@/core/storage";
 import type { StorageRoot, WordItem } from "@/core/types";
@@ -121,7 +125,7 @@ import { setActiveGroup } from "@/state/activeGroup";
 import { initAppStorage, saveAppStorageRoot, storageRoot } from "@/state/appStorage";
 import { usePhoneticSystem } from "@/composables/usePhoneticSystem";
 
-type StatusFilterKey = "all" | "pool2" | "cooldown" | "mastered";
+type StatusFilterKey = "all" | "pool3" | "pool2" | "cooldown" | "mastered";
 type BrowseEntryFrom = "home" | "battle-report";
 
 const words = ref<WordItem[]>([]);
@@ -143,7 +147,13 @@ function ensureRoot(): StorageRoot {
 }
 
 function parseStatusTab(raw: string | undefined): StatusFilterKey | null {
-  if (raw === "all" || raw === "pool2" || raw === "cooldown" || raw === "mastered") {
+  if (
+    raw === "all" ||
+    raw === "pool3" ||
+    raw === "pool2" ||
+    raw === "cooldown" ||
+    raw === "mastered"
+  ) {
     return raw;
   }
   return null;
@@ -158,14 +168,30 @@ onLoad((options) => {
     query.value = "";
   } else {
     entryFrom.value = "home";
+    // 首页「星标词汇」入口（SPEC v1.0.7 §3.1 / ARBITRATION 第 23 条）
+    if (options?.starred === "1") {
+      starredOnly.value = true;
+    }
   }
 });
 
-onShow(async () => {
+const loadError = ref(false);
+
+async function reloadBrowseDeck() {
+  loadError.value = false;
+  try {
+    const r = ensureRoot();
+    const pack = await loadDeck(r.settings.deckId);
+    words.value = pack.words;
+  } catch (err) {
+    console.error("[browse] deck load failed", err);
+    loadError.value = true;
+  }
+}
+
+onShow(() => {
   nowMs.value = Date.now();
-  const r = ensureRoot();
-  const pack = await loadDeck(r.settings.deckId);
-  words.value = pack.words;
+  void reloadBrowseDeck();
 });
 
 onUnload(() => {
@@ -196,14 +222,15 @@ interface BrowseRow {
 
 const allRows = computed<BrowseRow[]>(() => {
   const progress = root.value?.progress ?? [];
+  const index = buildProgressIndex(progress);
   const now = nowMs.value;
   return words.value.map((w, deckIndex) => {
-    const entry = getProgressEntry(progress, w.id);
-    const pool = getEffectivePool(progress, w.id);
-    const validHits = getEffectiveValidHits(progress, w.id);
+    const entry = index.get(w.id);
+    const pool = getEffectivePoolFromIndex(index, w.id);
+    const validHits = getEffectiveValidHitsFromIndex(index, w.id);
     const isStarred = Boolean(entry?.isStarred);
     const inCooldown =
-      pool === 2 && isPool2InCooldown(progress, w.id, now, COOLDOWN_MS);
+      pool === 2 && isPool2InCooldownFromIndex(index, w.id, now, COOLDOWN_MS);
     const cooldownMins = inCooldown
       ? Math.max(1, Math.ceil((COOLDOWN_MS - (now - (entry?.lastValidHitAt ?? now))) / 60_000))
       : 0;
@@ -231,7 +258,7 @@ const allRows = computed<BrowseRow[]>(() => {
 });
 
 function sortBrowseRows(rows: BrowseRow[], filter: StatusFilterKey): BrowseRow[] {
-  if (filter === "mastered" || filter === "pool2") {
+  if (filter === "mastered" || filter === "pool2" || filter === "pool3") {
     return [...rows].sort((a, b) => {
       const dt = b.progressAt - a.progressAt;
       if (dt !== 0) return dt;
@@ -256,6 +283,7 @@ const statusTabs = computed(() => {
   const rows = allRows.value;
   return [
     { key: "all" as StatusFilterKey, label: "全部", count: rows.length },
+    { key: "pool3" as StatusFilterKey, label: "陌生", count: rows.filter((r) => r.pool === 3).length },
     { key: "pool2" as StatusFilterKey, label: "待加强", count: rows.filter((r) => r.pool === 2).length },
     {
       key: "cooldown" as StatusFilterKey,
@@ -276,6 +304,7 @@ const filteredRows = computed(() => {
   const matched = allRows.value.filter((r) => {
     if (starredOnly.value && !r.isStarred) return false;
     if (status === "cooldown" && !r.inCooldown) return false;
+    if (status === "pool3" && r.pool !== 3) return false;
     if (status === "pool2" && r.pool !== 2) return false;
     if (status === "mastered" && r.pool !== 1) return false;
     if (!q) return true;
@@ -312,6 +341,7 @@ function filterSummaryLabel(): string {
   if (query.value.trim().length > 0) return "筛选结果";
   const statusMap: Record<StatusFilterKey, string> = {
     all: "",
+    pool3: "陌生",
     pool2: "待加强",
     cooldown: "冷却词",
     mastered: "已掌握",
@@ -335,7 +365,8 @@ function goBack() {
 }
 
 function onPlay(word: WordItem) {
-  playWord(word, { accent: phoneticSystem.value });
+  stopAudio();
+  void playWordReading(word, { accent: phoneticSystem.value }).catch(() => {});
 }
 
 function onToggleStar(wordId: string) {
@@ -354,7 +385,9 @@ function onDemote(wordId: string) {
       wordId,
       pool: 2,
       validHits: 1,
-      lastValidHitAt: 0,
+      // 与答题内 Pool1→Pool2 降级一致：刷新冷却锚点，
+      // 否则 1/2 + 纪元时间戳会让下一次快答绕过 30 分钟冷却直接回掌握
+      lastValidHitAt: now,
       isStarred: Boolean(prev?.isStarred),
       isMasteredManual: false,
       reviewCount: prev?.reviewCount ?? 0,
@@ -372,7 +405,19 @@ function startFilteredGroup() {
   const size = r.settings.groupSize;
   const ids = filteredRows.value.slice(0, size).map((x) => x.word.id);
   if (ids.length === 0) return;
-  setActiveGroup({ deckId: r.settings.deckId, mode: "all", wordIds: ids });
+  setActiveGroup({
+    deckId: r.settings.deckId,
+    mode: "all",
+    wordIds: ids,
+    practiceScope: {
+      kind: "browse-filter",
+      starredOnly: starredOnly.value,
+      query: query.value.trim(),
+      statusFilter: statusFilter.value,
+      orderedCandidateIds: filteredRows.value.map((x) => x.word.id),
+      consumedIds: [],
+    },
+  });
   uni.navigateTo({ url: "/pages/list/list" });
 }
 </script>
@@ -457,7 +502,8 @@ function startFilteredGroup() {
   padding: 0;
   border: none;
   background: transparent;
-  font-size: 13px;
+  /* ≥16px 避免 iOS 聚焦自动放大 */
+  font-size: 16px;
   color: var(--ink);
 }
 
@@ -488,7 +534,7 @@ function startFilteredGroup() {
   padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink-2);
 }
 
@@ -497,14 +543,14 @@ function startFilteredGroup() {
 }
 
 .star-filter-btn.active {
-  background: var(--ink);
-  color: #ffffff;
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
 }
 
 .star-filter-btn.active .chip-label,
 .star-filter-btn.active .chip-count {
-  color: #ffffff;
+  color: var(--accent-contrast);
 }
 
 .chip-row {
@@ -530,13 +576,13 @@ function startFilteredGroup() {
   border: 1px solid var(--line);
   border-radius: 10px;
   color: var(--ink-2);
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .chip.active {
-  background: var(--ink);
-  color: #fff;
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
 }
 
 .chip-label,
@@ -563,7 +609,7 @@ function startFilteredGroup() {
 
 .chip.active .chip-label,
 .chip.active .chip-count {
-  color: #fff;
+  color: var(--accent-contrast);
 }
 
 .batch-bar {
@@ -583,8 +629,8 @@ function startFilteredGroup() {
 
 .batch-btn {
   border: none;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-size: 12px;
   font-weight: 600;
   padding: 5px 12px;
@@ -603,6 +649,26 @@ function startFilteredGroup() {
   text-align: center;
   color: var(--ink-2);
   font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.retry-btn {
+  margin: 0;
+  padding: 7px 22px;
+  height: 36px;
+  line-height: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.retry-btn::after {
+  border: none;
 }
 
 .word-row {

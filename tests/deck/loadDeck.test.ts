@@ -1,16 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { calcThresholdMs } from "../../src/core/threshold";
 import { isDeckAvailable, listDecks, loadDeck } from "../../src/adapters/deck/loadDeck";
 
 describe("loadDeck adapter", () => {
-  it("lists five decks with all syllabus packs available", () => {
+  it("lists six decks with all syllabus packs available", () => {
     const decks = listDecks();
-    expect(decks).toHaveLength(5);
+    expect(decks).toHaveLength(6);
     expect(decks.map((d) => d.id)).toEqual([
       "cet4_core",
       "cet4_full",
       "cet6_inc",
       "cet6_full",
+      "kaoyan_full",
       "challenge_100",
     ]);
     for (const d of decks) {
@@ -38,6 +39,7 @@ describe("loadDeck adapter", () => {
       { id: "cet4_full", totalCount: 4539 },
       { id: "cet6_inc", totalCount: 2117 },
       { id: "cet6_full", totalCount: 6656 },
+      { id: "kaoyan_full", totalCount: 5039 },
     ] as const;
 
     for (const c of cases) {
@@ -58,5 +60,23 @@ describe("loadDeck adapter", () => {
   it("rejects unknown or unavailable decks", async () => {
     await expect(loadDeck("unknown_deck")).rejects.toThrow("DECK_NOT_AVAILABLE");
     expect(isDeckAvailable("unknown_deck")).toBe(false);
+  });
+
+  it("retains syllable breakdown and stress index in challenge_100", async () => {
+    const pack = await loadDeck("challenge_100");
+    const power = pack.words.find((w) => w.word === "power")!;
+    expect(power.syllables).toEqual(["pow", "er"]);
+    expect(power.stressIndex).toBe(0);
+    expect(pack.words.filter((w) => w.syllables.length > 1).length).toBeGreaterThanOrEqual(60);
+  });
+
+  it("deduplicates concurrent loads of the same deck", async () => {
+    vi.resetModules();
+    const { loadDeck: freshLoadDeck } = await import("../../src/adapters/deck/loadDeck");
+    const p1 = freshLoadDeck("kaoyan_full");
+    const p2 = freshLoadDeck("kaoyan_full");
+    expect(p1).toBe(p2);
+    const [a, b] = await Promise.all([p1, p2]);
+    expect(a).toBe(b);
   });
 });

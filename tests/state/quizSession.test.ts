@@ -42,10 +42,10 @@ describe("quizSession", () => {
       words: [w1, w2],
       progress: [],
     });
-    expect(getQueueProgress()).toEqual({ current: 1, total: 2 });
+    expect(getQueueProgress()).toEqual({ current: 1, total: 2, retestExtra: 0 });
     requeueWordById("w1");
-    expect(getQueueProgress()).toEqual({ current: 1, total: 2 });
+    expect(getQueueProgress()).toEqual({ current: 1, total: 2, retestExtra: 0 });
     advanceQuizIndex();
-    expect(getQueueProgress()).toEqual({ current: 2, total: 2 });
+    expect(getQueueProgress()).toEqual({ current: 2, total: 2, retestExtra: 0 });
   });
 });

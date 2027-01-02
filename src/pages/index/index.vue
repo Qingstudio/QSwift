@@ -1,10 +1,17 @@
 <template>
   <DeviceShell>
     <view class="screen-home">
+      <view v-show="activeTab === 'learn'" class="tab-body tab-body--learn">
       <view class="topbar">
-        <view class="deck-select" @tap="deckPickerOpen = true">
-          <text class="deck-select-text">{{ currentDeckName }}</text>
-          <text class="deck-select-caret">▾</text>
+        <view class="topbar-left">
+          <view class="brand-mark" aria-label="QSwift 极简背词 BETA 版">
+            <text class="brand-mark-q">Q</text>
+            <text class="brand-beta-tag">{{ channelLabel }}</text>
+          </view>
+          <view class="deck-select" @tap="deckPickerOpen = true">
+            <text class="deck-select-text">{{ currentDeckName }}</text>
+            <text class="deck-select-caret">▾</text>
+          </view>
         </view>
         <view class="topbar-right">
           <button
@@ -13,7 +20,7 @@
             :class="{ passed: phoneticsPassed }"
             @tap="onPhoneticsTap"
           >
-            {{ phoneticsPassed ? "音标已通关" : "音标课堂" }}
+            {{ phoneticsPillLabel }}
           </button>
           <SettingsGearButton @tap="settingsOpen = true" />
         </view>
@@ -22,11 +29,11 @@
       <view class="ms-hero">
         <view class="ms-caption">
           <text>已掌握词汇量</text>
-          <text class="ms-caption-sub">{{ captionSubText }}</text>
+          <text class="ms-caption-sub">{{ masteryPercentText }}</text>
         </view>
         <view class="ms-counter">
           <text class="num">{{ masteredTotal }}</text>
-          <text class="denom">/ {{ milestoneGoalValue }} 词</text>
+          <text class="denom">/ {{ deckTotalCount }} 词</text>
         </view>
         <view class="ruler-track">
           <view class="ruler-fill" :style="{ width: barWidth + '%' }" />
@@ -41,82 +48,78 @@
           </text>
         </view>
         <view v-if="bannerText" class="ms-banner show">{{ bannerText }}</view>
+        <view
+          v-if="historyAvailable"
+          class="streak-line streak-line--link"
+          @tap="onOpenHistory"
+        >
+          <text>{{ streakLine || "学习记录" }}</text>
+          <text class="streak-line-arrow">›</text>
+        </view>
+        <view v-if="manualMastered > 0" class="caliber-line">
+          验收掌握 {{ verifiedMastered }} · 扫读标记 {{ manualMastered }}
+        </view>
         <view class="hero-divider" />
-        <view class="hero-foot" @tap="onOpenBrowse">
-          <text class="hero-foot-text" decode="true">
-            全部词库清单 ({{ deckWordTotal }})&nbsp;·&nbsp;★&nbsp;{{
-              starredCount
-            }}&nbsp;·&nbsp;↻&nbsp;{{ cooldownCount }} 冷却中
-          </text>
-          <text class="hero-foot-arrow">→</text>
-        </view>
-      </view>
-
-      <view class="pool-section">
-        <view class="section-title">
-          三词池调度 · 候补
-          <text class="strong">{{ reserveCount }}</text>
-          词
-        </view>
-        <view v-if="cooldownHint" class="pool-hint">{{ cooldownHint }}</view>
-        <view class="pool-grid">
+        <view class="entry-cols">
+          <view class="entry-col" @tap="onOpenBrowse('all')">
+            <view class="entry-row">
+              <text class="entry-title">全部词库 {{ deckTotalCount }}</text>
+              <text class="entry-arrow">›</text>
+            </view>
+            <text class="entry-sub">冷却 {{ cooldownCount }}<text v-if="longReviewEnabled && longReviewDueCount > 0"> · 待复习 {{ longReviewDueCount }}</text></text>
+          </view>
+          <view class="entry-col-divider" />
           <view
-            v-for="chip in poolChips"
-            :key="chip.mode"
-            class="pool-chip"
-            :class="{ selected: scheduleMode === chip.mode }"
-            @tap="scheduleMode = chip.mode"
+            class="entry-col"
+            :class="{ 'entry-col--muted': starredCount === 0 }"
+            @tap="onOpenBrowse('starred')"
           >
-            <text class="pool-chip-label">{{ chip.label }}</text>
-            <text class="pool-chip-count">{{ chip.count }}</text>
+            <view class="entry-row">
+              <text class="entry-title">★ 星标 {{ starredCount }}</text>
+              <text class="entry-arrow">›</text>
+            </view>
+            <text class="entry-sub">专练与筛选</text>
           </view>
         </view>
       </view>
 
-      <view class="size-section">
-        <view class="section-title">每组词量</view>
-        <view class="size-pills">
-          <button
-            type="button"
-            class="size-pill"
-            :class="{ active: groupSize === 10 }"
-            @tap="setGroupSize(10)"
-          >
-            10 词
-          </button>
-          <button
-            type="button"
-            class="size-pill"
-            :class="{ active: groupSize === 20 }"
-            @tap="setGroupSize(20)"
-          >
-            20 词 (推荐)
-          </button>
-          <button
-            type="button"
-            class="size-pill"
-            :class="{ active: groupSize === 30 }"
-            @tap="setGroupSize(30)"
-          >
-            30 词
-          </button>
-          <button
-            type="button"
-            class="size-pill"
-            :class="{ active: isCustomSize }"
-            @tap="onCustomSize"
-          >
-            自定义 {{ customDisplay }} 词 ▾
-          </button>
-        </view>
-        <view class="size-note">支持 5 ~ 100 词自定义，可随能力提升调节</view>
-      </view>
+      <HomeDebtCta
+        :today-count="debtSummary.todayCount"
+        :deferred-count="debtSummary.deferredCount"
+        :resume-debt="Boolean(resumeDebtQuiz)"
+        :resume-remaining="resumeDebtQuiz?.remaining"
+        :disabled="deckLoadError"
+        @start="onDebtStart"
+      />
 
       <view class="cta-dock">
-        <button type="button" class="btn-cta" @tap="onStartGroup">
-          开始本组 {{ startWordCount }} 词 →
+        <view v-if="deckLoadError" class="deck-error-bar">
+          <text class="deck-error-text">词库加载失败，请重试</text>
+          <button type="button" class="deck-error-retry" @tap="retryLoadDeck">重试</button>
+        </view>
+        <text v-if="checkpointWarn" class="plan-warn">{{ checkpointWarn }}</text>
+        <button
+          type="button"
+          class="btn-cta"
+          :disabled="primaryCtaDisabled"
+          @tap="onPrimaryTap"
+        >
+          {{ primaryCtaLabel }} →
         </button>
       </view>
+      </view>
+
+      <view v-if="activeTab === 'rank'" class="tab-body">
+        <RankView
+          :progress="root?.progress ?? []"
+          :current-deck-id="currentDeckId"
+          :spot-check-due-count="spotCheckDueCount"
+          @select-deck="onDeckSelectFromRank"
+          @go-spot-check="onGoSpotCheck"
+        />
+      </view>
+
+      <BottomTabBar :model-value="activeTab" @change="onTabChange" />
 
       <DeckPickerSheet
         :open="deckPickerOpen"
@@ -124,6 +127,14 @@
         :progress="root?.progress ?? []"
         @close="deckPickerOpen = false"
         @select="onDeckSelect"
+        @open-import="onOpenTextImport"
+      />
+
+      <TextImportSheet
+        :open="textImportOpen"
+        :progress="root?.progress ?? []"
+        @close="textImportOpen = false"
+        @created="onCustomDeckCreated"
       />
 
       <SettingsDrawer
@@ -131,83 +142,196 @@
         @close="settingsOpen = false"
         @storage-replaced="onStorageReplaced"
       />
+
+      <ConfigSheet
+        :open="configSheetOpen"
+        :schedule-mode="scheduleMode"
+        :group-size="groupSize"
+        :pool-cards="poolCards"
+        :sub-line="configSubLine"
+        :cooldown-hint="cooldownHint"
+        :planned-count="plannedCount"
+        :is-custom-size="isCustomSize"
+        :custom-display="customDisplay"
+        @close="configSheetOpen = false"
+        @select-mode="scheduleMode = $event"
+        @select-size="setGroupSize"
+        @custom-size="onCustomSize"
+        @confirm="onSheetConfirm"
+      />
     </view>
   </DeviceShell>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { onShow } from "@dcloudio/uni-app";
+import { onBackPress, onHide, onShow } from "@dcloudio/uni-app";
 import DeviceShell from "@/components/DeviceShell.vue";
 import SettingsGearButton from "@/components/SettingsGearButton.vue";
 import SettingsDrawer from "@/components/SettingsDrawer.vue";
 import DeckPickerSheet from "@/components/DeckPickerSheet.vue";
+import TextImportSheet from "@/components/TextImportSheet.vue";
+import BottomTabBar from "@/components/BottomTabBar.vue";
+import ConfigSheet from "@/components/ConfigSheet.vue";
+import HomeDebtCta from "@/components/home/HomeDebtCta.vue";
+import RankView from "@/components/rank/RankView.vue";
+import { useHomeDebtEntry } from "@/composables/useHomeDebtEntry";
+import { startDebtQuizFlow } from "@/composables/useQuizSession";
 import { isDeckAvailable, listDecks, loadDeck } from "@/adapters/deck/loadDeck";
-import { scheduleGroup } from "@/core";
+import { enrollLongReviewForWordIds, scheduleGroup } from "@/core";
+import {
+  loadStudySessions,
+  studyStreakDaysFrom,
+  todayLearnedCountFrom,
+} from "@/core/studySessionLog";
+import type { VocabStudySession } from "@/core/studySessionTypes";
+import { isLongReviewDueOrVirtual, isLongReviewEnabled } from "@/core/longReview";
 import { updateSettings } from "@/core/settings";
 import type { ScheduleMode, StorageRoot, WordItem } from "@/core/types";
-import { clearActiveGroup, getActiveGroup, setActiveGroup } from "@/state/activeGroup";
-import { initAppStorage, saveAppStorageRoot, storageRoot } from "@/state/appStorage";
-import { findCrossDeckMatches, syncCrossDeckProgress } from "@/utils/crossDeckSync";
+import { clearActiveGroup, getActiveGroup, getRotateExcludeWordIds, setActiveGroup } from "@/state/activeGroup";
 import {
+  getStorageIO,
+  initAppStorage,
+  saveAppStorageRoot,
+  storageRoot,
+} from "@/state/appStorage";
+import { findCrossDeckMatches, syncCrossDeckProgress } from "@/utils/crossDeckSync";
+import { APP_CHANNEL_LABEL } from "@/core/constants";
+import {
+  countManualMasteredInDeck,
   countMasteredInDeck,
+  countVerifiedMasteredInDeck,
+  deckProgressPercent,
+  deckProgressTicks,
   milestoneBannerText,
-  milestoneBarPercent,
-  milestoneGoal,
-  milestoneTicks,
 } from "@/utils/deckMastered";
+import {
+  buildHomeLearningPlan,
+  formatHomeBreakdownLine,
+} from "@/utils/homeLearningPlan";
+import {
+  readValidCheckpoint,
+  restoreGroupCheckpoint,
+} from "@/utils/groupCheckpointSync";
 
-const deckCatalog = listDecks();
-const deckNameById: Record<string, string> = Object.fromEntries(
-  deckCatalog.map((d) => [d.id, d.name])
-);
+const deckCatalog = computed(() => listDecks(getStorageIO()));
 
+type HomeTabId = "learn" | "rank";
+
+const activeTab = ref<HomeTabId>("learn");
+const channelLabel = APP_CHANNEL_LABEL;
 const settingsOpen = ref(false);
 const deckPickerOpen = ref(false);
+const textImportOpen = ref(false);
+const configSheetOpen = ref(false);
+const checkpointWarn = ref("");
 const scheduleMode = ref<ScheduleMode>("all");
 const deckWords = ref<WordItem[]>([]);
 const deckWordIdSet = ref<ReadonlySet<string>>(new Set());
 const customSize = ref(35);
+const scheduleNowMs = ref(Date.now());
+let scheduleClockTimer: ReturnType<typeof setInterval> | null = null;
+
+function tickScheduleClock() {
+  scheduleNowMs.value = Date.now();
+}
+
+function startScheduleClock() {
+  if (scheduleClockTimer) {
+    clearInterval(scheduleClockTimer);
+  }
+  scheduleClockTimer = setInterval(tickScheduleClock, 60_000);
+}
+
+function stopScheduleClock() {
+  if (scheduleClockTimer) {
+    clearInterval(scheduleClockTimer);
+    scheduleClockTimer = null;
+  }
+}
 
 const root = computed(() => storageRoot.value);
 const groupSize = computed(() => root.value?.settings.groupSize ?? 20);
 const phoneticsPassed = computed(() => root.value?.settings.phoneticsPassed ?? false);
+const phoneticsStudiedAck = computed(
+  () => root.value?.settings.phoneticsStudiedAck === true
+);
+const phoneticsPillLabel = computed(() => {
+  if (phoneticsPassed.value) {
+    return "音标已通关";
+  }
+  if (phoneticsStudiedAck.value) {
+    return "学过音标";
+  }
+  return "音标课堂";
+});
 
 const currentDeckId = computed(
   () => root.value?.settings.deckId ?? "challenge_100"
 );
 
-const currentDeckName = computed(
-  () => deckNameById[currentDeckId.value] ?? "选择词库"
+const currentDeck = computed(
+  () =>
+    deckCatalog.value.find((deck) => deck.id === currentDeckId.value) ??
+    deckCatalog.value[0]
 );
 
-const captionSubText = computed(() => {
-  const id = currentDeckId.value;
-  if (id === "challenge_100") return "首包离线音频已就绪";
-  if (id === "cet4_core") return "四级高频核心 · 进度跨包共享";
-  if (id === "cet4_full") return "四级考纲全量 · 进度跨包共享";
-  if (id === "cet6_inc") return "六级纯增量 · 已剔除四级词";
-  return "四级 + 六级完整词库";
-});
+const currentDeckName = computed(() => currentDeck.value?.name ?? "选择词库");
 
 function ensureRoot(): StorageRoot {
   return storageRoot.value ?? initAppStorage();
 }
 
+const deckLoadError = ref(false);
+
 async function reloadDeck(deckId: string) {
+  deckLoadError.value = false;
   try {
     const pack = await loadDeck(deckId);
     deckWords.value = pack.words;
     deckWordIdSet.value = new Set(pack.words.map((w) => w.id));
   } catch (err) {
     console.error("[deck] failed to load", deckId, err);
-    uni.showToast({ title: "词库加载失败", icon: "none" });
+    deckLoadError.value = true;
+    uni.showToast({ title: "词库加载失败，可点击重试", icon: "none" });
   }
 }
 
+function retryLoadDeck() {
+  void reloadDeck(currentDeckId.value);
+}
+
 onShow(async () => {
+  tickScheduleClock();
+  startScheduleClock();
   const r = ensureRoot();
+  studySessionList.value = loadStudySessions(getStorageIO());
   await reloadDeck(r.settings.deckId);
+});
+
+onHide(() => {
+  stopScheduleClock();
+});
+
+// 系统返回键优先关闭首页弹层（设置/选词/调整面板），避免直接退出 App
+onBackPress(() => {
+  if (settingsOpen.value) {
+    settingsOpen.value = false;
+    return true;
+  }
+  if (textImportOpen.value) {
+    textImportOpen.value = false;
+    return true;
+  }
+  if (deckPickerOpen.value) {
+    deckPickerOpen.value = false;
+    return true;
+  }
+  if (configSheetOpen.value) {
+    configSheetOpen.value = false;
+    return true;
+  }
+  return false;
 });
 
 watch(
@@ -227,14 +351,76 @@ const masteredTotal = computed(() => {
   return countMasteredInDeck(root.value.progress, deckWordIdSet.value);
 });
 
-const milestoneGoalValue = computed(() => milestoneGoal(masteredTotal.value));
-const ticks = computed(() => milestoneTicks(masteredTotal.value));
-const barWidth = computed(() =>
-  milestoneBarPercent(masteredTotal.value, milestoneGoalValue.value)
-);
-const bannerText = computed(() => milestoneBannerText(masteredTotal.value));
+/** 验收掌握（里程碑信用口径，不含左滑手动标记） */
+const verifiedMastered = computed(() => {
+  if (!root.value) {
+    return 0;
+  }
+  return countVerifiedMasteredInDeck(root.value.progress, deckWordIdSet.value);
+});
 
-const deckWordTotal = computed(() => deckWords.value.length);
+/** 扫读手动标记、尚未验收的词数 */
+const manualMastered = computed(() => {
+  if (!root.value) {
+    return 0;
+  }
+  return countManualMasteredInDeck(root.value.progress, deckWordIdSet.value);
+});
+
+const deckTotalCount = computed(() => {
+  const total = currentDeck.value?.totalCount ?? 0;
+  return total > 0 ? total : deckWords.value.length;
+});
+const ticks = computed(() => deckProgressTicks(deckTotalCount.value));
+const barWidth = computed(() =>
+  deckProgressPercent(masteredTotal.value, deckTotalCount.value)
+);
+// 里程碑只按"验收掌握"点亮，避免左滑批量标记造成节点虚高重复庆祝
+const bannerText = computed(() => milestoneBannerText(verifiedMastered.value));
+
+/** 主卡右上角：掌握率小字（工程状态文案已移至 ⚙ 设置·关于，SPEC v1.0.7 §3.1） */
+const masteryPercentText = computed(() => `掌握率 ${barWidth.value}%`);
+
+/** 学习流水（onShow 刷新一次，供今日词数 / 连续天数 / 学习记录入口共用） */
+const studySessionList = ref<VocabStudySession[]>([]);
+
+/** 有历史战报流水时才展示「学习记录」入口 */
+const historyAvailable = computed(() => studySessionList.value.length > 0);
+
+/** 轻量学习反馈：今日已学 N 词 · 连续 M 天（纯文字，不制造焦虑） */
+const streakLine = computed(() => {
+  const now = Date.now();
+  const list = studySessionList.value;
+  const todayCount = todayLearnedCountFrom(list, now);
+  const streak = studyStreakDaysFrom(list, now);
+  const parts: string[] = [];
+  if (todayCount > 0) {
+    parts.push(`今日已学 ${todayCount} 词`);
+  }
+  if (streak > 0) {
+    parts.push(`连续 ${streak} 天`);
+  }
+  return parts.join(" · ");
+});
+
+function onOpenHistory() {
+  uni.navigateTo({ url: "/pages/history/history" });
+}
+
+/** 长期复习：开关状态与今日到期数量 */
+const longReviewEnabled = computed(
+  () => isLongReviewEnabled(root.value?.settings ?? {})
+);
+
+const longReviewDueCount = computed(() => {
+  if (!root.value || !longReviewEnabled.value) {
+    return 0;
+  }
+  const now = Date.now();
+  return root.value.progress.filter(
+    (p) => p.pool === 1 && isLongReviewDueOrVirtual(p, now)
+  ).length;
+});
 
 const starredCount = computed(() => {
   if (!root.value) {
@@ -245,21 +431,8 @@ const starredCount = computed(() => {
   ).length;
 });
 
-const schedulePreview = computed(() => {
-  if (!root.value || deckWords.value.length === 0) {
-    return null;
-  }
-  const now = Date.now();
-  return scheduleGroup({
-    words: deckWords.value,
-    progress: root.value.progress,
-    mode: scheduleMode.value,
-    groupSize: groupSize.value,
-    now,
-  });
-});
-
-const scheduleClassify = computed(() => {
+/** 推荐配比（mode=all）的调度结果：chip 计数与本组构成都以它为准 */
+const scheduleAll = computed(() => {
   if (!root.value || deckWords.value.length === 0) {
     return null;
   }
@@ -268,9 +441,33 @@ const scheduleClassify = computed(() => {
     progress: root.value.progress,
     mode: "all",
     groupSize: groupSize.value,
-    now: Date.now(),
+    now: scheduleNowMs.value,
+    rotateExcludeWordIds: getRotateExcludeWordIds(),
+    longReviewExperiment: isLongReviewEnabled(root.value.settings),
   });
 });
+
+/** 当前选中模式的调度结果；默认 all 直接复用 scheduleAll，避免重复计算 */
+const schedulePreview = computed(() => {
+  if (scheduleMode.value === "all") {
+    return scheduleAll.value;
+  }
+  if (!root.value || deckWords.value.length === 0) {
+    return null;
+  }
+  return scheduleGroup({
+    words: deckWords.value,
+    progress: root.value.progress,
+    mode: scheduleMode.value,
+    groupSize: groupSize.value,
+    now: scheduleNowMs.value,
+    rotateExcludeWordIds: getRotateExcludeWordIds(),
+    longReviewExperiment: isLongReviewEnabled(root.value.settings),
+  });
+});
+
+/** readyCounts 是全量词库分桶计数，与 mode/groupSize/rotate 无关，直接复用 scheduleAll 的结果 */
+const scheduleClassify = computed(() => scheduleAll.value);
 
 const reserveCount = computed(() => {
   const total = deckWords.value.length;
@@ -289,7 +486,94 @@ const cooldownCount = computed(
   () => scheduleClassify.value?.readyCounts.pool2Cooldown ?? 0
 );
 
-const startWordCount = computed(() => schedulePreview.value?.wordIds.length ?? 0);
+const spotCheckDueCount = computed(
+  () => scheduleClassify.value?.readyCounts.pool1 ?? 0
+);
+
+const validCheckpoint = computed(() => {
+  const r = root.value;
+  if (!r || deckWords.value.length === 0) {
+    return null;
+  }
+  return readValidCheckpoint({
+    io: getStorageIO(),
+    root: r,
+    words: deckWords.value,
+  });
+});
+
+const { debtSummary, resumeDebtQuiz } = useHomeDebtEntry({
+  root,
+  words: deckWords,
+  nowMs: scheduleNowMs,
+  checkpoint: validCheckpoint,
+});
+
+const homePlan = computed(() => {
+  const r = root.value;
+  if (!r || deckWords.value.length === 0) {
+    return {
+      primaryLabel: "加载词库中…",
+      primaryMode: "empty" as const,
+      breakdown: { reviewReady: 0, newWords: 0, spotCheck: 0 },
+      plannedCount: 0,
+    };
+  }
+  return buildHomeLearningPlan({
+    root: r,
+    words: deckWords.value,
+    now: scheduleNowMs.value,
+    scheduleMode: scheduleMode.value,
+    activeGroup: getActiveGroup(),
+    checkpoint: validCheckpoint.value,
+    rotateExcludeWordIds: getRotateExcludeWordIds(),
+    scheduled: schedulePreview.value ?? undefined,
+  });
+});
+
+/** 配置弹层副文案：推荐配比=本组配比构成；专项=仅取该池（SPEC v1.0.7 §3.1） */
+const configSubLine = computed(() => {
+  if (scheduleMode.value !== "all") {
+    return "专项突破 · 仅取该池就绪词";
+  }
+  return `智能配比构成：${formatHomeBreakdownLine(homePlan.value.breakdown)}`;
+});
+
+/** 进行中本组（列表/复测检查点）：主按钮直接恢复，不弹配置层 */
+const resumePlan = computed(() => {
+  const plan = homePlan.value;
+  if (
+    plan.primaryMode !== "continue-list" &&
+    plan.primaryMode !== "continue-quiz"
+  ) {
+    return null;
+  }
+  return plan;
+});
+
+/** 主按钮：有未完成本组=直接恢复（标签沿用 homePlan）；否则「开始学习」弹配置层 */
+const primaryCtaLabel = computed(() => {
+  const plan = homePlan.value;
+  if (
+    plan.primaryMode === "continue-list" ||
+    plan.primaryMode === "continue-quiz"
+  ) {
+    return plan.primaryLabel;
+  }
+  if (plan.primaryMode === "start") {
+    return "开始学习";
+  }
+  return plan.primaryLabel;
+});
+
+const primaryCtaDisabled = computed(
+  () => deckLoadError.value || homePlan.value.primaryMode === "empty"
+);
+
+/** 配置弹层确认键：按当前 mode/size 即时调度出的实际词数 */
+const plannedCount = computed(
+  () => schedulePreview.value?.wordIds.length ?? 0
+);
 
 const cooldownHint = computed(() => {
   if (scheduleMode.value !== "pool2") {
@@ -298,15 +582,51 @@ const cooldownHint = computed(() => {
   return schedulePreview.value?.warning ?? "";
 });
 
-const poolChips = computed(() => {
+/** 配置区 2×2 宫格：推荐配比（黑底已选）+ 三词池卡，徽标/副行对齐 SPEC v1.0.7 §3.1 */
+const poolCards = computed(() => {
   const rc = scheduleClassify.value?.readyCounts;
-  const allPreview = scheduleClassify.value?.wordIds.length ?? 0;
-  return [
-    { mode: "all" as ScheduleMode, label: "推荐配比", count: allPreview },
-    { mode: "pool2" as ScheduleMode, label: "待加强 (1/2)", count: rc?.pool2 ?? 0 },
-    { mode: "pool3" as ScheduleMode, label: "陌生 (0/2)", count: rc?.pool3 ?? 0 },
-    { mode: "pool1" as ScheduleMode, label: "保级抽检", count: rc?.pool1 ?? 0 },
+  const allPlanned = schedulePreview.value?.wordIds.length ?? 0;
+  const identity: Record<ScheduleMode, string> = {
+    all: "智能混排",
+    pool2: "1/2",
+    pool3: "0/2",
+    pool1: "抽查",
+  };
+  const cards: Array<{
+    mode: ScheduleMode;
+    title: string;
+    identityBadge: string;
+    sub: string;
+  }> = [
+    {
+      mode: "all",
+      title: "推荐配比",
+      identityBadge: "智能混排",
+      sub: `智能混排 · 本轮 ${allPlanned} 词`,
+    },
+    {
+      mode: "pool2",
+      title: "待加强",
+      identityBadge: "1/2",
+      sub: `错词池 ${rc?.pool2 ?? 0} 词`,
+    },
+    {
+      mode: "pool3",
+      title: "陌生词",
+      identityBadge: "0/2",
+      sub: `未学 ${rc?.pool3 ?? 0} 词`,
+    },
+    {
+      mode: "pool1",
+      title: "保级抽检",
+      identityBadge: "抽查",
+      sub: `已掌握 ${rc?.pool1 ?? 0} 词`,
+    },
   ];
+  return cards.map((card) => ({
+    ...card,
+    badge: card.mode === scheduleMode.value ? "✓ 已选" : card.identityBadge,
+  }));
 });
 
 const isCustomSize = computed(() => ![10, 20, 30].includes(groupSize.value));
@@ -319,8 +639,9 @@ function persist(next: StorageRoot) {
   saveAppStorageRoot(next);
 }
 
-function onOpenBrowse() {
-  uni.navigateTo({ url: "/pages/browse/browse" });
+function onOpenBrowse(target: "all" | "starred" = "all") {
+  const query = target === "starred" ? "?starred=1" : "";
+  uni.navigateTo({ url: `/pages/browse/browse${query}` });
 }
 
 async function maybePromptCrossDeckSync(newDeckId: string, prevDeckId: string) {
@@ -366,7 +687,20 @@ async function maybePromptCrossDeckSync(newDeckId: string, prevDeckId: string) {
   }
 }
 
-function onDeckSelect(deckId: string) {
+function onOpenTextImport() {
+  deckPickerOpen.value = false;
+  textImportOpen.value = true;
+}
+
+function onCustomDeckCreated(deckId: string) {
+  textImportOpen.value = false;
+  onDeckSelect(deckId);
+}
+
+function onDeckSelect(
+  deckId: string,
+  options?: { promptSync?: boolean }
+) {
   if (!isDeckAvailable(deckId)) {
     uni.showToast({ title: "即将推出", icon: "none" });
     return;
@@ -387,8 +721,27 @@ function onDeckSelect(deckId: string) {
     if (active && active.deckId !== deckId) {
       clearActiveGroup();
     }
-    void maybePromptCrossDeckSync(deckId, prevDeckId);
+    if (options?.promptSync !== false) {
+      void maybePromptCrossDeckSync(deckId, prevDeckId);
+    }
   }
+}
+
+function onTabChange(tab: HomeTabId) {
+  activeTab.value = tab;
+}
+
+function onDeckSelectFromRank(deckId: string) {
+  onDeckSelect(deckId, { promptSync: false });
+  activeTab.value = "learn";
+}
+
+function onGoSpotCheck() {
+  if (spotCheckDueCount.value <= 0) {
+    return;
+  }
+  scheduleMode.value = "pool1";
+  activeTab.value = "learn";
 }
 
 function setGroupSize(size: number) {
@@ -429,19 +782,106 @@ async function onStorageReplaced() {
   await reloadDeck(r.settings.deckId);
 }
 
-function onStartGroup() {
+function enrollLongReviewIfNeeded(wordIds: string[]) {
+  const r = ensureRoot();
+  if (!isLongReviewEnabled(r.settings)) {
+    return r;
+  }
+  const { progress, changed } = enrollLongReviewForWordIds(
+    r.progress,
+    wordIds,
+    Date.now()
+  );
+  if (!changed) {
+    return r;
+  }
+  const next = { ...r, progress, progressUpdatedAt: Date.now() };
+  persist(next);
+  return next;
+}
+
+function onDebtStart() {
+  checkpointWarn.value = "";
+  const cp = validCheckpoint.value;
+  if (cp?.activeGroup.flowKind === "debt") {
+    restoreGroupCheckpoint(cp, deckWords.value);
+    uni.navigateTo({ url: "/pages/quiz/quiz" });
+    return;
+  }
+  if (resumeDebtQuiz.value) {
+    uni.navigateTo({ url: "/pages/quiz/quiz" });
+    return;
+  }
+  const planned = debtSummary.value;
+  if (planned.todayCount === 0) {
+    return;
+  }
+  enrollLongReviewIfNeeded(planned.todayWordIds);
+  const r = ensureRoot();
+  startDebtQuizFlow({
+    root: r,
+    words: deckWords.value,
+    wordIds: planned.todayWordIds,
+    deckTotal: deckTotalCount.value,
+    masteredBefore: verifiedMastered.value,
+  });
+  uni.navigateTo({ url: "/pages/quiz/quiz" });
+}
+
+function onPrimaryLearn() {
+  checkpointWarn.value = "";
+  const cp = validCheckpoint.value;
+  if (cp) {
+    restoreGroupCheckpoint(cp, deckWords.value);
+    if (cp.phase === "quiz" || cp.phase === "quiz-feedback") {
+      uni.navigateTo({ url: "/pages/quiz/quiz" });
+      return;
+    }
+    uni.navigateTo({ url: "/pages/list/list" });
+    return;
+  }
+  const active = getActiveGroup();
+  if (active?.wordIds.length) {
+    uni.navigateTo({ url: "/pages/list/list" });
+    return;
+  }
   const preview = schedulePreview.value;
   if (!preview || preview.wordIds.length === 0) {
     uni.showToast({ title: "暂无可用词", icon: "none" });
     return;
   }
+  startFreshGroup(preview.wordIds);
+}
+
+function startFreshGroup(wordIds: string[]) {
+  enrollLongReviewIfNeeded(wordIds);
   const r = ensureRoot();
   setActiveGroup({
     deckId: r.settings.deckId,
     mode: scheduleMode.value,
-    wordIds: preview.wordIds,
+    wordIds,
   });
   uni.navigateTo({ url: "/pages/list/list" });
+}
+
+/** 主按钮：未完成本组直接恢复；否则打开配置弹层 */
+function onPrimaryTap() {
+  if (resumePlan.value) {
+    onPrimaryLearn();
+    return;
+  }
+  configSheetOpen.value = true;
+}
+
+/** 配置弹层确认：按当前 mode/size 抽新组（写入 activeGroup，见 SPEC §6.3） */
+function onSheetConfirm() {
+  configSheetOpen.value = false;
+  const preview = schedulePreview.value;
+  if (!preview || preview.wordIds.length === 0) {
+    uni.showToast({ title: "暂无可用词", icon: "none" });
+    return;
+  }
+  startFreshGroup(preview.wordIds);
 }
 
 initAppStorage();
@@ -455,12 +895,31 @@ if (isDeckAvailable(ensureRoot().settings.deckId)) {
 
 <style scoped>
 .screen-home {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
+  min-height: 0;
   overflow: hidden;
   background: var(--bg);
+}
+
+.tab-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* 底部预留 BottomTabBar 高度（6 + 46 + 6 + 1px 边框），避免滚动内容被标签栏遮挡 */
+  padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+/* 「学习」页签：纵向 flex，让主 CTA 始终贴底停靠在标签栏上方（矮屏/三键导航时不留大段空白） */
+.tab-body--learn {
+  display: flex;
+  flex-direction: column;
 }
 
 .topbar {
@@ -472,6 +931,50 @@ if (isDeckAvailable(ensureRoot().settings.deckId)) {
   font-size: 13px;
   background: var(--bg);
   z-index: 5;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+/* 品牌标 + BETA 角标：灰度期明确区别于正式版 */
+.brand-mark {
+  position: relative;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-mark-q {
+  color: var(--surface);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.brand-beta-tag {
+  position: absolute;
+  top: -7px;
+  right: -15px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
 }
 
 .deck-select {
@@ -486,6 +989,8 @@ if (isDeckAvailable(ensureRoot().settings.deckId)) {
   font-weight: 700;
   padding: 8px 13px;
   max-width: 200px;
+  min-width: 0;
+  flex: 0 1 auto;
   overflow: hidden;
   white-space: nowrap;
 }
@@ -521,13 +1026,13 @@ if (isDeckAvailable(ensureRoot().settings.deckId)) {
 }
 
 .pill-tag.passed {
-  border-color: transparent;
-  background: var(--surface-muted);
-  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .ms-hero {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   margin: 12px 16px 0;
   padding: 17px 18px 14px;
   background: var(--surface);
@@ -584,7 +1089,7 @@ if (isDeckAvailable(ensureRoot().settings.deckId)) {
 
 .ruler-fill {
   height: 100%;
-  background: var(--ink);
+  background: var(--accent);
   border-radius: 999px;
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -606,8 +1111,8 @@ if (isDeckAvailable(ensureRoot().settings.deckId)) {
 .ms-banner {
   margin-top: 12px;
   padding: 7px 11px;
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-contrast);
   border-radius: 10px;
   font-size: 12px;
   font-weight: 700;
@@ -618,21 +1123,76 @@ if (isDeckAvailable(ensureRoot().settings.deckId)) {
   display: block;
 }
 
+.streak-line {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+.streak-line--link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.streak-line-arrow {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-3);
+  line-height: 1;
+}
+
+.caliber-line {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ink-3);
+  text-align: center;
+  letter-spacing: 0.2px;
+  font-variant-numeric: tabular-nums;
+}
+
 .hero-divider {
   margin-top: 14px;
   height: 1px;
   background: var(--line-soft);
 }
 
-.hero-foot {
-  padding-top: 13px;
+.entry-cols {
+  padding-top: 12px;
+  display: flex;
+  align-items: stretch;
+}
+
+.entry-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.entry-col--muted {
+  opacity: 0.45;
+}
+
+.entry-col-divider {
+  width: 1px;
+  background: var(--line-soft);
+  margin: 2px 12px;
+}
+
+.entry-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
 }
 
-.hero-foot-text {
+.entry-title {
   font-size: 13px;
   font-weight: 600;
   color: var(--ink);
@@ -641,19 +1201,30 @@ if (isDeckAvailable(ensureRoot().settings.deckId)) {
   white-space: nowrap;
 }
 
-.hero-foot-arrow {
-  font-size: 15px;
+.entry-sub {
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.entry-arrow {
+  font-size: 14px;
   color: var(--ink-2);
   flex-shrink: 0;
 }
 
+.plan-warn {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+
 .pool-section {
-  flex: 1;
-  min-height: 0;
+  flex: 0 0 auto;
   padding: 14px 16px 4px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
 }
 
@@ -675,79 +1246,12 @@ if (isDeckAvailable(ensureRoot().settings.deckId)) {
   line-height: 1.4;
 }
 
-.pool-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.pool-chip {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  border-radius: 14px;
-  padding: 15px 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  font-variant-numeric: tabular-nums;
-}
-
-.pool-chip-label {
-  font-size: 14px;
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pool-chip-count {
-  font-size: 16px;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
-.pool-chip.selected {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #ffffff;
-}
-
 .size-section {
   padding: 10px 16px 12px;
   display: flex;
   flex-direction: column;
   gap: 11px;
   flex-shrink: 0;
-}
-
-.size-pills {
-  display: flex;
-  gap: 8px;
-}
-
-.size-pill {
-  flex: 1 1 0;
-  min-width: 0;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 9px 4px;
-  line-height: 1.2;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.size-pill.active {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #ffffff;
 }
 
 .size-note {
@@ -757,15 +1261,70 @@ if (isDeckAvailable(ensureRoot().settings.deckId)) {
 }
 
 .cta-dock {
-  padding: 8px 16px calc(18px + env(safe-area-inset-bottom));
+  /* 贴底停靠在 BottomTabBar 上方：内容不足时由 margin-top:auto 推到底，
+     内容滚动（展开「调整本组」、矮屏）时以 sticky 吸在标签栏上方不被遮挡 */
+  position: sticky;
+  /* tab-body 的 padding-bottom 已让出标签栏高度，sticky 以内容盒为界，故 bottom: 0 即停在标签栏上方 */
+  bottom: 0;
+  z-index: 4;
+  margin-top: auto;
+  padding: 8px 16px 14px;
   flex-shrink: 0;
+  background: var(--bg);
+}
+
+.deck-error-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--miss-border, #dc2626);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--miss-bg, #fef2f2);
+}
+
+.deck-error-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--miss-pill-ink, #b91c1c);
+}
+
+.deck-error-retry {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  line-height: 1.4;
+}
+
+.deck-error-retry::after {
+  border: none;
+}
+
+/* 停靠按钮上方做一层柔和过渡，避免滚动内容被生硬截断 */
+.cta-dock::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 14px;
+  background: linear-gradient(to top, var(--bg), transparent);
+  pointer-events: none;
 }
 
 .btn-cta {
   width: 100%;
   height: 58px;
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-contrast);
   border: none;
   border-radius: 18px;
   font-size: 16px;

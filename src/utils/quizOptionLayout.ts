@@ -8,8 +8,12 @@ export const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
 /** 答题反馈态的展示语义（视图无关） */
 export type OptionDisplayState =
   | "default"
+  /** 用户自己选对 */
   | "correct"
+  /** 用户选错 */
   | "wrong"
+  /** 未选时系统揭示或答错后标出正解 */
+  | "reveal"
   | "muted";
 
 export function normalizeQuizOptionLayout(
@@ -29,14 +33,44 @@ export function resolveOptionDisplayState(
 ): OptionDisplayState {
   switch (role) {
     case "picked-correct":
-    case "reveal-correct":
       return "correct";
+    case "reveal-correct":
+      return "reveal";
     case "picked-wrong":
       return "wrong";
     case "muted":
       return "muted";
     default:
       return "default";
+  }
+}
+
+export function optionStateCaption(state: OptionDisplayState): string {
+  switch (state) {
+    case "correct":
+      return "你的选择 · 正确";
+    case "wrong":
+      return "你的选择";
+    case "reveal":
+      return "正确答案";
+    default:
+      return "";
+  }
+}
+
+/** 答错/放弃时不得出现「命中/答对」类 pill */
+export function statusPillSafeForPhase(
+  phase: import("@/utils/quizOptionVisual").QuizAnswerPhase
+): string {
+  switch (phase) {
+    case "correct":
+      return "✓ 已命中";
+    case "wrong":
+      return "✕ 已纠错";
+    case "hinted":
+      return "已揭示正解";
+    default:
+      return "";
   }
 }
 

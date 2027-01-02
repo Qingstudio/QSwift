@@ -28,8 +28,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "tree",
-      "uk": "/tɹˈiː/",
-      "us": "/ˈtɹi/",
+      "uk": "/trˈiː/",
+      "us": "/ˈtri/",
       "meaning": "树"
     },
     {
@@ -87,7 +87,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "sitate"
       ],
       "word": "hesitate",
-      "uk": "/hˈɛsɪtˌeɪt/",
+      "uk": "/hˈesɪtˌeɪt/",
       "us": "/ˈhɛzəˌteɪt/",
       "meaning": "犹豫；迟疑"
     },
@@ -98,7 +98,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "d"
       ],
       "word": "bed",
-      "uk": "/bˈɛd/",
+      "uk": "/bˈed/",
       "us": "/ˈbɛd/",
       "meaning": "床"
     },
@@ -109,7 +109,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "n"
       ],
       "word": "pen",
-      "uk": "/pˈɛn/",
+      "uk": "/pˈen/",
       "us": "/ˈpɛn/",
       "meaning": "钢笔"
     }
@@ -122,7 +122,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "pt"
       ],
       "word": "adapt",
-      "uk": "/ɐdˈæpt/",
+      "uk": "/ədˈæpt/",
       "us": "/əˈdæpt/",
       "meaning": "使适应"
     },
@@ -158,7 +158,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "bird",
       "uk": "/bˈɜːd/",
-      "us": "/ˈbɝd/",
+      "us": "/ˈbɜːrd/",
       "meaning": "鸟"
     },
     {
@@ -169,7 +169,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "work",
       "uk": "/wˈɜːk/",
-      "us": "/ˈwɝk/",
+      "us": "/ˈwɜːrk/",
       "meaning": "工作；劳动"
     },
     {
@@ -180,7 +180,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "her",
       "uk": "/hˈɜː/",
-      "us": "/ˈhɝ/",
+      "us": "/ˈhɜːr/",
       "meaning": "她的；她"
     }
   ],
@@ -192,7 +192,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "dapt"
       ],
       "word": "adapt",
-      "uk": "/ɐdˈæpt/",
+      "uk": "/ədˈæpt/",
       "us": "/əˈdæpt/",
       "meaning": "使适应"
     },
@@ -203,7 +203,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "sofa",
-      "uk": "/sˈəʊfɐ/",
+      "uk": "/sˈəʊfə/",
       "us": "/ˈsoʊfə/",
       "meaning": "沙发"
     },
@@ -214,8 +214,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "teacher",
-      "uk": "/tˈiːtʃɐ/",
-      "us": "/ˈtitʃɝ/",
+      "uk": "/tˈiːtʃə/",
+      "us": "/ˈtitʃər/",
       "meaning": "教师；老师"
     }
   ],
@@ -228,7 +228,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "subtle",
       "uk": "/sˈʌtəl/",
-      "us": "/ˈsətəɫ/",
+      "us": "/ˈsʌtəl/",
       "meaning": "敏锐的"
     },
     {
@@ -239,7 +239,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "cup",
       "uk": "/kˈʌp/",
-      "us": "/ˈkəp/",
+      "us": "/ˈkʌp/",
       "meaning": "杯子"
     },
     {
@@ -250,7 +250,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "luck",
       "uk": "/lˈʌk/",
-      "us": "/ˈɫək/",
+      "us": "/ˈlʌk/",
       "meaning": "运气；幸运"
     }
   ],
@@ -263,7 +263,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "car",
       "uk": "/kˈɑː/",
-      "us": "/ˈkɑɹ/",
+      "us": "/ˈkɑr/",
       "meaning": "汽车"
     },
     {
@@ -273,8 +273,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "ther"
       ],
       "word": "father",
-      "uk": "/fˈɑːðɐ/",
-      "us": "/ˈfɑðɝ/",
+      "uk": "/fˈɑːðə/",
+      "us": "/ˈfɑðər/",
       "meaning": "父亲；祖先"
     },
     {
@@ -285,7 +285,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "park",
       "uk": "/pˈɑːk/",
-      "us": "/ˈpɑɹk/",
+      "us": "/ˈpɑrk/",
       "meaning": "公园；停车处"
     }
   ],
@@ -309,7 +309,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "blue",
       "uk": "/blˈuː/",
-      "us": "/ˈbɫu/",
+      "us": "/ˈblu/",
       "meaning": "蓝色"
     },
     {
@@ -368,7 +368,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "form",
       "uk": "/fˈɔːm/",
-      "us": "/ˈfɔɹm/",
+      "us": "/ˈfɔrm/",
       "meaning": "形状；形体"
     },
     {
@@ -379,7 +379,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "door",
       "uk": "/dˈɔː/",
-      "us": "/ˈdɔɹ/",
+      "us": "/ˈdɔr/",
       "meaning": "门"
     },
     {
@@ -390,7 +390,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "law",
       "uk": "/lˈɔː/",
-      "us": "/ˈɫɑ/",
+      "us": "/ˈlɔ/",
       "meaning": "法律；法则"
     }
   ],
@@ -402,7 +402,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "pt"
       ],
       "word": "adopt",
-      "uk": "/ɐdˈɒpt/",
+      "uk": "/ədˈɒpt/",
       "us": "/əˈdɑpt/",
       "meaning": "采用；正式通过"
     },
@@ -425,7 +425,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "lot",
       "uk": "/lˈɒt/",
-      "us": "/ˈɫɑt/",
+      "us": "/ˈlɑt/",
       "meaning": "运气；签"
     }
   ],
@@ -437,7 +437,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "te"
       ],
       "word": "hesitate",
-      "uk": "/hˈɛsɪtˌeɪt/",
+      "uk": "/hˈesɪtˌeɪt/",
       "us": "/ˈhɛzəˌteɪt/",
       "meaning": "犹豫；迟疑"
     },
@@ -472,8 +472,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "se"
       ],
       "word": "compromise",
-      "uk": "/kˈɒmpɹəmˌaɪz/",
-      "us": "/ˈkɑmpɹəˌmaɪz/",
+      "uk": "/kˈɒmprəmˌaɪz/",
+      "us": "/ˈkɑmprəˌmaɪz/",
       "meaning": "妥协；折中"
     },
     {
@@ -565,21 +565,21 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "loud",
       "uk": "/lˈaʊd/",
-      "us": "/ˈɫaʊd/",
+      "us": "/ˈlaʊd/",
       "meaning": "大声的"
     }
   ],
   "ou": [
     {
       "segments": [
-        "all",
-        "o",
-        "cate"
+        "b",
+        "oa",
+        "t"
       ],
-      "word": "allocate",
-      "uk": "/ˈæləkˌeɪt/",
-      "us": "/ˈæɫəˌkeɪt/",
-      "meaning": "分派；分配"
+      "word": "boat",
+      "uk": "/bˈəʊt/",
+      "us": "/ˈboʊt/",
+      "meaning": "船"
     },
     {
       "segments": [
@@ -612,8 +612,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "riorate"
       ],
       "word": "deteriorate",
-      "uk": "/dɪtˈiəɹiəɹˌeɪt/",
-      "us": "/dɪˈtɪɹiɝˌeɪt/",
+      "uk": "/dɪtˈɪərɪərˌeɪt/",
+      "us": "/dɪˈtɪriərˌeɪt/",
       "meaning": "恶化"
     },
     {
@@ -623,8 +623,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "here",
-      "uk": "/hˈiə/",
-      "us": "/ˈhiɹ/",
+      "uk": "/hˈɪə/",
+      "us": "/ˈhɪr/",
       "meaning": "在这里"
     },
     {
@@ -634,8 +634,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "near",
-      "uk": "/nˈiə/",
-      "us": "/ˈnɪɹ/",
+      "uk": "/nˈɪə/",
+      "us": "/ˈnɪr/",
       "meaning": "靠近"
     }
   ],
@@ -648,7 +648,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "care",
       "uk": "/kˈeə/",
-      "us": "/ˈkɛɹ/",
+      "us": "/ˈker/",
       "meaning": "小心；照料"
     },
     {
@@ -659,7 +659,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "hair",
       "uk": "/hˈeə/",
-      "us": "/ˈhɛɹ/",
+      "us": "/ˈher/",
       "meaning": "头发"
     },
     {
@@ -670,7 +670,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "there",
       "uk": "/ðˈeə/",
-      "us": "/ˈðɛɹ/",
+      "us": "/ˈðer/",
       "meaning": "在那里"
     }
   ],
@@ -682,8 +682,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "tour",
-      "uk": "/tˈɔː/",
-      "us": "/ˈtʊɹ/",
+      "uk": "/tˈʊə/",
+      "us": "/ˈtʊr/",
       "meaning": "旅行"
     },
     {
@@ -693,8 +693,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "poor",
-      "uk": "/pˈɔː/",
-      "us": "/ˈpuɹ/",
+      "uk": "/pˈʊə/",
+      "us": "/ˈpʊr/",
       "meaning": "贫穷的"
     },
     {
@@ -704,8 +704,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "sure",
-      "uk": "/ʃˈɔː/",
-      "us": "/ˈʃʊɹ/",
+      "uk": "/ʃˈʊə/",
+      "us": "/ˈʃʊr/",
       "meaning": "确信；必然的"
     }
   ],
@@ -717,7 +717,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "t"
       ],
       "word": "adapt",
-      "uk": "/ɐdˈæpt/",
+      "uk": "/ədˈæpt/",
       "us": "/əˈdæpt/",
       "meaning": "使适应"
     },
@@ -728,7 +728,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "pen",
-      "uk": "/pˈɛn/",
+      "uk": "/pˈen/",
       "us": "/ˈpɛn/",
       "meaning": "钢笔"
     },
@@ -775,7 +775,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "able",
       "uk": "/ˈeɪbəl/",
-      "us": "/ˈeɪbəɫ/",
+      "us": "/ˈeɪbəl/",
       "meaning": "能干的"
     }
   ],
@@ -788,7 +788,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "subtle",
       "uk": "/sˈʌtəl/",
-      "us": "/ˈsətəɫ/",
+      "us": "/ˈsʌtəl/",
       "meaning": "敏锐的"
     },
     {
@@ -822,7 +822,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "apt"
       ],
       "word": "adapt",
-      "uk": "/ɐdˈæpt/",
+      "uk": "/ədˈæpt/",
       "us": "/əˈdæpt/",
       "meaning": "使适应"
     },
@@ -844,7 +844,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "bed",
-      "uk": "/bˈɛd/",
+      "uk": "/bˈed/",
       "us": "/ˈbɛd/",
       "meaning": "床"
     }
@@ -858,7 +858,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "allocate",
       "uk": "/ˈæləkˌeɪt/",
-      "us": "/ˈæɫəˌkeɪt/",
+      "us": "/ˈæləˌkeɪt/",
       "meaning": "分派；分配"
     },
     {
@@ -928,7 +928,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "feasible",
       "uk": "/fˈiːzəbəl/",
-      "us": "/ˈfizəbəɫ/",
+      "us": "/ˈfizəbəl/",
       "meaning": "能实行的"
     },
     {
@@ -950,7 +950,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "leaf",
       "uk": "/lˈiːf/",
-      "us": "/ˈɫif/",
+      "us": "/ˈlif/",
       "meaning": "叶；树叶"
     }
   ],
@@ -962,8 +962,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "itable"
       ],
       "word": "inevitable",
-      "uk": "/ɪnˈɛvɪtəbəl/",
-      "us": "/ˌɪˈnɛvətəbəɫ/",
+      "uk": "/ɪnˈevɪtəbəl/",
+      "us": "/ˌɪˈnɛvətəbəl/",
       "meaning": "不可避免的"
     },
     {
@@ -973,8 +973,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "very",
-      "uk": "/vˈɛɹi/",
-      "us": "/ˈvɛɹi/",
+      "uk": "/vˈeri/",
+      "us": "/ˈvɛri/",
       "meaning": "非常"
     },
     {
@@ -985,7 +985,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "love",
       "uk": "/lˈʌv/",
-      "us": "/ˈɫəv/",
+      "us": "/ˈlʌv/",
       "meaning": "爱；恋爱"
     }
   ],
@@ -1043,8 +1043,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "er"
       ],
       "word": "father",
-      "uk": "/fˈɑːðɐ/",
-      "us": "/ˈfɑðɝ/",
+      "uk": "/fˈɑːðə/",
+      "us": "/ˈfɑðər/",
       "meaning": "父亲；祖先"
     },
     {
@@ -1068,7 +1068,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "subtle",
       "uk": "/sˈʌtəl/",
-      "us": "/ˈsətəɫ/",
+      "us": "/ˈsʌtəl/",
       "meaning": "敏锐的"
     },
     {
@@ -1090,21 +1090,21 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "bus",
       "uk": "/bˈʌs/",
-      "us": "/ˈbəs/",
+      "us": "/ˈbʌs/",
       "meaning": "公共汽车"
     }
   ],
   "z": [
     {
       "segments": [
-        "he",
-        "s",
-        "itate"
+        "z",
+        "e",
+        "ro"
       ],
-      "word": "hesitate",
-      "uk": "/hˈɛsɪtˌeɪt/",
-      "us": "/ˈhɛzəˌteɪt/",
-      "meaning": "犹豫；迟疑"
+      "word": "zero",
+      "uk": "/zˈɪərəʊ/",
+      "us": "/ˈziroʊ/",
+      "meaning": "零；零点"
     },
     {
       "segments": [
@@ -1124,8 +1124,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "e"
       ],
       "word": "rose",
-      "uk": "/ɹˈəʊz/",
-      "us": "/ˈɹoʊz/",
+      "uk": "/rˈəʊz/",
+      "us": "/ˈroʊz/",
       "meaning": "玫瑰；蔷薇"
     }
   ],
@@ -1183,8 +1183,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "ure"
       ],
       "word": "measure",
-      "uk": "/mˈɛʒɐ/",
-      "us": "/ˈmɛʒɝ/",
+      "uk": "/mˈeʒə/",
+      "us": "/ˈmɛʒər/",
       "meaning": "测量"
     },
     {
@@ -1195,7 +1195,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "usual",
       "uk": "/jˈuːʒuːəl/",
-      "us": "/ˈjuʒəwəɫ/",
+      "us": "/ˈjuʒəwəl/",
       "meaning": "平常的"
     }
   ],
@@ -1207,7 +1207,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "esitate"
       ],
       "word": "hesitate",
-      "uk": "/hˈɛsɪtˌeɪt/",
+      "uk": "/hˈesɪtˌeɪt/",
       "us": "/ˈhɛzəˌteɪt/",
       "meaning": "犹豫；迟疑"
     },
@@ -1243,7 +1243,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "chair",
       "uk": "/tʃˈeə/",
-      "us": "/ˈtʃɛɹ/",
+      "us": "/ˈtʃer/",
       "meaning": "椅子"
     },
     {
@@ -1278,7 +1278,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "tangible",
       "uk": "/tˈændʒəbəl/",
-      "us": "/ˈtændʒəbəɫ/",
+      "us": "/ˈtændʒəbəl/",
       "meaning": "可触知的东西"
     },
     {
@@ -1312,8 +1312,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "ee"
       ],
       "word": "tree",
-      "uk": "/tɹˈiː/",
-      "us": "/ˈtɹi/",
+      "uk": "/trˈiː/",
+      "us": "/ˈtri/",
       "meaning": "树"
     },
     {
@@ -1323,8 +1323,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "train",
-      "uk": "/tɹˈeɪn/",
-      "us": "/ˈtɹeɪn/",
+      "uk": "/trˈeɪn/",
+      "us": "/ˈtreɪn/",
       "meaning": "火车；列车"
     },
     {
@@ -1334,8 +1334,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "try",
-      "uk": "/tɹˈaɪ/",
-      "us": "/ˈtɹaɪ/",
+      "uk": "/trˈaɪ/",
+      "us": "/ˈtraɪ/",
       "meaning": "尝试；试验"
     }
   ],
@@ -1347,8 +1347,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "eam"
       ],
       "word": "dream",
-      "uk": "/dɹˈiːm/",
-      "us": "/ˈdɹim/",
+      "uk": "/drˈiːm/",
+      "us": "/ˈdrim/",
       "meaning": "梦；空想"
     },
     {
@@ -1358,8 +1358,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "drive",
-      "uk": "/dɹˈaɪv/",
-      "us": "/ˈdɹaɪv/",
+      "uk": "/drˈaɪv/",
+      "us": "/ˈdraɪv/",
       "meaning": "驾车；快车道"
     },
     {
@@ -1369,8 +1369,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "drink",
-      "uk": "/dɹˈɪŋk/",
-      "us": "/ˈdɹɪŋk/",
+      "uk": "/drˈɪŋk/",
+      "us": "/ˈdrɪŋk/",
       "meaning": "喝"
     }
   ],
@@ -1417,7 +1417,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "beds",
-      "uk": "/bˈɛdz/",
+      "uk": "/bˈedz/",
       "us": "/ˈbɛdz/",
       "meaning": "床(复数)"
     },
@@ -1440,7 +1440,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "birds",
       "uk": "/bˈɜːdz/",
-      "us": "/ˈbɝdz/",
+      "us": "/ˈbɜːrdz/",
       "meaning": "鸟类；禽"
     }
   ],
@@ -1452,8 +1452,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "promise"
       ],
       "word": "compromise",
-      "uk": "/kˈɒmpɹəmˌaɪz/",
-      "us": "/ˈkɑmpɹəˌmaɪz/",
+      "uk": "/kˈɒmprəmˌaɪz/",
+      "us": "/ˈkɑmprəˌmaɪz/",
       "meaning": "妥协；折中"
     },
     {
@@ -1487,8 +1487,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "t"
       ],
       "word": "coherent",
-      "uk": "/kəʊhˈiəɹənt/",
-      "us": "/koʊˈhɪɹənt/",
+      "uk": "/kəʊhˈɪərənt/",
+      "us": "/koʊˈhɪrənt/",
       "meaning": "互相耦合的"
     },
     {
@@ -1509,7 +1509,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "pen",
-      "uk": "/pˈɛn/",
+      "uk": "/pˈen/",
       "us": "/ˈpɛn/",
       "meaning": "钢笔"
     }
@@ -1534,7 +1534,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "long",
       "uk": "/lˈɒŋ/",
-      "us": "/ˈɫɔŋ/",
+      "us": "/ˈlɔŋ/",
       "meaning": "长的；长久的"
     },
     {
@@ -1558,7 +1558,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "subtle",
       "uk": "/sˈʌtəl/",
-      "us": "/ˈsətəɫ/",
+      "us": "/ˈsʌtəl/",
       "meaning": "敏锐的"
     },
     {
@@ -1569,7 +1569,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "look",
       "uk": "/lˈʊk/",
-      "us": "/ˈɫʊk/",
+      "us": "/ˈlʊk/",
       "meaning": "看"
     },
     {
@@ -1580,7 +1580,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "full",
       "uk": "/fˈʊl/",
-      "us": "/ˈfʊɫ/",
+      "us": "/ˈfʊl/",
       "meaning": "全部；完整"
     }
   ],
@@ -1592,8 +1592,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "ate"
       ],
       "word": "elaborate",
-      "uk": "/ɪlˈabəɹˌeɪt/",
-      "us": "/ɪˈɫæbɝˌeɪt/",
+      "uk": "/ɪlˈæbərˌeɪt/",
+      "us": "/ɪˈlæbərˌeɪt/",
       "meaning": "精细的"
     },
     {
@@ -1603,20 +1603,20 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "red",
-      "uk": "/ɹˈɛd/",
-      "us": "/ˈɹɛd/",
+      "uk": "/rˈed/",
+      "us": "/ˈrɛd/",
       "meaning": "红色"
     },
     {
       "segments": [
-        "ca",
         "r",
-        ""
+        "igh",
+        "t"
       ],
-      "word": "car",
-      "uk": "/kˈɑː/",
-      "us": "/ˈkɑɹ/",
-      "meaning": "汽车"
+      "word": "right",
+      "uk": "/rˈaɪt/",
+      "us": "/ˈraɪt/",
+      "meaning": "权利；右边"
     }
   ],
   "j": [
@@ -1627,7 +1627,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         "es"
       ],
       "word": "yes",
-      "uk": "/jˈɛs/",
+      "uk": "/jˈes/",
       "us": "/ˈjɛs/",
       "meaning": "是的"
     },
@@ -1649,8 +1649,8 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
         ""
       ],
       "word": "year",
-      "uk": "/jˈiə/",
-      "us": "/ˈjɪɹ/",
+      "uk": "/jˈɪə/",
+      "us": "/ˈjɪr/",
       "meaning": "年；年度"
     }
   ],
@@ -1663,7 +1663,7 @@ export const PHONEME_QUIZ_EXAMPLES: Record<string, PhonemeQuizExampleRow[]> = {
       ],
       "word": "work",
       "uk": "/wˈɜːk/",
-      "us": "/ˈwɝk/",
+      "us": "/ˈwɜːrk/",
       "meaning": "工作；劳动"
     },
     {

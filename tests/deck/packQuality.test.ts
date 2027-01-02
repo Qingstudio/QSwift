@@ -19,7 +19,22 @@ function firstGlossOf(meaning: string): string {
   return glossHead(meaning).split("；")[0].trim();
 }
 
+const PLACEHOLDER = /释义待补|待补全/;
+
 describe("四六级四包数据质量", () => {
+  it("正解、干扰项与助记无占位符", async () => {
+    for (const deckId of ["cet4_core", "cet4_full", "cet6_inc", "cet6_full"]) {
+      const pack = await loadDeck(deckId);
+      for (const w of pack.words) {
+        expect(w.meaning, w.word).not.toMatch(PLACEHOLDER);
+        expect(w.mnemonic, w.word).not.toMatch(PLACEHOLDER);
+        for (const d of w.distractors) expect(d, `${w.word}: ${d}`).not.toMatch(PLACEHOLDER);
+        for (const g of w.examMeaning?.glosses ?? []) {
+          expect(g, `${w.word}: ${g}`).not.toMatch(PLACEHOLDER);
+        }
+      }
+    }
+  });
   it("四包成员关系：cet4_core ⊂ cet4_full，cet6_inc ∩ cet4_full = ∅，均在 cet6_full 内", async () => {
     const [core, full, inc, cet6Full] = await Promise.all([
       loadDeck("cet4_core"),

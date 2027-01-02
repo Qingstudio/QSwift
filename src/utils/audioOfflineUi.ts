@@ -16,8 +16,10 @@ export function accentLabel(accent: AudioAccent): "美音" | "英音" {
   return accent === "uk" ? "英音" : "美音";
 }
 
-export function trackLabel(track: AudioTrack): "统一包" | "真人增强包" {
-  return track === "human" ? "真人增强包" : "统一包";
+export function trackLabel(track: AudioTrack): "统一包" | "真人增强包" | "慢速复听包" {
+  if (track === "human") return "真人增强包";
+  if (track === "kokoro_slow") return "慢速复听包";
+  return "统一包";
 }
 
 /** 例：`美音统一包 · 7.1 MB` / `英音真人增强包 · 5.8 MB` */
@@ -33,7 +35,10 @@ export function describeManifestStatus(status: ManifestLoadStatus, error: string
     case "loading":
       return "正在获取离线语音包清单…";
     case "unconfigured":
-      return "尚未配置离线语音包地址：填写上方镜像地址后即可按需下载；未配置时继续使用内置音频与系统发音。";
+      return (
+        "100 词闪电包与四六级美/英音统一包已内置首包（离线可用、无需下载）。" +
+        "真人增强包为可选增强：填写「镜像地址」并点刷新后，列表会出现对应下载按钮。"
+      );
     case "missing":
       return `暂时无法获取离线语音包清单（${error || "网络不可用"}），不影响正常发音。`;
     case "invalid":

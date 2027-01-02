@@ -29,6 +29,8 @@ export function swipeMaster(params: {
   now: number;
   /** 战报钻取列表：只升为 2/2，不移除词条、不补新词 */
   freezeGroup?: boolean;
+  /** 专练范围：补词仅从此列表选取 */
+  replenishCandidateIds?: string[];
 }): SwipeMasterResult {
   const { root, words, groupWordIds, wordId, index, mode, now, freezeGroup } = params;
   const deviceId = root.deviceId;
@@ -76,13 +78,20 @@ export function swipeMaster(params: {
     skippedReplenish = wasAlreadyMastered;
 
     if (!wasAlreadyMastered) {
-      replenishedWordId = pickReplenishWord({
-        words,
-        progress: rootNext.progress,
-        mode,
-        now,
-        excludeWordIds: groupWordIds,
-      });
+      if (params.replenishCandidateIds?.length) {
+        const exclude = new Set(nextGroup);
+        replenishedWordId =
+          params.replenishCandidateIds.find((id) => !exclude.has(id)) ?? null;
+      } else {
+        replenishedWordId = pickReplenishWord({
+          words,
+          progress: rootNext.progress,
+          mode,
+          now,
+          excludeWordIds: nextGroup,
+          groupSize: nextGroup.length,
+        });
+      }
       if (replenishedWordId) {
         nextGroup = [...nextGroup, replenishedWordId];
       }
@@ -100,6 +109,7 @@ export function swipeMaster(params: {
       index,
       progressBefore,
       replenishedWordId,
+      existedBefore: Boolean(existing),
     },
   };
 }
@@ -128,14 +138,17 @@ export function applyListSwipeUndo(params: {
 
   const entry = getProgressEntry(params.root.progress, undo.wordId);
   let progress = params.root.progress;
-  if (entry) {
+  const isFreshSnapshot =
+    undo.progressBefore.pool === 3 && undo.progressBefore.validHits === 0;
+  if (entry && undo.existedBefore === false && isFreshSnapshot) {
+    // 本次左滑为无记录新词新建了 pool1 行：撤回直接删除，
+    // 避免留下 pool3/0 墓碑破坏"无记录=新词"的稀疏不变量（拖慢索引/序列化）
+    progress = params.root.progress.filter((p) => p.wordId !== undo.wordId);
+  } else if (entry) {
     const rolled = applyForgotRollback(entry, undo.progressBefore);
     const updated = upsertProgress(progress, { ...rolled, updatedAt: now }, now);
     progress = updated.progress;
-  } else if (
-    undo.progressBefore.pool === 3 &&
-    undo.progressBefore.validHits === 0
-  ) {
+  } else if (isFreshSnapshot) {
     progress = params.root.progress.filter((p) => p.wordId !== undo.wordId);
   }
 

@@ -8,6 +8,7 @@ export interface HttpResponse {
   statusCode: number;
   data: string;
   errMsg?: string;
+  headers?: Record<string, string | string[] | undefined>;
 }
 
 export interface HttpClient {
@@ -40,8 +41,13 @@ export interface SyncFail {
 
 export type SyncResult = SyncOk | SyncFail;
 
+import type { SyncDirection } from "./conflict";
+
 export interface ConflictContext {
   localProgressUpdatedAt: number;
   remoteProgressUpdatedAt: number;
   remoteRootJson: string;
+  direction: SyncDirection;
 }
+
+export type SyncSkipReason = "no_creds" | "already_synced";
